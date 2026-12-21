@@ -27,7 +27,7 @@ import sys
 import traceback
 from pathlib import Path
 
-from pipeline import captions, checks, config, guard, notify, props, publisher, render, select_matches, voice, writer
+from pipeline import captions, checks, clean, config, guard, notify, props, publisher, render, select_matches, voice, writer
 
 
 def slug(m: dict) -> str:
@@ -74,7 +74,9 @@ def get_script(m: dict, args, prewritten: dict, with_research: bool, alerts: lis
 
 
 def checked_script(m: dict, s: dict, alerts: list) -> dict:
-    """Contrôle n°1 : le script. Les problèmes corrigeables sont renvoyés à Claude (2 essais)."""
+    """Contrôle n°1 : le script. Les mots liés aux paris sont d'abord remplacés automatiquement,
+    puis les problèmes restants sont renvoyés à Claude (2 essais)."""
+    s = clean.scrub(s, skip=())
     pbs = checks.check_script(m, s)
     tries = 0
     while [p for p in pbs if p["fix"]] and config.ANTHROPIC_API_KEY and not s.get("_template") and tries < 2:
@@ -89,6 +91,7 @@ def checked_script(m: dict, s: dict, alerts: list) -> dict:
             break
         s2["_research_notes"] = s.get("_research_notes", "")
         s2["_corrections"] = s.get("_corrections", []) + [checks.summary(pbs)]
+        s2 = clean.scrub(s2, skip=())
         s, pbs = s2, checks.check_script(m, s2)
     s["_checks"] = pbs
     s["_publiable"] = not pbs
@@ -174,6 +177,7 @@ def main() -> int:
             words = voice.estimate(text)
         p = props.match_props(m, s, words, voice_file)
         caps = captions.match_captions(m, s)
+        p, caps = clean.scrub(p), clean.scrub(caps)
         bad = guard.check(p, caps)
         if bad:
             alerts.append(f"⛔ Vidéo {name} bloquée : mots interdits {bad}")
@@ -195,6 +199,7 @@ def main() -> int:
             items = scripted[:5]
             p = props.rapid_props(items)
             caps = captions.rapid_captions(items)
+            p, caps = clean.scrub(p), clean.scrub(caps)
             bad = guard.check(p, caps)
             if bad:
                 alerts.append(f"⛔ Vidéo Rapid bloquée : mots interdits {bad}")
