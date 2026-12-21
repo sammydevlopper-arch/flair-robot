@@ -35,6 +35,16 @@ MATCH_FORMAT = """Format « Match » (vidéo verticale de 25 à 30 s, une voix o
   « EN CRISE »), sub = complément en MAJUSCULES (24 car. max), pill = « 3 RAISONS : ... » en
   MAJUSCULES (34 car. max). voice = phrase d'accroche (12 à 20 mots). pill_voice = la phrase qui
   annonce les 3 raisons (ex. « 3 raisons pour lesquelles Arsenal va gagner. »).
+  RÈGLES D'ACCROCHE (ce qui marche en ce moment sur TikTok foot en français) :
+  * La 1re phrase (hook.voice) est une AFFIRMATION forte, jamais une question. Elle annonce le
+    verdict ou un chiffre-choc dès la première seconde : « Chelsea va battre Aston Villa ce soir. »,
+    « 0 victoire en 5 matchs : Villa arrive à bout de souffle. »
+  * Un chiffre précis vaut mieux qu'un adjectif (« 5 matchs sans perdre » plutôt que « en forme »).
+  * Pas de mot creux en ouverture : interdit de commencer par « Salut », « Aujourd'hui »,
+    « Dans cette vidéo », « Est-ce que », « Vous pensez que ».
+  * hook.big reprend le chiffre ou le mot-choc de cette phrase ; hook.sub nomme les deux équipes.
+  * caption_hook suit la même règle : une affirmation avec un chiffre ou un verdict, sans question
+    (la question à la fin de la légende est ajoutée par le robot).
 - reasons : exactement 3 raisons. l1 = titre en MAJUSCULES (20 car. max, souvent un chiffre),
   l2 = détail en minuscules (34 car. max). voice = la raison dite à l'oral (10 à 16 mots),
   sans « Un : » au début (le robot l'ajoute).
@@ -218,7 +228,7 @@ def template_match(m: dict) -> dict:
         "status": "ok", "skip_reason": "",
         "hook": {"big": big[:10], "sub": f"{fn} REÇOIT {on}"[:24] if fav is h else f"{fn} À {h['short'].upper()}"[:24],
                  "pill": f"3 RAISONS : {fn} GAGNE"[:34],
-                 "voice": f"{fav['short']} est {rang(fpos)}, {other['short']} est {rang(opos)}.",
+                 "voice": f"{fav['short']} va battre {other['short']}, et les chiffres le prouvent.",
                  "pill_voice": f"3 raisons pour lesquelles {fav['short']} va gagner."},
         "reasons": [
             {"l1": f"{fpos}E AU CLASSEMENT"[:20], "l2": f"{fav.get('points', '?')} points"[:34],
@@ -237,7 +247,7 @@ def template_match(m: dict) -> dict:
         "rapid": {"verdict": f"{fn} GAGNE"[:22], "stars": 2,
                   "stat": {"n": wins_f, "prefix": "", "suffix": "/5", "label": f"victoires récentes pour {fav['short']}"[:45],
                            "stat_color": "vert"}},
-        "caption_hook": f"{fav['short']} – {other['short']} : mon analyse en 30 secondes.",
+        "caption_hook": f"{fav['short']} va battre {other['short']} : 3 chiffres qui le prouvent.",
         "facts_used": [f["fact"] for f in m.get("facts", [])],
         "_mode": "test-sans-claude",
     }
