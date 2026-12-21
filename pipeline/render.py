@@ -11,6 +11,7 @@ from . import config
 
 
 def render(composition: str, props: dict, out_mp4: Path, concurrency: int | None = None) -> Path:
+    out_mp4 = Path(out_mp4).resolve()
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     props_file = out_mp4.with_suffix(".props.json")
     props_file.write_text(json.dumps(props, ensure_ascii=False, indent=1))
