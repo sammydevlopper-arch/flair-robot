@@ -1,0 +1,73 @@
+{
+ "league": "LIGUE EUROPA • J5",
+ "when": "CE SOIR • HEURE D'ABIDJAN",
+ "handle": "@leflairfoot",
+ "hookBig": "3 PRONOS",
+ "hookSub": "POUR CE SOIR",
+ "picks": [
+  {
+   "home": {
+    "abbr": "OM",
+    "name": "MARSEILLE",
+    "c1": "#FFFFFF",
+    "c2": "#2FAEE0"
+   },
+   "away": {
+    "abbr": "LEV",
+    "name": "LEVSKI",
+    "c1": "#1A4EA2",
+    "c2": "#FFFFFF"
+   },
+   "time": "17H45",
+   "pick": "MARSEILLE GAGNE",
+   "odd": "1.31",
+   "stars": 2,
+   "reason": "Obligé de gagner : 31e avec 3 points"
+  },
+  {
+   "home": {
+    "abbr": "JUV",
+    "name": "JUVENTUS",
+    "c1": "#111111",
+    "c2": "#FFFFFF"
+   },
+   "away": {
+    "abbr": "OMO",
+    "name": "OMONIA",
+    "c1": "#0E8A3E",
+    "c2": "#FFFFFF"
+   },
+   "time": "20H00",
+   "pick": "JUVENTUS GAGNE",
+   "odd": "1.13",
+   "stars": 3,
+   "reason": "4 matchs sans défaite, invaincue en C3"
+  },
+  {
+   "home": {
+    "abbr": "OL",
+    "name": "LYON",
+    "c1": "#FFFFFF",
+    "c2": "#1B3D8F"
+   },
+   "away": {
+    "abbr": "LSK",
+    "name": "LILLESTRØM",
+    "c1": "#FFD200",
+    "c2": "#111111"
+   },
+   "time": "20H00",
+   "pick": "LYON GAGNE",
+   "odd": "1.18",
+   "stars": 3,
+   "reason": "Lillestrøm : 1 point et 10 buts encaissés en C3"
+  }
+ ],
+ "glow": [
+  "#1F3A8C",
+  "#8C6A1A"
+ ],
+ "showOdds": true,
+ "totalOdd": "1.75",
+ "cta": "TOUTES LES ANALYSES SUR LA CHAÎNE"
+}

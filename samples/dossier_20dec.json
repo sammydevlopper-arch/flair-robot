@@ -1,0 +1,22 @@
+[
+ {
+  "id": "exemple-ars-mun-20dec",
+  "utc": "2026-12-20T16:30:00+00:00",
+  "competition": "PL",
+  "matchday": 16,
+  "home": {"id": 57, "name": "Arsenal FC", "short": "Arsenal", "tla": "ARS", "position": 1},
+  "away": {"id": 66, "name": "Manchester United FC", "short": "Man United", "tla": "MUN", "position": 19},
+  "facts": [
+   {"team": "Arsenal", "fact": "Arsenal est leader de Premier League avant la 16e journée.", "source": "sportsmole.co.uk + thehardtackle.com, 19 déc. 2026"},
+   {"team": "Man United", "fact": "Man United est 19e, au-dessus de la zone rouge à la différence de buts seulement.", "source": "sportsmole.co.uk, 19 déc. 2026"},
+   {"team": "Arsenal", "fact": "Arsenal a battu Bournemouth 4-1 le 13 décembre, après une série de nuls en championnat.", "source": "sportsmole.co.uk + thehardtackle.com"},
+   {"team": "Man United", "fact": "Man United a perdu 2-1 à Crystal Palace à son dernier match.", "source": "sportsmole.co.uk + thehardtackle.com"},
+   {"team": "Man United", "fact": "Absents côté United : Sesko (tibia), Ugarte (genou), Baleba (cuisse), Yoro (cuisse).", "source": "sportsmole.co.uk + thehardtackle.com"},
+   {"team": "Man United", "fact": "Man United n'a gardé sa cage inviolée dans aucun match de Premier League cette saison.", "source": "sportsmole.co.uk + thehardtackle.com"},
+   {"team": "Man United", "fact": "Man United n'a gagné aucun match de championnat à l'extérieur cette saison.", "source": "sportsmole.co.uk"},
+   {"team": "Arsenal", "fact": "Saka (cuisse) et Zubimendi (ischio) sont incertains pour Arsenal.", "source": "sportsmole.co.uk + thehardtackle.com"},
+   {"team": "", "fact": "En janvier, Man United a gagné 3-2 à l'Emirates.", "source": "sportsmole.co.uk"},
+   {"team": "Arsenal", "fact": "Arsenal a encaissé au moins un but lors de ses 7 derniers matchs.", "source": "sportsmole.co.uk"}
+  ]
+ }
+]

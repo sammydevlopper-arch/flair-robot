@@ -1,0 +1,37 @@
+{
+ "exemple-ars-mun-20dec": {
+  "status": "ok",
+  "skip_reason": "",
+  "hook": {
+   "big": "LEADER",
+   "sub": "ARSENAL REÇOIT UNITED",
+   "pill": "3 RAISONS : ARSENAL GAGNE",
+   "voice": "Leader de Premier League, Arsenal reçoit Manchester United, 19e du championnat.",
+   "pill_voice": "3 raisons pour lesquelles Arsenal va gagner."
+  },
+  "reasons": [
+   {"l1": "4 ABSENTS", "l2": "Sesko, Ugarte, Baleba, Yoro", "voice": "United est privé de Sesko, Ugarte, Baleba et Yoro."},
+   {"l1": "0 VICTOIRE DEHORS", "l2": "pour United en Premier League", "voice": "United n'a toujours pas gagné à l'extérieur en championnat."},
+   {"l1": "0 CAGE INVIOLÉE", "l2": "United encaisse à chaque match", "voice": "United a encaissé au moins un but à chaque match de Premier League."}
+  ],
+  "danger": {
+   "voice": "Le danger ? En janvier, United a gagné 3 à 2 à l'Emirates. Et Saka et Zubimendi sont incertains.",
+   "cards": [
+    {"big": "3-2", "animate": false, "count": 0, "prefix": "", "suffix": "", "l1": "UNITED A GAGNÉ", "l2": "à l'Emirates en janvier", "color": "rouge"},
+    {"big": "2", "animate": true, "count": 2, "prefix": "", "suffix": "", "l1": "INCERTAINS", "l2": "Saka et Zubimendi", "color": "or"}
+   ]
+  },
+  "verdict": {
+   "lines": [
+    {"t": "ARSENAL", "style": "blanc"},
+    {"t": "GAGNE", "style": "or"},
+    {"t": "MAIS UNITED MARQUE", "style": "nuance"}
+   ],
+   "voice": "Mon verdict ? Arsenal gagne, mais United va marquer."
+  },
+  "cta_voice": "Ton score en commentaire, et toutes mes analyses, c'est dans le lien en bio.",
+  "rapid": {"verdict": "ARSENAL GAGNE", "stars": 2, "stat": {"n": 0, "prefix": "", "suffix": "", "label": "succès à l'extérieur pour United", "stat_color": "rouge"}},
+  "caption_hook": "Arsenal leader, United 19e : le choc de ce dimanche décrypté en 30 secondes.",
+  "facts_used": ["voir samples/dossier_20dec.json"]
+ }
+}
