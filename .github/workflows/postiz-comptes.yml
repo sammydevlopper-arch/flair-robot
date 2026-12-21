@@ -1,0 +1,24 @@
+# Affiche tes comptes reliés à Postiz et leurs identifiants (à copier dans la variable POSTIZ_CANAUX).
+# Ne publie rien.
+name: Postiz - mes comptes
+
+on:
+  workflow_dispatch:
+
+jobs:
+  lister:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Lister les comptes
+        env:
+          POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
+          POSTIZ_API_URL: ${{ vars.POSTIZ_API_URL }}
+          POSTIZ_CANAUX: ${{ vars.POSTIZ_CANAUX }}
+        run: |
+          pip install -q requests
+          python postiz_canaux.py
