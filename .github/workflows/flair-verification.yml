@@ -1,0 +1,60 @@
+# Contrôle continu après publication : vérifie toutes les 30 minutes que chaque vidéo envoyée
+# est bien en ligne sur chaque réseau, relance automatiquement un réseau qui a refusé, et te
+# prévient sur Telegram. Ne consomme presque rien quand aucune publication n'est à vérifier.
+name: Le Flair Foot - vérification
+
+on:
+  schedule:
+    - cron: "*/30 7-21 * * *"   # toutes les 30 min de 7h à 21h30 UTC (8h à 22h30 à Cotonou)
+  workflow_dispatch:
+
+concurrency:
+  group: flair
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  verifier:
+    if: vars.FLAIR_PUBLICATION == 'oui'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Y a-t-il une publication à vérifier ?
+        id: a_verifier
+        run: |
+          if grep -lqs '"status": "envoye"' etat/publications/*.json; then echo "oui=1" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/setup-python@v5
+        if: steps.a_verifier.outputs.oui
+        with:
+          python-version: "3.12"
+
+      - name: Vérifier et relancer si besoin
+        if: steps.a_verifier.outputs.oui
+        env:
+          POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
+          POSTIZ_API_URL: ${{ vars.POSTIZ_API_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FLAIR_TEST_PRIVE: ${{ vars.FLAIR_TEST_PRIVE }}
+          FLAIR_LABEL_IA: ${{ vars.FLAIR_LABEL_IA }}
+          FLAIR_ESSAIS: ${{ vars.FLAIR_ESSAIS }}
+        run: |
+          pip install -q requests
+          python verify.py
+
+      - name: Enregistrer les traces
+        if: always() && steps.a_verifier.outputs.oui
+        run: |
+          git config user.name "flair-robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add etat/
+          if ! git diff --cached --quiet; then
+            git commit -q -m "traces de publication [skip ci]"
+            git pull -q --rebase --autostash origin "${{ github.ref_name }}"
+            git push -q
+          fi
