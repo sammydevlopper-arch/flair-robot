@@ -1,0 +1,125 @@
+# Robot Le Flair Foot : fabrique chaque jour les vidéos.
+# Les vidéos et les légendes arrivent sur Telegram (si le bot est configuré)
+# et restent téléchargeables 7 jours dans l'onglet « Actions » de GitHub.
+# Publication automatique : seulement si la variable FLAIR_PUBLICATION vaut « oui », et seulement
+# pour les vidéos qui passent tous les contrôles (sinon elles restent de côté et tu es prévenu).
+name: Le Flair Foot - vidéos du jour
+
+on:
+  schedule:
+    - cron: "0 8 * * *"        # tous les jours à 8h00 UTC = 8h Abidjan, 9h Cotonou
+  workflow_dispatch:           # bouton « Run workflow » pour lancer à la main
+    inputs:
+      voix:
+        description: "Avec la voix ElevenLabs (non = aucun crédit dépensé)"
+        type: choice
+        options: ["oui", "non"]
+        default: "oui"
+      date:
+        description: "Date AAAA-MM-JJ (vide = aujourd'hui)"
+        required: false
+
+concurrency:
+  group: flair            # même groupe que la vérification : jamais deux écritures de etat/ en même temps
+  cancel-in-progress: false
+
+permissions:
+  contents: write         # pour enregistrer les traces de publication (dossier etat/, anti-doublon)
+
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installer ffmpeg et les polices
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - name: Installer le moteur vidéo
+        working-directory: engine
+        run: npm ci --no-audit --no-fund
+
+      - name: Installer le robot
+        run: pip install -r requirements.txt
+
+      - name: Fabriquer les vidéos
+        env:
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
+          POSTIZ_API_URL: ${{ vars.POSTIZ_API_URL }}
+          POSTIZ_CANAUX: ${{ vars.POSTIZ_CANAUX }}
+          FLAIR_PUBLICATION: ${{ vars.FLAIR_PUBLICATION }}
+          FLAIR_TEST_PRIVE: ${{ vars.FLAIR_TEST_PRIVE }}
+          FLAIR_LABEL_IA: ${{ vars.FLAIR_LABEL_IA }}
+          FLAIR_MIN_AVANT_MATCH: ${{ vars.FLAIR_MIN_AVANT_MATCH }}
+          FLAIR_ESSAIS: ${{ vars.FLAIR_ESSAIS }}
+        run: |
+          ARGS=""
+          if [ "${{ github.event.inputs.voix }}" = "non" ]; then ARGS="$ARGS --no-voice"; fi
+          if [ -n "${{ github.event.inputs.date }}" ]; then ARGS="$ARGS --date ${{ github.event.inputs.date }}"; fi
+          # Un plantage (site muet, coupure réseau...) -> un 2e essai 2 minutes plus tard.
+          # Sans risque de doublon : une vidéo déjà publiée est reconnue et sautée.
+          python run_daily.py $ARGS || { echo "Nouvel essai dans 2 minutes"; sleep 120; python run_daily.py $ARGS; }
+
+      - name: Garder les vidéos (7 jours)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos-${{ github.run_number }}
+          path: out/
+          retention-days: 7
+
+      - name: Vérifier que les vidéos sont en ligne (4 passages)
+        if: vars.FLAIR_PUBLICATION == 'oui'
+        env:
+          POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
+          POSTIZ_API_URL: ${{ vars.POSTIZ_API_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FLAIR_TEST_PRIVE: ${{ vars.FLAIR_TEST_PRIVE }}
+          FLAIR_LABEL_IA: ${{ vars.FLAIR_LABEL_IA }}
+          FLAIR_ESSAIS: ${{ vars.FLAIR_ESSAIS }}
+        run: python verify.py --passes 4 --interval 90
+
+      - name: Enregistrer les traces de publication
+        if: always() && vars.FLAIR_PUBLICATION == 'oui'
+        run: |
+          git config user.name "flair-robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add etat/ 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -q -m "traces de publication [skip ci]"
+            git pull -q --rebase --autostash origin "${{ github.ref_name }}"
+            git push -q
+          fi
+
+      - name: Prévenir sur Telegram si le passage a planté
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          LIEN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -n "$TELEGRAM_BOT_TOKEN" ]; then
+            curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+              --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+              --data-urlencode "text=⚠️ Le Flair Foot : le passage du jour s'est arrêté sur une erreur. Détail : ${LIEN}"
+          fi
