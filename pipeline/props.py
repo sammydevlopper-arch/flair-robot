@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import datetime as dt
 
-from . import config
+from . import clean, config
 
 C_OR, C_ROUGE, C_VERT, C_ROSE = "#FFC83A", "#FF4757", "#22E39A", "#FF8A95"
 NUMBERS = ["Un :", "Deux :", "Trois :"]
@@ -21,9 +21,9 @@ MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sep
 def badge(team: dict) -> dict:
     t = config.TEAMS.get(team["short"]) or config.TEAMS.get(team.get("name", ""))
     if t:
-        return {"abbr": t[0], "name": t[1], "c1": t[2], "c2": t[3]}
+        return {"abbr": clean.safe_abbr(t[0], team.get("name") or team["short"]), "name": t[1], "c1": t[2], "c2": t[3]}
     name = (team["short"] or team.get("name") or "?").upper()
-    return {"abbr": (team.get("tla") or name[:3]).upper(), "name": name[:14], "c1": "#1F3A8C", "c2": "#FFFFFF"}
+    return {"abbr": clean.safe_abbr(team.get("tla") or name[:3], name), "name": name[:14], "c1": "#1F3A8C", "c2": "#FFFFFF"}
 
 
 def _dark(hexcol: str, k: float = 0.55) -> str:

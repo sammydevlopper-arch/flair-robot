@@ -107,7 +107,7 @@ TEAMS = {
     "Atleti": ("ATM", "ATLÉTICO", "#CB3524", "#FFFFFF"),
     "Athletic": ("ATH", "BILBAO", "#EE2523", "#FFFFFF"),
     "Real Sociedad": ("RSO", "LA REAL", "#0067B1", "#FFFFFF"),
-    "Real Betis": ("BET", "BETIS", "#0BB363", "#FFFFFF"),
+    "Real Betis": ("RBB", "BETIS", "#0BB363", "#FFFFFF"),
     "Villarreal": ("VIL", "VILLARREAL", "#FFE667", "#005187"),
     "Sevilla FC": ("SEV", "SÉVILLE", "#FFFFFF", "#D4021D"),
     "Valencia": ("VAL", "VALENCE", "#FFFFFF", "#EE3524"),
