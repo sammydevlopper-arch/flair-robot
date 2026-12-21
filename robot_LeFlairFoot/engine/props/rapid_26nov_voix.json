@@ -1,0 +1,520 @@
+{
+ "handle": "@leflairfoot",
+ "day": "CE SOIR • HEURE D'ABIDJAN",
+ "hookBig": "5 MATCHS",
+ "hookSub": "MON AVIS EN 30 SECONDES",
+ "cta": "TON AVIS EN COMMENTAIRE • LIEN EN BIO",
+ "glow": [
+  "#1F3A8C",
+  "#8C6A1A"
+ ],
+ "matches": [
+  {
+   "home": {
+    "abbr": "OLY",
+    "name": "OLYMPIAKOS",
+    "c1": "#C8102E",
+    "c2": "#FFFFFF"
+   },
+   "away": {
+    "abbr": "MIL",
+    "name": "AC MILAN",
+    "c1": "#111111",
+    "c2": "#E30613"
+   },
+   "time": "17H45",
+   "comp": "LIGUE EUROPA",
+   "verdict": "OLYMPIAKOS NE PERD PAS",
+   "stars": 2,
+   "stat": {
+    "n": 1,
+    "suffix": "",
+    "label": "seule défaite en 13 matchs de C3 pour l'Olympiakos",
+    "color": "#22E39A"
+   }
+  },
+  {
+   "home": {
+    "abbr": "HEA",
+    "name": "HEARTS",
+    "c1": "#7A1F3D",
+    "c2": "#FFFFFF"
+   },
+   "away": {
+    "abbr": "ASM",
+    "name": "MONACO",
+    "c1": "#E2001A",
+    "c2": "#FFFFFF"
+   },
+   "time": "17H45",
+   "comp": "CONFERENCE LEAGUE",
+   "verdict": "MONACO GAGNE",
+   "stars": 3,
+   "stat": {
+    "n": 3,
+    "suffix": "/3",
+    "label": "victoires pour Monaco en C4",
+    "color": "#22E39A"
+   }
+  },
+  {
+   "home": {
+    "abbr": "OM",
+    "name": "MARSEILLE",
+    "c1": "#FFFFFF",
+    "c2": "#2FAEE0"
+   },
+   "away": {
+    "abbr": "LEV",
+    "name": "LEVSKI",
+    "c1": "#1A4EA2",
+    "c2": "#FFFFFF"
+   },
+   "time": "17H45",
+   "comp": "LIGUE EUROPA",
+   "verdict": "MARSEILLE GAGNE",
+   "stars": 2,
+   "stat": {
+    "n": 31,
+    "suffix": "e",
+    "label": "place pour l'OM : obligé de gagner",
+    "color": "#FF4757"
+   }
+  },
+  {
+   "home": {
+    "abbr": "JUV",
+    "name": "JUVENTUS",
+    "c1": "#111111",
+    "c2": "#FFFFFF"
+   },
+   "away": {
+    "abbr": "OMO",
+    "name": "OMONIA",
+    "c1": "#0E8A3E",
+    "c2": "#FFFFFF"
+   },
+   "time": "20H00",
+   "comp": "LIGUE EUROPA",
+   "verdict": "JUVENTUS GAGNE",
+   "stars": 3,
+   "stat": {
+    "n": 4,
+    "label": "matchs sans défaite pour la Juve",
+    "color": "#22E39A"
+   }
+  },
+  {
+   "home": {
+    "abbr": "OL",
+    "name": "LYON",
+    "c1": "#FFFFFF",
+    "c2": "#1B3D8F"
+   },
+   "away": {
+    "abbr": "LSK",
+    "name": "LILLESTRØM",
+    "c1": "#FFD200",
+    "c2": "#111111"
+   },
+   "time": "20H00",
+   "comp": "LIGUE EUROPA",
+   "verdict": "LYON GAGNE",
+   "stars": 3,
+   "stat": {
+    "n": 10,
+    "label": "buts encaissés par Lillestrøm en C3",
+    "color": "#FF4757"
+   }
+  }
+ ],
+ "voice": "r5.wav",
+ "voiceOffset": 0.2,
+ "words": [
+  [
+   0.0,
+   0.4,
+   "Cinq"
+  ],
+  [
+   0.4,
+   0.781,
+   "matchs,"
+  ],
+  [
+   0.914,
+   1.067,
+   "trente"
+  ],
+  [
+   1.067,
+   1.562,
+   "secondes,"
+  ],
+  [
+   1.714,
+   1.848,
+   "mon"
+  ],
+  [
+   1.848,
+   2.057,
+   "avis"
+  ],
+  [
+   2.057,
+   2.267,
+   "sur"
+  ],
+  [
+   2.267,
+   2.876190476190476,
+   "tout !"
+  ],
+  [
+   2.876,
+   3.048,
+   "Un :"
+  ],
+  [
+   3.6,
+   4.0,
+   "Olympiakos"
+  ],
+  [
+   4.0,
+   4.229,
+   "contre"
+  ],
+  [
+   4.229,
+   4.495,
+   "Milan."
+  ],
+  [
+   4.838,
+   5.029,
+   "Une"
+  ],
+  [
+   5.029,
+   5.219,
+   "seule"
+  ],
+  [
+   5.219,
+   5.6,
+   "défaite"
+  ],
+  [
+   5.6,
+   5.714,
+   "en"
+  ],
+  [
+   5.714,
+   6.0,
+   "treize"
+  ],
+  [
+   6.0,
+   6.267,
+   "matchs"
+  ],
+  [
+   6.267,
+   6.686,
+   "européens."
+  ],
+  [
+   6.971,
+   7.505,
+   "Olympiakos"
+  ],
+  [
+   7.505,
+   7.657,
+   "ne"
+  ],
+  [
+   7.657,
+   7.867,
+   "perd"
+  ],
+  [
+   7.867,
+   8.514285714285714,
+   "pas !"
+  ],
+  [
+   8.514,
+   8.781,
+   "Deux :"
+  ],
+  [
+   9.238,
+   9.543,
+   "Monaco,"
+  ],
+  [
+   9.848,
+   10.0,
+   "trois"
+  ],
+  [
+   10.0,
+   10.305,
+   "victoires"
+  ],
+  [
+   10.305,
+   10.476,
+   "sur"
+  ],
+  [
+   10.476,
+   10.686,
+   "trois."
+  ],
+  [
+   11.029,
+   11.352,
+   "Monaco"
+  ],
+  [
+   11.352,
+   11.695,
+   "gagne"
+  ],
+  [
+   11.695,
+   11.81,
+   "à"
+  ],
+  [
+   11.81,
+   12.495238095238093,
+   "Hearts !"
+  ],
+  [
+   12.495,
+   12.724,
+   "Trois :"
+  ],
+  [
+   13.219,
+   13.486,
+   "Marseille"
+  ],
+  [
+   13.486,
+   13.581,
+   "est"
+  ],
+  [
+   13.581,
+   14.171,
+   "31e,"
+  ],
+  [
+   14.4,
+   14.933,
+   "obligé"
+  ],
+  [
+   14.933,
+   15.029,
+   "de"
+  ],
+  [
+   15.029,
+   15.181,
+   "gagner."
+  ],
+  [
+   15.6,
+   15.885714285714284,
+   "L'OM"
+  ],
+  [
+   15.886,
+   16.83809523809524,
+   "s'impose !"
+  ],
+  [
+   16.838,
+   17.086,
+   "Quatre :"
+  ],
+  [
+   17.467,
+   17.524,
+   "La"
+  ],
+  [
+   17.524,
+   17.867,
+   "Juve,"
+  ],
+  [
+   18.076,
+   18.229,
+   "quatre"
+  ],
+  [
+   18.229,
+   18.59,
+   "matchs"
+  ],
+  [
+   18.59,
+   18.667,
+   "sans"
+  ],
+  [
+   18.667,
+   19.048,
+   "défaite."
+  ],
+  [
+   19.333,
+   19.752,
+   "Juventus"
+  ],
+  [
+   19.752,
+   20.495238095238093,
+   "gagne !"
+  ],
+  [
+   20.495,
+   20.876,
+   "Cinq :"
+  ],
+  [
+   21.295,
+   21.638095238095236,
+   "Lillestrøm"
+  ],
+  [
+   21.638,
+   21.752,
+   "a"
+  ],
+  [
+   21.752,
+   22.114,
+   "encaissé"
+  ],
+  [
+   22.114,
+   22.4,
+   "10"
+  ],
+  [
+   22.4,
+   22.667,
+   "buts"
+  ],
+  [
+   22.667,
+   22.743,
+   "en"
+  ],
+  [
+   22.743,
+   22.99,
+   "Europe."
+  ],
+  [
+   23.448,
+   23.6,
+   "Lyon"
+  ],
+  [
+   23.6,
+   24.36190476190476,
+   "gagne !"
+  ],
+  [
+   24.362,
+   24.514,
+   "Ton"
+  ],
+  [
+   24.514,
+   24.705,
+   "avis"
+  ],
+  [
+   24.705,
+   24.838,
+   "en"
+  ],
+  [
+   24.838,
+   25.352,
+   "commentaire"
+  ],
+  [
+   25.352,
+   25.562,
+   "et"
+  ],
+  [
+   25.562,
+   25.752,
+   "toutes"
+  ],
+  [
+   25.752,
+   25.905,
+   "mes"
+  ],
+  [
+   25.905,
+   26.229,
+   "analyses,"
+  ],
+  [
+   26.419,
+   26.60952380952381,
+   "c'est"
+  ],
+  [
+   26.61,
+   26.743,
+   "dans"
+  ],
+  [
+   26.743,
+   26.857,
+   "le"
+  ],
+  [
+   26.857,
+   27.01,
+   "lien"
+  ],
+  [
+   27.01,
+   27.162,
+   "en"
+  ],
+  [
+   27.162,
+   27.504761904761903,
+   "bio !"
+  ]
+ ],
+ "starts": [
+  0,
+  2.95,
+  8.6,
+  12.6,
+  16.9,
+  20.55,
+  24.45
+ ],
+ "total": 29.2
+}

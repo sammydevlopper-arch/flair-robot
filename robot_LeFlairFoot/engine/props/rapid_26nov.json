@@ -1,0 +1,131 @@
+{
+ "handle": "@leflairfoot",
+ "day": "CE SOIR • HEURE D'ABIDJAN",
+ "hookBig": "5 MATCHS",
+ "hookSub": "MON AVIS EN 30 SECONDES",
+ "cta": "TON AVIS EN COMMENTAIRE • LIEN EN BIO",
+ "glow": [
+  "#1F3A8C",
+  "#8C6A1A"
+ ],
+ "matches": [
+  {
+   "home": {
+    "abbr": "OLY",
+    "name": "OLYMPIAKOS",
+    "c1": "#C8102E",
+    "c2": "#FFFFFF"
+   },
+   "away": {
+    "abbr": "MIL",
+    "name": "AC MILAN",
+    "c1": "#111111",
+    "c2": "#E30613"
+   },
+   "time": "17H45",
+   "comp": "LIGUE EUROPA",
+   "verdict": "OLYMPIAKOS NE PERD PAS",
+   "stars": 2,
+   "stat": {
+    "n": 1,
+    "suffix": "",
+    "label": "seule défaite en 13 matchs de C3 pour l'Olympiakos",
+    "color": "#22E39A"
+   }
+  },
+  {
+   "home": {
+    "abbr": "HEA",
+    "name": "HEARTS",
+    "c1": "#7A1F3D",
+    "c2": "#FFFFFF"
+   },
+   "away": {
+    "abbr": "ASM",
+    "name": "MONACO",
+    "c1": "#E2001A",
+    "c2": "#FFFFFF"
+   },
+   "time": "17H45",
+   "comp": "CONFERENCE LEAGUE",
+   "verdict": "MONACO GAGNE",
+   "stars": 3,
+   "stat": {
+    "n": 3,
+    "suffix": "/3",
+    "label": "victoires pour Monaco en C4",
+    "color": "#22E39A"
+   }
+  },
+  {
+   "home": {
+    "abbr": "OM",
+    "name": "MARSEILLE",
+    "c1": "#FFFFFF",
+    "c2": "#2FAEE0"
+   },
+   "away": {
+    "abbr": "LEV",
+    "name": "LEVSKI",
+    "c1": "#1A4EA2",
+    "c2": "#FFFFFF"
+   },
+   "time": "17H45",
+   "comp": "LIGUE EUROPA",
+   "verdict": "MARSEILLE GAGNE",
+   "stars": 2,
+   "stat": {
+    "n": 31,
+    "suffix": "e",
+    "label": "place pour l'OM : obligé de gagner",
+    "color": "#FF4757"
+   }
+  },
+  {
+   "home": {
+    "abbr": "JUV",
+    "name": "JUVENTUS",
+    "c1": "#111111",
+    "c2": "#FFFFFF"
+   },
+   "away": {
+    "abbr": "OMO",
+    "name": "OMONIA",
+    "c1": "#0E8A3E",
+    "c2": "#FFFFFF"
+   },
+   "time": "20H00",
+   "comp": "LIGUE EUROPA",
+   "verdict": "JUVENTUS GAGNE",
+   "stars": 3,
+   "stat": {
+    "n": 4,
+    "label": "matchs sans défaite pour la Juve",
+    "color": "#22E39A"
+   }
+  },
+  {
+   "home": {
+    "abbr": "OL",
+    "name": "LYON",
+    "c1": "#FFFFFF",
+    "c2": "#1B3D8F"
+   },
+   "away": {
+    "abbr": "LSK",
+    "name": "LILLESTRØM",
+    "c1": "#FFD200",
+    "c2": "#111111"
+   },
+   "time": "20H00",
+   "comp": "LIGUE EUROPA",
+   "verdict": "LYON GAGNE",
+   "stars": 3,
+   "stat": {
+    "n": 10,
+    "label": "buts encaissés par Lillestrøm en C3",
+    "color": "#FF4757"
+   }
+  }
+ ]
+}
