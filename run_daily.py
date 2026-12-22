@@ -55,8 +55,8 @@ def get_script(m: dict, args, prewritten: dict, with_research: bool, alerts: lis
     key = str(m["id"])
     if key in prewritten:
         return prewritten[key]
-    if not config.ANTHROPIC_API_KEY:
-        msg = "Pas de clé ANTHROPIC_API_KEY : scripts de test construits avec les données seules (à ne pas publier)."
+    if not config.LLM_OK:
+        msg = "Pas de clé ANTHROPIC_API_KEY ni OPENROUTER_API_KEY : scripts de test construits avec les données seules (à ne pas publier)."
         if msg not in alerts:
             alerts.append(msg)
         t = writer.template_match(m)
@@ -79,7 +79,7 @@ def checked_script(m: dict, s: dict, alerts: list) -> dict:
     s = clean.scrub(s, skip=())
     pbs = checks.check_script(m, s)
     tries = 0
-    while [p for p in pbs if p["fix"]] and config.ANTHROPIC_API_KEY and not s.get("_template") and tries < 2:
+    while [p for p in pbs if p["fix"]] and config.LLM_OK and not s.get("_template") and tries < 2:
         tries += 1
         notes = (s.get("_research_notes") or "") + "\n\nCORRECTIONS OBLIGATOIRES (version précédente refusée) :\n- " \
             + "\n- ".join(p["msg"] for p in pbs) + "\nN'emploie aucun mot lié aux paris (pari, cote, mise, prono, " \
@@ -94,7 +94,8 @@ def checked_script(m: dict, s: dict, alerts: list) -> dict:
         s2 = clean.scrub(s2, skip=())
         s, pbs = s2, checks.check_script(m, s2)
     s["_checks"] = pbs
-    s["_publiable"] = not pbs
+    # FLAIR_TEST_MODELE (mode privé seulement) : le script de test peut partir, pour vérifier l'envoi.
+    s["_publiable"] = not [p for p in pbs if not (config.TEST_MODELE and p["code"] == "modele")]
     return s
 
 
