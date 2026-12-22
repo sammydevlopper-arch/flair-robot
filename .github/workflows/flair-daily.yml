@@ -63,6 +63,12 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          FLAIR_PUBLIEUR: ${{ vars.FLAIR_PUBLIEUR }}
+          UPLOADPOST_API_KEY: ${{ secrets.UPLOADPOST_API_KEY }}
+          UPLOADPOST_API_URL: ${{ vars.UPLOADPOST_API_URL }}
+          UPLOADPOST_PROFIL: ${{ vars.UPLOADPOST_PROFIL }}
+          UPLOADPOST_PAGE_FB: ${{ vars.UPLOADPOST_PAGE_FB }}
+          UPLOADPOST_RESEAUX: ${{ vars.UPLOADPOST_RESEAUX }}
           POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
           POSTIZ_API_URL: ${{ vars.POSTIZ_API_URL }}
           POSTIZ_CANAUX: ${{ vars.POSTIZ_CANAUX }}
@@ -90,6 +96,12 @@ jobs:
       - name: Vérifier que les vidéos sont en ligne (4 passages)
         if: vars.FLAIR_PUBLICATION == 'oui'
         env:
+          FLAIR_PUBLIEUR: ${{ vars.FLAIR_PUBLIEUR }}
+          UPLOADPOST_API_KEY: ${{ secrets.UPLOADPOST_API_KEY }}
+          UPLOADPOST_API_URL: ${{ vars.UPLOADPOST_API_URL }}
+          UPLOADPOST_PROFIL: ${{ vars.UPLOADPOST_PROFIL }}
+          UPLOADPOST_PAGE_FB: ${{ vars.UPLOADPOST_PAGE_FB }}
+          UPLOADPOST_RESEAUX: ${{ vars.UPLOADPOST_RESEAUX }}
           POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
           POSTIZ_API_URL: ${{ vars.POSTIZ_API_URL }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
