@@ -62,13 +62,17 @@ MATCH_FORMAT = """Format « Match » (vidéo verticale de 25 à 30 s, une voix o
   (22 car. max, ex. « ARSENAL GAGNE »), stars = confiance de 1 à 3, stat = un chiffre clé
   (n entier, prefix, suffix, label en minuscules de 45 car. max), stat_color « vert » ou « rouge ».
 - caption_hook : une phrase d'accroche pour la légende des réseaux (90 car. max, sans hashtag).
+- prediction : le verdict sous forme codée, pour le bilan du lendemain (le robot vérifie s'il était juste).
+  outcome = « home » (l'équipe à domicile gagne), « away » (l'équipe à l'extérieur gagne), « draw » (match
+  nul), « home_or_draw » (l'équipe à domicile ne perd pas), « away_or_draw » (l'équipe à l'extérieur ne perd
+  pas). Il doit dire exactement la même chose que les lignes 1 et 2 du verdict.
 - facts_used : la liste des faits utilisés, recopiés tels quels avec leur source."""
 
 SCHEMA = {
     "type": "object",
     "additionalProperties": False,
     "required": ["status", "skip_reason", "hook", "reasons", "danger", "verdict", "cta_voice",
-                 "rapid", "caption_hook", "facts_used"],
+                 "rapid", "caption_hook", "prediction", "facts_used"],
     "properties": {
         "status": {"type": "string", "enum": ["ok", "skip"]},
         "skip_reason": {"type": "string"},
@@ -101,6 +105,9 @@ SCHEMA = {
                                                          "suffix": {"type": "string"}, "label": {"type": "string"},
                                                          "stat_color": {"type": "string", "enum": ["vert", "rouge"]}}}}},
         "caption_hook": {"type": "string"},
+        "prediction": {"type": "object", "additionalProperties": False, "required": ["outcome"],
+                       "properties": {"outcome": {"type": "string",
+                                                  "enum": ["home", "away", "draw", "home_or_draw", "away_or_draw"]}}},
         "facts_used": {"type": "array", "items": {"type": "string"}},
     },
 }
@@ -326,6 +333,7 @@ def template_match(m: dict) -> dict:
                   "stat": {"n": wins_f, "prefix": "", "suffix": "/5", "label": f"victoires récentes pour {fav['short']}"[:45],
                            "stat_color": "vert"}},
         "caption_hook": f"{fav['short']} va battre {other['short']} : 3 chiffres qui le prouvent.",
+        "prediction": {"outcome": "home" if fav is h else "away"},
         "facts_used": [f["fact"] for f in m.get("facts", [])],
         "_mode": "test-sans-claude",
     }

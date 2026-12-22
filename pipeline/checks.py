@@ -21,7 +21,7 @@ from pathlib import Path
 from . import config, guard
 
 MIN_OCTETS = 100_000
-DUREES = {"Match": (15, 90), "Rapid": (12, 90), "DeepPublic": (15, 180)}  # secondes (Shorts : 3 min max)
+DUREES = {"Match": (15, 90), "Rapid": (12, 90), "DeepPublic": (15, 180), "Bilan": (10, 60)}  # secondes (Shorts : 3 min max)
 LIMITES = {"tiktok": 2200, "instagram": 2200, "facebook": 5000, "youtube_description": 5000}
 
 
@@ -55,6 +55,16 @@ def check_script(m: dict, s: dict) -> list[dict]:
     names = [m["home"]["short"], m["away"]["short"], m["home"].get("name", ""), m["away"].get("name", "")]
     if not any(n and n.lower() in text for n in names):
         out.append(problem("equipes", "ni l'accroche ni le verdict ne citent les équipes du match", "auto"))
+    # Le verdict codé (pour le bilan du lendemain) doit dire la même chose que le verdict affiché.
+    from . import bilan
+    lines = " ".join(l["t"] for l in (s.get("verdict") or {}).get("lines", [])[:2])
+    said = bilan.parse_verdict_text(lines, m["home"], m["away"])
+    coded = (s.get("prediction") or {}).get("outcome")
+    if said and coded and said != coded:
+        out.append(problem("verdict", f"verdict codé « {coded} » différent du verdict affiché « {lines} »", "auto"))
+    elif not said and not coded:
+        out.append(problem("verdict", f"verdict « {lines} » impossible à vérifier demain (dire clairement qui gagne, "
+                                      "ou « match nul », ou « ne perd pas »)", "auto"))
     return out
 
 

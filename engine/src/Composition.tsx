@@ -64,3 +64,11 @@ export const DeepPublicComp = () => (
     defaultProps={deepPublicDemo as unknown as DeepProps}
     calculateMetadata={async ({ props }) => { await fontsReady; return { durationInFrames: Math.round(toPublicDeep(props).total * 30) }; }} />
 );
+
+import { Bilan, BilanProps } from "./Bilan";
+import bilanDemo from "../props/bilan_demo.json";
+export const BilanComp = () => (
+  <Composition id="Bilan" component={Bilan} durationInFrames={600} fps={30} width={1080} height={1920}
+    defaultProps={bilanDemo as unknown as BilanProps}
+    calculateMetadata={async ({ props }) => { await fontsReady; return { durationInFrames: Math.round(props.total * 30) }; }} />
+);

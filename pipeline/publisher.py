@@ -62,8 +62,9 @@ def _nom(service: str) -> str:
     return "Postiz" if service == "postiz" else "Upload-Post"
 
 
-def publish(video: Path, fmt: str, label: str, captions: dict, matches: list[dict]) -> dict:
-    """Contrôle et publie une vidéo. Renvoie {ok, label, message, record?}."""
+def publish(video: Path, fmt: str, label: str, captions: dict, matches: list[dict], extra: dict | None = None) -> dict:
+    """Contrôle et publie une vidéo. Renvoie {ok, label, message, record?}.
+    extra : informations gardées dans la trace (ex. le verdict d'une analyse, relu par le Bilan du lendemain)."""
     res = {"ok": False, "label": label}
     if fmt not in config.FORMATS_PUBLICS:
         res["message"] = f"format {fmt} réservé à WhatsApp / Telegram, jamais publié"
@@ -74,8 +75,11 @@ def publish(video: Path, fmt: str, label: str, captions: dict, matches: list[dic
         return res
     teams = [m["home"]["short"] for m in matches[:1]] + [m["away"]["short"] for m in matches[:1]]
     caps, fixes, left = checks.fix_captions(captions, teams if fmt != "Rapid" else [])
-    match_pb, fresh = checks.check_matches(matches, config.MIN_AVANT_MATCH)
-    left += match_pb
+    if fmt == "Bilan":  # le match est terminé : rien à contrôler sur son heure
+        fresh = matches
+    else:
+        match_pb, fresh = checks.check_matches(matches, config.MIN_AVANT_MATCH)
+        left += match_pb
     vid_pb = checks.blocking(checks.check_video(video, fmt))
     left += vid_pb
     if left:
@@ -105,7 +109,7 @@ def publish(video: Path, fmt: str, label: str, captions: dict, matches: list[dic
     rec = {"id": rid, "key": key, "service": service, "request_id": request_id,
            "label": label, "format": fmt, "created": _iso(now), "media": media, "captions": caps,
            "matches": [{"id": m["id"], "utc": m["utc"]} for m in fresh], "corrections": fixes,
-           "ignored": skipped + notes, "posts": posts, "status": "envoye", "passes": 0}
+           "ignored": skipped + notes, "posts": posts, "status": "envoye", "passes": 0, **(extra or {})}
     save(rec)  # tout de suite : une relance du robot ne pourra pas publier une 2e fois
     res.update(ok=True, record=rec, fixes=fixes,
                message="envoyée sur " + ", ".join(sorted({p["platform"] for p in posts})))

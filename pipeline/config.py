@@ -59,7 +59,9 @@ MIN_AVANT_MATCH = int(os.environ.get("FLAIR_MIN_AVANT_MATCH") or "30")
 # Nouveaux essais automatiques quand un réseau refuse une vidéo.
 ESSAIS_EN_PLUS = int(os.environ.get("FLAIR_ESSAIS") or "2")
 # Formats autorisés sur les réseaux. Picks et Deep complet restent pour WhatsApp / Telegram.
-FORMATS_PUBLICS = {"Match", "Rapid", "DeepPublic"}
+FORMATS_PUBLICS = {"Match", "Rapid", "DeepPublic", "Bilan"}
+# Vidéo Bilan le lendemain de chaque analyse publiée (validé / raté). Variable FLAIR_BILAN = non pour l'arrêter.
+BILAN = _oui("FLAIR_BILAN", "oui")
 ETAT = ROOT / "etat" / "publications"
 
 # --- Modèles ---
