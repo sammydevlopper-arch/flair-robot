@@ -1,4 +1,5 @@
-"""Publication autonome : contrôles -> corrections -> envoi à Postiz -> vérifications après envoi.
+"""Publication autonome : contrôles -> corrections -> envoi (Upload-Post, ou Postiz en secours)
+-> vérifications après envoi.
 
 Aucune validation manuelle. Une vidéo part seule si TOUS les contrôles bloquants passent ;
 sinon elle reste sur le côté et Jos reçoit l'explication sur Telegram.
@@ -13,9 +14,9 @@ import hashlib
 import json
 from pathlib import Path
 
-from . import checks, config, notify, postiz
+from . import checks, config, notify, postiz, uploadpost
 
-FINAL = ("PUBLISHED", "ERROR_FINAL", "INTROUVABLE")
+FINAL = ("PUBLISHED", "ERROR_FINAL", "INTROUVABLE", "SKIPPED", "INBOX")
 
 
 def _now() -> dt.datetime:
@@ -55,6 +56,10 @@ def already_done(key: str) -> dict | None:
     return next((r for r in load_all() if r.get("key") == key and r.get("status") in ("envoye", "termine")), None)
 
 
+def _nom(service: str) -> str:
+    return "Postiz" if service == "postiz" else "Upload-Post"
+
+
 def publish(video: Path, fmt: str, label: str, captions: dict, matches: list[dict]) -> dict:
     """Contrôle et publie une vidéo. Renvoie {ok, label, message, record?}."""
     res = {"ok": False, "label": label}
@@ -75,19 +80,27 @@ def publish(video: Path, fmt: str, label: str, captions: dict, matches: list[dic
         res["message"] = "bloquée : " + checks.summary(left)
         res["fixes"] = fixes
         return res
+    now = _now()
+    rid = "flair-" + hashlib.sha1(f"{key}|{now.isoformat()}".encode()).hexdigest()[:12]
+    service = config.PUBLIEUR
     try:
-        integs, notes = postiz.chosen_integrations()
-        media = postiz.upload(video)
-        posts, skipped = postiz.create_posts(media, caps, integs)
+        if service == "postiz":
+            integs, notes = postiz.chosen_integrations()
+            media = postiz.upload(video)
+            posts, skipped = postiz.create_posts(media, caps, integs)
+            request_id = None
+        else:
+            sent = uploadpost.send(video, caps, rid)
+            posts, skipped, media, request_id = sent["posts"], sent["notes"], None, sent["request_id"]
+            notes = []
     except Exception as e:
-        res["message"] = f"envoi à Postiz impossible : {e}"
+        res["message"] = f"envoi à {_nom(service)} impossible : {e}"
         res["fixes"] = fixes
         return res
     if not posts:
         res["message"] = "aucun compte publiable (" + ", ".join(skipped + notes) + ")"
         return res
-    now = _now()
-    rec = {"id": hashlib.sha1(f"{key}|{now.isoformat()}".encode()).hexdigest()[:10], "key": key,
+    rec = {"id": rid, "key": key, "service": service, "request_id": request_id,
            "label": label, "format": fmt, "created": _iso(now), "media": media, "captions": caps,
            "matches": [{"id": m["id"], "utc": m["utc"]} for m in fresh], "corrections": fixes,
            "ignored": skipped + notes, "posts": posts, "status": "envoye", "passes": 0}
@@ -144,15 +157,71 @@ def verify_record(rec: dict, remote: list[dict]) -> list[str]:
         elif state == "QUEUE" and age > dt.timedelta(hours=3):
             p["state"] = "INTROUVABLE"
             msgs.append(f"{p['platform']} : toujours en file d'attente chez Postiz après 3 h.")
-    if all(p["state"] in FINAL for p in rec["posts"]):
-        rec["status"] = "termine"
-        ok = [p for p in rec["posts"] if p["state"] == "PUBLISHED"]
-        lines = [f"{'✅' if len(ok) == len(rec['posts']) else '⚠️'} « {rec['label']} » : "
-                 f"publiée sur {len(ok)}/{len(rec['posts'])} comptes."]
-        lines += [f"- {p['platform']} : {p.get('url') or 'en ligne'}" for p in ok]
-        lines += [f"- {p['platform']} : non publiée ({p.get('error') or p['state']})" for p in rec["posts"]
-                  if p["state"] != "PUBLISHED"]
-        msgs.append("\n".join(lines))
+    msgs += _finish(rec)
+    save(rec)
+    return msgs
+
+
+def _finish(rec: dict) -> list[str]:
+    """Compte rendu final quand chaque réseau a un résultat définitif."""
+    if not all(p["state"] in FINAL for p in rec["posts"]):
+        return []
+    rec["status"] = "termine"
+    ok = [p for p in rec["posts"] if p["state"] == "PUBLISHED"]
+    lines = [f"{'✅' if len(ok) == len(rec['posts']) else '⚠️'} « {rec['label']} » : "
+             f"publiée sur {len(ok)}/{len(rec['posts'])} comptes."]
+    lines += [f"- {p['platform']} : {p.get('url') or 'en ligne (lien pas encore donné)'}" for p in ok]
+    lines += [f"- {p['platform']} : non publiée ({p.get('error') or p['state']})" for p in rec["posts"]
+              if p["state"] != "PUBLISHED"]
+    return ["\n".join(lines)]
+
+
+def verify_uploadpost(rec: dict) -> list[str]:
+    """Un passage de contrôle d'une publication Upload-Post."""
+    msgs, now = [], _now()
+    rec["passes"] = rec.get("passes", 0) + 1
+    age = now - dt.datetime.fromisoformat(rec.get("sent") or rec["created"])
+    st = uploadpost.status(rec["request_id"])
+    top = (st.get("status") or "").lower()
+    final = top in ("completed", "failed", "retryable")
+    for res in st.get("results") or []:
+        p = next((x for x in rec["posts"] if x["platform"] == res.get("platform")), None)
+        if p is not None and p["state"] not in FINAL:
+            uploadpost.apply_result(p, res, final)
+    open_ = [p for p in rec["posts"] if p["state"] not in FINAL and p["state"] != "ERROR"]
+    if top == "failed" and open_:  # aucune activité depuis 1 h : on traite comme un échec réessayable
+        for p in open_:
+            p["state"], p["error"] = "ERROR", st.get("message") or "aucune nouvelle de l'envoi depuis 1 h"
+    elif top == "not_found" and age > dt.timedelta(hours=3):
+        for p in open_:
+            p["state"], p["error"] = "INTROUVABLE", "envoi introuvable chez Upload-Post"
+    elif open_ and age > dt.timedelta(hours=3) and not final:
+        for p in open_:
+            p["state"], p["error"] = "INTROUVABLE", "toujours en cours chez Upload-Post après 3 h"
+        msgs.append("toujours en cours chez Upload-Post après 3 h : " + ", ".join(p["platform"] for p in open_))
+    failed = [p for p in rec["posts"] if p["state"] == "ERROR"]
+    still_running = [p for p in rec["posts"] if p["state"] not in FINAL and p["state"] != "ERROR"]
+    if failed and not still_running:
+        hopeless = [p for p in failed if not uploadpost.retryable(p["error"])]
+        tries = max(p["tries"] for p in failed)
+        if hopeless or tries > config.ESSAIS_EN_PLUS:
+            # Pas de nouvel essai : refus définitif (ex. spam_risk de TikTok) ou essais épuisés.
+            # La relance d'Upload-Post renvoie TOUS les réseaux en échec, donc aucun si l'un ne doit pas l'être.
+            for p in failed:
+                p["state"] = "ERROR_FINAL"
+            msgs += [f"{p['platform']} : refus ({p['error']}), pas de nouvel essai." for p in hopeless]
+        else:
+            try:
+                rec["request_id"] = uploadpost.retry(rec["request_id"])
+                rec["sent"] = _iso(now)
+                for p in failed:
+                    p.update(state="QUEUE", tries=p["tries"] + 1)
+                msgs.append("nouvel essai lancé pour " + ", ".join(f"{p['platform']} ({p['error']})" for p in failed))
+            except Exception as e:
+                for p in failed:
+                    p["state"] = "ERROR_FINAL"
+                msgs.append(f"nouvel essai impossible ({e}) pour " + ", ".join(p["platform"] for p in failed))
+    msgs += _finish(rec)
     save(rec)
     return msgs
 
@@ -160,26 +229,42 @@ def verify_record(rec: dict, remote: list[dict]) -> list[str]:
 def verify_all() -> dict:
     pending = [r for r in load_all() if r.get("status") == "envoye"]
     stats = {"a_verifier": len(pending), "termines": 0}
-    if not pending:
-        return stats
-    start = min(dt.datetime.fromisoformat(r["created"]) for r in pending) - dt.timedelta(hours=1)
-    try:
-        remote = postiz.list_posts(start, _now() + dt.timedelta(days=1))
-    except Exception as e:
-        print(f"[vérification] Postiz illisible : {e} (nouvel essai au prochain passage)")
-        for r in pending:
+    up = [r for r in pending if r.get("service", "postiz") == "uploadpost"]
+    pz = [r for r in pending if r.get("service", "postiz") == "postiz"]
+    for r in up:
+        try:
+            msgs = verify_uploadpost(r)
+        except Exception as e:
+            print(f"[vérification] Upload-Post illisible : {e} (nouvel essai au prochain passage)")
             r["passes"] = r.get("passes", 0) + 1
-            if r["passes"] == 6:
-                notify.send_text(f"⚠️ « {r['label']} » : impossible de lire l'état chez Postiz depuis "
-                                 f"plusieurs passages ({e}).")
+            msgs = [f"⚠️ impossible de lire l'état chez Upload-Post depuis plusieurs passages ({e})."] \
+                if r["passes"] == 6 else []
             save(r)
-        return stats
-    for r in pending:
-        for m in verify_record(r, remote):
-            notify.send_text(f"{r['label']} — {m}" if not m.startswith(("✅", "⚠️")) else m)
+        _send(r, msgs)
         stats["termines"] += r["status"] == "termine"
+    if pz:
+        start = min(dt.datetime.fromisoformat(r["created"]) for r in pz) - dt.timedelta(hours=1)
+        try:
+            remote = postiz.list_posts(start, _now() + dt.timedelta(days=1))
+        except Exception as e:
+            print(f"[vérification] Postiz illisible : {e} (nouvel essai au prochain passage)")
+            for r in pz:
+                r["passes"] = r.get("passes", 0) + 1
+                if r["passes"] == 6:
+                    notify.send_text(f"⚠️ « {r['label']} » : impossible de lire l'état chez Postiz depuis "
+                                     f"plusieurs passages ({e}).")
+                save(r)
+            remote = None
+        for r in pz if remote is not None else []:
+            _send(r, verify_record(r, remote))
+            stats["termines"] += r["status"] == "termine"
     cleanup()
     return stats
+
+
+def _send(rec: dict, msgs: list[str]) -> None:
+    for m in msgs:
+        notify.send_text(m if m.startswith(("✅", "⚠️")) else f"{rec['label']} — {m}")
 
 
 def cleanup(days: int = 14) -> None:

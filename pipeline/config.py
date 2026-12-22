@@ -19,6 +19,7 @@ ELEVENLABS_VOICE_ID = os.environ.get("ELEVENLABS_VOICE_ID", "")
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 POSTIZ_API_KEY = os.environ.get("POSTIZ_API_KEY", "")
+UPLOADPOST_API_KEY = os.environ.get("UPLOADPOST_API_KEY", "")
 
 
 def _oui(name: str, default: str = "non") -> bool:
@@ -29,6 +30,14 @@ def _oui(name: str, default: str = "non") -> bool:
 # Variable GitHub FLAIR_PUBLICATION = oui : chaque vidéo qui passe TOUS les contrôles automatiques
 # (pipeline/checks.py) est publiée seule via Postiz, sans validation manuelle.
 PUBLICATION = _oui("FLAIR_PUBLICATION")
+# Service de publication : « uploadpost » (par défaut) ou « postiz » (gardé en secours).
+PUBLIEUR = (os.environ.get("FLAIR_PUBLIEUR") or "uploadpost").strip().lower()
+# Upload-Post : adresse de l'API, profil du concept (Le Flair Foot), Page Facebook (facultatif),
+# réseaux à utiliser (facultatif, par défaut tiktok,youtube,instagram,facebook).
+UPLOADPOST_API_URL = (os.environ.get("UPLOADPOST_API_URL") or "https://api.upload-post.com/api").rstrip("/")
+UPLOADPOST_PROFIL = (os.environ.get("UPLOADPOST_PROFIL") or "").strip()
+UPLOADPOST_PAGE_FB = (os.environ.get("UPLOADPOST_PAGE_FB") or "").strip()
+UPLOADPOST_RESEAUX = [r.strip().lower() for r in (os.environ.get("UPLOADPOST_RESEAUX") or "").split(",") if r.strip()]
 # Adresse de l'API Postiz : le cloud par défaut, ou https://ton-domaine/api/public/v1 si auto-hébergé.
 POSTIZ_API_URL = (os.environ.get("POSTIZ_API_URL") or "https://api.postiz.com/public/v1").rstrip("/")
 # Comptes Postiz où publier (identifiants séparés par des virgules, donnés par « Postiz - mes comptes »).
