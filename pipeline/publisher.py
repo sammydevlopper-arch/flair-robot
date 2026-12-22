@@ -49,7 +49,9 @@ def load_all() -> list[dict]:
 
 
 def _key(fmt: str, matches: list[dict]) -> str:
-    return fmt + ":" + ",".join(sorted(str(m["id"]) for m in matches))
+    # Un envoi de test (privé) ne bloque pas la vraie publication publique du même match.
+    base = fmt + ":" + ",".join(sorted(str(m["id"]) for m in matches))
+    return ("test:" + base) if config.TEST_PRIVE else base
 
 
 def already_done(key: str) -> dict | None:

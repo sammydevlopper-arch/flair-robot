@@ -158,8 +158,46 @@ def _text(resp) -> str:
     return "\n".join(b.text for b in resp.content if b.type == "text").strip()
 
 
+def _use_openrouter() -> bool:
+    return not config.ANTHROPIC_API_KEY and bool(config.OPENROUTER_API_KEY)
+
+
+def _openrouter(messages: list, max_tokens: int, schema: dict | None = None, web: bool = False) -> tuple[str, str]:
+    """Appel à Claude via OpenRouter (API compatible OpenAI). Renvoie (texte, raison d'arrêt)."""
+    import requests
+    body = {"model": config.OPENROUTER_MODEL, "max_tokens": max_tokens, "messages": messages}
+    if schema is not None:
+        body["response_format"] = {"type": "json_schema",
+                                   "json_schema": {"name": "script", "strict": True, "schema": schema}}
+    if web:
+        body["plugins"] = [{"id": "web", "max_results": 5}]
+    r = requests.post("https://openrouter.ai/api/v1/chat/completions", json=body, timeout=180,
+                      headers={"Authorization": f"Bearer {config.OPENROUTER_API_KEY}",
+                               "X-Title": "flair-robot"})
+    if r.status_code >= 400:
+        raise RuntimeError(f"OpenRouter {r.status_code} : {r.text[:300]}")
+    data = r.json()
+    if data.get("error"):
+        raise RuntimeError(f"OpenRouter : {data['error']}")
+    ch = data["choices"][0]
+    return (ch["message"].get("content") or "").strip(), ch.get("finish_reason") or ""
+
+
+def _json_from(text: str) -> dict:
+    """Le JSON de la réponse, même s'il est entouré de texte ou de balises ```."""
+    try:
+        return json.loads(text)
+    except ValueError:
+        a, b = text.find("{"), text.rfind("}")
+        if a < 0 or b <= a:
+            raise
+        return json.loads(text[a:b + 1])
+
+
 def research(m: dict, local_date: str) -> str:
     """Recherche web (sites fiables seulement) : absents, suspensions, contexte du jour."""
+    if _use_openrouter():
+        return _research_or(m, local_date)
     client = _client()
     q = (f"Match du {local_date} : {m['home']['name']} contre {m['away']['name']} "
          f"({config.COMPETITIONS.get(m['competition'], (m['competition'],))[0]}).\n"
@@ -184,6 +222,8 @@ def research(m: dict, local_date: str) -> str:
 
 def write_match(m: dict, notes: str, when_label: str) -> dict:
     """Écrit le script complet d'un match (format Match + ligne Rapid)."""
+    if _use_openrouter():
+        return _write_match_or(m, notes, when_label)
     client = _client()
     dossier = json.dumps({k: m[k] for k in ("home", "away", "competition", "facts")},
                          ensure_ascii=False, indent=1)
@@ -204,6 +244,44 @@ def write_match(m: dict, notes: str, when_label: str) -> dict:
         if not problems:
             return script
         messages += [{"role": "assistant", "content": _text(resp)},
+                     {"role": "user", "content": "Corrige ces problèmes et renvoie tout le JSON :\n- "
+                      + "\n- ".join(problems)}]
+    script["_problems"] = validate(script)
+    return script
+
+
+def _research_or(m: dict, local_date: str) -> str:
+    q = (f"Match du {local_date} : {m['home']['name']} contre {m['away']['name']} "
+         f"({config.COMPETITIONS.get(m['competition'], (m['competition'],))[0]}).\n"
+         "Cherche sur des sites fiables (" + ", ".join(config.TRUSTED_DOMAINS) + ") : 1) les joueurs absents "
+         "ou incertains de chaque équipe (blessures, suspensions) ; 2) le dernier résultat de chaque équipe ; "
+         "3) l'entraîneur de chaque équipe ; 4) un fait marquant récent (série, record). Réponds en puces "
+         "courtes en français, chaque puce suivie de [domaine source, date de l'article]. N'utilise que des "
+         "sources de cette liste. Si deux sources se contredisent, écris « CONTRADICTION : » et les deux "
+         "versions. N'invente rien. Ne parle pas de paris.")
+    text, _ = _openrouter([{"role": "user", "content": q}], 4000, web=True)
+    return text
+
+
+def _write_match_or(m: dict, notes: str, when_label: str) -> dict:
+    dossier = json.dumps({k: m[k] for k in ("home", "away", "competition", "facts")},
+                         ensure_ascii=False, indent=1)
+    base = (f"{STYLE}\n\n{MATCH_FORMAT}\n\nMATCH : {m['home']['short']} – {m['away']['short']}, "
+            f"{when_label}.\n\nDOSSIER DE DONNÉES (source football-data.org) :\n{dossier}\n\n"
+            f"NOTES DE RECHERCHE (sites fiables) :\n{notes or '(aucune)'}\n\n"
+            "Écris le script en JSON selon ce schéma, sans aucun texte autour :\n"
+            + json.dumps(SCHEMA, ensure_ascii=False))
+    messages = [{"role": "user", "content": base}]
+    script = {}
+    for attempt in range(2):
+        text, reason = _openrouter(messages, 6000, schema=SCHEMA)
+        if not text:
+            return {"status": "skip", "skip_reason": f"réponse vide du modèle ({reason})"}
+        script = _json_from(text)
+        problems = validate(script)
+        if not problems:
+            return script
+        messages += [{"role": "assistant", "content": text},
                      {"role": "user", "content": "Corrige ces problèmes et renvoie tout le JSON :\n- "
                       + "\n- ".join(problems)}]
     script["_problems"] = validate(script)

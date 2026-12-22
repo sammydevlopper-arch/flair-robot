@@ -14,6 +14,11 @@ HANDLE = os.environ.get("FLAIR_HANDLE") or "@leflairfoot"
 # --- Clés (secrets GitHub) ---
 FOOTBALL_DATA_TOKEN = os.environ.get("FOOTBALL_DATA_TOKEN", "")
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
+# Autre chemin vers Claude : OpenRouter (clé sk-or-...). Utilisé si la clé Anthropic est absente.
+OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
+OPENROUTER_MODEL = os.environ.get("OPENROUTER_MODEL") or "anthropic/claude-sonnet-5.6"
+# Vrai si le robot peut écrire de vrais scripts (Anthropic directement ou via OpenRouter).
+LLM_OK = bool(ANTHROPIC_API_KEY or OPENROUTER_API_KEY)
 ELEVENLABS_API_KEY = os.environ.get("ELEVENLABS_API_KEY", "")
 ELEVENLABS_VOICE_ID = os.environ.get("ELEVENLABS_VOICE_ID", "")
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
@@ -45,6 +50,8 @@ POSTIZ_CANAUX = [c.strip() for c in (os.environ.get("POSTIZ_CANAUX") or "").spli
 # Test : vidéos visibles par toi seul sur TikTok et en privé sur YouTube (Instagram et Facebook
 # n'ont pas de mode privé : ils ne reçoivent rien en mode test).
 TEST_PRIVE = _oui("FLAIR_TEST_PRIVE")
+# Test seulement : autorise l'envoi des scripts de test (sans clé Claude), et uniquement en mode privé.
+TEST_MODELE = TEST_PRIVE and _oui("FLAIR_TEST_MODELE")
 # Mention « contenu créé avec l'IA » (voix de synthèse) sur TikTok, YouTube et Instagram.
 LABEL_IA = _oui("FLAIR_LABEL_IA", "oui")
 # Plus de publication si le match commence dans moins de N minutes.
