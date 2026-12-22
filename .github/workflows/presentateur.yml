@@ -1,0 +1,62 @@
+# Présentateur IA (essai, 2e compte) : lance une étape sur Kaggle (GPU T4 gratuit)
+# et enregistre les fichiers produits dans presentateur/sorties/ sur cette branche.
+# Ne publie rien. Ne touche pas à Le Flair Foot.
+# Déclenchement : modifier presentateur/lancer.txt (1re ligne = étape : visages, plans, debrief,
+# ou recuperer:<étape>), ou bouton « Run workflow » une fois ce fichier présent sur main.
+name: Présentateur IA - essai Kaggle
+
+on:
+  push:
+    branches: [claude/project-thread-9295jb]
+    paths: [presentateur/lancer.txt]
+  workflow_dispatch:
+    inputs:
+      etape:
+        description: "Étape (visages, plans, debrief ou recuperer:<étape>)"
+        required: true
+        default: visages
+
+concurrency:
+  group: presentateur
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  kaggle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer l'outil Kaggle
+        run: pip install -q "kaggle>=1.7"
+
+      - name: Choisir l'étape
+        id: etape
+        run: |
+          if [ -n "${{ github.event.inputs.etape }}" ]; then E="${{ github.event.inputs.etape }}"; else E="$(head -n1 presentateur/lancer.txt | tr -d '[:space:]')"; fi
+          echo "etape=$E" >> "$GITHUB_OUTPUT"
+          echo "Étape : $E"
+
+      - name: Lancer sur Kaggle et attendre
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: python presentateur/kaggle_lanceur.py "${{ steps.etape.outputs.etape }}"
+
+      - name: Enregistrer les fichiers produits sur la branche
+        if: always()
+        run: |
+          git config user.name "robot-presentateur"
+          git config user.email "robot-presentateur@users.noreply.github.com"
+          git add presentateur/sorties || true
+          if git diff --cached --quiet; then echo "Rien à enregistrer"; exit 0; fi
+          git commit -m "Présentateur IA : sorties de l'étape ${{ steps.etape.outputs.etape }}"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

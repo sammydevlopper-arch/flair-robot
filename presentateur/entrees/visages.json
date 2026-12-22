@@ -1,0 +1,15 @@
+{
+  "modele": "SG161222/RealVisXL_V5.0",
+  "largeur": 832,
+  "hauteur": 1216,
+  "etapes": 30,
+  "guidage": 5.0,
+  "commun": "sitting in a small home video studio for a football talk show, medium shot from the chest up, looking straight into the camera, mouth closed, relaxed confident expression, soft key light and warm practical lamps, LED strip glowing behind, shelves with plain footballs and unbranded scarves, condenser microphone on a desk arm at the side of frame, shallow depth of field, shot on a mirrorless camera, 35mm lens, natural skin texture, photorealistic, vertical framing",
+  "negatif": "logo, club crest, brand, text, watermark, letters, famous person, celebrity, cartoon, illustration, 3d render, anime, deformed face, asymmetric eyes, extra fingers, plastic skin, oversaturated, blurry, lowres, open mouth, teeth showing",
+  "personnes": [
+    {"id": "A", "description": "a 28-year-old West African man, short fade haircut, trimmed beard, dark skin, wearing a plain black hoodie", "graines": [101, 202]},
+    {"id": "B", "description": "a 32-year-old West African man, shaved head, clean-shaven, warm brown skin, thin rectangular glasses, wearing a plain olive bomber jacket over a white t-shirt", "graines": [303, 404]},
+    {"id": "C", "description": "a 27-year-old West African woman, braided hair tied back, dark skin, small gold earrings, wearing a plain orange sports jacket", "graines": [505, 606]},
+    {"id": "D", "description": "a 30-year-old West African woman, short natural afro hair, medium brown skin, wearing a plain navy blue polo shirt", "graines": [707, 808]}
+  ]
+}
