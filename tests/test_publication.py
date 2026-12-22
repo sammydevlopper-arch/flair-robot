@@ -77,6 +77,7 @@ class Base(unittest.TestCase):
             mock.patch.object(config, "LABEL_IA", True),
             mock.patch.object(config, "FOOTBALL_DATA_TOKEN", ""),
             mock.patch.object(config, "ESSAIS_EN_PLUS", 2),
+            mock.patch.object(config, "PUBLIEUR", "postiz"),
             mock.patch("pipeline.postiz.requests.post", self.net.post),
             mock.patch("pipeline.postiz.requests.get", self.net.get),
             mock.patch("pipeline.notify.send_text", lambda t, **k: self.sent.append(t)),
@@ -210,6 +211,169 @@ class VerifyTest(Base):
         self.net.remote = [self.remote(f"p{i}", iid, "QUEUE") for i, iid in enumerate(["tt1", "yt1", "ig1", "fb1"], 1)]
         publisher.verify_all()
         self.assertTrue(any("file d'attente" in t for t in self.sent))
+
+
+class FakeUploadPost:
+    """Imite l'API Upload-Post (réponses copiées des exemples de docs.upload-post.com)."""
+
+    def __init__(self):
+        self.uploads, self.retries, self.status = [], [], {}
+        self.social = {
+            "tiktok": {"handle": "leflairfoot", "capabilities": ["video_privacy", "draft"]},
+            "youtube": {"display_name": "Le Flair Foot"},
+            "instagram": {"handle": "leflairfoot"},
+            "facebook": {"display_name": "Le Flair Foot"},
+        }
+
+    def _resp(self, payload, status=200):
+        r = mock.Mock(status_code=status, text=json.dumps(payload))
+        r.json.return_value = payload
+        return r
+
+    def get(self, url, **kw):
+        if url.endswith("/uploadposts/users"):
+            return self._resp({"success": True, "profiles": [
+                {"username": "leflairfoot", "social_accounts": self.social},
+                {"username": "lerecapfoot", "social_accounts": {}}]})
+        if url.endswith("/uploadposts/status"):
+            return self._resp(self.status.get(kw["params"]["request_id"], {"status": "pending", "results": []}))
+        raise AssertionError(url)
+
+    def post(self, url, **kw):
+        if url.endswith("/upload"):
+            self.uploads.append(kw)
+            rid = dict(kw["data"])["request_id"]
+            return self._resp({"success": True, "message": "Upload initiated successfully in background.",
+                               "request_id": rid, "total_platforms": 4})
+        if url.endswith("/uploadposts/posts/retry"):
+            self.retries.append(kw["json"])
+            return self._resp({"success": True, "message": "Retry scheduled", "request_id": f"retry{len(self.retries)}"})
+        if "api.telegram.org" in url:
+            return self._resp({"ok": True, "result": {"message_id": 1}})
+        raise AssertionError(url)
+
+
+def res(platform, ok, status, **kw):
+    return {"platform": platform, "success": ok, "status": status, **kw}
+
+
+class UploadPostTest(Base):
+    def setUp(self):
+        super().setUp()
+        self.up = FakeUploadPost()
+        self.more = [mock.patch.object(config, "PUBLIEUR", "uploadpost"),
+                     mock.patch.object(config, "UPLOADPOST_API_KEY", "key"),
+                     mock.patch.object(config, "UPLOADPOST_PROFIL", "leflairfoot"),
+                     mock.patch.object(config, "UPLOADPOST_RESEAUX", []),
+                     mock.patch.object(config, "UPLOADPOST_PAGE_FB", ""),
+                     mock.patch("pipeline.uploadpost.requests.get", self.up.get),
+                     mock.patch("pipeline.uploadpost.requests.post", self.up.post)]
+        for p in self.more:
+            p.start()
+
+    def tearDown(self):
+        for p in self.more:
+            p.stop()
+        super().tearDown()
+
+    def fields(self, i=0):
+        f = {}
+        for k, v in self.up.uploads[i]["data"]:
+            f.setdefault(k, []).append(v)
+        return f
+
+    def test_sends_to_profile_with_exact_fields(self):
+        r = self.publish()
+        self.assertTrue(r["ok"], r)
+        f = self.fields()
+        self.assertEqual(f["user"], ["leflairfoot"])
+        self.assertEqual(f["platform[]"], ["tiktok", "youtube", "instagram", "facebook"])
+        self.assertEqual(f["post_mode"], ["DIRECT_POST"])
+        self.assertEqual(f["privacy_level"], ["PUBLIC_TO_EVERYONE"])
+        self.assertEqual(f["privacyStatus"], ["public"])
+        self.assertEqual(f["media_type"], ["REELS"])
+        self.assertEqual(f["facebook_media_type"], ["REELS"])
+        self.assertEqual(f["async_upload"], ["true"])
+        self.assertIn("football", f["tags[]"])
+        self.assertEqual(self.up.uploads[0]["headers"]["Authorization"], "Apikey key")
+        self.assertEqual(r["record"]["service"], "uploadpost")
+        self.assertEqual(self.net.posts, [])                       # rien chez Postiz
+
+    def test_no_duplicate(self):
+        m = match()
+        self.publish(m=m)
+        self.assertIn("déjà publiée", self.publish(m=m)["message"])
+        self.assertEqual(len(self.up.uploads), 1)
+
+    def test_private_test_mode(self):
+        with mock.patch.object(config, "TEST_PRIVE", True):
+            r = self.publish()
+        f = self.fields()
+        self.assertEqual(f["platform[]"], ["tiktok", "youtube"])
+        self.assertEqual(f["privacy_level"], ["SELF_ONLY"])
+        self.assertEqual(f["privacyStatus"], ["private"])
+        self.assertTrue(any("instagram" in x for x in r["record"]["ignored"]))
+
+    def test_test_mode_skips_tiktok_without_private_option(self):
+        self.up.social["tiktok"]["capabilities"] = []
+        with mock.patch.object(config, "TEST_PRIVE", True):
+            self.publish()
+        self.assertEqual(self.fields()["platform[]"], ["youtube"])
+
+    def test_all_published(self):
+        rec = self.publish()["record"]
+        self.up.status[rec["request_id"]] = {"status": "completed", "results": [
+            res(n, True, "completed", post_url=f"https://{n}/1") for n in ("tiktok", "youtube", "instagram", "facebook")]}
+        stats = publisher.verify_all()
+        self.assertEqual(stats["termines"], 1)
+        self.assertIn("4/4", self.sent[-1])
+
+    def test_still_processing_waits(self):
+        rec = self.publish()["record"]
+        self.up.status[rec["request_id"]] = {"status": "processing", "results": [
+            res("tiktok", True, "processing"), res("youtube", True, "completed", post_url="u")]}
+        stats = publisher.verify_all()
+        self.assertEqual(stats["termines"], 0)
+        self.assertEqual(self.up.retries, [])
+
+    def test_failure_retried_then_final(self):
+        rec = self.publish()["record"]
+        ok = [res(n, True, "completed", post_url="u") for n in ("tiktok", "instagram", "facebook")]
+        self.up.status[rec["request_id"]] = {"status": "retryable", "results": ok + [
+            res("youtube", False, "retryable", error="Upload timed out", error_code="upload_timeout")]}
+        publisher.verify_all()
+        self.assertEqual(self.up.retries, [{"request_id": rec["request_id"]}])
+        for i in (1, 2):
+            self.up.status[f"retry{i}"] = {"status": "completed", "results": [
+                res("youtube", False, "failed", error="Upload timed out")]}
+            publisher.verify_all()
+        self.assertEqual(len(self.up.retries), 2)                  # 2 nouveaux essais, puis arrêt
+        self.assertIn("3/4", self.sent[-1])
+
+    def test_spam_risk_never_retried(self):
+        rec = self.publish()["record"]
+        self.up.status[rec["request_id"]] = {"status": "completed", "results": [
+            res("tiktok", False, "failed", error="spam_risk", error_code="content_rejected"),
+            res("youtube", False, "failed", error="Upload timed out"),
+            res("instagram", True, "completed", post_url="u"), res("facebook", True, "completed", post_url="u")]}
+        publisher.verify_all()
+        self.assertEqual(self.up.retries, [])
+        self.assertTrue(any("pas de nouvel essai" in t for t in self.sent))
+        self.assertIn("2/4", self.sent[-1])
+
+    def test_tiktok_inbox_is_reported(self):
+        rec = self.publish()["record"]
+        self.up.status[rec["request_id"]] = {"status": "completed", "results": [
+            res("tiktok", True, "completed", fallback_to_inbox=True, post_url="Video sent to Inbox (No Public URL)")]
+            + [res(n, True, "completed", post_url="u") for n in ("youtube", "instagram", "facebook")]}
+        publisher.verify_all()
+        self.assertIn("boîte de réception", self.sent[-1])
+
+    def test_missing_profile_blocks(self):
+        with mock.patch.object(config, "UPLOADPOST_PROFIL", "inconnu"):
+            r = self.publish()
+        self.assertFalse(r["ok"])
+        self.assertIn("introuvable", r["message"])
 
 
 class ScriptChecksTest(unittest.TestCase):
