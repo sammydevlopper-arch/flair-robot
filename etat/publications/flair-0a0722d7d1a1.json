@@ -1,0 +1,50 @@
+{
+ "id": "flair-0a0722d7d1a1",
+ "key": "test:Match:567385",
+ "service": "uploadpost",
+ "request_id": "flair-0a0722d7d1a1",
+ "label": "Sporting CP – Estoril Praia (Match)",
+ "format": "Match",
+ "created": "2026-12-22T09:57:43+00:00",
+ "media": null,
+ "captions": {
+  "tiktok": "Sporting CP – Estoril Praia\n24 points d'écart : le Sporting va battre Estoril ce soir.\nMon verdict : Sporting gagne. Et toi ? Ton score en commentaire 👇\n#football #foot #analysefoot #sportingcp #estorilpraia",
+  "youtube_title": "Sporting CP – Estoril Praia : 3 raisons et mon verdict ⚽ #shorts",
+  "youtube_description": "24 points d'écart : le Sporting va battre Estoril ce soir.\n\nLe Flair Foot analyse les gros matchs en moins d'une minute : forme, absents, points forts, verdict.\nTon score en commentaire !\n\n#football #foot #analysefoot #sportingcp #estorilpraia #shorts",
+  "instagram": "24 points d'écart : le Sporting va battre Estoril ce soir.\n\nMon verdict : Sporting gagne.\nTon score en commentaire 👇\nToutes les analyses : lien en bio.\n\n#football #foot #analysefoot #sportingcp #estorilpraia",
+  "facebook": "⚽ Sporting CP – Estoril Praia\n24 points d'écart : le Sporting va battre Estoril ce soir.\nMon verdict : Sporting gagne. Et toi, tu vois quel score ?\n#football #foot #analysefoot #sportingcp #estorilpraia"
+ },
+ "matches": [
+  {
+   "id": 567385,
+   "utc": "2026-12-22T20:45:00+00:00"
+  }
+ ],
+ "corrections": [
+  "tiktok : noms des équipes ajoutés"
+ ],
+ "ignored": [
+  "instagram : rien en mode test (pas de vidéo privée possible)",
+  "facebook : rien en mode test (pas de vidéo privée possible)"
+ ],
+ "posts": [
+  {
+   "platform": "tiktok",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": null
+  },
+  {
+   "platform": "youtube",
+   "name": "@leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "Post uploaded as Private. No public URL available."
+  }
+ ],
+ "status": "termine",
+ "passes": 4
+}
