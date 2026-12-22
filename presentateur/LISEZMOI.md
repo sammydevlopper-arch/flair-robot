@@ -13,13 +13,20 @@ Le Flair Foot n'est pas touché.
 ## Étapes (écrire le nom de l'étape sur la 1re ligne de `presentateur/lancer.txt`)
 - `verifier` : teste la connexion à Kaggle.
 - `visages` : 8 visages candidats (4 personnes inventées × 2 essais), RealVisXL V5.0.
-- `plans` : plans de base du visage choisi (Wan 2.2 TI2V-5B) ; mettre le fichier choisi dans `entrees/plans.json`.
-- `debrief` : voix (Chatterbox Multilingual) + lèvres (MuseTalk 1.5) sur le texte de `entrees/debrief.json`.
+- `plans` : 4 plans de base du visage choisi (calme, énergique, accueil, réaction), Wan 2.2 TI2V-5B ;
+  mettre le fichier du visage choisi dans `entrees/plans.json`. Ces plans servent à TOUS les formats.
+- `debrief` : voix (Chatterbox Multilingual, graine fixe) + lèvres (MuseTalk 1.5) pour chaque segment de
+  `entrees/debrief.json` (débrief, intro de quiz, fin de quiz…). Sortie : `parole_<segment>.mp4`.
 - `recuperer:<étape>` : récupère les fichiers d'un noyau qui a tourné plus longtemps que l'attente.
 
 Les fichiers arrivent dans `presentateur/sorties/<étape>/<date>/`.
 Habillage final (score, sous-titres, mention IA, rappel WhatsApp) :
 `python presentateur/assembler.py presentateur/sorties/debrief/<date> debrief_final.mp4`
+
+Intro et conclusion autour d'un quiz (ou de toute autre vidéo) :
+`python presentateur/enrober.py intro.mp4 quiz.mp4 fin.mp4 quiz_complet.mp4`
+
+Même visage, même voix (même enregistrement de référence + même graine), même studio partout.
 
 ## Licences
 RealVisXL V5.0 : OpenRAIL++-M. Wan 2.2 : Apache 2.0. Chatterbox : MIT. MuseTalk : MIT.

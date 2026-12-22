@@ -1,6 +1,6 @@
 # Noyau Kaggle : fabrique le débrief brut du présentateur IA.
 # 1) Voix française avec Chatterbox Multilingual (licence MIT).
-# 2) Plan de base en boucle (aller-retour) à partir des plans Wan 2.2.
+# 2) Plan de base en boucle (aller-retour) par segment, à partir des plans Wan 2.2.
 # 3) Synchronisation des lèvres avec MuseTalk 1.5 (licence MIT), dans un environnement Python 3.10 à part.
 import base64
 import glob
@@ -46,29 +46,30 @@ if ENTREES.get("voix_reference_b64"):
 journal["voix_reference"] = bool(ref)
 
 modele = ChatterboxMultilingualTTS.from_pretrained(device="cuda")
-phrases = [p.strip() for p in re.split(r"(?<=[.!?…])\s+", ENTREES["texte"].strip()) if p.strip()]
-morceaux, durees = [], []
 silence = torch.zeros(1, int(modele.sr * ENTREES.get("pause_s", 0.18)))
-for ph in phrases:
-    kw = {"language_id": "fr", "exaggeration": ENTREES.get("expressivite", 0.6), "cfg_weight": ENTREES.get("cfg", 0.5)}
-    if ref:
-        kw["audio_prompt_path"] = ref
-    try:
-        w = modele.generate(ph, **kw)
-    except TypeError:  # anciennes versions sans exaggeration/cfg_weight
-        kw.pop("exaggeration", None)
-        kw.pop("cfg_weight", None)
-        w = modele.generate(ph, **kw)
-    w = w.detach().cpu()
-    if w.dim() == 1:
-        w = w.unsqueeze(0)
-    morceaux += [w, silence]
-    durees.append({"phrase": ph, "secondes": round(w.shape[1] / modele.sr + silence.shape[1] / modele.sr, 3)})
-voix = torch.cat(morceaux, dim=1)
-ta.save("voix.wav", voix, modele.sr)
-journal["phrases"] = durees
-duree_voix = voix.shape[1] / modele.sr
-journal["duree_voix_s"] = round(duree_voix, 2)
+journal["segments"] = {}
+for seg in ENTREES["segments"]:
+    torch.manual_seed(ENTREES.get("graine_voix", 42))
+    phrases = [p.strip() for p in re.split(r"(?<=[.!?…])\s+", seg["texte"].strip()) if p.strip()]
+    morceaux, durees = [], []
+    for ph in phrases:
+        kw = {"language_id": "fr", "exaggeration": ENTREES.get("expressivite", 0.6), "cfg_weight": ENTREES.get("cfg", 0.5)}
+        if ref:
+            kw["audio_prompt_path"] = ref
+        try:
+            w = modele.generate(ph, **kw)
+        except TypeError:  # anciennes versions sans exaggeration/cfg_weight
+            kw.pop("exaggeration", None)
+            kw.pop("cfg_weight", None)
+            w = modele.generate(ph, **kw)
+        w = w.detach().cpu()
+        if w.dim() == 1:
+            w = w.unsqueeze(0)
+        morceaux += [w, silence]
+        durees.append({"phrase": ph, "secondes": round((w.shape[1] + silence.shape[1]) / modele.sr, 3)})
+    voix = torch.cat(morceaux, dim=1)
+    ta.save(f"voix_{seg['id']}.wav", voix, modele.sr)
+    journal["segments"][seg["id"]] = {"phrases": durees, "duree_voix_s": round(voix.shape[1] / modele.sr, 2)}
 del modele
 torch.cuda.empty_cache()
 noter("voix", t0)
@@ -77,24 +78,24 @@ noter("voix", t0)
 t0 = time.time()
 import imageio.v2 as iio  # noqa: E402
 
-images = []
-for nom in ENTREES["plans"]:
-    chemins = glob.glob(f"/kaggle/input/**/{nom}", recursive=True)
-    if not chemins:
-        raise SystemExit(f"Plan introuvable : {nom}")
-    lecteur = iio.get_reader(chemins[0])
-    fr = [im for im in lecteur]
-    lecteur.close()
-    images += fr + fr[::-1]
-cible = int((duree_voix + 0.5) * 25)
-suite = []
-while len(suite) < cible:
-    suite += images
-suite = suite[:cible]
-ecrivain = iio.get_writer(f"{TMP}/base.mp4", fps=25, codec="libx264", quality=9, macro_block_size=8)
-for im in suite:
-    ecrivain.append_data(im)
-ecrivain.close()
+for seg in ENTREES["segments"]:
+    images = []
+    for nom in seg["plans"]:
+        chemins = glob.glob(f"/kaggle/input/**/{nom}", recursive=True)
+        if not chemins:
+            raise SystemExit(f"Plan introuvable : {nom}")
+        lecteur = iio.get_reader(chemins[0])
+        fr = [im for im in lecteur]
+        lecteur.close()
+        images += fr + fr[::-1]
+    cible = int((journal["segments"][seg["id"]]["duree_voix_s"] + 0.5) * 25)
+    suite = []
+    while len(suite) < cible:
+        suite += images
+    ecrivain = iio.get_writer(f"{TMP}/base_{seg['id']}.mp4", fps=25, codec="libx264", quality=9, macro_block_size=8)
+    for im in suite[:cible]:
+        ecrivain.append_data(im)
+    ecrivain.close()
 noter("plan_de_base", t0)
 
 # ---------- 3) MuseTalk dans un Python 3.10 à part ----------
@@ -136,15 +137,17 @@ noter("modeles_musetalk", t0)
 
 t0 = time.time()
 with open(f"{TMP}/config.yaml", "w") as f:
-    f.write(f"task_0:\n  video_path: {TMP}/base.mp4\n  audio_path: {os.path.abspath('voix.wav')}\n")
+    for i, seg in enumerate(ENTREES["segments"]):
+        f.write(f"task_{i}:\n  video_path: {TMP}/base_{seg['id']}.mp4\n  audio_path: {os.path.abspath('voix_' + seg['id'] + '.wav')}\n")
 cmd = (f"cd {MT} && {PY} -m scripts.inference --inference_config {TMP}/config.yaml --result_dir {TMP}/resultats "
        f"--unet_model_path models/musetalkV15/unet.pth --unet_config models/musetalkV15/musetalk.json --version v15 "
        f"--ffmpeg_path {os.path.dirname(shutil.which('ffmpeg') or '/usr/bin/ffmpeg')} --bbox_shift {ENTREES.get('bbox_shift', 0)}")
 lancer(cmd)
-sorties = sorted(glob.glob(f"{TMP}/resultats/**/*.mp4", recursive=True), key=os.path.getmtime)
-if not sorties:
-    raise SystemExit("MuseTalk n'a produit aucune vidéo.")
-lancer(["cp", sorties[-1], "debrief_brut.mp4"])
+for seg in ENTREES["segments"]:
+    trouves = sorted(glob.glob(f"{TMP}/resultats/**/*base_{seg['id']}*.mp4", recursive=True), key=os.path.getmtime)
+    if not trouves:
+        raise SystemExit(f"MuseTalk n'a pas produit le segment {seg['id']}.")
+    lancer(["cp", trouves[-1], f"parole_{seg['id']}.mp4"])
 noter("synchro_levres", t0)
 journal["fin"] = time.strftime("%Y-%m-%d %H:%M:%S")
 with open("journal_debrief.json", "w", encoding="utf-8") as f:

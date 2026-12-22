@@ -1,8 +1,9 @@
 """Habille le débrief brut (sortie Kaggle) en vidéo verticale 1080x1920 prête à vérifier.
 
-python presentateur/assembler.py <dossier_sortie_debrief> <fichier_final.mp4>
-Ajoute : bandeau du score, sous-titres phrase par phrase, mention « Contenu généré par IA »,
-musique discrète, et le rappel de la chaîne à la fin. Ne publie rien.
+python presentateur/assembler.py <dossier_sortie_debrief> <fichier_final.mp4> [segment]
+segment : debrief (défaut), intro_quiz, fin_quiz…
+Ajoute : sous-titres phrase par phrase, mention « Contenu généré par IA », musique discrète ;
+pour le débrief, le bandeau du score et le rappel de la chaîne à la fin. Ne publie rien.
 """
 import json
 import subprocess
@@ -66,19 +67,24 @@ def echapper(txt: str) -> str:
 
 def main() -> None:
     dossier, final = Path(sys.argv[1]), Path(sys.argv[2])
-    brut = dossier / "debrief_brut.mp4"
+    segment = sys.argv[3] if len(sys.argv) > 3 else "debrief"
+    brut = dossier / f"parole_{segment}.mp4"
     journal = json.loads((dossier / "journal_debrief.json").read_text(encoding="utf-8"))
     entrees = json.loads((RACINE / "presentateur/entrees/debrief.json").read_text(encoding="utf-8"))
     titre = entrees.get("bandeau") or entrees.get("match", "").split(",")[0]
+    avec_bandeau = segment == "debrief" and titre
     d = duree(brut)
     with tempfile.TemporaryDirectory() as tmp:
         ass = Path(tmp) / "st.ass"
-        sous_titres(journal.get("phrases", []), ass)
-        fin = max(0.0, d - 3.0)
-        filtres = (
-            f"[0:v]scale=1080:-2:flags=lanczos,crop=1080:1920,setsar=1,"
+        sous_titres(journal.get("segments", {}).get(segment, {}).get("phrases", []), ass)
+        fin = max(0.0, d - 3.0) if segment == "debrief" else d + 10
+        bandeau = (
             f"drawbox=x=0:y=150:w=iw:h=130:color=black@0.55:t=fill,"
             f"drawtext=fontfile='{POLICE_TITRE}':text='{echapper(titre.upper())}':fontsize=70:fontcolor=white:x=(w-tw)/2:y=180,"
+        ) if avec_bandeau else ""
+        filtres = (
+            f"[0:v]scale=1080:-2:flags=lanczos,crop=1080:1920,setsar=1,"
+            f"{bandeau}"
             f"drawtext=fontfile='{POLICE_TITRE}':text='CONTENU GÉNÉRÉ PAR IA':fontsize=36:fontcolor=white@0.85:box=1:boxcolor=black@0.45:boxborderw=12:x=40:y=60,"
             f"subtitles='{ass}':fontsdir='{POLICE_TEXTE.parent}',"
             f"drawbox=x=0:y=820:w=iw:h=220:color=0x0b7a3e@0.92:t=fill:enable='gte(t,{fin})',"
