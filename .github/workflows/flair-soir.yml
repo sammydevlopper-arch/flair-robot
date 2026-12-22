@@ -1,0 +1,145 @@
+# Robot Le Flair Foot : la vidéo « Bilan » le soir même, peu après la fin de chaque match analysé
+# (ce qu'on avait dit, le vrai score, VALIDÉ ou RATÉ, le compteur), et la vérification des publications.
+# Passe toutes les 30 min de 15h15 à 0h45 UTC (16h15 à 1h45 à Cotonou), plus un rattrapage à 7h20 UTC
+# pour un bilan manqué la veille (40 min avant l'analyse du jour, jamais en même temps).
+# Quand il n'y a rien à faire, le passage s'arrête après quelques secondes (1 minute facturée par GitHub).
+name: Le Flair Foot - soir
+
+on:
+  schedule:
+    - cron: "15,45 15-23 * * *"   # 15h15 à 23h45 UTC
+    - cron: "15,45 0 * * *"       # 0h15 et 0h45 UTC (matchs finis tard)
+    - cron: "20 7 * * *"          # rattrapage du matin (8h20 à Cotonou)
+  workflow_dispatch:
+    inputs:
+      rattrapage:
+        description: "Signaler sur Telegram tout bilan en attente"
+        type: choice
+        options: ["non", "oui"]
+        default: "non"
+
+concurrency:
+  group: flair            # même groupe que les autres : jamais deux écritures de etat/ en même temps
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  soir:
+    if: vars.FLAIR_PUBLICATION == 'oui'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Quelque chose à faire ?
+        id: pret
+        run: python3 run_bilan.py --pret
+
+      - uses: actions/setup-node@v4
+        if: steps.pret.outputs.bilan
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+
+      - uses: actions/setup-python@v5
+        if: steps.pret.outputs.bilan || steps.pret.outputs.verif
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installer ffmpeg, les polices et le moteur vidéo
+        if: steps.pret.outputs.bilan
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          cd engine && npm ci --no-audit --no-fund
+
+      - name: Installer le robot
+        if: steps.pret.outputs.bilan || steps.pret.outputs.verif
+        run: pip install -r requirements.txt
+
+      - name: Faire et publier les bilans
+        if: steps.pret.outputs.bilan
+        env:
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FLAIR_PUBLIEUR: ${{ vars.FLAIR_PUBLIEUR }}
+          UPLOADPOST_API_KEY: ${{ secrets.UPLOADPOST_API_KEY }}
+          UPLOADPOST_API_URL: ${{ vars.UPLOADPOST_API_URL }}
+          UPLOADPOST_PROFIL: ${{ vars.UPLOADPOST_PROFIL }}
+          UPLOADPOST_PAGE_FB: ${{ vars.UPLOADPOST_PAGE_FB }}
+          UPLOADPOST_RESEAUX: ${{ vars.UPLOADPOST_RESEAUX }}
+          POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
+          POSTIZ_API_URL: ${{ vars.POSTIZ_API_URL }}
+          POSTIZ_CANAUX: ${{ vars.POSTIZ_CANAUX }}
+          FLAIR_PUBLICATION: ${{ vars.FLAIR_PUBLICATION }}
+          FLAIR_TEST_PRIVE: ${{ vars.FLAIR_TEST_PRIVE }}
+          FLAIR_LABEL_IA: ${{ vars.FLAIR_LABEL_IA }}
+          FLAIR_ESSAIS: ${{ vars.FLAIR_ESSAIS }}
+          FLAIR_BILAN: ${{ vars.FLAIR_BILAN }}
+        run: |
+          ARGS=""
+          if [ "${{ github.event.schedule }}" = "20 7 * * *" ] || [ "${{ github.event.inputs.rattrapage }}" = "oui" ]; then ARGS="--rattrapage"; fi
+          python run_bilan.py $ARGS
+
+      - name: Garder les vidéos (7 jours)
+        if: always() && steps.pret.outputs.bilan
+        uses: actions/upload-artifact@v4
+        with:
+          name: bilan-${{ github.run_number }}
+          path: out/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Vérifier que les vidéos sont en ligne
+        if: steps.pret.outputs.bilan || steps.pret.outputs.verif
+        env:
+          FLAIR_PUBLIEUR: ${{ vars.FLAIR_PUBLIEUR }}
+          UPLOADPOST_API_KEY: ${{ secrets.UPLOADPOST_API_KEY }}
+          UPLOADPOST_API_URL: ${{ vars.UPLOADPOST_API_URL }}
+          UPLOADPOST_PROFIL: ${{ vars.UPLOADPOST_PROFIL }}
+          UPLOADPOST_PAGE_FB: ${{ vars.UPLOADPOST_PAGE_FB }}
+          UPLOADPOST_RESEAUX: ${{ vars.UPLOADPOST_RESEAUX }}
+          POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
+          POSTIZ_API_URL: ${{ vars.POSTIZ_API_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FLAIR_TEST_PRIVE: ${{ vars.FLAIR_TEST_PRIVE }}
+          FLAIR_LABEL_IA: ${{ vars.FLAIR_LABEL_IA }}
+          FLAIR_ESSAIS: ${{ vars.FLAIR_ESSAIS }}
+        run: |
+          if [ -n "${{ steps.pret.outputs.bilan }}" ]; then python verify.py --passes 3 --interval 90; else python verify.py; fi
+
+      - name: Enregistrer les traces (publications et compteur du bilan)
+        if: always() && (steps.pret.outputs.bilan || steps.pret.outputs.verif)
+        run: |
+          git config user.name "flair-robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add etat/ 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -q -m "traces du bilan [skip ci]"
+            git pull -q --rebase --autostash origin "${{ github.ref_name }}"
+            git push -q
+          fi
+
+      - name: Prévenir sur Telegram si le passage a planté
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          LIEN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -n "$TELEGRAM_BOT_TOKEN" ]; then
+            curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+              --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+              --data-urlencode "text=⚠️ Le Flair Foot : le passage du bilan s'est arrêté sur une erreur. Détail : ${LIEN}"
+          fi
