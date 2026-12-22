@@ -58,6 +58,8 @@ jobs:
         env:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -74,6 +76,7 @@ jobs:
           POSTIZ_CANAUX: ${{ vars.POSTIZ_CANAUX }}
           FLAIR_PUBLICATION: ${{ vars.FLAIR_PUBLICATION }}
           FLAIR_TEST_PRIVE: ${{ vars.FLAIR_TEST_PRIVE }}
+          FLAIR_TEST_MODELE: ${{ vars.FLAIR_TEST_MODELE }}
           FLAIR_LABEL_IA: ${{ vars.FLAIR_LABEL_IA }}
           FLAIR_MIN_AVANT_MATCH: ${{ vars.FLAIR_MIN_AVANT_MATCH }}
           FLAIR_ESSAIS: ${{ vars.FLAIR_ESSAIS }}
@@ -107,6 +110,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           FLAIR_TEST_PRIVE: ${{ vars.FLAIR_TEST_PRIVE }}
+          FLAIR_TEST_MODELE: ${{ vars.FLAIR_TEST_MODELE }}
           FLAIR_LABEL_IA: ${{ vars.FLAIR_LABEL_IA }}
           FLAIR_ESSAIS: ${{ vars.FLAIR_ESSAIS }}
         run: python verify.py --passes 4 --interval 90
