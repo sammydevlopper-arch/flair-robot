@@ -134,6 +134,50 @@ a été corrigé, ce qui est bloqué et pourquoi) puis le bilan par vidéo avec 
 5. Passe à l'offre Basic, relie TikTok, remets `FLAIR_TEST_PRIVE` = `oui` pour un essai TikTok privé,
    puis supprime `FLAIR_TEST_PRIVE` et `UPLOADPOST_RESEAUX` : c'est parti pour de vrai sur les 4 réseaux.
 
+### 5. La vidéo Bilan, le soir même (rien à brancher)
+
+Le workflow « Le Flair Foot - soir » passe toutes les 30 minutes de 15h15 à 0h45 UTC (16h15 à 1h45 à
+Cotonou). Pour chaque analyse Match publiée le matin, il tente le Bilan 2 h 25 après le coup d'envoi
+(environ 30 min après la fin du match). Si aucune source ne donne encore le score final, il réessaie au
+passage suivant, sans te déranger. Un Bilan manqué le soir est rattrapé à 7h20 UTC (8h20 à Cotonou), donc
+jamais en même temps que l'analyse du jour (8h UTC, 9h à Cotonou). Exemple : coup d'envoi à 20h45 UTC
+(21h45 à Cotonou) -> Bilan tenté au passage de 23h15 UTC, en ligne vers 0h30 à Cotonou.
+GitHub peut lancer un passage planifié avec 10 à 30 min de retard.
+
+La vidéo (15 à 20 s, même compte Le Flair Foot) :
+1. **Ce matin, on t'avait dit :** le verdict de l'analyse (« SPORTING GAGNE »).
+2. **Score final :** le vrai score, avec les buteurs, les penalties et les cartons rouges.
+3. **VALIDÉ ou RATÉ**, sans arrangement possible. Si c'est validé : le fait du match (doublé, premier buteur).
+   Si c'est raté : une raison vraie, tirée des faits du match (carton rouge, penalty raté, but dans les
+   dernières minutes, but contre son camp, penalty adverse) ; sinon une raison trouvée par la recherche web
+   de Claude sur un site de la liste fiable ; sinon AUCUNE raison, juste « Raté ». Jamais d'excuse inventée,
+   jamais d'avis sur l'arbitre.
+4. **Le compteur :** « 7 sur 9 depuis le 22 décembre ». Chaque analyse publiée y entre, validée ou ratée
+   (fichier `etat/bilan/historique.json`, enregistré dans le dépôt). Un match reporté n'est pas compté.
+5. **Le lien vers l'analyse :** dans la description YouTube et Facebook ; sur TikTok et Instagram (pas de
+   lien cliquable), la légende dit que l'analyse d'avant-match est sur le profil.
+
+**Sources des résultats (toutes gratuites, sans compte, sans clé à ajouter) :**
+- **Score final**, demandé à 4 sources : ESPN (flux public de scores), football-data.org (ta clé
+  actuelle), TheSportsDB (clé publique « 123 ») et OpenLigaDB (Bundesliga seulement). Une seule source
+  suffit, mais si deux sources donnent des scores différents, pas de bilan ce jour-là : nouvel essai le
+  lendemain, et tu es prévenu.
+- **Faits du match**, dans cet ordre : ESPN (buteurs, penalties, cartons) ; sinon OpenLigaDB pour la
+  Bundesliga (buteurs, penalties, contre son camp) ; sinon TheSportsDB, dont la clé gratuite ne donne que
+  les 5 premiers faits du match (le robot n'en garde que les cartons rouges et les penalties ratés) ;
+  sinon le bilan se fait avec le score seul.
+- Quand la liste des buts est incomplète (moins de buts que le score), le robot ne dit jamais « but à la
+  fin » ni « X ouvre le score », puisqu'il ne peut pas en être sûr.
+- Le flux d'ESPN n'est pas officiellement documenté et peut changer sans prévenir : c'est pour ça que les
+  autres sources prennent le relais.
+
+Le Bilan passe par les mêmes contrôles que les autres vidéos (mots interdits, vidéo, légendes, doublons)
+et se publie seulement si `FLAIR_PUBLICATION` = `oui`. Une seule vidéo par match ; si l'envoi échoue,
+3 essais au plus, puis tu es prévenu (le verdict reste dans le compteur).
+Vérification des publications : le passage de 8h vérifie 4 fois, le workflow « vérification » passe
+toutes les heures de 9h40 à 14h40 UTC, puis « Le Flair Foot - soir » vérifie toutes les 30 min. En mode test privé (`FLAIR_TEST_PRIVE` = `oui`),
+les analyses de test n'ont pas de bilan.
+
 ## Ce que ça consomme
 - **football-data.org** : gratuit (une vingtaine de requêtes par jour, limite 10 par minute).
 - **API Claude** (Haiku 5.5) : quelques centimes par jour, recherche web comprise.
@@ -147,7 +191,9 @@ a été corrigé, ce qui est bloqué et pourquoi) puis le bilan par vidéo avec 
   TikTok compris, envois illimités, 5 profils). Voir partie 4.
 
 ## Les fichiers
-- `run_daily.py` : le chef d'orchestre.
+- `run_daily.py` : le chef d'orchestre du matin (analyses) ; `run_bilan.py` : les vidéos Bilan du soir.
+- `pipeline/bilan.py` : verdict validé ou raté, raison, compteur ; `pipeline/results.py` : scores et faits
+  des matchs terminés (ESPN, football-data.org, TheSportsDB, OpenLigaDB).
 - `pipeline/` : données foot, choix des matchs, rédaction, voix, contrôle des mots interdits, légendes, rendu.
 - `pipeline/config.py` : réglages (compétitions, sites fiables, couleurs des clubs, fuseaux).
   Un club sans couleur connue sort en bleu : ajoute-le dans `TEAMS`.
@@ -158,8 +204,9 @@ a été corrigé, ce qui est bloqué et pourquoi) puis le bilan par vidéo avec 
 - `verify.py` : vérifie que les vidéos sont en ligne ; `uploadpost_comptes.py` : liste tes profils et
   comptes Upload-Post ; `postiz_canaux.py` : liste tes comptes Postiz (secours).
 - `etat/publications/` : traces des publications (anti-doublon, suivi), écrites par le robot.
+- `etat/bilan/historique.json` : chaque verdict jugé (validé, raté, reporté), pour le compteur.
 - `tests/` : tests des contrôles et de la publication, sans réseau (`python -m unittest discover -s tests`).
-- `engine/` : le moteur vidéo du kit (Match, Rapid, Picks, Deep, et **DeepPublic**).
+- `engine/` : le moteur vidéo du kit (Match, Rapid, Picks, Deep, **DeepPublic** et **Bilan**).
 - `samples/` : les données et le script de la vidéo d'exemple Arsenal – Man United.
 
 ## Formats et comptes

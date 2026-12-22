@@ -12,6 +12,9 @@ script (réécrit par Claude si besoin), vidéo (nouveau rendu ou réencodage), 
 prévu, doublons. Si la variable FLAIR_PUBLICATION vaut « oui », chaque vidéo qui passe tout est
 publiée seule via Upload-Post (ou Postiz, au choix) ; verify.py contrôle ensuite, en plusieurs passages, qu'elle est bien en ligne.
 
+Les vidéos « Bilan » (ce qu'on avait dit, le vrai score, VALIDÉ ou RATÉ) ne sont PAS faites ici :
+elles partent le soir même, peu après la fin du match, avec run_bilan.py (workflow « Le Flair Foot - soir »).
+
 Exemples :
   python run_daily.py                          # journée normale (toutes les clés en variables)
   python run_daily.py --no-voice               # test sans dépenser de crédits ElevenLabs
@@ -27,7 +30,7 @@ import sys
 import traceback
 from pathlib import Path
 
-from pipeline import captions, checks, clean, config, guard, notify, props, publisher, render, select_matches, voice, writer
+from pipeline import bilan, captions, checks, clean, config, guard, notify, props, publisher, render, results, select_matches, voice, writer
 
 
 def slug(m: dict) -> str:
@@ -114,6 +117,176 @@ def checked_render(comp: str, p: dict, path: Path, fmt: str, alerts: list) -> li
     return pbs
 
 
+def _publieur_pret(alerts: list) -> bool:
+    if config.PUBLIEUR == "postiz" and not (config.POSTIZ_API_KEY and config.POSTIZ_CANAUX):
+        alerts.append("Publication activée mais secret POSTIZ_API_KEY ou variable POSTIZ_CANAUX absent : rien n'est publié.")
+        return False
+    if config.PUBLIEUR != "postiz" and not (config.UPLOADPOST_API_KEY and config.UPLOADPOST_PROFIL):
+        alerts.append("Publication activée mais secret UPLOADPOST_API_KEY ou variable UPLOADPOST_PROFIL absent : "
+                      "rien n'est publié.")
+        return False
+    return True
+
+
+def run_bilan(day: dt.date, out: Path, args, alerts: list, report: dict, publish_on: bool,
+              records: list[dict] | None = None, quiet_hours: float = 0) -> None:
+    """Vidéos Bilan : une par analyse Match publiée dont le match est terminé (pipeline/bilan.py).
+    quiet_hours : pas d'alerte « en attente » tant que le match a commencé depuis moins de N heures
+    (le passage suivant réessaie, 30 min plus tard)."""
+    hist = bilan.load_history()
+    now = dt.datetime.now(dt.timezone.utc)
+    todo = bilan.pending(publisher.load_all() if records is None else records, hist, now)
+    report["bilans"] = []
+    for item in todo:
+        rec, mm = item["record"], item["match"]
+        info = rec.get("match_info") or {}
+        m = {"id": mm["id"], "utc": mm["utc"], **info}
+        res = results.final_result(m)
+        line = {"analyse": (rec.get("label") or "").replace(" (Match)", ""), "etat": res["state"], "notes": res.get("notes", [])}
+        report["bilans"].append(line)
+        if res["state"] == "pas_fini":
+            continue
+        if res["state"] == "annule":
+            bilan.record_verdict(hist, {"match_id": mm["id"], "date": mm["utc"][:10], "match": rec.get("label"),
+                                        "etat": "annule", "video": "abandon", "raison": res.get("why")})
+            bilan.save_history(hist)
+            alerts.append(f"Bilan {rec.get('label')} : {res.get('why')} -> pas de verdict, rien n'est compté.")
+            continue
+        if res["state"] == "attente":
+            ko = dt.datetime.fromisoformat(mm["utc"])
+            ko = ko if ko.tzinfo else ko.replace(tzinfo=dt.timezone.utc)
+            if now - ko >= dt.timedelta(hours=quiet_hours):
+                alerts.append(f"Bilan {rec.get('label')} en attente : {res.get('why')} (nouvel essai au prochain passage).")
+            continue
+        mi = res["match"]
+        if not (mi.get("home") and mi.get("away")):
+            alerts.append(f"Bilan {rec.get('label')} : équipes inconnues, rien n'est fait.")
+            continue
+        pred = rec.get("prediction") if (rec.get("prediction") or {}).get("outcome") in bilan.OUTCOMES \
+            else bilan.prediction_from_record(rec, mi["home"], mi["away"])
+        if not pred:  # signalé une seule fois, jamais compté
+            bilan.record_verdict(hist, {"match_id": mi["id"], "date": mm["utc"][:10], "match": rec.get("label"),
+                                        "etat": "illisible", "video": "abandon"})
+            bilan.save_history(hist)
+            alerts.append(f"⛔ Bilan {rec.get('label')} : verdict de l'analyse illisible. À juger à la main, "
+                          "rien n'est publié.")
+            continue
+        pred = {**pred, "home": mi["home"], "away": mi["away"]}
+        entry_old = next((e for e in hist["entrees"] if e["match_id"] == mi["id"]), None)
+        b = bilan.build(rec, pred, res, hist, day)
+        if entry_old:  # déjà jugé hier (vidéo pas encore publiée) : on garde le même jugement
+            b["entry"] = entry_old
+        hist = b["history"]
+        bilan.save_history(hist)  # le verdict compte, que la vidéo parte ou non
+        line.update(verdict=b["entry"]["verdict"], score=b["entry"]["score"], valide=b["ok"],
+                    raison=(b["why"] or {}).get("text"), source=res["source"])
+        name = f"bilan_{slug(mi)}"
+        text = bilan.voice_text(b)
+        voice_file, words = "", None
+        if not args.no_voice:
+            try:
+                mp3 = out / f"{name}.mp3"
+                words = voice.elevenlabs(text, mp3)
+                voice_file = render.stage_voice(mp3)
+            except Exception as e:
+                alerts.append(f"Voix du bilan impossible ({e}) : vidéo sans voix.")
+        if words is None:
+            words = voice.estimate(text)
+        p = clean.scrub(bilan.bilan_props(b, words, voice_file))
+        caps = clean.scrub(bilan.bilan_captions(b))
+        bad = guard.check(p, caps)
+        label = f"{mi['home']['short']} – {mi['away']['short']} (Bilan)"
+        if bad:
+            alerts.append(f"⛔ Bilan {label} bloqué : mots interdits {bad}")
+            continue
+        vid_pb = []
+        if args.no_render:
+            (out / f"{name}.props.json").write_text(json.dumps(p, ensure_ascii=False, indent=1))
+        else:
+            vid_pb = checked_render("Bilan", p, out / f"{name}.mp4", "Bilan", alerts)
+        report["videos"].append({"file": f"{name}.mp4", "format": "Bilan", "voice": bool(voice_file), "label": label,
+                                 "matches": [mi], "publiable": not checks.blocking(vid_pb), "checks": vid_pb,
+                                 "captions": caps, "bilan_match_id": mi["id"],
+                                 "extra": {"bilan": {k: b["entry"][k] for k in ("verdict", "score", "etat")}},
+                                 "script_voix": text})
+
+
+def finish(day: dt.date, out: Path, report: dict, alerts: list, caps_txt: list, publish_on: bool,
+           scripted: list, args) -> None:
+    """Légendes, rapport, publication automatique (contrôle n°3 dans publisher.publish), message à Jos."""
+    for v in report["videos"]:
+        if v["format"] == "Bilan":
+            caps_txt.insert(0, captions.as_text(v["label"], v["captions"]))
+    (out / "legendes.txt").write_text("\n".join(caps_txt))
+    (out / "rapport.json").write_text(json.dumps(report, ensure_ascii=False, indent=1, default=str))
+    results_ = []
+    if publish_on:
+        hist = bilan.load_history()
+        for v in report["videos"]:
+            f = out / v["file"]
+            if not v.get("publiable"):
+                why = checks.summary(checks.blocking(v.get("checks", []))) or "script de test ou script non conforme"
+                r = {"ok": False, "label": v["label"], "message": f"non publiée : {why}"}
+            else:
+                r = None
+            r = r or publisher.publish(f, v["format"], v["label"], v["captions"], v["matches"], v.get("extra"))
+            v["publication"] = {k: r[k] for k in ("ok", "message") if k in r}
+            if r.get("record"):
+                v["publication"]["trace"] = r["record"]["id"]
+            results_.append(r)
+            if v["format"] == "Bilan" and not config.TEST_PRIVE:
+                for e in hist["entrees"]:
+                    if e["match_id"] != v["bilan_match_id"]:
+                        continue
+                    if r.get("ok") or "déjà publiée" in r.get("message", ""):
+                        e["video"] = "publiee"
+                    else:  # nouvel essai au passage suivant, 3 essais au plus (le verdict reste compté)
+                        e["essais"] = e.get("essais", 0) + 1
+                        if e["essais"] >= 3:
+                            e["video"] = "abandon"
+                            alerts.append(f"Bilan {v['label']} : vidéo abandonnée après 3 essais "
+                                          "(le verdict reste dans le compteur).")
+        bilan.save_history(hist) if hist["entrees"] else None
+    report["publications"] = [{k: r.get(k) for k in ("label", "ok", "message", "fixes")} for r in results_]
+    for v in report["videos"]:
+        v.pop("matches", None)
+        v.pop("extra", None)
+    (out / "rapport.json").write_text(json.dumps(report, ensure_ascii=False, indent=1, default=str))
+
+    n = len(report["videos"])
+    if publish_on:
+        nb = sum(r["ok"] for r in results_)
+        lines = [f"Le Flair Foot {day} : {n} vidéo(s) prête(s), {nb} envoyée(s) à la publication."]
+        for r in results_:
+            lines.append(f"{'✅' if r['ok'] else '⛔'} {r['label']} : {r['message']}")
+            for fx in r.get("fixes") or []:
+                lines.append(f"   corrigé : {fx}")
+        if nb:
+            lines.append("Je vérifie ensuite que chaque réseau l'a bien mise en ligne et je te préviens.")
+    else:
+        lines = [f"Le Flair Foot {day} : {n} vidéo(s) prête(s), rien n'est publié (publication éteinte)."]
+    for bl in report.get("bilans") or []:
+        if "valide" in bl:
+            lines.append(f"\nBilan {bl['analyse']} : {bl['score']}, verdict « {bl['verdict']} » "
+                         f"{'VALIDÉ' if bl['valide'] else 'RATÉ'}" + (f" ({bl['raison']})" if bl.get("raison") else "")
+                         + f" [source : {bl['source']}]")
+    c = bilan.counter(bilan.load_history())
+    if c["total"]:
+        lines.append(f"Compteur : {c['n']} sur {c['total']} depuis le {bilan.since_label(c['since'])}.")
+    if scripted:
+        m, s = scripted[0]
+        lines.append(f"\nScript {m['home']['short']} – {m['away']['short']} :\n{props.voice_text(s)}")
+    if alerts:
+        lines.append("\nContrôles et alertes :\n- " + "\n- ".join(alerts))
+    notify.send_text("\n".join(lines))
+    for v in report["videos"]:
+        f = out / v["file"]
+        if f.exists():
+            notify.send_video(f, v["captions"]["tiktok"])
+    print(json.dumps({"videos": [v["file"] for v in report["videos"]], "alerts": alerts},
+                     ensure_ascii=False, indent=1))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", help="AAAA-MM-JJ (par défaut : aujourd'hui, heure d'Abidjan)")
@@ -133,10 +306,12 @@ def main() -> int:
     report: dict = {"date": day.isoformat(), "videos": [], "alerts": alerts, "scripts": {}}
     prewritten = json.loads(Path(args.script).read_text()) if args.script else {}
 
+    publish_on = config.PUBLICATION and not args.no_publish and not args.no_render and _publieur_pret(alerts)
     try:
         matches = load_matches(args, day)
     except Exception as e:
-        notify.send_text(f"⚠️ Le Flair Foot {day} : impossible de récupérer les matchs ({e}). Rien n'a été fait.")
+        notify.send_text(f"⚠️ Le Flair Foot {day} : impossible de récupérer les matchs du jour ({e}). "
+                         "Pas d'analyse aujourd'hui.")
         raise
     if not matches:
         notify.send_text(f"Le Flair Foot {day} : aucun match des compétitions suivies aujourd'hui.")
@@ -189,10 +364,16 @@ def main() -> int:
                 (out / f"{name}.props.json").write_text(json.dumps(p, ensure_ascii=False, indent=1))
             else:
                 vid_pb = checked_render("Match", p, out / f"{name}.mp4", "Match", alerts)
+            pred = bilan.prediction_from_script(m, s)
+            extra = {"match_info": {k: m[k] for k in ("home", "away", "competition") if k in m}}
+            if pred:
+                extra["prediction"] = pred
+            else:
+                alerts.append(f"{name} : verdict impossible à relire pour le bilan de demain.")
             report["videos"].append({"file": f"{name}.mp4", "format": "Match", "voice": bool(voice_file),
                                      "label": f"{m['home']['short']} – {m['away']['short']} (Match)",
                                      "matches": [m], "publiable": s["_publiable"] and not checks.blocking(vid_pb),
-                                     "checks": vid_pb, "captions": caps})
+                                     "checks": vid_pb, "captions": caps, "extra": extra})
 
     # 3) vidéo Rapid (3 à 5 matchs, musique seule)
     if not args.no_rapid:
@@ -219,60 +400,7 @@ def main() -> int:
         else:
             alerts.append(f"Rapid non fait : seulement {len(scripted)} match(s) exploitable(s), il en faut 3.")
 
-    (out / "legendes.txt").write_text("\n".join(caps_txt))
-    (out / "rapport.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))
-
-    # 4) publication automatique (contrôle n°3 dans publisher.publish), puis message à Jos
-    publish_on = config.PUBLICATION and not args.no_publish and not args.no_render
-    if publish_on and config.PUBLIEUR == "postiz" and not (config.POSTIZ_API_KEY and config.POSTIZ_CANAUX):
-        alerts.append("Publication activée mais secret POSTIZ_API_KEY ou variable POSTIZ_CANAUX absent : rien n'est publié.")
-        publish_on = False
-    if publish_on and config.PUBLIEUR != "postiz" and not (config.UPLOADPOST_API_KEY and config.UPLOADPOST_PROFIL):
-        alerts.append("Publication activée mais secret UPLOADPOST_API_KEY ou variable UPLOADPOST_PROFIL absent : "
-                      "rien n'est publié.")
-        publish_on = False
-    results = []
-    if publish_on:
-        for v in report["videos"]:
-            f = out / v["file"]
-            if not v.get("publiable"):
-                why = checks.summary(checks.blocking(v.get("checks", []))) or "script de test ou script non conforme"
-                results.append({"ok": False, "label": v["label"], "message": f"non publiée : {why}"})
-                continue
-            r = publisher.publish(f, v["format"], v["label"], v["captions"], v["matches"])
-            v["publication"] = {k: r[k] for k in ("ok", "message") if k in r}
-            if r.get("record"):
-                v["publication"]["trace"] = r["record"]["id"]
-            results.append(r)
-    report["publications"] = [{k: r.get(k) for k in ("label", "ok", "message", "fixes")} for r in results]
-    for v in report["videos"]:
-        v.pop("matches", None)
-    (out / "rapport.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))
-
-    n = len(report["videos"])
-    if publish_on:
-        nb = sum(r["ok"] for r in results)
-        lines = [f"Le Flair Foot {day} : {n} vidéo(s) prête(s), {nb} envoyée(s) à la publication."]
-        for r in results:
-            lines.append(f"{'✅' if r['ok'] else '⛔'} {r['label']} : {r['message']}")
-            for fx in r.get("fixes") or []:
-                lines.append(f"   corrigé : {fx}")
-        if nb:
-            lines.append("Je vérifie ensuite que chaque réseau l'a bien mise en ligne et je te préviens.")
-    else:
-        lines = [f"Le Flair Foot {day} : {n} vidéo(s) prête(s), rien n'est publié (publication éteinte)."]
-    if scripted:
-        m, s = scripted[0]
-        lines.append(f"\nScript {m['home']['short']} – {m['away']['short']} :\n{props.voice_text(s)}")
-    if alerts:
-        lines.append("\nContrôles et alertes :\n- " + "\n- ".join(alerts))
-    notify.send_text("\n".join(lines))
-    for v in report["videos"]:
-        f = out / v["file"]
-        if f.exists():
-            notify.send_video(f, v["captions"]["tiktok"])
-    print(json.dumps({"videos": [v["file"] for v in report["videos"]], "alerts": alerts},
-                     ensure_ascii=False, indent=1))
+    finish(day, out, report, alerts, caps_txt, publish_on, scripted, args)
     return 0
 
 
