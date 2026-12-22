@@ -1,6 +1,6 @@
-# Affiche tes comptes reliés à Postiz et leurs identifiants (à copier dans la variable POSTIZ_CANAUX).
-# Ne publie rien.
-name: Postiz - mes comptes
+# Affiche tes profils Upload-Post et les comptes reliés à chacun (TikTok, YouTube, Instagram,
+# Facebook), pour remplir la variable UPLOADPOST_PROFIL. Ne publie rien.
+name: Upload-Post - mes comptes
 
 on:
   workflow_dispatch:
@@ -14,11 +14,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Lister les comptes
+      - name: Lister les profils et les comptes
         env:
-          POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
-          POSTIZ_API_URL: ${{ vars.POSTIZ_API_URL }}
-          POSTIZ_CANAUX: ${{ vars.POSTIZ_CANAUX }}
+          UPLOADPOST_API_KEY: ${{ secrets.UPLOADPOST_API_KEY }}
+          UPLOADPOST_API_URL: ${{ vars.UPLOADPOST_API_URL }}
+          UPLOADPOST_PROFIL: ${{ vars.UPLOADPOST_PROFIL }}
         run: |
           pip install -q requests
-          python postiz_canaux.py
+          python uploadpost_comptes.py
