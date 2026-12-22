@@ -73,9 +73,12 @@ def publish(video: Path, fmt: str, label: str, captions: dict, matches: list[dic
     if already_done(key):
         res["message"] = "déjà publiée (pas de doublon)"
         return res
-    teams = [m["home"]["short"] for m in matches[:1]] + [m["away"]["short"] for m in matches[:1]]
+    if fmt == "Quiz":  # défi du compte quiz : pas d'équipes ni de match
+        teams = []
+    else:
+        teams = [m["home"]["short"] for m in matches[:1]] + [m["away"]["short"] for m in matches[:1]]
     caps, fixes, left = checks.fix_captions(captions, teams if fmt != "Rapid" else [])
-    if fmt == "Bilan":  # le match est terminé : rien à contrôler sur son heure
+    if fmt in ("Bilan", "Quiz"):  # match terminé, ou pas de match du tout : rien à contrôler sur l'heure
         fresh = matches
     else:
         match_pb, fresh = checks.check_matches(matches, config.MIN_AVANT_MATCH)
@@ -87,7 +90,7 @@ def publish(video: Path, fmt: str, label: str, captions: dict, matches: list[dic
         res["fixes"] = fixes
         return res
     now = _now()
-    rid = "flair-" + hashlib.sha1(f"{key}|{now.isoformat()}".encode()).hexdigest()[:12]
+    rid = ("quiz-" if fmt == "Quiz" else "flair-") + hashlib.sha1(f"{key}|{now.isoformat()}".encode()).hexdigest()[:12]
     service = config.PUBLIEUR
     try:
         if service == "postiz":

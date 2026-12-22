@@ -1,0 +1,350 @@
+/* Vidéo « Quiz » du 2e compte (défis foot). Identité visuelle à part, sans lien avec Le Flair Foot :
+   nom, @ et couleurs viennent des props (fichier quiz/marque.json côté robot).
+   Aucune photo de joueur, aucun logo : texte, formes et silhouette dessinées. */
+import React from "react";
+import { AbsoluteFill, Audio, Easing, Sequence, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { loadFont } from "@remotion/fonts";
+
+export const Q_TITLE = "ArchivoBlack";
+export const Q_BODY = "Montserrat";
+export const quizFonts = Promise.all([
+  loadFont({ family: Q_TITLE, url: staticFile("quiz/ArchivoBlack.woff2") }),
+  loadFont({ family: Q_TITLE, url: staticFile("quiz/ArchivoBlack-ext.woff2") }),
+  loadFont({ family: Q_BODY, url: staticFile("Montserrat.ttf"), weight: "100 900" }),
+]);
+
+type Couleurs = { fond: string; fond2: string; accent: string; accent2: string; texte: string; doux: string; carte: string };
+type TL = {
+  hook: number; steps?: number[]; clubA?: number; clubB?: number; indices?: number[];
+  countdown: number; countdownLen: number; reveal: number; outro: number; total: number;
+};
+export type QuizProps = {
+  type: "carriere" | "deux_clubs" | "qui_suis_je";
+  nom: string; handle: string; couleurs: Couleurs;
+  hook: { big: string; sub: string };
+  tl: TL; total: number;
+  voixAccroche: string; voixReponse: string;
+  cta: string; outro: [string, string]; abonne: string;
+  steps?: { annees: string; club: string }[];
+  reponse?: { nom: string; details: string };
+  clubs?: [string, string];
+  reponses?: { nom: string; detail: string }[];
+  plus?: string;
+  indices?: { titre: string; lignes: string[] }[];
+};
+
+const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+const OUTE = Easing.bezier(0.16, 1, 0.3, 1);
+const useT = () => { const f = useCurrentFrame(); const { fps } = useVideoConfig(); return f / fps; };
+const useSpr = (at: number, damping = 12, stiffness = 160) => {
+  const f = useCurrentFrame(); const { fps } = useVideoConfig();
+  return spring({ frame: f - at * fps, fps, config: { damping, stiffness, mass: 0.6 } });
+};
+const ramp = (t: number, a: number, d: number) => interpolate(t, [a, a + d], [0, 1], { ...cl, easing: OUTE });
+const fit = (text: string, width: number, max: number, k = 0.66) => Math.min(max, width / Math.max(1, text.length * k));
+
+/* ---------------------------------------------------------------- fond */
+const Fond: React.FC<{ c: Couleurs }> = ({ c }) => {
+  const t = useT();
+  const marks = new Array(18).fill(0).map((_, i) => ({
+    x: random(`qx${i}`) * 1080, y: random(`qy${i}`) * 1920, s: 60 + random(`qs${i}`) * 120,
+    r: random(`qr${i}`) * 40 - 20, v: 10 + random(`qv${i}`) * 30, ph: random(`qp${i}`) * 6.28,
+  }));
+  return (
+    <AbsoluteFill style={{ background: `linear-gradient(160deg, ${c.fond} 0%, ${c.fond2} 55%, ${c.fond} 100%)`, overflow: "hidden" }}>
+      {/* bandes diagonales qui défilent */}
+      <AbsoluteFill style={{
+        opacity: 0.08,
+        backgroundImage: `repeating-linear-gradient(135deg, ${c.accent} 0 4px, transparent 4px 90px)`,
+        backgroundPosition: `${(t * 40) % 127}px 0px`,
+      }} />
+      {marks.map((m, i) => {
+        const y = (((m.y - t * m.v) % 2100) + 2100) % 2100 - 100;
+        return <div key={i} style={{ position: "absolute", left: m.x, top: y, fontFamily: Q_TITLE, fontSize: m.s,
+          color: i % 3 === 0 ? c.accent2 : c.accent, opacity: 0.07 + 0.04 * Math.sin(t + m.ph), rotate: `${m.r + 6 * Math.sin(t * 0.7 + m.ph)}deg` }}>?</div>;
+      })}
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 40%, transparent 50%, rgba(0,0,0,0.6) 100%)" }} />
+    </AbsoluteFill>
+  );
+};
+
+/* ---------------------------------------------------------------- en-tête */
+const Marque: React.FC<{ p: QuizProps }> = ({ p }) => {
+  const s = useSpr(0.05);
+  const { couleurs: c } = p;
+  return (
+    <div style={{ position: "absolute", top: 90, width: 1080, display: "flex", justifyContent: "center" }}>
+      <div style={{ scale: `${s}`, rotate: "-2deg", background: c.accent, color: c.fond, fontFamily: Q_TITLE, fontSize: 40,
+        padding: "10px 30px", borderRadius: 14, letterSpacing: 2, boxShadow: `0 10px 0 ${c.accent2}` }}>{p.nom}</div>
+    </div>
+  );
+};
+
+const Accroche: React.FC<{ p: QuizProps; end: number }> = ({ p, end }) => {
+  const t = useT();
+  const { couleurs: c } = p;
+  const pop = useSpr(0.15, 9, 200);
+  const k = ramp(t, end - 0.35, 0.5); // 0 = grand écran, 1 = rangé en haut
+  const shake = t < 1.4 ? Math.sin(t * 50) * 6 * Math.max(0, 1.4 - t) : 0;
+  const bigSize = fit(p.hook.big, 960, 128, 0.7);
+  return (
+    <div style={{ position: "absolute", width: 1080, top: interpolate(k, [0, 1], [640, 205]), display: "flex",
+      flexDirection: "column", alignItems: "center", gap: 26 }}>
+      <div style={{ opacity: 1 - k, height: interpolate(k, [0, 1], [bigSize * 1.15, 0]), overflow: "visible" }}>
+        <div style={{ fontFamily: Q_TITLE, fontSize: bigSize, color: c.accent, scale: `${pop}`, translate: `${shake}px 0px`,
+          textAlign: "center", lineHeight: 1.05, textShadow: `0 8px 0 ${c.accent2}, 0 20px 40px rgba(0,0,0,0.5)` }}>{p.hook.big}</div>
+      </div>
+      <div style={{ fontFamily: Q_TITLE, fontSize: interpolate(k, [0, 1], [62, 44]), color: c.texte, textAlign: "center",
+        width: 940, lineHeight: 1.12, opacity: ramp(t, 0.5, 0.4) }}>{p.hook.sub}</div>
+    </div>
+  );
+};
+
+/* ---------------------------------------------------------------- blocs */
+const Carte: React.FC<{ c: Couleurs; at: number; children: React.ReactNode; style?: React.CSSProperties; from?: "left" | "right" | "up" }> =
+  ({ c, at, children, style, from = "left" }) => {
+    const s = useSpr(at, 13, 170);
+    const off = (1 - s) * (from === "up" ? 0 : from === "left" ? -700 : 700);
+    return (
+      <div style={{ translate: `${off}px ${from === "up" ? (1 - s) * 200 : 0}px`, opacity: s > 0.02 ? 1 : 0,
+        background: c.carte, borderRadius: 26, border: `3px solid ${c.accent}55`, boxShadow: "0 18px 40px rgba(0,0,0,0.45)", ...style }}>
+        {children}
+      </div>
+    );
+  };
+
+const Carriere: React.FC<{ p: QuizProps }> = ({ p }) => {
+  const c = p.couleurs;
+  const steps = p.steps || [];
+  const times = p.tl.steps || [];
+  const top = 380;
+  const avail = 910;
+  const rowH = Math.min(128, avail / steps.length);
+  const fs = Math.min(56, rowH * 0.44);
+  return (
+    <div style={{ position: "absolute", top, left: 70, width: 940 }}>
+      {steps.map((s, i) => (
+        <div key={i} style={{ height: rowH, display: "flex", alignItems: "center" }}>
+          <Carte c={c} at={times[i]} from={i % 2 ? "right" : "left"} style={{ width: 940, height: rowH - 16, display: "flex", alignItems: "center",
+            borderLeft: `14px solid ${i % 2 ? c.accent2 : c.accent}` }}>
+            <div style={{ width: 300, paddingLeft: 26, fontFamily: Q_TITLE, fontSize: fs * 0.86, color: i % 2 ? c.accent2 : c.accent }}>{s.annees}</div>
+            <div style={{ flex: 1, fontFamily: Q_BODY, fontWeight: 800, fontSize: fit(s.club, 600, fs, 0.6), color: c.texte,
+              whiteSpace: "nowrap", overflow: "hidden" }}>{s.club}</div>
+          </Carte>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const DeuxClubs: React.FC<{ p: QuizProps }> = ({ p }) => {
+  const c = p.couleurs;
+  const t = useT();
+  const [a, b] = p.clubs || ["", ""];
+  const up = ramp(t, p.tl.reveal - 0.1, 0.6);
+  const plus = useSpr((p.tl.clubA || 0) + 0.5, 8, 220);
+  const box = (name: string, at: number, col: string, from: "left" | "right") => (
+    <Carte c={c} at={at} from={from} style={{ width: 900, height: interpolate(up, [0, 1], [230, 130]), display: "flex",
+      alignItems: "center", justifyContent: "center", border: `5px solid ${col}` }}>
+      <div style={{ fontFamily: Q_TITLE, fontSize: interpolate(up, [0, 1], [fit(name, 820, 96, 0.72), fit(name, 820, 64, 0.72)]),
+        color: c.texte, textAlign: "center" }}>{name}</div>
+    </Carte>
+  );
+  return (
+    <div style={{ position: "absolute", top: interpolate(up, [0, 1], [470, 380]), width: 1080, display: "flex",
+      flexDirection: "column", alignItems: "center", gap: interpolate(up, [0, 1], [30, 14]) }}>
+      {box(a, p.tl.clubA || 0, c.accent, "left")}
+      <div style={{ fontFamily: Q_TITLE, fontSize: interpolate(up, [0, 1], [110, 60]), color: c.accent2, scale: `${plus}`, lineHeight: 1 }}>+</div>
+      {box(b, p.tl.clubB || 0, c.accent2, "right")}
+    </div>
+  );
+};
+
+const Indices: React.FC<{ p: QuizProps }> = ({ p }) => {
+  const c = p.couleurs;
+  const list = p.indices || [];
+  const times = p.tl.indices || [];
+  return (
+    <div style={{ position: "absolute", top: 390, left: 70, width: 940, display: "flex", flexDirection: "column", gap: 26 }}>
+      {list.map((ind, i) => (
+        <Carte key={i} c={c} at={times[i]} from="up" style={{ padding: "26px 34px", borderLeft: `14px solid ${i === 1 ? c.accent2 : c.accent}` }}>
+          <div style={{ display: "inline-block", background: i === 1 ? c.accent2 : c.accent, color: c.fond, fontFamily: Q_TITLE,
+            fontSize: 34, padding: "4px 16px", borderRadius: 10, marginBottom: 12 }}>{ind.titre}</div>
+          {ind.lignes.map((l, j) => (
+            <div key={j} style={{ fontFamily: Q_BODY, fontWeight: 800, fontSize: fit(l, 860, 54, 0.58), color: c.texte, lineHeight: 1.25 }}>{l}</div>
+          ))}
+        </Carte>
+      ))}
+    </div>
+  );
+};
+
+/* ---------------------------------------------------------------- compte à rebours */
+const Rebours: React.FC<{ p: QuizProps; y: number }> = ({ p, y }) => {
+  const t = useT();
+  const c = p.couleurs;
+  const { countdown: a, countdownLen: n } = p.tl;
+  if (t < a - 0.3 || t >= a + n - 0.02) return null;
+  const left = Math.max(0, n - (t - a));
+  const num = Math.min(n, Math.ceil(left - 1e-6));
+  const frac = left - Math.floor(left);
+  const pulse = 1 + 0.12 * Math.max(0, frac - 0.75) / 0.25;
+  const appear = ramp(t, a - 0.3, 0.35);
+  const R = 108;
+  const len = 2 * Math.PI * R;
+  const urgent = num <= 3;
+  return (
+    <div style={{ position: "absolute", top: y, width: 1080, display: "flex", flexDirection: "column", alignItems: "center", opacity: appear }}>
+      <div style={{ position: "relative", width: 2 * R + 40, height: 2 * R + 40, scale: `${pulse}` }}>
+        <svg width={2 * R + 40} height={2 * R + 40} style={{ position: "absolute" }}>
+          <circle cx={R + 20} cy={R + 20} r={R} fill={c.carte} stroke={`${c.texte}22`} strokeWidth={22} />
+          <circle cx={R + 20} cy={R + 20} r={R} fill="none" stroke={urgent ? c.accent2 : c.accent} strokeWidth={22}
+            strokeDasharray={len} strokeDashoffset={len * (1 - left / n)} strokeLinecap="round"
+            transform={`rotate(-90 ${R + 20} ${R + 20})`} />
+        </svg>
+        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center",
+          fontFamily: Q_TITLE, fontSize: 124, color: urgent ? c.accent2 : c.texte }}>{num}</div>
+      </div>
+      <div style={{ marginTop: 26, fontFamily: Q_TITLE, fontSize: 40, color: c.texte, textAlign: "center", width: 900 }}>{p.cta}</div>
+    </div>
+  );
+};
+
+/* ---------------------------------------------------------------- réponse */
+const Silhouette: React.FC<{ c: Couleurs; size: number }> = ({ c, size }) => (
+  <svg width={size} height={size} viewBox="0 0 200 200">
+    <circle cx={100} cy={100} r={96} fill={c.fond2} stroke={c.accent} strokeWidth={6} />
+    <circle cx={100} cy={78} r={34} fill={`${c.texte}30`} />
+    <path d="M40 176 C46 128 74 116 100 116 C126 116 154 128 160 176 Z" fill={`${c.texte}30`} />
+    <text x={100} y={92} textAnchor="middle" fontFamily={Q_TITLE} fontSize={56} fill={c.accent}>?</text>
+  </svg>
+);
+
+const Reponse: React.FC<{ p: QuizProps }> = ({ p }) => {
+  const t = useT();
+  const c = p.couleurs;
+  const at = p.tl.reveal;
+  const s = useSpr(at, 10, 180);
+  const dim = ramp(t, at, 0.3);
+  const flash = interpolate(t, [at, at + 0.08, at + 0.4], [0, 0.85, 0], cl);
+  const burst = new Array(26).fill(0).map((_, i) => ({ a: (i / 26) * Math.PI * 2 + random(`ba${i}`), d: 300 + random(`bd${i}`) * 420,
+    col: i % 2 ? c.accent : c.accent2, z: 10 + random(`bz${i}`) * 18 }));
+  const go = ramp(t, at, 1.1);
+  const multi = p.type === "deux_clubs";
+  if (t < at - 0.05) return null;
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ background: `${c.fond}`, opacity: dim * (multi ? 0.6 : 0.95) }} />
+      <AbsoluteFill style={{ background: c.texte, opacity: flash }} />
+      {burst.map((b, i) => (
+        <div key={i} style={{ position: "absolute", left: 540 + Math.cos(b.a) * b.d * go - b.z / 2, top: 960 + Math.sin(b.a) * b.d * go - b.z / 2,
+          width: b.z, height: b.z, borderRadius: i % 3 ? 99 : 3, background: b.col, opacity: 1 - go * 0.9, rotate: `${go * 300}deg` }} />
+      ))}
+      {multi ? <Reponses p={p} /> : (
+        <div style={{ position: "absolute", top: 560, width: 1080, display: "flex", flexDirection: "column", alignItems: "center", gap: 28, scale: `${s}` }}>
+          <div style={{ background: c.accent2, color: c.texte, fontFamily: Q_TITLE, fontSize: 40, padding: "8px 26px", borderRadius: 12, rotate: "-2deg" }}>C'ÉTAIT…</div>
+          <Silhouette c={c} size={250} />
+          <div style={{ fontFamily: Q_TITLE, fontSize: fit(p.reponse?.nom || "", 980, 112, 0.74), color: c.accent, textAlign: "center",
+            textShadow: `0 7px 0 ${c.accent2}`, lineHeight: 1.05, width: 1000 }}>{p.reponse?.nom}</div>
+          <div style={{ fontFamily: Q_BODY, fontWeight: 700, fontSize: 38, color: c.doux, textAlign: "center", width: 900, lineHeight: 1.3 }}>{p.reponse?.details}</div>
+        </div>
+      )}
+    </AbsoluteFill>
+  );
+};
+
+const Reponses: React.FC<{ p: QuizProps }> = ({ p }) => {
+  const c = p.couleurs;
+  const at = p.tl.reveal;
+  const t = useT();
+  return (
+    <div style={{ position: "absolute", top: 820, left: 70, width: 940, display: "flex", flexDirection: "column", gap: 22 }}>
+      <div style={{ alignSelf: "center", background: c.accent2, color: c.texte, fontFamily: Q_TITLE, fontSize: 40, padding: "8px 26px",
+        borderRadius: 12, opacity: ramp(t, at, 0.3) }}>QUELQUES BONNES RÉPONSES</div>
+      {(p.reponses || []).map((r, i) => (
+        <Carte key={i} c={c} at={at + 0.35 + i * 0.55} from={i % 2 ? "right" : "left"} style={{ padding: "18px 28px", borderLeft: `14px solid ${c.accent}` }}>
+          <div style={{ fontFamily: Q_TITLE, fontSize: fit(r.nom, 860, 66, 0.72), color: c.accent }}>{r.nom}</div>
+          <div style={{ fontFamily: Q_BODY, fontWeight: 700, fontSize: 32, color: c.doux }}>{r.detail}</div>
+        </Carte>
+      ))}
+      {p.plus ? <div style={{ alignSelf: "center", fontFamily: Q_TITLE, fontSize: 38, color: c.texte, marginTop: 6,
+        opacity: ramp(t, at + 2.2, 0.4) }}>{p.plus}</div> : null}
+    </div>
+  );
+};
+
+const Fin: React.FC<{ p: QuizProps }> = ({ p }) => {
+  const t = useT();
+  const c = p.couleurs;
+  const at = p.tl.outro;
+  const s = useSpr(at, 12, 170);
+  const s2 = useSpr(at + 0.5, 12, 170);
+  if (t < at - 0.05) return null;
+  return (
+    <AbsoluteFill style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-end",
+      paddingBottom: p.type === "deux_clubs" ? 120 : 230, gap: 22 }}>
+      <div style={{ scale: `${s}`, background: c.accent, color: c.fond, fontFamily: Q_TITLE, fontSize: 54, padding: "16px 34px",
+        borderRadius: 18, textAlign: "center", lineHeight: 1.15, boxShadow: `0 10px 0 ${c.accent2}` }}>{p.outro[0]}<br />{p.outro[1]}</div>
+      <div style={{ scale: `${s2}`, fontFamily: Q_TITLE, fontSize: 40, color: c.texte, textAlign: "center" }}>{p.abonne}</div>
+      {p.handle ? <div style={{ scale: `${s2}`, fontFamily: Q_BODY, fontWeight: 800, fontSize: 38, color: c.doux }}>{p.handle}</div> : null}
+    </AbsoluteFill>
+  );
+};
+
+const Progression: React.FC<{ p: QuizProps }> = ({ p }) => {
+  const t = useT();
+  const k = Math.min(1, t / Math.max(0.1, p.tl.reveal));
+  return (
+    <div style={{ position: "absolute", top: 0, left: 0, width: 1080, height: 14, background: `${p.couleurs.texte}18` }}>
+      <div style={{ width: 1080 * k, height: 14, background: k < 1 ? p.couleurs.accent : p.couleurs.accent2 }} />
+    </div>
+  );
+};
+
+/* ---------------------------------------------------------------- sons */
+const Sons: React.FC<{ p: QuizProps }> = ({ p }) => {
+  const { fps } = useVideoConfig();
+  const f = (s: number) => Math.max(0, Math.round(s * fps));
+  const tl = p.tl;
+  const pops = tl.steps || tl.indices || [tl.clubA || 0, tl.clubB || 0];
+  const voiceEnd = (p.voixReponse ? tl.reveal + 3 : tl.reveal);
+  return (
+    <>
+      <Audio src={staticFile("quiz/musique.wav")} loop
+        volume={(fr) => { const s = fr / fps; return (s < 3.4 || (s > tl.reveal && s < voiceEnd)) && (p.voixAccroche || p.voixReponse) ? 0.12 : 0.26; }} />
+      {p.voixAccroche ? <Sequence from={f(0.25)}><Audio src={staticFile(p.voixAccroche)} /></Sequence> : null}
+      {pops.map((s, i) => <Sequence key={`w${i}`} from={f(s)} durationInFrames={f(0.6)}><Audio src={staticFile("quiz/swoosh.wav")} volume={0.5} /></Sequence>)}
+      {new Array(tl.countdownLen).fill(0).map((_, i) => (
+        <Sequence key={`t${i}`} from={f(tl.countdown + i)} durationInFrames={f(0.3)}>
+          <Audio src={staticFile(i >= tl.countdownLen - 3 ? "quiz/tac.wav" : "quiz/tic.wav")} volume={0.8} />
+        </Sequence>
+      ))}
+      <Sequence from={f(tl.reveal)} durationInFrames={f(1.4)}><Audio src={staticFile("quiz/ding.wav")} volume={0.8} /></Sequence>
+      {p.voixReponse ? <Sequence from={f(tl.reveal + 0.45)}><Audio src={staticFile(p.voixReponse)} /></Sequence> : null}
+      <Sequence from={f(tl.outro)} durationInFrames={f(0.6)}><Audio src={staticFile("quiz/swoosh.wav")} volume={0.5} /></Sequence>
+    </>
+  );
+};
+
+/* ---------------------------------------------------------------- vidéo */
+export const Quiz: React.FC<QuizProps> = (p) => {
+  const t = useT();
+  const firstBlock = p.tl.steps?.[0] ?? p.tl.indices?.[0] ?? p.tl.clubA ?? 3.4;
+  const hideContent = t >= p.tl.reveal + 0.5 && p.type !== "deux_clubs";
+  const yCd = p.type === "carriere" ? 1300 : p.type === "deux_clubs" ? 1130 : 1170;
+  return (
+    <AbsoluteFill style={{ fontFamily: Q_BODY }}>
+      <Fond c={p.couleurs} />
+      <Progression p={p} />
+      <Marque p={p} />
+      <Accroche p={p} end={firstBlock} />
+      {!hideContent && p.type === "carriere" ? <Carriere p={p} /> : null}
+      {p.type === "deux_clubs" ? <DeuxClubs p={p} /> : null}
+      {!hideContent && p.type === "qui_suis_je" ? <Indices p={p} /> : null}
+      <Rebours p={p} y={yCd} />
+      <Reponse p={p} />
+      <Fin p={p} />
+      <Sons p={p} />
+    </AbsoluteFill>
+  );
+};

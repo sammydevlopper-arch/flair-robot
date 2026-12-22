@@ -1,0 +1,97 @@
+{
+ "type": "carriere",
+ "nom": "DÉFI FOOT",
+ "handle": "",
+ "couleurs": {
+  "fond": "#0D0221",
+  "fond2": "#2A0A5E",
+  "accent": "#B6FF3B",
+  "accent2": "#FF3D8B",
+  "texte": "#FFFFFF",
+  "doux": "#B9A8E0",
+  "carte": "#1B0B3D"
+ },
+ "hook": {
+  "big": "99 % VONT ÉCHOUER",
+  "sub": "DEVINE LE JOUEUR GRÂCE À SA CARRIÈRE"
+ },
+ "tl": {
+  "hook": 0.0,
+  "steps": [
+   3.5,
+   5.6,
+   7.7,
+   9.8,
+   11.9,
+   14.0,
+   16.1,
+   18.2,
+   20.3
+  ],
+  "countdown": 22.7,
+  "countdownLen": 6,
+  "reveal": 28.7,
+  "outro": 33.7,
+  "total": 37.3
+ },
+ "total": 37.3,
+ "voixAccroche": "",
+ "voixReponse": "",
+ "cta": "ÉCRIS TA RÉPONSE EN COMMENTAIRE",
+ "outro": [
+  "TU L'AVAIS TROUVÉ ?",
+  "DIS-LE EN COMMENTAIRE"
+ ],
+ "abonne": "ABONNE-TOI : UN DÉFI CHAQUE JOUR",
+ "steps": [
+  {
+   "annees": "1998-2002",
+   "club": "Le Mans",
+   "src": "Q210864"
+  },
+  {
+   "annees": "2002-2003",
+   "club": "Guingamp",
+   "src": "Q459148"
+  },
+  {
+   "annees": "2003-2004",
+   "club": "Marseille",
+   "src": "Q132885"
+  },
+  {
+   "annees": "2004-2012",
+   "club": "Chelsea",
+   "src": "Q9616"
+  },
+  {
+   "annees": "2012-2013",
+   "club": "Shanghai Shenhua",
+   "src": "Q725367"
+  },
+  {
+   "annees": "2013-2014",
+   "club": "Galatasaray",
+   "src": "Q495299"
+  },
+  {
+   "annees": "2014-2015",
+   "club": "Chelsea",
+   "src": "Q9616"
+  },
+  {
+   "annees": "2015-2016",
+   "club": "CF Montréal",
+   "src": "Q167615"
+  },
+  {
+   "annees": "2017-2018",
+   "club": "Rising de Phoenix",
+   "src": "Q111516"
+  }
+ ],
+ "reponse": {
+  "nom": "DIDIER DROGBA",
+  "details": "Côte d'Ivoire • Attaquant"
+ }
+}

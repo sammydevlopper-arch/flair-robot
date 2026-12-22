@@ -222,3 +222,64 @@ cd engine && npm install && cd ..
 pip install -r requirements.txt
 python run_daily.py --data samples/dossier_20dec.json --script samples/script_20dec.json --no-voice --no-rapid
 ```
+
+---
+
+# Compte quiz (2e compte) : un défi foot, 2 fois par jour
+
+Ce compte n'a **aucun lien** avec Le Flair Foot : autre nom, autres couleurs, autre profil Upload-Post,
+autres traces (`etat/quiz/`). Il publie des défis où les gens écrivent leur réponse en commentaire.
+
+## Les 3 défis (ils tournent)
+1. **Carrière** : « Devine le joueur grâce à sa carrière » (clubs et années un par un, compte à rebours 6 s, réponse).
+2. **2 clubs** : « Cite un joueur passé par ces 2 clubs » (« 99 % vont échouer », 10 s, 3 bonnes réponses).
+3. **Qui suis-je ?** : 3 indices (sélection et poste, année de naissance et nombre de clubs, deux clubs), 5 s, réponse.
+
+Vidéos de 27 à 38 s en 1080x1920, sans photo de joueur ni logo (texte, formes, silhouette dessinée),
+sons et musique fabriqués par le robot (`quiz/sons.py`), police Archivo Black (licence libre OFL).
+
+## D'où viennent les réponses
+**Wikidata** (données libres, gratuites, sans clé ni compte). Aucune IA n'écrit les réponses.
+Un défi n'est fait que si les données passent tous ces contrôles (`pipeline/quiz_data.py`) :
+- clubs seniors seulement (sélections, équipes de jeunes, équipes B et réserves retirées) ;
+- chaque passage en club a ses deux dates, et elles sont possibles ;
+- carrière **terminée depuis au moins 2 ans** (aucun « club actuel » qui pourrait être périmé) ;
+- au moins la moitié des passages ont une **source citée** dans Wikidata ;
+- pays et poste sans ambiguïté (sinon pas d'indice sur le poste, ou joueur écarté) ;
+- défi 2 clubs : les deux passages datés **et** sourcés, arrivées entre 1990 et l'an dernier, 3 réponses au minimum.
+
+Pas deux fois le même joueur ni la même paire de clubs avant 120 jours (`etat/quiz/historique.json`).
+
+## La voix (crédits ElevenLabs partagés avec Le Flair Foot)
+Voix très courte : l'**accroche** (6 phrases possibles, payées **une seule fois** puis relues depuis le cache
+`etat/quiz/voix/`) et la **réponse** (« C'était Didier Drogba ! », 20 à 60 caractères).
+- Par vidéo : environ 20 à 60 caractères payés (la 1re fois de chaque accroche : +55 à 75).
+- Par mois (60 vidéos) : environ **2 000 à 2 500 caractères**, plus environ 400 une seule fois pour les accroches.
+  Pour comparer, une seule vidéo Match de Le Flair Foot en prend 450 à 600.
+- Variable `QUIZ_VOIX` : `oui` (accroche + réponse, par défaut), `accroche` (accroche seule : presque 0 crédit
+  par mois une fois le cache rempli) ou `non` (aucune voix, musique et sons seulement).
+
+## Ce qu'il te reste à brancher (le jour où tu dis oui)
+1. **Upload-Post** : crée un 2e profil (par exemple `defifoot`) et relie-y les comptes TikTok, YouTube, Instagram
+   et la Page Facebook du quiz. L'offre Basic que tu as déjà compte 5 profils.
+2. **Variables GitHub** (Settings > Secrets and variables > Actions > onglet Variables) :
+   - `QUIZ_UPLOADPOST_PROFIL` = le nom du profil quiz (jamais `leflairfoot`) ;
+   - `QUIZ_PUBLICATION` = `oui` pour allumer la publication du quiz ;
+   - `QUIZ_TEST_PRIVE` = `oui` pour le 1er essai (TikTok « moi seul », YouTube privé, rien sur Instagram/Facebook) ;
+   - facultatif : `QUIZ_UPLOADPOST_PAGE_FB` (Page Facebook), `QUIZ_HANDLE` (le @ affiché en fin de vidéo),
+     `QUIZ_VOICE_ID` (une autre voix ElevenLabs que celle de Le Flair Foot), `QUIZ_VOIX`.
+   - Les secrets existants servent tels quels (`UPLOADPOST_API_KEY`, `ELEVENLABS_API_KEY`, Telegram).
+3. **Nom et couleurs** : un seul fichier, `quiz/marque.json` (nom affiché, nom court, @, couleurs).
+4. Essai à la main : Actions > « Quiz foot - défi du jour » > Run workflow (voix « non » pour ne rien dépenser).
+
+Horaires : 11h30 et 14h30 UTC (12h30 et 15h30 à Cotonou), loin de l'analyse du matin (9h Cotonou)
+et des Bilans du soir (à partir de 16h15). Pour changer : les lignes `cron` de `.github/workflows/quiz-daily.yml`.
+Consommation GitHub Actions : environ 5 à 7 min par passage, soit 300 à 450 min par mois.
+
+## Tester à la main (sans réseau, sans crédit)
+```
+python run_quiz.py --data samples/quiz --type carriere --joueur Q48892 --no-voice --exemple
+python run_quiz.py --data samples/quiz --type qui_suis_je --joueur Q1255625 --no-voice --exemple
+python run_quiz.py --data samples/quiz --type deux_clubs --paire Q7156,Q631 --no-voice --exemple
+python -m pytest tests/test_quiz.py -q
+```

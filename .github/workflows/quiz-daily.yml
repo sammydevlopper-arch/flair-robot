@@ -1,0 +1,128 @@
+# Robot du compte quiz (2e compte, sans lien avec Le Flair Foot) : 1 défi foot par passage, 2 passages par jour.
+# Données : Wikidata (gratuit, sans clé). Voix : ElevenLabs, très courte (accroche en cache + réponse).
+# Publication : seulement si la variable QUIZ_PUBLICATION vaut « oui », sur le profil Upload-Post
+# donné par QUIZ_UPLOADPOST_PROFIL (jamais celui de Le Flair Foot). QUIZ_TEST_PRIVE = oui pour un essai privé.
+name: Quiz foot - défi du jour
+
+on:
+  schedule:
+    - cron: "30 11 * * *"      # 11h30 UTC = 12h30 Cotonou (Le Flair Foot : 9h Cotonou ; Bilan : à partir de 16h15)
+    - cron: "30 14 * * *"      # 14h30 UTC = 15h30 Cotonou
+  workflow_dispatch:
+    inputs:
+      type:
+        description: "Type de défi (vide = rotation automatique)"
+        type: choice
+        options: ["", "carriere", "deux_clubs", "qui_suis_je"]
+        default: ""
+      voix:
+        description: "Avec la voix ElevenLabs (non = aucun crédit dépensé)"
+        type: choice
+        options: ["oui", "non"]
+        default: "oui"
+
+concurrency:
+  group: quiz              # un seul passage du quiz à la fois (historique et traces dans etat/quiz/)
+  cancel-in-progress: false
+
+permissions:
+  contents: write          # pour enregistrer l'historique des défis, le cache des voix et les traces de publication
+
+jobs:
+  defi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      FLAIR_ETAT: etat/quiz/publications
+      FLAIR_PUBLICATION: ${{ vars.QUIZ_PUBLICATION }}
+      FLAIR_TEST_PRIVE: ${{ vars.QUIZ_TEST_PRIVE }}
+      FLAIR_LABEL_IA: ${{ vars.FLAIR_LABEL_IA }}
+      FLAIR_ESSAIS: ${{ vars.FLAIR_ESSAIS }}
+      FLAIR_PUBLIEUR: uploadpost
+      UPLOADPOST_API_KEY: ${{ secrets.UPLOADPOST_API_KEY }}
+      UPLOADPOST_API_URL: ${{ vars.UPLOADPOST_API_URL }}
+      UPLOADPOST_PROFIL: ${{ vars.QUIZ_UPLOADPOST_PROFIL }}
+      UPLOADPOST_PAGE_FB: ${{ vars.QUIZ_UPLOADPOST_PAGE_FB }}
+      UPLOADPOST_RESEAUX: ${{ vars.QUIZ_UPLOADPOST_RESEAUX }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installer ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Installer le moteur vidéo
+        working-directory: engine
+        run: npm ci --no-audit --no-fund
+
+      - name: Installer le robot
+        run: pip install -r requirements.txt
+
+      - name: Vérifier les défis envoyés au passage précédent
+        if: vars.QUIZ_PUBLICATION == 'oui'
+        run: python verify.py
+
+      - name: Fabriquer le défi du jour
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          # Voix propre au quiz si la variable QUIZ_VOICE_ID existe, sinon la même voix que Le Flair Foot.
+          ELEVENLABS_VOICE_ID: ${{ vars.QUIZ_VOICE_ID || secrets.ELEVENLABS_VOICE_ID }}
+          QUIZ_VOIX: ${{ vars.QUIZ_VOIX }}
+          QUIZ_HANDLE: ${{ vars.QUIZ_HANDLE }}
+          QUIZ_TYPES: ${{ vars.QUIZ_TYPES }}
+          QUIZ_SITELINKS_MIN: ${{ vars.QUIZ_SITELINKS_MIN }}
+          QUIZ_REF_MIN: ${{ vars.QUIZ_REF_MIN }}
+          QUIZ_REPOS_JOURS: ${{ vars.QUIZ_REPOS_JOURS }}
+        run: |
+          ARGS=""
+          if [ "${{ github.event.inputs.voix }}" = "non" ]; then ARGS="$ARGS --no-voice"; fi
+          if [ -n "${{ github.event.inputs.type }}" ]; then ARGS="$ARGS --type ${{ github.event.inputs.type }}"; fi
+          # Wikidata muet ou coupure réseau -> 2e essai 2 minutes plus tard (aucun doublon possible).
+          python run_quiz.py $ARGS || { echo "Nouvel essai dans 2 minutes"; sleep 120; python run_quiz.py $ARGS; }
+
+      - name: Garder la vidéo (7 jours)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quiz-${{ github.run_number }}
+          path: out/quiz/
+          retention-days: 7
+
+      - name: Vérifier que la vidéo est en ligne (4 passages)
+        if: vars.QUIZ_PUBLICATION == 'oui'
+        run: python verify.py --passes 4 --interval 90
+
+      - name: Enregistrer l'historique, le cache des voix et les traces
+        if: always() && vars.QUIZ_PUBLICATION == 'oui'
+        run: |
+          git config user.name "flair-robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add etat/quiz/ 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -q -m "quiz : historique et traces [skip ci]"
+            git pull -q --rebase --autostash origin "${{ github.ref_name }}"
+            git push -q
+          fi
+
+      - name: Prévenir sur Telegram si le passage a planté
+        if: failure()
+        env:
+          LIEN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -n "$TELEGRAM_BOT_TOKEN" ]; then
+            curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+              --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+              --data-urlencode "text=⚠️ Quiz foot : le passage s'est arrêté sur une erreur. Détail : ${LIEN}"
+          fi

@@ -72,3 +72,11 @@ export const BilanComp = () => (
     defaultProps={bilanDemo as unknown as BilanProps}
     calculateMetadata={async ({ props }) => { await fontsReady; return { durationInFrames: Math.round(props.total * 30) }; }} />
 );
+
+import { Quiz, QuizProps, quizFonts } from "./Quiz";
+import quizDemo from "../props/quiz_demo.json";
+export const QuizComp = () => (
+  <Composition id="Quiz" component={Quiz} durationInFrames={900} fps={30} width={1080} height={1920}
+    defaultProps={quizDemo as unknown as QuizProps}
+    calculateMetadata={async ({ props }) => { await quizFonts; return { durationInFrames: Math.round(props.total * 30) }; }} />
+);

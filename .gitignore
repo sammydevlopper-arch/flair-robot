@@ -1,0 +1,8 @@
+engine/node_modules/
+engine/out/
+engine/public/voix/
+out/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
