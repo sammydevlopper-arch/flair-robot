@@ -10,7 +10,7 @@ Il produit dans out/AAAA-MM-JJ/ :
 Contrôles automatiques (pipeline/checks.py), à plusieurs étapes, avec correction quand c'est possible :
 script (réécrit par Claude si besoin), vidéo (nouveau rendu ou réencodage), légendes, match toujours
 prévu, doublons. Si la variable FLAIR_PUBLICATION vaut « oui », chaque vidéo qui passe tout est
-publiée seule via Postiz ; verify.py contrôle ensuite, en plusieurs passages, qu'elle est bien en ligne.
+publiée seule via Upload-Post (ou Postiz, au choix) ; verify.py contrôle ensuite, en plusieurs passages, qu'elle est bien en ligne.
 
 Exemples :
   python run_daily.py                          # journée normale (toutes les clés en variables)
@@ -223,8 +223,12 @@ def main() -> int:
 
     # 4) publication automatique (contrôle n°3 dans publisher.publish), puis message à Jos
     publish_on = config.PUBLICATION and not args.no_publish and not args.no_render
-    if publish_on and not (config.POSTIZ_API_KEY and config.POSTIZ_CANAUX):
+    if publish_on and config.PUBLIEUR == "postiz" and not (config.POSTIZ_API_KEY and config.POSTIZ_CANAUX):
         alerts.append("Publication activée mais secret POSTIZ_API_KEY ou variable POSTIZ_CANAUX absent : rien n'est publié.")
+        publish_on = False
+    if publish_on and config.PUBLIEUR != "postiz" and not (config.UPLOADPOST_API_KEY and config.UPLOADPOST_PROFIL):
+        alerts.append("Publication activée mais secret UPLOADPOST_API_KEY ou variable UPLOADPOST_PROFIL absent : "
+                      "rien n'est publié.")
         publish_on = False
     results = []
     if publish_on:

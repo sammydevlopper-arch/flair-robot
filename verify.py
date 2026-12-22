@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Contrôle après envoi : chaque vidéo envoyée à Postiz est-elle bien en ligne sur chaque réseau ?
+"""Contrôle après envoi : chaque vidéo envoyée (Upload-Post ou Postiz) est-elle bien en ligne sur chaque réseau ?
 
   python verify.py                          # un passage (workflow « Le Flair Foot - vérification »)
   python verify.py --passes 3 --interval 120  # 3 passages espacés de 2 min (juste après l'envoi)

@@ -14,7 +14,7 @@ les **publie seul** :
    et la vidéo est bloquée, avec une alerte qui donne le mot trouvé ;
 8. il t'envoie le script et les vidéos sur Telegram ;
 9. si la publication est allumée (partie 4), chaque vidéo qui passe **tous les contrôles** part seule
-   sur TikTok, YouTube, Instagram et Facebook via **Postiz**, sans validation de ta part ;
+   sur TikTok, YouTube, Instagram et Facebook via **Upload-Post**, sans validation de ta part ;
 10. il vérifie ensuite, en plusieurs passages, que chaque réseau l'a bien mise en ligne, relance
    un réseau qui a refusé, et te fait le compte rendu sur Telegram.
 
@@ -36,7 +36,7 @@ Tu colles chaque clé toi-même, elle n'apparaît plus jamais ensuite.
 | `ELEVENLABS_VOICE_ID` | elevenlabs.io → Voices → la voix voulue → copier son « Voice ID » | pour la voix |
 | `TELEGRAM_BOT_TOKEN` | Telegram → @BotFather → /newbot | conseillé (comptes rendus et alertes) |
 | `TELEGRAM_CHAT_ID` | ton identifiant Telegram (écris à @userinfobot) | conseillé |
-| `POSTIZ_API_KEY` | Postiz → Settings → clé API (voir partie 4) | pour publier |
+| `UPLOADPOST_API_KEY` | Upload-Post → API Keys (voir partie 4) | pour publier |
 
 Pour le bot Telegram : après l'avoir créé, envoie-lui `/start`, sinon il ne peut pas t'écrire.
 
@@ -50,7 +50,7 @@ l'onglet Actions (fichier `videos-N`, gardé 7 jours). Si tout va bien, relance 
 
 Ensuite, il tourne seul **chaque jour à 8h UTC** (8h Abidjan, 9h Cotonou).
 Trois tâches apparaissent dans l'onglet Actions : « vidéos du jour », « vérification » (ne fait rien
-tant que la publication est éteinte) et « Postiz - mes comptes » (à lancer à la main).
+tant que la publication est éteinte) et « Upload-Post - mes comptes » (à lancer à la main).
 Si le passage du jour plante, il se relance une fois tout seul 2 minutes plus tard ; s'il plante encore,
 tu reçois un message Telegram avec le lien vers le détail.
 Pour changer l'heure : ligne `cron` du fichier `.github/workflows/flair-daily.yml`.
@@ -60,48 +60,51 @@ Pour changer l'heure : ligne `cron` du fichier `.github/workflows/flair-daily.ym
 Rien ne part sur les réseaux tant que la variable `FLAIR_PUBLICATION` n'est pas `oui`.
 Une fois allumée, **tout est autonome** : pas de validation de ta part, les contrôles décident.
 
-#### a) Le compte Postiz : ce qui est payant
-- **Postiz Cloud (postiz.com)** : pas d'offre gratuite. Essai de **7 jours**, carte bancaire
-  demandée, **débitée le 7e jour** si tu n'annules pas avant. Ensuite **29 $/mois** (offre Standard,
-  5 comptes) ou **39 $/mois** (Team, 10 comptes). Les 4 comptes Le Flair Foot tiennent dans
-  Standard ; avec les 4 comptes Le Récap Foot (8 en tout), il faut Team. L'API est incluse partout.
-  C'est la seule façon d'être prêt pour mercredi : TikTok, Meta et YouTube sont déjà autorisés chez Postiz.
-- **Postiz auto-hébergé** : le logiciel est gratuit, mais il faut un serveur (au moins 2 processeurs
-  et 2 Go de mémoire, souvent payant) et **créer toi-même une application développeur chez TikTok,
-  Meta et Google**, puis attendre leur validation, qui peut prendre des semaines. Pas pour mercredi.
-  Si tu le fais plus tard : variable `POSTIZ_API_URL` = `https://ton-domaine/api/public/v1`.
+#### a) Le compte Upload-Post : ce qui est gratuit, ce qui est payant
+- **Gratuit, sans carte bancaire** : 10 envois par mois, 2 profils, **sans TikTok**. Assez pour
+  tester Instagram, YouTube et Facebook.
+- **Basic, 24 $ par mois** (16 $ par mois si payé à l'année) : TikTok compris, envois illimités,
+  5 profils. Remboursable dans les 15 jours après le premier paiement.
+- Un **profil** = un concept, avec **un compte par réseau**. Le Flair Foot = 1 profil ; Le Récap Foot
+  sera un 2e profil plus tard. Tes 8 comptes tiennent donc dans 2 profils.
+- Limites des réseaux (comptées par compte, sur 24 h) : TikTok 15 vidéos, YouTube 30, Facebook 25,
+  Instagram 50. Au début, reste à 2 ou 3 vidéos par jour et par compte.
 
-#### b) Relier tes comptes dans Postiz
-1. Inscris-toi sur postiz.com et choisis l'offre (l'essai démarre).
-2. **Add channel**, puis relie un à un :
-   - **TikTok** : le compte @leflairfoot ;
+#### b) Créer le profil et relier tes comptes
+1. Inscris-toi sur **app.upload-post.com** (offre gratuite).
+2. **Manage Users** : crée un profil, par exemple `leflairfoot`. Ce nom ne pourra plus changer
+   (lettres, chiffres, `_`, `-`).
+3. Dans ce profil, relie un compte par réseau :
+   - **Instagram** : il doit être un compte **professionnel** (Créateur ou Entreprise) ;
    - **YouTube** : ta chaîne ;
-   - **Instagram** : il doit être un compte **professionnel** (Créateur ou Entreprise). Choisis
-     « Instagram » s'il est lié à ta page Facebook, sinon « Instagram (standalone) » ;
-   - **Facebook** : Postiz publie sur une **Page** Facebook, pas sur un profil personnel.
-3. Dans **Settings** (réglages), copie ta **clé API** (API Key).
+   - **Facebook** : ta **Page** Le Flair Foot (pas ton profil personnel) ;
+   - **TikTok** : seulement après être passé à l'offre Basic.
+4. **API Keys** → **Generate New API Key** : copie la clé.
 
-#### c) Les nouveaux réglages dans GitHub
+#### c) Les réglages dans GitHub
 Dans le dépôt : **Settings → Secrets and variables → Actions**.
 
 Onglet **Secrets** :
 | Nom | Valeur |
 |---|---|
-| `POSTIZ_API_KEY` | la clé copiée dans Postiz |
+| `UPLOADPOST_API_KEY` | la clé copiée dans Upload-Post |
 
 Onglet **Variables** (pas secrètes) :
 | Nom | Valeur | Rôle |
 |---|---|---|
-| `POSTIZ_CANAUX` | identifiants des comptes, séparés par des virgules | où publier (voir ci-dessous) |
+| `UPLOADPOST_PROFIL` | `leflairfoot` (le nom exact du profil) | où publier |
 | `FLAIR_PUBLICATION` | `oui` | l'interrupteur. Supprime la variable ou mets `non` pour tout arrêter |
 | `FLAIR_TEST_PRIVE` | `oui` pendant les tests | TikTok « moi uniquement », YouTube privé, rien sur Instagram et Facebook |
-| `FLAIR_LABEL_IA` | `oui` (par défaut) ou `non` | mention « créé avec l'IA » (voix de synthèse) sur TikTok, YouTube, Instagram |
+| `UPLOADPOST_RESEAUX` | facultatif, ex. `youtube,instagram,facebook` | limiter les réseaux (par défaut : les 4) |
+| `UPLOADPOST_PAGE_FB` | facultatif | identifiant de la Page Facebook, si plusieurs Pages sont reliées |
+| `FLAIR_LABEL_IA` | `oui` (par défaut) ou `non` | mention « créé avec l'IA » (voix de synthèse) sur TikTok, YouTube, Instagram, Facebook |
 | `FLAIR_MIN_AVANT_MATCH` | `30` (par défaut) | plus de publication si le match commence dans moins de 30 minutes |
-| `FLAIR_ESSAIS` | `2` (par défaut) | nouveaux essais quand un réseau refuse la vidéo |
+| `FLAIR_ESSAIS` | `2` (par défaut) | nouveaux essais quand un réseau échoue (jamais après un refus pour spam de TikTok) |
+| `FLAIR_PUBLIEUR` | `uploadpost` (par défaut) ou `postiz` | passer sur Postiz en secours (il faut alors `POSTIZ_API_KEY` et `POSTIZ_CANAUX`) |
 
-Pour trouver les identifiants : onglet **Actions → Postiz - mes comptes → Run workflow**.
-Ouvre le passage terminé, étape « Lister les comptes » : la dernière ligne est prête à copier
-dans `POSTIZ_CANAUX`.
+Pour vérifier le profil et les comptes : onglet **Actions → Upload-Post - mes comptes → Run workflow**.
+Ouvre le passage terminé, étape « Lister les profils et les comptes » : tu y vois chaque réseau relié,
+et une alerte si un compte est à reconnecter.
 
 Si l'étape « Enregistrer les traces de publication » échoue avec une erreur 403 :
 **Settings → Actions → General → Workflow permissions → Read and write permissions**.
@@ -114,18 +117,22 @@ Le robot vérifie à quatre moments, corrige ce qu'il peut et met de côté le r
 | 1. Après le script | mots liés aux paris, longueur des textes, équipes citées | renvoie le script à Claude pour correction (2 essais), sinon écarte le match |
 | 2. Après le rendu | fichier, format 1080x1920, durée, son, écran noir, silence | refait le rendu ou réencode la vidéo, sinon la met de côté |
 | 3. Juste avant l'envoi | légendes (mots interdits, longueurs, hashtags), match toujours prévu et pas commencé, doublon | retire une ligne fautive ou met une légende neutre ; un match reporté ou trop proche bloque la vidéo |
-| 4. Après l'envoi | chaque réseau : publiée, refusée ou bloquée | 4 passages juste après, puis toutes les 30 min ; relance un réseau qui refuse (2 fois), puis t'envoie le détail |
+| 4. Après l'envoi | chaque réseau : publiée, en échec, refusée | 4 passages juste après, puis toutes les 30 min ; relance un réseau en échec (2 fois), jamais un refus pour spam de TikTok ; puis t'envoie le détail avec les liens |
 
 Jamais publiés, quoi qu'il arrive : Picks et Deep complet, les scripts de test (sans clé Claude),
 une vidéo déjà publiée. Sur Telegram, tu reçois le compte rendu du matin (ce qui est parti, ce qui
 a été corrigé, ce qui est bloqué et pourquoi) puis le bilan par vidéo avec les liens.
 
-#### e) Tester avant le lancement
-1. `FLAIR_PUBLICATION` = `oui` et `FLAIR_TEST_PRIVE` = `oui`.
-2. **Actions → Le Flair Foot - vidéos du jour → Run workflow** (voix = non). Il faut un match
-   pas encore commencé ce jour-là, et la clé Claude : les scripts de test ne sont jamais publiés.
-3. La vidéo doit apparaître en privé sur TikTok et YouTube, et le bilan arriver sur Telegram.
-4. Si tout est bon, supprime la variable `FLAIR_TEST_PRIVE` : c'est parti pour de vrai.
+#### e) Tester avant le lancement (en privé)
+1. Variables : `FLAIR_PUBLICATION` = `oui`, `FLAIR_TEST_PRIVE` = `oui`, `UPLOADPOST_PROFIL` = `leflairfoot`.
+2. **Actions → Le Flair Foot - vidéos du jour → Run workflow** (voix = non). Il faut un match pas encore
+   commencé ce jour-là, et la clé Claude : les scripts de test ne sont jamais publiés.
+3. En offre gratuite, seul YouTube reçoit la vidéo, en privé (Instagram et Facebook n'ont pas de mode
+   privé, TikTok demande l'offre Basic). Le bilan arrive sur Telegram.
+4. Pour tester Instagram et Facebook en vrai sans attendre, retire `FLAIR_TEST_PRIVE` et mets
+   `UPLOADPOST_RESEAUX` = `instagram,facebook` : la vidéo sera publique sur ces deux comptes.
+5. Passe à l'offre Basic, relie TikTok, remets `FLAIR_TEST_PRIVE` = `oui` pour un essai TikTok privé,
+   puis supprime `FLAIR_TEST_PRIVE` et `UPLOADPOST_RESEAUX` : c'est parti pour de vrai sur les 4 réseaux.
 
 ## Ce que ça consomme
 - **football-data.org** : gratuit (une vingtaine de requêtes par jour, limite 10 par minute).
@@ -136,7 +143,8 @@ a été corrigé, ce qui est bloqué et pourquoi) puis le bilan par vidéo avec 
   ≈ 6 à 10 min (+ 5 min de vérification si la publication est allumée) ; chaque passage de
   vérification ≈ 1 min, seulement quand une publication est à vérifier. Total : environ 900 à 1 300 min par mois.
   Une relance après plantage refait tout le passage (donc un peu de crédit Claude et ElevenLabs en plus).
-- **Postiz** : 29 $ par mois (Standard) ou 39 $ (Team), après 7 jours d'essai. Voir partie 4.
+- **Upload-Post** : gratuit pour tester sans TikTok (10 envois par mois), puis 24 $ par mois (Basic,
+  TikTok compris, envois illimités, 5 profils). Voir partie 4.
 
 ## Les fichiers
 - `run_daily.py` : le chef d'orchestre.
@@ -145,8 +153,10 @@ a été corrigé, ce qui est bloqué et pourquoi) puis le bilan par vidéo avec 
   Un club sans couleur connue sort en bleu : ajoute-le dans `TEAMS`.
 - `pipeline/guard.py` : la liste des mots interdits.
 - `pipeline/checks.py` : les contrôles et les corrections ; `pipeline/publisher.py` : la publication
-  et les vérifications après envoi ; `pipeline/postiz.py` : l'API Postiz.
-- `verify.py` : vérifie que les vidéos sont en ligne ; `postiz_canaux.py` : liste tes comptes Postiz.
+  et les vérifications après envoi ; `pipeline/uploadpost.py` : l'API Upload-Post ;
+  `pipeline/postiz.py` : l'API Postiz (gardée en secours).
+- `verify.py` : vérifie que les vidéos sont en ligne ; `uploadpost_comptes.py` : liste tes profils et
+  comptes Upload-Post ; `postiz_canaux.py` : liste tes comptes Postiz (secours).
 - `etat/publications/` : traces des publications (anti-doublon, suivi), écrites par le robot.
 - `tests/` : tests des contrôles et de la publication, sans réseau (`python -m unittest discover -s tests`).
 - `engine/` : le moteur vidéo du kit (Match, Rapid, Picks, Deep, et **DeepPublic**).
