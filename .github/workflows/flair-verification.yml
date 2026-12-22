@@ -1,4 +1,5 @@
 # Contrôle continu après publication : vérifie toutes les 30 minutes que chaque vidéo envoyée
+# (Upload-Post ou Postiz)
 # est bien en ligne sur chaque réseau, relance automatiquement un réseau qui a refusé, et te
 # prévient sur Telegram. Ne consomme presque rien quand aucune publication n'est à vérifier.
 name: Le Flair Foot - vérification
@@ -36,6 +37,12 @@ jobs:
       - name: Vérifier et relancer si besoin
         if: steps.a_verifier.outputs.oui
         env:
+          FLAIR_PUBLIEUR: ${{ vars.FLAIR_PUBLIEUR }}
+          UPLOADPOST_API_KEY: ${{ secrets.UPLOADPOST_API_KEY }}
+          UPLOADPOST_API_URL: ${{ vars.UPLOADPOST_API_URL }}
+          UPLOADPOST_PROFIL: ${{ vars.UPLOADPOST_PROFIL }}
+          UPLOADPOST_PAGE_FB: ${{ vars.UPLOADPOST_PAGE_FB }}
+          UPLOADPOST_RESEAUX: ${{ vars.UPLOADPOST_RESEAUX }}
           POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
           POSTIZ_API_URL: ${{ vars.POSTIZ_API_URL }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
