@@ -1,0 +1,298 @@
+{
+ "handle": "@leflairfoot",
+ "league": "PREMIER LEAGUE",
+ "when": "LE BILAN • MATCH DU 20 DÉC.",
+ "voice": "",
+ "voiceOffset": 0.3,
+ "total": 16.01,
+ "glow": [
+  "#830003",
+  "#8A7B12"
+ ],
+ "words": [
+  [
+   0.0,
+   0.164,
+   "Ce"
+  ],
+  [
+   0.184,
+   0.474,
+   "matin,"
+  ],
+  [
+   0.644,
+   0.808,
+   "on"
+  ],
+  [
+   0.828,
+   1.16,
+   "t'avait"
+  ],
+  [
+   1.18,
+   1.486,
+   "dit:"
+  ],
+  [
+   1.656,
+   2.03,
+   "Arsenal"
+  ],
+  [
+   2.05,
+   2.34,
+   "gagne."
+  ],
+  [
+   2.68,
+   2.97,
+   "Score"
+  ],
+  [
+   2.99,
+   3.38,
+   "final:"
+  ],
+  [
+   3.55,
+   3.924,
+   "Arsenal"
+  ],
+  [
+   3.944,
+   4.066,
+   "3,"
+  ],
+  [
+   4.236,
+   4.442,
+   "Man"
+  ],
+  [
+   4.462,
+   4.794,
+   "United"
+  ],
+  [
+   4.814,
+   4.936,
+   "2."
+  ],
+  [
+   5.276,
+   5.708,
+   "Validé!"
+  ],
+  [
+   6.048,
+   6.38,
+   "Tzolis"
+  ],
+  [
+   6.4,
+   6.522,
+   "a"
+  ],
+  [
+   6.542,
+   6.874,
+   "ouvert"
+  ],
+  [
+   6.894,
+   7.058,
+   "le"
+  ],
+  [
+   7.078,
+   7.368,
+   "score"
+  ],
+  [
+   7.388,
+   7.51,
+   "à"
+  ],
+  [
+   7.53,
+   7.694,
+   "la"
+  ],
+  [
+   7.714,
+   7.878,
+   "7e."
+  ],
+  [
+   8.218,
+   8.382,
+   "Le"
+  ],
+  [
+   8.402,
+   8.692,
+   "Flair"
+  ],
+  [
+   8.712,
+   8.96,
+   "Foot,"
+  ],
+  [
+   9.13,
+   9.378,
+   "c'est"
+  ],
+  [
+   9.398,
+   9.52,
+   "1"
+  ],
+  [
+   9.54,
+   9.746,
+   "sur"
+  ],
+  [
+   9.766,
+   9.888,
+   "1"
+  ],
+  [
+   9.908,
+   10.24,
+   "depuis"
+  ],
+  [
+   10.26,
+   10.424,
+   "le"
+  ],
+  [
+   10.444,
+   10.608,
+   "20"
+  ],
+  [
+   10.628,
+   11.044,
+   "décembre."
+  ],
+  [
+   11.384,
+   11.716,
+   "Toutes"
+  ],
+  [
+   11.736,
+   11.942,
+   "nos"
+  ],
+  [
+   11.962,
+   12.478,
+   "analyses:"
+  ],
+  [
+   12.648,
+   12.896,
+   "lien"
+  ],
+  [
+   12.916,
+   13.08,
+   "en"
+  ],
+  [
+   13.1,
+   13.306,
+   "bio."
+  ]
+ ],
+ "badges": [
+  {
+   "abbr": "ARS",
+   "name": "ARSENAL",
+   "c1": "#EF0107",
+   "c2": "#FFFFFF"
+  },
+  {
+   "abbr": "MUN",
+   "name": "MAN UNITED",
+   "c1": "#DA291C",
+   "c2": "#FBE122"
+  }
+ ],
+ "recall": "CE MATIN, ON T'AVAIT DIT",
+ "verdictLines": [
+  {
+   "t": "ARSENAL",
+   "color": null,
+   "small": false
+  },
+  {
+   "t": "GAGNE",
+   "color": "#FFC83A",
+   "small": false
+  }
+ ],
+ "score": {
+  "home": 3,
+  "away": 2
+ },
+ "events": [
+  {
+   "side": "home",
+   "kind": "but",
+   "t": "7E  TZOLIS"
+  },
+  {
+   "side": "home",
+   "kind": "but",
+   "t": "32E  HINCAPIÉ"
+  },
+  {
+   "side": "away",
+   "kind": "penalty",
+   "t": "45E+4  FERNANDES (PEN.)"
+  },
+  {
+   "side": "home",
+   "kind": "but",
+   "t": "49E  HAVERTZ"
+  },
+  {
+   "side": "away",
+   "kind": "but",
+   "t": "52E  FERNANDES"
+  }
+ ],
+ "ok": true,
+ "why": {
+  "title": "LE FAIT DU MATCH",
+  "text": "TZOLIS OUVRE LE SCORE (7E)"
+ },
+ "counter": {
+  "n": 1,
+  "total": 1,
+  "since": "DEPUIS LE 20 DÉC."
+ },
+ "ctas": [
+  {
+   "t": "TOUTES NOS ANALYSES : LIEN EN BIO"
+  },
+  {
+   "t": "L'ANALYSE D'AVANT-MATCH EST SUR LE PROFIL",
+   "light": true
+  }
+ ],
+ "t": {
+  "score": 2.88,
+  "stamp": 5.53,
+  "why": 6.25,
+  "counter": 8.42,
+  "cta": 11.68
+ }
+}
