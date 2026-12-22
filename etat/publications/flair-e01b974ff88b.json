@@ -1,0 +1,67 @@
+{
+ "id": "flair-e01b974ff88b",
+ "key": "Bilan:567385",
+ "service": "uploadpost",
+ "request_id": "db46af11101c4836bb64aa022ef48644",
+ "label": "Sporting CP – Estoril Praia (Bilan)",
+ "format": "Bilan",
+ "created": "2026-12-22T23:15:04+00:00",
+ "media": null,
+ "captions": {
+  "tiktok": "Sporting CP 3-1 Estoril Praia : VALIDÉ ✅\nOn avait dit : Sporting gagne.\nLe Flair Foot : 1 sur 1 depuis le 22 décembre.\nL'analyse d'avant-match est sur le profil 👆\n#football #foot #bilan #analysefoot #sportingcp #estorilpraia",
+  "youtube_title": "Sporting CP 3-1 Estoril Praia : notre verdict est validé ✅ #shorts",
+  "youtube_description": "Sporting CP 3-1 Estoril Praia : VALIDÉ ✅\nOn avait dit : Sporting gagne.\nLe Flair Foot : 1 sur 1 depuis le 22 décembre.\n\nL'analyse d'avant-match : https://www.youtube.com/watch?v=Bo_9FtWXPXI\n\nLe Flair Foot publie le bilan de chaque analyse, validée ou ratée.\n\n#football #foot #bilan #analysefoot #sportingcp #estorilpraia #shorts",
+  "instagram": "Sporting CP 3-1 Estoril Praia : VALIDÉ ✅\nOn avait dit : Sporting gagne.\nLe Flair Foot : 1 sur 1 depuis le 22 décembre.\nL'analyse d'avant-match est sur notre profil.\n\n#football #foot #bilan #analysefoot #sportingcp #estorilpraia",
+  "facebook": "⚽ Sporting CP 3-1 Estoril Praia : VALIDÉ ✅\nOn avait dit : Sporting gagne.\nLe Flair Foot : 1 sur 1 depuis le 22 décembre.\nL'analyse d'avant-match : https://www.facebook.com/reel/4536652856478412\n#football #foot #bilan #analysefoot #sportingcp #estorilpraia"
+ },
+ "matches": [
+  {
+   "id": 567385,
+   "utc": "2026-12-22T20:45:00+00:00"
+  }
+ ],
+ "corrections": [],
+ "ignored": [],
+ "posts": [
+  {
+   "platform": "tiktok",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.tiktok.com/@leflairfoot/video/7722270903584722190"
+  },
+  {
+   "platform": "youtube",
+   "name": "@leflairfoot",
+   "state": "QUEUE",
+   "tries": 3,
+   "error": "YouTube's daily upload limit for Upload-Post's Google Cloud project has been reached. It's a temporary YouTube limit on our side, not a limit of your channel or account. It resets at midnight Pacific Time (2026-12-23 08:00 UTC). All Upload-Post customers share it and raising it depends on YouTube: w",
+   "url": null
+  },
+  {
+   "platform": "instagram",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.instagram.com/reel/DhRNfxGzeGk/"
+  },
+  {
+   "platform": "facebook",
+   "name": "Page Facebook",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.facebook.com/reel/1219968007356978"
+  }
+ ],
+ "status": "envoye",
+ "passes": 3,
+ "bilan": {
+  "verdict": "Sporting gagne",
+  "score": "3-1",
+  "etat": "valide"
+ },
+ "sent": "2026-12-22T23:18:09+00:00"
+}
