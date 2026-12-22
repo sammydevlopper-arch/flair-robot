@@ -1,4 +1,4 @@
-# Contrôle continu après publication : vérifie toutes les 30 minutes que chaque vidéo envoyée
+# Contrôle continu après publication (la journée) : vérifie toutes les heures que chaque vidéo envoyée
 # (Upload-Post ou Postiz)
 # est bien en ligne sur chaque réseau, relance automatiquement un réseau qui a refusé, et te
 # prévient sur Telegram. Ne consomme presque rien quand aucune publication n'est à vérifier.
@@ -6,7 +6,9 @@ name: Le Flair Foot - vérification
 
 on:
   schedule:
-    - cron: "*/30 7-21 * * *"   # toutes les 30 min de 7h à 21h30 UTC (8h à 22h30 à Cotonou)
+    - cron: "40 9-14 * * *"     # toutes les heures de 9h40 à 14h40 UTC (10h40 à 15h40 à Cotonou).
+                                 # Le matin, le passage de 8h vérifie déjà 4 fois ; dès 15h15 UTC, c'est
+                                 # le workflow « Le Flair Foot - soir » qui vérifie, toutes les 30 min.
   workflow_dispatch:
 
 concurrency:
