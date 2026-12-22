@@ -34,7 +34,7 @@
   {
    "platform": "youtube",
    "name": "@leflairfoot",
-   "state": "QUEUE",
+   "state": "ERROR_FINAL",
    "tries": 3,
    "error": "YouTube's daily upload limit for Upload-Post's Google Cloud project has been reached. It's a temporary YouTube limit on our side, not a limit of your channel or account. It resets at midnight Pacific Time (2026-12-23 08:00 UTC). All Upload-Post customers share it and raising it depends on YouTube: w",
    "url": null
@@ -56,8 +56,8 @@
    "url": "https://www.facebook.com/reel/1219968007356978"
   }
  ],
- "status": "envoye",
- "passes": 3,
+ "status": "termine",
+ "passes": 4,
  "bilan": {
   "verdict": "Sporting gagne",
   "score": "3-1",
