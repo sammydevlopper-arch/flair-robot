@@ -1,0 +1,16 @@
+{
+  "_sources_etapes": ["visages"],
+  "visage": "A_CHOISIR.png",
+  "modele": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+  "largeur": 704,
+  "hauteur": 1280,
+  "images": 121,
+  "ips": 24,
+  "etapes": 30,
+  "guidage": 5.0,
+  "negatif": "camera movement, zoom, cuts, text, subtitles, logo, watermark, distorted face, extra fingers, deformed hands, blurry, static frozen image, overexposed",
+  "plans": [
+    {"id": "1", "graine": 1001, "prompt": "The person in the home studio talks calmly to the camera, natural small head movements and nods, blinks naturally, slight shoulder movement, hands mostly out of frame, locked-off static camera, soft studio lighting, realistic video"},
+    {"id": "2", "graine": 1002, "prompt": "The person in the home studio explains something with energy to the camera, raises one hand briefly for emphasis, tilts head, natural blinking, locked-off static camera, soft studio lighting, realistic video"}
+  ]
+}

@@ -38,6 +38,8 @@ def preparer(etape: str, utilisateur: str, dossier: Path) -> str:
         sortir(f"Étape inconnue : {etape} (pas de {noyau})")
     entrees_fichier = ICI / "entrees" / f"{etape}.json"
     entrees = json.loads(entrees_fichier.read_text(encoding="utf-8")) if entrees_fichier.exists() else {}
+    # Sorties d'autres étapes à monter en entrée (/kaggle/input/flair-presentateur-<étape>/).
+    sources = [f"{utilisateur}/flair-presentateur-{e}" for e in entrees.pop("_sources_etapes", [])]
     code = noyau.read_text(encoding="utf-8")
     code = code.replace("__ENTREES_JSON__", json.dumps(json.dumps(entrees, ensure_ascii=False)))
     (dossier / "noyau.py").write_text(code, encoding="utf-8")
@@ -53,7 +55,7 @@ def preparer(etape: str, utilisateur: str, dossier: Path) -> str:
         "enable_internet": True,
         "dataset_sources": [],
         "competition_sources": [],
-        "kernel_sources": [],
+        "kernel_sources": sources,
         "model_sources": [],
     }
     (dossier / "kernel-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")

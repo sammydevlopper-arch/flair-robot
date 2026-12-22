@@ -1,0 +1,12 @@
+{
+  "_sources_etapes": ["plans"],
+  "match": "La Corogne 0-3 Real Madrid, Liga, 20 décembre 2026",
+  "plans": ["plan_1.mp4", "plan_2.mp4"],
+  "texte": "La Corogne zéro, Real Madrid trois. Et le patron de la soirée, c'est encore Kylian Mbappé, le jour de son anniversaire en plus ! Penalty à la vingtième minute, puis un face-à-face à l'heure de jeu, après un ballon récupéré par Arda Güler. Bellingham termine le travail à la soixante-dix-huitième. Mais ne vous trompez pas : sans Courtois, ce match pouvait tourner autrement. Quatre arrêts importants, il a tenu la maison. Mon top : Mbappé, évidemment. Mon flop : la relance de La Corogne, beaucoup trop de cadeaux. Le Real finit l'année avec une victoire nette. Et vous, Mbappé, c'est le meilleur joueur de Liga en ce moment, oui ou non ? Dites-le en commentaire. Et mon avis sur le prochain gros match est déjà sur la chaîne.",
+  "voix_reference_b64": "",
+  "voix_reference_ext": "wav",
+  "expressivite": 0.6,
+  "cfg": 0.5,
+  "pause_s": 0.18,
+  "bbox_shift": 0
+}
