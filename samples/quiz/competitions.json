@@ -1,0 +1,51 @@
+{
+ "_source": "query.wikidata.org, pipeline.quiz_data.q_comp_starts, lue le 22 déc. 2026",
+ "results": {
+  "bindings": [
+   {
+    "comp": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q166177"
+    },
+    "start": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1956-01-01T00:00:00Z"
+    }
+   },
+   {
+    "comp": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q260858"
+    },
+    "start": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1960-07-06T00:00:00Z"
+    }
+   },
+   {
+    "comp": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q18756"
+    },
+    "start": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1955-01-01T00:00:00Z"
+    }
+   },
+   {
+    "comp": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q19317"
+    },
+    "start": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1930-01-01T00:00:00Z"
+    }
+   }
+  ]
+ }
+}

@@ -230,12 +230,30 @@ python run_daily.py --data samples/dossier_20dec.json --script samples/script_20
 Ce compte n'a **aucun lien** avec Le Flair Foot : autre nom, autres couleurs, autre profil Upload-Post,
 autres traces (`etat/quiz/`). Il publie des défis où les gens écrivent leur réponse en commentaire.
 
-## Les 3 défis (ils tournent)
+## Les 5 défis (ils tournent)
 1. **Carrière** : « Devine le joueur grâce à sa carrière » (clubs et années un par un, compte à rebours 6 s, réponse).
 2. **2 clubs** : « Cite un joueur passé par ces 2 clubs » (« 99 % vont échouer », 10 s, 3 bonnes réponses).
 3. **Qui suis-je ?** : 3 indices (sélection et poste, année de naissance et nombre de clubs, deux clubs), 5 s, réponse.
+4. **Un joueur, 3 clubs** : « Quel joueur est passé par ces 3 clubs ? » (plus dur, 10 s, toutes les bonnes réponses connues).
+5. **Histoire du foot** : 3 questions à 4 choix (Coupe du monde, Euro, Ligue des champions, Ballon d'Or),
+   5 s chacune, bonne réponse en vert, « Combien sur 3 ? ».
 
-Vidéos de 27 à 38 s en 1080x1920, sans photo de joueur ni logo (texte, formes, silhouette dessinée),
+Règles propres à l'histoire : un seul vainqueur par édition dans Wikidata (sinon question écartée : l'Euro 2004
+y a par erreur deux vainqueurs), édition terminée, et source citée ou édition vieille d'au moins 3 ans.
+Une question « la toute première… » n'est posée que si la plus ancienne édition connue est bien l'année de création
+de la compétition (oui pour Coupe du monde, Euro et C1 ; non pour le Ballon d'Or, incomplet dans Wikidata).
+
+## Photos des joueurs (facultatif, variable `QUIZ_PHOTOS`, `oui` par défaut)
+À la réponse, la photo du joueur s'affiche si Wikimedia Commons en a une **sous licence libre** qui permet l'usage
+commercial (domaine public, CC0, CC BY, CC BY-SA), **sans restriction signalée** (droit à l'image, marque) et avec
+un auteur connu. Jamais de photo de presse. Le crédit (« Photo : auteur, licence, Wikimedia Commons ») est écrit
+en bas de la vidéo et dans chaque légende. Sans photo valable : la silhouette dessinée.
+
+## Le présentateur (un seul visage pour tout le compte)
+Place ses clips dans `engine/public/presentateur/` : `intro.mp4` (avant le quiz) et `conclusion.mp4` (après).
+Ils sont ajoutés tout seuls au début et à la fin de chaque quiz ; sans eux, le quiz sort seul, comme maintenant.
+
+Vidéos de 27 à 40 s en 1080x1920, sans photo de joueur ni logo (texte, formes, silhouette dessinée),
 sons et musique fabriqués par le robot (`quiz/sons.py`), police Archivo Black (licence libre OFL).
 
 ## D'où viennent les réponses
@@ -281,5 +299,7 @@ Consommation GitHub Actions : environ 5 à 7 min par passage, soit 300 à 450 mi
 python run_quiz.py --data samples/quiz --type carriere --joueur Q48892 --no-voice --exemple
 python run_quiz.py --data samples/quiz --type qui_suis_je --joueur Q1255625 --no-voice --exemple
 python run_quiz.py --data samples/quiz --type deux_clubs --paire Q7156,Q631 --no-voice --exemple
+python run_quiz.py --data samples/quiz --type trois_clubs --paire Q180305,Q1422,Q9617 --no-voice --exemple
+python run_quiz.py --data samples/quiz --type histoire --seed 3 --no-voice --exemple
 python -m pytest tests/test_quiz.py -q
 ```

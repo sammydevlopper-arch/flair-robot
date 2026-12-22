@@ -28,6 +28,53 @@ from pathlib import Path
 from pipeline import checks, config, guard, notify, publisher, quiz, quiz_data, render, voice
 
 VOIX_CACHE = quiz.ETAT / "voix"
+PHOTOS = config.ENGINE / "public" / "quiz_photos"
+PRESENTATEUR = config.ENGINE / "public" / "presentateur"
+
+
+def photo_for(src: quiz_data.Source, qid: str, alerts: list) -> dict | None:
+    """Photo libre (Wikimedia Commons) du joueur de la réponse, avec son crédit ; None si aucune ne convient.
+    Jamais de photo de presse : seulement les fichiers Commons dont la licence permet l'usage commercial."""
+    try:
+        files = src.images([qid]).get(qid, [])
+        if not files:
+            return None
+        metas = src.commons(files)
+    except Exception as e:
+        alerts.append(f"Photo : Wikidata/Commons illisible ({e}), réponse avec la silhouette.")
+        return None
+    for f in files:
+        meta = metas.get(f)
+        if not meta:
+            continue
+        ok, why = quiz_data.photo_ok(meta)
+        if not ok:
+            alerts.append(f"Photo « {f} » écartée : {why}.")
+            continue
+        if src.dossier:  # mode hors ligne : pas de téléchargement possible
+            alerts.append("Photo trouvée mais non téléchargée (mode hors ligne) : réponse avec la silhouette.")
+            return None
+        try:
+            import requests
+            r = requests.get(meta["thumb"], headers={"User-Agent": quiz_data.UA}, timeout=60)
+            r.raise_for_status()
+            if not r.headers.get("content-type", "").startswith("image/"):
+                raise ValueError("ce n'est pas une image")
+            PHOTOS.mkdir(parents=True, exist_ok=True)
+            ext = ".png" if "png" in r.headers.get("content-type", "") else ".jpg"
+            (PHOTOS / f"{qid}{ext}").write_bytes(r.content)
+            return {"src": f"quiz_photos/{qid}{ext}", "credit": quiz_data.credit(meta), "fichier": f}
+        except Exception as e:
+            alerts.append(f"Photo « {f} » non téléchargée ({e}).")
+    return None
+
+
+def presenter_clip(name: str) -> dict | None:
+    """Clip du présentateur (engine/public/presentateur/intro.mp4 ou conclusion.mp4), s'il existe."""
+    f = PRESENTATEUR / f"{name}.mp4"
+    if not f.exists():
+        return None
+    return {"src": f"presentateur/{f.name}", "dur": round(duration(f), 3)}
 
 
 def duration(path: Path) -> float:
@@ -87,8 +134,8 @@ def main() -> int:
     defi = None
     for kind in order:
         try:
-            pairs = [tuple(args.paire.split(","))] if (args.paire and kind == "deux_clubs") else None
-            players = [args.joueur] if (args.joueur and kind != "deux_clubs") else None
+            pairs = [tuple(args.paire.split(","))] if (args.paire and kind in ("deux_clubs", "trois_clubs")) else None
+            players = [args.joueur] if (args.joueur and kind in ("carriere", "qui_suis_je")) else None
             defi, notes = quiz.build(kind, src, today, rng, hist, pairs=pairs, players=players)
             alerts += notes
         except quiz_data.SourceError as e:
@@ -119,12 +166,18 @@ def main() -> int:
                 hook_file = rev_file = ""
                 hook_dur = rev_dur = 0.0
 
-    # 4) vidéo + légendes
-    p = quiz.props(defi, hook_file, hook_dur, rev_file, rev_dur)
-    caps = quiz.captions(defi)
+    # 4) photo libre, clips du présentateur, vidéo + légendes
+    photo = None
+    if defi.get("photo_id") and quiz.PHOTOS_ON:
+        photo = photo_for(src, defi["photo_id"], alerts)
+    intro, outro = presenter_clip("intro"), presenter_clip("conclusion")
+    p = quiz.props(defi, hook_file, hook_dur, rev_file, rev_dur,
+                   photo={k: photo[k] for k in ("src", "credit")} if photo else None, intro=intro, outro=outro)
+    caps = quiz.captions(defi, photo["credit"] if photo else "")
     bad = guard.check(p, caps)
     name = f"quiz_{defi['type']}_{now.strftime('%H%M')}"
     report = {"date": today.isoformat(), "defi": {k: v for k, v in defi.items()}, "props": p, "legendes": caps,
+              "photo": photo, "presentateur": {"intro": bool(intro), "conclusion": bool(outro)},
               "voix": {"mode": mode, "caracteres_payes": stats["payes"], "caracteres_en_cache": stats["cache"]},
               "alerts": alerts}
     if bad:

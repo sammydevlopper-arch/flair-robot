@@ -1,0 +1,135 @@
+{
+ "_source": "commons.wikimedia.org/w/api.php prop=imageinfo iiprop=url|extmetadata, lu le 22 déc. 2026 (champs utiles recopiés)",
+ "query": {
+  "pages": {
+   "0": {
+    "title": "File:Thierry Henry (51649035951) (cropped).jpg",
+    "imageinfo": [
+     {
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Thierry_Henry_%2851649035951%29_%28cropped%29.jpg/960px-Thierry_Henry_%2851649035951%29_%28cropped%29.jpg",
+      "extmetadata": {
+       "License": {
+        "value": "cc-by-2.0"
+       },
+       "LicenseShortName": {
+        "value": "CC BY 2.0"
+       },
+       "Artist": {
+        "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/74711243@N06\">Web Summit</a>"
+       },
+       "AttributionRequired": {
+        "value": "true"
+       },
+       "Restrictions": {
+        "value": ""
+       }
+      }
+     }
+    ]
+   },
+   "1": {
+    "title": "File:Didier Drogba (2019) (cropped).jpg",
+    "imageinfo": [
+     {
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Didier_Drogba_%282019%29_%28cropped%29.jpg/960px-Didier_Drogba_%282019%29_%28cropped%29.jpg",
+      "extmetadata": {
+       "License": {
+        "value": "cc-by-sa-4.0"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Y.Leclercq\" title=\"User:Y.Leclercq\">Y.Leclercq©</a>"
+       },
+       "AttributionRequired": {
+        "value": "true"
+       },
+       "Restrictions": {
+        "value": ""
+       }
+      }
+     }
+    ]
+   },
+   "2": {
+    "title": "File:Didier Drogba 9279 (cropped).JPG",
+    "imageinfo": [
+     {
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/5/57/Didier_Drogba_9279_%28cropped%29.JPG",
+      "extmetadata": {
+       "License": {
+        "value": "cc-by-sa-3.0-at"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 3.0 at"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Ailura\" title=\"User:Ailura\">Ailura</a>"
+       },
+       "AttributionRequired": {
+        "value": "true"
+       },
+       "Restrictions": {
+        "value": ""
+       }
+      }
+     }
+    ]
+   },
+   "3": {
+    "title": "File:Sammuel Eto'o Fils 02.jpg",
+    "imageinfo": [
+     {
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Sammuel_Eto%27o_Fils_02.jpg/960px-Sammuel_Eto%27o_Fils_02.jpg",
+      "extmetadata": {
+       "License": {
+        "value": "cc-by-sa-4.0"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:BACHELOR45\" title=\"User:BACHELOR45\">BACHELOR45</a>"
+       },
+       "AttributionRequired": {
+        "value": "true"
+       },
+       "Restrictions": {
+        "value": ""
+       }
+      }
+     }
+    ]
+   },
+   "4": {
+    "title": "File:Leo Messi Argentina v Egypt 7 July 2026-1.jpg",
+    "imageinfo": [
+     {
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg/960px-Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg",
+      "extmetadata": {
+       "License": {
+        "value": "cc-by-sa-4.0"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Berlination\" title=\"User:Berlination\">Bryan Berlin</a>"
+       },
+       "Attribution": {
+        "value": "Bryan Berlin / WikiPortraits"
+       },
+       "AttributionRequired": {
+        "value": "true"
+       },
+       "Restrictions": {
+        "value": "personality"
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

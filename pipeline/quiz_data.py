@@ -21,9 +21,12 @@ import re
 import time
 from pathlib import Path
 
+from urllib.parse import unquote
+
 import requests
 
 ENDPOINT = "https://query.wikidata.org/sparql"
+COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 UA = "flair-robot-quiz/1.0 (robot de quiz foot ; https://github.com)"
 
 FOOTBALLER = "Q937857"
@@ -69,7 +72,7 @@ def q_careers(ids: list[str]) -> str:
         "?p p:P54 ?st. ?st ps:P54 ?club; wikibase:rank ?rank. FILTER(?rank != wikibase:DeprecatedRank)\n"
         "OPTIONAL{?st pq:P580 ?start} OPTIONAL{?st pq:P582 ?end} OPTIONAL{?st prov:wasDerivedFrom ?ref} "
         "OPTIONAL{?club wdt:P31 ?ct}\n"
-        'SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,en". ?club rdfs:label ?clubLabel. }\n'
+        'SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,mul,en". ?club rdfs:label ?clubLabel. }\n'
         "} GROUP BY ?p ?club ?clubLabel ?start ?end ?st")
 
 
@@ -84,20 +87,58 @@ def q_infos(ids: list[str]) -> str:
         'OPTIONAL{?p wdt:P1532 ?sp. ?sp rdfs:label ?sportLabel. FILTER(LANG(?sportLabel)="fr")}\n'
         'OPTIONAL{?p wdt:P27 ?ci. ?ci rdfs:label ?citLabel. FILTER(LANG(?citLabel)="fr")}\n'
         'OPTIONAL{?p wdt:P413 ?po. ?po rdfs:label ?posLabel. FILTER(LANG(?posLabel)="fr")}\n'
-        'SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,en". ?p rdfs:label ?pLabel. }\n'
+        'SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,mul,en". ?p rdfs:label ?pLabel. }\n'
         "} GROUP BY ?p ?pLabel ?birth ?sl")
 
 
-def q_pair(a: str, b: str, min_sitelinks: int) -> str:
+def q_clubs(clubs: list[str], min_sitelinks: int) -> str:
+    """Joueurs passés par TOUS les clubs donnés (2 ou 3), avec dates et nombre de sources de chaque passage."""
+    L = "ABCDE"[: len(clubs)]
+    sel = " ".join(f"?s{x} ?e{x}" for x in L) + " " + " ".join(f"(COUNT(DISTINCT ?r{x}) AS ?ref{x})" for x in L)
+    body = "".join(f"?p p:P54 ?c{x}. ?c{x} ps:P54 wd:{c}; wikibase:rank ?k{x}. FILTER(?k{x} != wikibase:DeprecatedRank)\n"
+                   f"OPTIONAL{{?c{x} pq:P580 ?s{x}}} OPTIONAL{{?c{x} pq:P582 ?e{x}}} OPTIONAL{{?c{x} prov:wasDerivedFrom ?r{x}}}\n"
+                   for x, c in zip(L, clubs))
+    group = " ".join(f"?s{x} ?e{x}" for x in L)
+    return (f"SELECT ?p ?pLabel ?sl {sel} WHERE {{\n"
+            f"?p wdt:P106 wd:{FOOTBALLER}; wikibase:sitelinks ?sl. FILTER(?sl >= {min_sitelinks})\n{body}"
+            'SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,mul,en". ?p rdfs:label ?pLabel. }\n'
+            f"}} GROUP BY ?p ?pLabel ?sl {group} ORDER BY DESC(?sl)")
+
+
+def q_editions(comps: list[str]) -> str:
+    vals = " ".join("wd:" + c for c in comps)
     return (
-        "SELECT ?p ?pLabel ?sl ?sA ?eA ?sB ?eB (COUNT(DISTINCT ?rA) AS ?refA) (COUNT(DISTINCT ?rB) AS ?refB) WHERE {\n"
-        f"?p wdt:P106 wd:{FOOTBALLER}; wikibase:sitelinks ?sl. FILTER(?sl >= {min_sitelinks})\n"
-        f"?p p:P54 ?a. ?a ps:P54 wd:{a}; wikibase:rank ?ra. FILTER(?ra != wikibase:DeprecatedRank)\n"
-        f"?p p:P54 ?b. ?b ps:P54 wd:{b}; wikibase:rank ?rb. FILTER(?rb != wikibase:DeprecatedRank)\n"
-        "OPTIONAL{?a pq:P580 ?sA} OPTIONAL{?a pq:P582 ?eA} OPTIONAL{?b pq:P580 ?sB} OPTIONAL{?b pq:P582 ?eB}\n"
-        "OPTIONAL{?a prov:wasDerivedFrom ?rA} OPTIONAL{?b prov:wasDerivedFrom ?rB}\n"
-        'SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,en". ?p rdfs:label ?pLabel. }\n'
-        "} GROUP BY ?p ?pLabel ?sl ?sA ?eA ?sB ?eB ORDER BY DESC(?sl)")
+        "SELECT ?ed ?edLabel ?comp ?date ?win ?winLabel (COUNT(DISTINCT ?ref) AS ?refs) WHERE {\n"
+        f"VALUES ?comp {{ {vals} }}\n"
+        "?ed wdt:P3450 ?comp. ?ed p:P1346 ?st. ?st ps:P1346 ?win. FILTER NOT EXISTS { ?st pq:P642 ?x }\n"
+        "OPTIONAL{?ed wdt:P585 ?d1} OPTIONAL{?ed wdt:P580 ?d2} BIND(COALESCE(?d1,?d2) AS ?date)\n"
+        "OPTIONAL{?st prov:wasDerivedFrom ?ref}\n"
+        'SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,mul,en". ?ed rdfs:label ?edLabel. '
+        "?win rdfs:label ?winLabel. }\n"
+        "} GROUP BY ?ed ?edLabel ?comp ?date ?win ?winLabel ORDER BY ?comp ?date")
+
+
+def q_comp_starts(comps: list[str]) -> str:
+    vals = " ".join("wd:" + c for c in comps)
+    return f"SELECT ?comp ?start WHERE {{ VALUES ?comp {{ {vals} }} ?comp wdt:P571 ?start }}"
+
+
+def q_ballon_or() -> str:
+    return ("SELECT ?p ?pLabel ?year (COUNT(DISTINCT ?ref) AS ?refs) WHERE {\n"
+            "?p p:P166 ?st; wdt:P21 wd:Q6581097. ?st ps:P166 wd:Q166177; pq:P585 ?t. BIND(YEAR(?t) AS ?year)\n"
+            "OPTIONAL{?st prov:wasDerivedFrom ?ref}\n"
+            'SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,mul,en". ?p rdfs:label ?pLabel. }\n'
+            "} GROUP BY ?p ?pLabel ?year ORDER BY ?year")
+
+
+def q_images(ids: list[str]) -> str:
+    vals = " ".join("wd:" + i for i in ids)
+    return (f"SELECT ?p ?pLabel ?img WHERE {{ VALUES ?p {{ {vals} }}\nOPTIONAL {{ ?p wdt:P18 ?img }}\n"
+            'SERVICE wikibase:label { bd:serviceParam wikibase:language "fr,mul,en". ?p rdfs:label ?pLabel. } }')
+
+
+def q_pair(a: str, b: str, min_sitelinks: int) -> str:
+    return q_clubs([a, b], min_sitelinks)
 
 
 # ------------------------------------------------------------------ accès
@@ -172,13 +213,65 @@ class Source:
                         "pos": split("pos")}
         return out
 
-    def pair(self, a: str, b: str, min_sitelinks: int) -> list[dict]:
-        rows = self.rows(q_pair(a, b, min_sitelinks), f"pair_{a}_{b}.json")
+    def clubs(self, clubs: list[str], min_sitelinks: int) -> list[dict]:
+        """Joueurs passés par tous ces clubs. spells = [(début, fin, nb de sources)] dans l'ordre des clubs."""
+        saved = (f"pair_{clubs[0]}_{clubs[1]}.json" if len(clubs) == 2 else "clubs_" + "_".join(clubs) + ".json")
+        rows = self.rows(q_clubs(clubs, min_sitelinks), saved)
         out = []
         for r in rows:
+            spells = [(_year(_v(r, f"s{x}")), _year(_v(r, f"e{x}")), int(_v(r, f"ref{x}") or 0))
+                      for x in "ABCDE"[: len(clubs)]]
             out.append({"id": _qid(_v(r, "p")), "name": _v(r, "pLabel"), "sitelinks": int(_v(r, "sl") or 0),
-                        "a": (_year(_v(r, "sA")), _year(_v(r, "eA")), int(_v(r, "refA") or 0)),
-                        "b": (_year(_v(r, "sB")), _year(_v(r, "eB")), int(_v(r, "refB") or 0))})
+                        "spells": spells, "a": spells[0], "b": spells[1]})
+        return out
+
+    def pair(self, a: str, b: str, min_sitelinks: int) -> list[dict]:
+        return self.clubs([a, b], min_sitelinks)
+
+    # --- histoire du foot
+    def editions(self, comps: list[str]) -> list[dict]:
+        out = []
+        for b in self.rows(q_editions(comps), "editions.json"):
+            out.append({"comp": _qid(_v(b, "comp")), "edition": _qid(_v(b, "ed")), "label": _v(b, "edLabel"),
+                        "year": _year(_v(b, "date")), "winner": _qid(_v(b, "win")), "winner_label": _v(b, "winLabel"),
+                        "refs": int(_v(b, "refs") or 0)})
+        return out
+
+    def comp_starts(self, comps: list[str]) -> dict[str, int]:
+        return {_qid(_v(b, "comp")): _year(_v(b, "start")) for b in self.rows(q_comp_starts(comps), "competitions.json")
+                if _v(b, "start")}
+
+    def ballon_or(self) -> list[dict]:
+        return [{"id": _qid(_v(b, "p")), "name": _v(b, "pLabel"), "year": int(_v(b, "year") or 0),
+                 "refs": int(_v(b, "refs") or 0)} for b in self.rows(q_ballon_or(), "ballon_or.json")]
+
+    # --- photos libres
+    def images(self, ids: list[str]) -> dict[str, list[str]]:
+        """Fichiers Wikimedia Commons (propriété P18) de chaque joueur."""
+        out: dict[str, list[str]] = {}
+        for b in self.rows(q_images(ids), "images.json"):
+            img = _v(b, "img")
+            if img:
+                out.setdefault(_qid(_v(b, "p")), []).append(unquote(img.split("Special:FilePath/")[-1]))
+        return out
+
+    def commons(self, files: list[str]) -> dict[str, dict]:
+        """Licence, auteur et vignette de chaque fichier Commons (API imageinfo / extmetadata)."""
+        if self.dossier:
+            data = self._file("commons.json")
+        else:
+            r = requests.get(COMMONS_API, params={"action": "query", "format": "json", "prop": "imageinfo",
+                                                  "iiprop": "url|extmetadata", "iiurlwidth": 600,
+                                                  "titles": "|".join("File:" + f for f in files)},
+                             headers={"User-Agent": UA}, timeout=60)
+            if r.status_code != 200:
+                raise SourceError(f"Commons HTTP {r.status_code}")
+            data = r.json()
+        out = {}
+        for page in ((data.get("query") or {}).get("pages") or {}).values():
+            info = (page.get("imageinfo") or [{}])[0]
+            meta = {k: (v or {}).get("value", "") for k, v in (info.get("extmetadata") or {}).items()}
+            out[page.get("title", "").removeprefix("File:")] = {"thumb": info.get("thumburl", ""), **meta}
         return out
 
 
@@ -259,3 +352,38 @@ def position(info: dict) -> str | None:
     if found == {"Milieu", "Attaquant"} and any("ailier" in p.lower() or "excentré" in p.lower() for p in info["pos"]):
         return None
     return found.pop() if len(found) == 1 else None
+
+
+# ------------------------------------------------------------------ photos libres
+# Licences qui permettent l'usage commercial (réseaux monétisés) : domaine public, CC0, CC BY, CC BY-SA.
+LICENCE_OK = re.compile(r"^(cc0|pd([-_].*)?|public domain|cc-by-\d(\.\d)?(-[a-z]+)?|cc-by-sa-\d(\.\d)?(-[a-z]+)?)$")
+
+
+def _plain(html: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html or "")).replace("©", "").strip()
+
+
+def photo_ok(meta: dict) -> tuple[bool, str]:
+    """Photo utilisable ? Licence libre (usage commercial permis), aucune restriction signalée par Commons
+    (droit à l'image, marque…), auteur connu si l'attribution est exigée."""
+    lic = (meta.get("License") or "").strip().lower()
+    if not LICENCE_OK.match(lic):
+        return False, f"licence non retenue ({lic or 'inconnue'})"
+    if (meta.get("Restrictions") or "").strip():
+        return False, f"restriction signalée ({meta['Restrictions']})"
+    if not meta.get("thumb"):
+        return False, "pas de vignette"
+    if meta.get("AttributionRequired", "").lower() == "true" and not credit_author(meta):
+        return False, "auteur inconnu alors que le crédit est obligatoire"
+    return True, ""
+
+
+def credit_author(meta: dict) -> str:
+    return _plain(meta.get("Attribution") or meta.get("Artist") or "")[:60]
+
+
+def credit(meta: dict) -> str:
+    """Crédit à afficher (écran et légende) : « Photo : Auteur, CC BY-SA 4.0, Wikimedia Commons »."""
+    author = credit_author(meta)
+    lic = meta.get("LicenseShortName") or meta.get("License") or ""
+    return ", ".join(x for x in (f"Photo : {author}" if author else "Photo", lic, "Wikimedia Commons") if x)

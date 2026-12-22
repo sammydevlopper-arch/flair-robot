@@ -197,3 +197,117 @@ class VoiceCache(unittest.TestCase):
             self.assertEqual(f1, f2)
             self.assertAlmostEqual(d1, 1.2, delta=0.1)
             self.assertEqual(stats, {"payes": len("Qui suis-je ?"), "cache": len("Qui suis-je ?")})
+
+
+class NouveauxDefis(unittest.TestCase):
+    def setUp(self):
+        self.src = qd.Source(SAMPLES)
+
+    def test_trois_clubs_henry(self):
+        d, notes = quiz.build("trois_clubs", self.src, TODAY, random.Random(1), {"defis": []},
+                              pairs=[("Q180305", "Q1422", "Q9617")])
+        self.assertIsNotNone(d, notes)
+        self.assertEqual(d["clubs"], ["Monaco", "Juventus", "Arsenal"])
+        self.assertEqual([r["nom"] for r in d["reponses"]], ["THIERRY HENRY"])
+        self.assertIn("Arsenal (1999)", d["reponses"][0]["detail"])  # 1re arrivée, pas le prêt de 2012
+        p = quiz.props(d)
+        self.assertEqual(len(p["tl"]["clubs"]), 3)
+        self.assertEqual(guard.check(p, quiz.captions(d)), [])
+
+    def test_history_facts_rules(self):
+        fs = quiz.facts(self.src, 2026)
+        wc = {f["saison"]: f["nom"] for f in fs if f["comp"] == "Q19317"}
+        self.assertEqual(wc["1930"], "Uruguay")
+        self.assertEqual(wc["2018"], "France")
+        self.assertEqual(wc["2022"], "Argentine")      # sans source mais vieille de 3 ans ou plus
+        self.assertNotIn("2026", wc)                   # trop récente et sans source : écartée
+        euro = {f["saison"] for f in fs if f["comp"] == "Q260858"}
+        self.assertNotIn("2004", euro)                 # deux vainqueurs dans Wikidata : écartée
+        firsts = {f["comp"]: f["nom"] for f in fs if f["premier"]}
+        self.assertEqual(firsts, {"Q19317": "Uruguay", "Q260858": "Union soviétique", "Q18756": "Real Madrid"})
+        # Ballon d'Or : série incomplète dans Wikidata (1956 absent) -> jamais de question « premier Ballon d'Or »
+        self.assertFalse(any(f["premier"] for f in fs if f["comp"] == quiz.BALLON_OR))
+        bdo = {f["saison"]: f["nom"] for f in fs if f["comp"] == quiz.BALLON_OR}
+        self.assertEqual(bdo["1998"], "Zinedine Zidane")
+        self.assertEqual(bdo["2018"], "Luka Modrić")
+        self.assertNotIn("2024", bdo)                  # récent et sans source : écarté
+
+    def test_histoire_questions(self):
+        for seed in range(6):
+            d, notes = quiz.build("histoire", self.src, TODAY, random.Random(seed), {"defis": []})
+            self.assertIsNotNone(d, notes)
+            self.assertEqual(len(d["questions"]), 3)
+            for q in d["questions"]:
+                self.assertEqual(len(set(q["options"])), 4)
+                self.assertEqual(q["options"][q["bonne"]], q["reponse"])
+            p = quiz.props(d)
+            self.assertEqual(guard.check(p, quiz.captions(d)), [])
+            self.assertTrue(25 <= p["total"] <= 45, p["total"])
+            self.assertEqual(len(p["tl"]["questions"]), 3)
+
+    def test_first_question_wording(self):
+        d, _ = quiz.build("histoire", self.src, TODAY, random.Random(3), {"defis": []})
+        qs = [q["q"] for q in d["questions"]]
+        self.assertTrue(any("toute première Coupe du monde (1930)" in q or "première Coupe des clubs champions" in q
+                            or "tout premier Euro" in q for q in qs), qs)
+
+
+class Photos(unittest.TestCase):
+    def test_licences(self):
+        ok = {"License": "cc-by-sa-4.0", "Artist": "<a href='x'>Y.Leclercq©</a>", "AttributionRequired": "true",
+              "Restrictions": "", "thumb": "https://x/y.jpg", "LicenseShortName": "CC BY-SA 4.0"}
+        self.assertEqual(qd.photo_ok(ok), (True, ""))
+        self.assertEqual(qd.credit(ok), "Photo : Y.Leclercq, CC BY-SA 4.0, Wikimedia Commons")
+        self.assertFalse(qd.photo_ok({**ok, "License": "cc-by-nc-4.0"})[0])      # pas d'usage commercial
+        self.assertFalse(qd.photo_ok({**ok, "License": "fair use"})[0])
+        self.assertFalse(qd.photo_ok({**ok, "Restrictions": "personality"})[0])  # droit à l'image signalé
+        self.assertFalse(qd.photo_ok({**ok, "Artist": ""})[0])                    # crédit obligatoire, auteur inconnu
+        self.assertTrue(qd.photo_ok({**ok, "License": "cc0", "AttributionRequired": "false", "Artist": ""})[0])
+        self.assertTrue(qd.photo_ok({**ok, "License": "pd"})[0])
+
+    def test_saved_commons_answers(self):
+        src = qd.Source(SAMPLES)
+        files = src.images(["Q45901", "Q615"])
+        meta = src.commons(files["Q45901"] + files["Q615"])
+        self.assertTrue(qd.photo_ok(meta[files["Q45901"][0]])[0])
+        self.assertFalse(qd.photo_ok(meta[files["Q615"][0]])[0])  # photo de Messi : restriction « personality »
+
+    def test_credit_in_captions_and_props(self):
+        d = {"type": "carriere", "question": "Devine le joueur grâce à sa carrière"}
+        caps = quiz.captions(d, "Photo : Web Summit, CC BY 2.0, Wikimedia Commons")
+        for k in ("tiktok", "youtube_description", "instagram", "facebook"):
+            self.assertIn("Web Summit, CC BY 2.0", caps[k])
+        self.assertNotIn("Web Summit", caps["youtube_title"])
+
+    def test_photo_download_only_when_licence_ok(self):
+        import run_quiz
+        src = qd.Source(SAMPLES)
+        alerts = []
+        self.assertIsNone(run_quiz.photo_for(src, "Q615", alerts))  # restriction -> pas de photo
+        self.assertTrue(any("restriction" in a for a in alerts))
+        live = qd.Source(None)
+        resp = mock.Mock(status_code=200, content=b"\xff\xd8jpeg", headers={"content-type": "image/jpeg"})
+        resp.raise_for_status = lambda: None
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(run_quiz, "PHOTOS", Path(tmp)), \
+                mock.patch.object(live, "images", return_value={"Q45901": ["H.jpg"]}), \
+                mock.patch.object(live, "commons", return_value={"H.jpg": {
+                    "License": "cc-by-2.0", "LicenseShortName": "CC BY 2.0", "Artist": "Web Summit",
+                    "AttributionRequired": "true", "Restrictions": "", "thumb": "https://thumb/x.jpg"}}), \
+                mock.patch("requests.get", return_value=resp):
+            ph = run_quiz.photo_for(live, "Q45901", [])
+            self.assertEqual(ph["src"], "quiz_photos/Q45901.jpg")
+            self.assertEqual(ph["credit"], "Photo : Web Summit, CC BY 2.0, Wikimedia Commons")
+            self.assertTrue((Path(tmp) / "Q45901.jpg").exists())
+
+
+class Presentateur(unittest.TestCase):
+    def test_slots_add_time_and_work_without_clips(self):
+        src = qd.Source(SAMPLES)
+        d, _ = quiz.build("carriere", src, TODAY, random.Random(1), {"defis": []}, players=["Q48892"])
+        p0 = quiz.props(d)
+        self.assertIsNone(p0["intro"])
+        p1 = quiz.props(d, intro={"src": "presentateur/intro.mp4", "dur": 4.0},
+                        outro={"src": "presentateur/conclusion.mp4", "dur": 3.0})
+        self.assertAlmostEqual(p1["total"], p0["total"] + 7.0, places=1)
+        self.assertEqual(p1["tl"], p0["tl"])  # le quiz garde son minutage, décalé dans la vidéo

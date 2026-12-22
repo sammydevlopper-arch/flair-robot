@@ -1,9 +1,12 @@
 """Compte quiz (2e compte, sans lien avec Le Flair Foot) : défis foot fabriqués à partir de Wikidata.
 
-Trois types de défis, qui tournent :
+Cinq types de défis, qui tournent :
   carriere     « Devine le joueur grâce à sa carrière »  (clubs successifs, années)
   deux_clubs   « Cite un joueur passé par ces 2 clubs »  (« 99 % vont échouer »)
   qui_suis_je  « Qui suis-je ? 3 indices »               (pays, poste, naissance, clubs)
+  trois_clubs  « Quel joueur est passé par ces 3 clubs ? » (plus dur, seuls les experts)
+  histoire     « Quiz histoire du foot : 3 questions »   (Coupe du monde, Euro, Ligue des champions,
+               Ballon d'Or ; 4 choix, compte à rebours à chaque question, « Combien sur 3 ? »)
 
 Aucune réponse n'est écrite par une IA : tout vient des déclarations Wikidata contrôlées
 (pipeline/quiz_data.py). Si les données ne passent pas les contrôles, le défi n'est pas fait.
@@ -28,7 +31,7 @@ from . import config, quiz_data as qd
 QUIZ_DIR = config.ROOT / "quiz"
 ETAT = config.ROOT / "etat" / "quiz"
 HISTORIQUE = ETAT / "historique.json"
-TYPES = ("carriere", "deux_clubs", "qui_suis_je")
+TYPES = ("carriere", "deux_clubs", "qui_suis_je", "trois_clubs", "histoire")
 FPS = 30
 
 
@@ -51,6 +54,7 @@ SITELINKS_MIN = int(_env("QUIZ_SITELINKS_MIN", "40"))  # notoriété minimale (p
 NE_APRES = int(_env("QUIZ_NE_APRES", "1965"))       # joueurs nés à partir de cette année
 REF_MIN = float(_env("QUIZ_REF_MIN", "0.5"))         # part minimale des passages en club avec une source
 REPOS_JOURS = int(_env("QUIZ_REPOS_JOURS", "120"))   # pas deux fois le même joueur / la même paire avant N jours
+PHOTOS_ON = _env("QUIZ_PHOTOS", "oui").lower() in ("oui", "yes", "true", "1")  # photo libre du joueur à la réponse
 TYPES_ACTIFS = [t.strip() for t in _env("QUIZ_TYPES", ",".join(TYPES)).split(",") if t.strip() in TYPES] or list(TYPES)
 
 # Noms courts affichés pour les clubs connus (identifiant Wikidata -> nom). Les autres : nom Wikidata nettoyé.
@@ -212,6 +216,14 @@ HOOKS = {
                     "Cite un joueur passé par ces deux clubs. 99 % vont échouer."),
                    ("TU AS 10 SECONDES", "UN JOUEUR QUI A JOUÉ DANS CES 2 CLUBS ?",
                     "Un joueur qui a joué dans ces deux clubs. Tu as dix secondes.")],
+    "trois_clubs": [("SEULS LES EXPERTS", "QUEL JOUEUR EST PASSÉ PAR CES 3 CLUBS ?",
+                     "Quel joueur est passé par ces trois clubs ? Seuls les experts vont trouver."),
+                    ("1 % VONT TROUVER", "UN JOUEUR, 3 CLUBS. QUI EST-CE ?",
+                     "Un joueur, trois clubs. Un pour cent vont trouver.")],
+    "histoire": [("QUIZ HISTOIRE DU FOOT", "3 QUESTIONS. COMBIEN TU EN AURAS ?",
+                  "Quiz histoire du foot. Trois questions. Combien tu en auras ?"),
+                 ("TU CONNAIS TON FOOT ?", "3 QUESTIONS D'HISTOIRE. 5 SECONDES CHACUNE.",
+                  "Tu connais ton foot ? Trois questions d'histoire, cinq secondes chacune.")],
     "qui_suis_je": [("QUI SUIS-JE ?", "3 INDICES. ARRÊTE-TOI DÈS QUE TU SAIS.",
                      "Qui suis-je ? Trois indices. Arrête-toi dès que tu sais."),
                     ("DEVINE LE JOUEUR", "EN 3 INDICES MAXIMUM",
@@ -229,6 +241,7 @@ def make_carriere(pl: dict, today: dt.date, rng: random.Random) -> dict | None:
             "hook": {"big": big, "sub": sub}, "voix_accroche": voice,
             "steps": steps, "reponse": {"nom": pl["name"].upper(), "details": details},
             "voix_reponse": f"C'était {pl['name']} !", "reponse_courte": pl["name"],
+            "photo_id": pl["id"], "photo_nom": pl["name"],
             "sources": [f"wikidata:{pl['id']}"] + [f"wikidata:{c['club']}" for c in pl["clubs"]],
             "question": "Devine le joueur grâce à sa carrière"}
 
@@ -255,24 +268,28 @@ def make_qui_suis_je(pl: dict, today: dt.date, rng: random.Random) -> dict | Non
             "hook": {"big": big, "sub": sub}, "voix_accroche": voice, "indices": indices,
             "reponse": {"nom": pl["name"].upper(), "details": f"{pl['pays']} • {pl['poste']} • né en {pl['birth']}"},
             "voix_reponse": f"C'était {pl['name']} !", "reponse_courte": pl["name"],
+            "photo_id": pl["id"], "photo_nom": pl["name"],
             "sources": [f"wikidata:{pl['id']}"], "question": "Qui suis-je ? 3 indices"}
 
 
 def pair_answers(rows: list[dict], year: int) -> list[dict]:
-    """Réponses sûres pour une paire de clubs : les deux passages datés et sourcés, joueur moderne."""
+    """Réponses sûres pour 2 ou 3 clubs : chaque passage daté et sourcé, arrivées entre 1990 et l'an dernier."""
     best: dict[str, dict] = {}
     for r in rows:
-        (sa, ea, ra), (sb, eb, rb) = r["a"], r["b"]
+        spells = r.get("spells") or [r["a"], r["b"]]
         if not r["name"] or re.fullmatch(r"Q\d+", r["name"]):
             continue
-        if not (ra and rb and sa and sb):
+        if not all(s and e is not None or (s and e is None) for s, e, _ in spells):
             continue
-        if min(sa, sb) < 1990 or max(sa, sb) > year - 1:
+        if not all(ref and s for s, _, ref in spells):
             continue
-        if (ea and ea < sa) or (eb and eb < sb) or (ea and ea - sa > 25) or (eb and eb - sb > 25):
+        starts = [s for s, _, _ in spells]
+        if min(starts) < 1990 or max(starts) > year - 1:
+            continue
+        if any(e is not None and (e < s or e - s > 25) for s, e, _ in spells):
             continue
         cur = best.get(r["id"])
-        if cur is None or (sa, sb) < (cur["a"][0], cur["b"][0]):
+        if cur is None or starts < [x[0] for x in (cur.get("spells") or [cur["a"], cur["b"]])]:
             best[r["id"]] = r
     return sorted(best.values(), key=lambda r: -r["sitelinks"])
 
@@ -312,6 +329,168 @@ def make_deux_clubs(src: qd.Source, year: int, today: dt.date, rng: random.Rando
     return None, notes
 
 
+def make_trois_clubs(src: qd.Source, year: int, today: dt.date, rng: random.Random, exclude: set[str],
+                     cands: list[dict], clubs: list[str] | None = None) -> tuple[dict | None, list[str]]:
+    """Un joueur vérifié passé par au moins 3 gros clubs -> on montre 3 de ces clubs, Wikidata donne
+    toutes les bonnes réponses (ce joueur et d'éventuels autres)."""
+    notes = []
+    tries = [clubs] if clubs else []
+    for pl in cands:
+        big = list(dict.fromkeys(c["club"] for c in pl["clubs"] if c["club"] in GROS_CLUBS))
+        if len(big) >= 3:
+            rng.shuffle(big)
+            tries.append(sorted(big[:3], key=lambda q: GROS_CLUBS.index(q)))
+    for trio in tries[:6]:
+        key = "trio:" + "-".join(trio)
+        if key in exclude:
+            continue
+        try:
+            ans = pair_answers(src.clubs(trio, SITELINKS_MIN), year)
+        except qd.SourceError as e:
+            notes.append(f"3 clubs {trio} : {e}")
+            continue
+        ans = [r for r in ans if r["id"] not in exclude]
+        if not ans:
+            notes.append(f"3 clubs {trio} : aucune réponse sûre")
+            continue
+        top = ans[:3]
+        names_c = [CLUBS[c] for c in trio]
+        big, sub, voice = rng.choice(HOOKS["trois_clubs"])
+        reps = [{"nom": r["name"].upper(), "id": r["id"],
+                 "detail": " • ".join(f"{n} ({sp[0]})" for n, sp in zip(names_c, r["spells"]))} for r in top]
+        names = [r["name"] for r in top]
+        rev = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " ou " + names[-1]
+        return ({"type": "trois_clubs", "id": _id("trois_clubs", trio, today), "cles": [key] + [r["id"] for r in top],
+                 "hook": {"big": big, "sub": sub}, "voix_accroche": voice, "clubs": names_c, "reponses": reps,
+                 "nb_autres": len(ans) - len(top), "voix_reponse": f"C'était {rev} !", "reponse_courte": ", ".join(names),
+                 "photo_id": top[0]["id"], "photo_nom": top[0]["name"],
+                 "sources": [f"wikidata:{c}" for c in trio] + [f"wikidata:{r['id']}" for r in top],
+                 "question": "Quel joueur est passé par " + ", ".join(names_c[:-1]) + " et " + names_c[-1]}, notes)
+    return None, notes or ["3 clubs : aucun trio de gros clubs trouvé"]
+
+
+# ------------------------------------------------------------------ histoire du foot
+COMPETITIONS = {"Q19317": "Coupe du monde", "Q260858": "Euro", "Q18756": "Ligue des champions"}
+BALLON_OR = "Q166177"
+
+
+def _country(label: str) -> str | None:
+    m = re.match(r"^équipe (?:de la |de l'|du |des |d'|de )(.+?) de football$", label or "")
+    return (m.group(1)[:1].upper() + m.group(1)[1:]) if m else None
+
+
+def _season(label: str, year: int) -> str:
+    m = re.search(r"(\d{4})[-–](\d{4})\s*$", label or "")
+    if m:
+        return f"{m.group(1)}-{m.group(2)}"
+    m = re.search(r"(\d{4})\s*$", label or "")
+    return m.group(1) if m else str(year)
+
+
+def facts(src: qd.Source, year: int) -> list[dict]:
+    """Faits vérifiés : vainqueur unique par édition, édition terminée, et (source citée ou édition d'il y a
+    3 ans ou plus). Une édition avec deux vainqueurs dans Wikidata est écartée (ex. erreur sur l'Euro 2004)."""
+    by_ed: dict[str, list[dict]] = {}
+    for e in src.editions(list(COMPETITIONS)):
+        by_ed.setdefault(e["edition"], []).append(e)
+    starts = src.comp_starts(list(COMPETITIONS) + [BALLON_OR])
+    out = []
+    for ed, rows in by_ed.items():
+        wins = {r["winner"] for r in rows}
+        r = rows[0]
+        if len(wins) != 1 or not r["year"]:
+            continue
+        end_year = r["year"] + (1 if r["comp"] == "Q18756" else 0)
+        if end_year > year - 1 or not (r["refs"] or end_year <= year - 3):
+            continue
+        if r["comp"] == "Q18756":
+            name = club_name(r["winner"], r["winner_label"])
+            kind = "club"
+        else:
+            name = _country(r["winner_label"])
+            kind = "pays"
+        if not name:
+            continue
+        out.append({"comp": r["comp"], "edition": ed, "saison": _season(r["label"], r["year"]), "year": r["year"],
+                    "winner": r["winner"], "nom": name, "kind": kind,
+                    "premier": starts.get(r["comp"]) == r["year"]})
+    for c in list(COMPETITIONS):  # « premier » seulement si c'est bien la plus ancienne édition connue
+        eds = sorted((f for f in out if f["comp"] == c), key=lambda f: f["year"])
+        for f in eds[1:]:
+            f["premier"] = False
+    bdo: dict[int, list[dict]] = {}
+    for b in src.ballon_or():
+        bdo.setdefault(b["year"], []).append(b)
+    for y, rows in bdo.items():
+        if len({r["id"] for r in rows}) != 1 or y > year - 1 or not (rows[0]["refs"] or y <= year - 3):
+            continue
+        n = rows[0]["name"]
+        if not n or re.fullmatch(r"Q\d+", n):
+            continue
+        out.append({"comp": BALLON_OR, "edition": f"{BALLON_OR}-{y}", "saison": str(y), "year": y, "winner": rows[0]["id"],
+                    "nom": n, "kind": "joueur", "premier": starts.get(BALLON_OR) == y and y == min(bdo)})
+    return out
+
+
+def _question_text(f: dict) -> str:
+    if f["comp"] == BALLON_OR:
+        return f"Qui a gagné le Ballon d'Or {f['saison']} ?"
+    nom = COMPETITIONS[f["comp"]]
+    if f["comp"] == "Q18756":
+        nom = "la Coupe des clubs champions" if f["year"] < 1992 else "la Ligue des champions"
+        qui = "Quel club"
+    else:
+        nom = "la Coupe du monde" if f["comp"] == "Q19317" else "l'Euro"
+        qui = "Quel pays"
+    if f["premier"]:
+        premier = {"Q19317": "la toute première Coupe du monde", "Q260858": "le tout premier Euro",
+                   "Q18756": "la toute première Coupe des clubs champions"}[f["comp"]]
+        return f"{qui} a gagné {premier} ({f['saison']}) ?"
+    return f"{qui} a gagné {nom} {f['saison']} ?"
+
+
+def make_histoire(src: qd.Source, year: int, today: dt.date, rng: random.Random, exclude: set[str],
+                  n: int = 3) -> tuple[dict | None, list[str]]:
+    all_f = [f for f in facts(src, year) if f["edition"] not in exclude]
+    if len(all_f) < n:
+        return None, [f"histoire : {len(all_f)} fait(s) vérifié(s), il en faut {n}"]
+    rng.shuffle(all_f)
+    firsts = [f for f in all_f if f["premier"]]
+    chosen: list[dict] = firsts[:1]
+    for f in all_f:  # varier les compétitions
+        if len(chosen) >= n:
+            break
+        if f not in chosen and f["comp"] not in {c["comp"] for c in chosen}:
+            chosen.append(f)
+    for f in all_f:
+        if len(chosen) >= n:
+            break
+        if f not in chosen:
+            chosen.append(f)
+    questions = []
+    for f in chosen:
+        others = list(dict.fromkeys(x["nom"] for x in facts_cache(all_f, f) if x["nom"] != f["nom"]))
+        if len(others) < 3:
+            return None, [f"histoire : pas assez de mauvaises réponses pour {f['comp']}"]
+        opts = rng.sample(others, 3) + [f["nom"]]
+        rng.shuffle(opts)
+        questions.append({"q": _question_text(f), "options": opts, "bonne": opts.index(f["nom"]),
+                          "reponse": f["nom"], "edition": f["edition"]})
+    big, sub, voice = rng.choice(HOOKS["histoire"])
+    return ({"type": "histoire", "id": _id("histoire", [f["edition"] for f in chosen], today),
+             "cles": [f["edition"] for f in chosen], "hook": {"big": big, "sub": sub}, "voix_accroche": voice,
+             "questions": questions, "voix_reponse": "Alors, combien sur trois ? Dis-le en commentaire !",
+             "reponse_courte": " / ".join(q["reponse"] for q in questions),
+             "sources": [f"wikidata:{f['edition']}" for f in chosen if not f["edition"].startswith(BALLON_OR)]
+             + [f"wikidata:{f['winner']}" for f in chosen],
+             "question": "Quiz histoire du foot : 3 questions"}, [])
+
+
+def facts_cache(all_f: list[dict], f: dict) -> list[dict]:
+    """Mauvaises réponses plausibles : d'autres vainqueurs de la même compétition."""
+    return [x for x in all_f if x["comp"] == f["comp"]]
+
+
 def build(kind: str, src: qd.Source, today: dt.date, rng: random.Random, hist: dict,
           pairs: list[tuple[str, str]] | None = None, players: list[str] | None = None) -> tuple[dict | None, list[str]]:
     """Construit un défi du type demandé. players / pairs : forcer un choix (exemples, tests)."""
@@ -319,7 +498,13 @@ def build(kind: str, src: qd.Source, today: dt.date, rng: random.Random, hist: d
     year = today.year
     if kind == "deux_clubs":
         return make_deux_clubs(src, year, today, rng, exclude, pairs)
+    if kind == "histoire":
+        return make_histoire(src, year, today, rng, exclude)
     finder = Players(src, year, rng, exclude)
+    if kind == "trois_clubs":
+        if pairs:  # trio forcé (exemples, tests)
+            return make_trois_clubs(src, year, today, rng, exclude, [], list(pairs[0]))
+        return make_trois_clubs(src, year, today, rng, exclude, finder.candidates(need=25, max_batches=5))
     if players:
         careers, infos = src.careers(players), src.infos(players)
         cands = [p for p in (finder.check(i, careers.get(i, []), infos.get(i)) for i in players) if p]
@@ -346,10 +531,26 @@ def timeline(d: dict, hook_dur: float, reveal_dur: float) -> dict:
         tl["steps"] = [_round(t + 0.3 + i * 2.1) for i in range(len(d["steps"]))]
         t = tl["steps"][-1] + 2.4
         cd = 6
-    elif d["type"] == "deux_clubs":
-        tl["clubA"], tl["clubB"] = _round(t + 0.2), _round(t + 1.2)
-        t += 3.0
+    elif d["type"] in ("deux_clubs", "trois_clubs"):
+        n = len(d["clubs"])
+        tl["clubs"] = [_round(t + 0.2 + i * 1.0) for i in range(n)]
+        tl["clubA"], tl["clubB"] = tl["clubs"][0], tl["clubs"][1]
+        t += 1.0 * n + 1.0
         cd = 10
+    elif d["type"] == "histoire":
+        qs = []
+        for i in range(len(d["questions"])):
+            q0 = _round(t + 0.2)
+            qs.append({"start": q0, "options": _round(q0 + 0.7), "countdown": _round(q0 + 1.6),
+                       "reveal": _round(q0 + 6.6), "end": _round(q0 + 9.0)})
+            t = q0 + 9.0
+        tl["questions"] = qs
+        tl["countdown"], tl["countdownLen"] = qs[0]["countdown"], 5
+        tl["reveal"] = _round(t)
+        t += max(2.6, reveal_dur + 0.8)
+        tl["outro"] = _round(t)
+        tl["total"] = _round(t + 3.6)
+        return tl
     else:
         tl["indices"] = [_round(t + 0.2 + i * 4.0) for i in range(3)]
         t = tl["indices"][-1] + 4.2
@@ -357,25 +558,34 @@ def timeline(d: dict, hook_dur: float, reveal_dur: float) -> dict:
     tl["countdown"], tl["countdownLen"] = _round(t), cd
     t += cd
     tl["reveal"] = _round(t)
-    t += max(5.0 if d["type"] != "deux_clubs" else 7.5, reveal_dur + 3.0)
+    t += max(5.0 if d["type"] not in ("deux_clubs", "trois_clubs") else 7.5, reveal_dur + 3.0)
     tl["outro"] = _round(t)
     tl["total"] = _round(t + 3.6)
     return tl
 
 
-def props(d: dict, hook_audio: str = "", hook_dur: float = 0.0, reveal_audio: str = "", reveal_dur: float = 0.0) -> dict:
+def props(d: dict, hook_audio: str = "", hook_dur: float = 0.0, reveal_audio: str = "", reveal_dur: float = 0.0,
+          photo: dict | None = None, intro: dict | None = None, outro: dict | None = None) -> dict:
+    """photo : {"src", "credit"} (photo libre du joueur de la réponse) ;
+    intro / outro : {"src", "dur"} clips du présentateur avant et après le quiz (facultatifs)."""
     m = marque()
     tl = timeline(d, hook_dur, reveal_dur)
+    pre = round(intro["dur"], 3) if intro else 0.0
+    post = round(outro["dur"], 3) if outro else 0.0
     p = {"type": d["type"], "nom": m["nom"], "handle": m["handle"], "couleurs": m["couleurs"],
-         "hook": d["hook"], "tl": tl, "total": tl["total"],
+         "hook": d["hook"], "tl": tl, "total": _round(pre + tl["total"] + post),
+         "photo": photo, "intro": intro, "outroClip": outro,
          "voixAccroche": hook_audio, "voixReponse": reveal_audio,
          "cta": "ÉCRIS TA RÉPONSE EN COMMENTAIRE", "outro": ["TU L'AVAIS TROUVÉ ?", "DIS-LE EN COMMENTAIRE"],
          "abonne": "ABONNE-TOI : UN DÉFI CHAQUE JOUR"}
     if d["type"] == "carriere":
         p.update(steps=d["steps"], reponse=d["reponse"])
-    elif d["type"] == "deux_clubs":
-        p.update(clubs=d["clubs"], reponses=d["reponses"],
+    elif d["type"] in ("deux_clubs", "trois_clubs"):
+        p.update(clubs=d["clubs"], reponses=[{k: r[k] for k in ("nom", "detail")} for r in d["reponses"]],
                  plus=("ET IL Y EN A D'AUTRES…" if d["nb_autres"] > 0 else ""))
+    elif d["type"] == "histoire":
+        p.update(questions=[{k: q[k] for k in ("q", "options", "bonne")} for q in d["questions"]],
+                 outro=["COMBIEN SUR 3 ?", "DIS-LE EN COMMENTAIRE"])
     else:
         p.update(indices=d["indices"], reponse=d["reponse"])
     return p
@@ -390,19 +600,25 @@ def voice_cost(d: dict) -> dict:
 TAGS = "#football #foot #quizfoot #footquiz #defifoot"
 
 
-def captions(d: dict) -> dict:
+def captions(d: dict, credit: str = "") -> dict:
+    """credit : crédit de la photo libre affichée (obligatoire pour CC BY / CC BY-SA), ajouté à chaque légende."""
     m = marque()
     q = d["question"]
-    if d["type"] == "deux_clubs":
+    if d["type"] in ("deux_clubs", "trois_clubs"):
         ask = f"{q} ⚽ Tu as 10 secondes !"
+    elif d["type"] == "histoire":
+        ask = "Quiz histoire du foot : 3 questions, 5 secondes chacune ⚽ Combien tu en as ?"
     elif d["type"] == "carriere":
         ask = f"{q} ⚽ Seuls les vrais fans vont trouver."
     else:
         ask = f"{q} ⚽ Arrête-toi dès que tu sais."
     yt = {"carriere": "Devine le joueur grâce à sa carrière ⚽", "deux_clubs": f"{q} ? 99 % vont échouer ⚽",
-          "qui_suis_je": "Qui suis-je ? Devine le joueur en 3 indices ⚽"}[d["type"]]
+          "qui_suis_je": "Qui suis-je ? Devine le joueur en 3 indices ⚽",
+          "trois_clubs": "Un joueur, 3 clubs : qui est-ce ? Seuls les experts ⚽",
+          "histoire": "Quiz histoire du foot : combien sur 3 ? ⚽"}[d["type"]]
     name = m.get("nom_court") or m["nom"]
-    return {
+    c = f"\n{credit}" if credit else ""
+    caps = {
         "tiktok": f"{ask}\nTa réponse en commentaire 👇 (la réponse est à la fin)\n{TAGS}",
         "youtube_title": f"{yt} #shorts"[:100],
         "youtube_description": (f"{ask}\nÉcris ta réponse en commentaire avant la fin !\n\n{name} : un défi foot chaque jour."
@@ -410,3 +626,7 @@ def captions(d: dict) -> dict:
         "instagram": f"{ask}\n\nTa réponse en commentaire 👇\nUn nouveau défi chaque jour.\n\n{TAGS}",
         "facebook": f"⚽ {ask}\nÉcris ta réponse en commentaire, la réponse est à la fin !\n{TAGS}",
     }
+    if c:
+        for k in ("tiktok", "youtube_description", "instagram", "facebook"):
+            caps[k] += c
+    return caps
