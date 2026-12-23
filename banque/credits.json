@@ -1811,39 +1811,94 @@
   "club": "1. FC Köln",
   "joueurs": [
    {
-    "joueur": "Thijs Dallinga",
+    "joueur": "Ragnar Ache",
     "fichier": "1.webp",
-    "licence": "CC0",
-    "auteur": "Supporterhéninois",
-    "page": "https://commons.wikimedia.org/wiki/File:RC_Lens_-_Toulouse_FC_(24-09-2023)_38_(cropped).jpg",
-    "date": "2023-09-24"
+    "licence": "CC BY-SA 4.0",
+    "auteur": "MattesKoeln",
+    "page": "https://commons.wikimedia.org/wiki/File:2024-03-30-AcheRagnar.jpg",
+    "date": "2024-03-30"
    },
    {
     "joueur": "Jan Thielmann",
     "fichier": "2.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Sandro Halank, Wikimedia Commons",
-    "page": "https://commons.wikimedia.org/wiki/File:2021-08-08_FC_Carl_Zeiss_Jena_gegen_1._FC_K%C3%B6ln_(DFB-Pokal)_by_Sandro_Halank%E2%80%93262.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2021-08-08_FC_Carl_Zeiss_Jena_gegen_1._FC_K%C3%B6ln_(DFB-Pokal)_by_Sandro_Halank%E2%80%93178.jpg",
     "date": "2021-08-08"
    }
   ],
   "sans_photo_libre": [
-   "Mikey Moore",
-   "Said El Mala",
-   "Reigan Heskey",
-   "Malek El Mala",
-   "Marius Bülter"
+   "Ellyes Skhiri",
+   "Borna Sosa",
+   "Saïd El Mala",
+   "Imad Rondić"
   ]
  },
  "2": {
   "club": "Hoffenheim",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Andrej Kramarić",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Andrej_Kramaric_Croatia_v_Portugal_2_July_2026-014.jpg",
+    "date": "2026-07-02"
+   },
+   {
+    "joueur": "Adam Hložek",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Pyaet",
+    "page": "https://commons.wikimedia.org/wiki/File:Adam_Hlo%C5%BEek,_2022-07-31,_Saisoner%C3%B6ffnung_Bayer_04,_Leverkusen_(2)_(cropped).jpg",
+    "date": "2022-07-31"
+   },
+   {
+    "joueur": "Patrick Wimmer",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Werner100359",
+    "page": "https://commons.wikimedia.org/wiki/File:UEFA_Euro_2023_Qualifiers_Austria_vs._Finland_(2022-06-03)_29.jpg",
+    "date": "2022-06-03"
+   }
+  ],
   "sans_photo_libre": []
  },
  "3": {
   "club": "Leverkusen",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Moussa Diaby",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Pyaet",
+    "page": "https://commons.wikimedia.org/wiki/File:Moussa_Diaby,_2022-07-31,_Saisoner%C3%B6ffnung_Bayer_04,_Leverkusen_(1).jpg",
+    "date": "2022-07-31"
+   },
+   {
+    "joueur": "Aleix García",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 2.0",
+    "auteur": "Tam Tam from Shizuoka, JAPAN",
+    "page": "https://commons.wikimedia.org/wiki/File:Aleix_Garcia_Serrano_SBS_Cup_2015_(cropped).jpg",
+    "date": "2015-08-13"
+   },
+   {
+    "joueur": "Martin Terrier",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Steffen Prößdorf",
+    "page": "https://commons.wikimedia.org/wiki/File:20191002_Fu%C3%9Fball,_M%C3%A4nner,_UEFA_Champions_League,_RB_Leipzig_-_Olympique_Lyonnais_by_Stepro_StP_0291.jpg",
+    "date": "2019-10-02"
+   }
+  ],
+  "sans_photo_libre": [
+   "Victor Boniface",
+   "Afonso Moreira",
+   "Nathan Tella",
+   "Jonas Hofmann",
+   "Eliesse Ben Seghir"
+  ]
  },
  "4": {
   "club": "Dortmund",
