@@ -8,6 +8,7 @@ Un même match peut avoir deux avis (deux vidéos différentes) : les deux sont 
 from __future__ import annotations
 
 import argparse
+import os
 import datetime as dt
 import json
 from pathlib import Path
@@ -74,13 +75,24 @@ def main() -> None:
     bons = sum(1 for l in lignes if l["ok"])
     jt = "la semaine" if a.jours > 1 and not a.essai else f"{JOURS[jour.weekday()]}"
 
-    accroche = f"Bilan de nos avis de {jt} : {bons} réussis sur {len(lignes)} !"
-    phrases = [f"{l['home']['nom']} {l['sh']}, {l['away']['nom']} {l['sa']} : {l['avis'].lower() if not l['avis'].startswith((l['home']['nom'], l['away']['nom'])) else l['avis']}, "
-               f"{'validé' if l['ok'] else 'raté'}." for l in lignes]
-    fin = "Abonne-toi pour les analyses de chaque jour, et retrouve-nous avec le lien en bio."
+    # façon de raconter relevée sur les vidéos modèles : défi d'abord, score qui monte, ratés assumés, question finale
+    quand = "cette semaine" if jt == "la semaine" else f"{jt}"
+    accroche = f"{quand.capitalize()}, on t'a donné {len(lignes)} avis. Devine combien sont tombés ?"
+    phrases, cumul = [], 0
+    for k, l in enumerate(lignes):
+        cumul += l["ok"]
+        dit = l["avis"] if l["avis"].startswith((l["home"]["nom"], l["away"]["nom"])) else l["avis"][0].lower() + l["avis"][1:]
+        score = f"{l['sh']} à {l['sa']}" if l["sh"] != l["sa"] else f"{l['sh']} partout"
+        if l["ok"]:
+            phrases.append(f"{l['home']['nom']} contre {l['away']['nom']}, {dit} : {score}, réussi.")
+        else:
+            phrases.append(f"⟨posé⟩{l['home']['nom']} contre {l['away']['nom']}, on avait dit {dit}. {score}, raté, celui-là on l'assume.")
+    fin = (f"⟨posé⟩Au total, {bons} sur {len(lignes)}. Tous ces avis sortent de nos chiffres, le lien est dans la bio. "
+           f"Et toi, tu en avais combien ?")
     morceaux = [accroche, *phrases, fin]
     notes: list[str] = []
     moteur = choisir_voix(sum(len(m) for m in morceaux), notes)
+    quiz_voix.EDGE_DEBIT = os.environ.get("AVANT_VOIX_DEBIT") or "+16%"
     v = quiz_voix.Voix(config.ROOT / ".cache" / "voix_bilan_avis", moteur)
     pistes, durs = {}, {}
     try:
@@ -107,7 +119,7 @@ def main() -> None:
     props = {"titre": f"BILAN DE NOS AVIS DE {jt.upper()}", "bons": bons, "total_avis": len(lignes), "handle": a.handle, "marque": a.marque,
              "lignes": [{**l, "home": habiller(l["home"], credits, photos), "away": habiller(l["away"], credits, photos)} for l in lignes],
              "tl": {"lignes": debuts, "fin": tfin, "total": total},
-             "voixOff": [{"src": pistes[s], "at": round(at, 2)} for s, at in voix if s in pistes], "musique": "quiz/musique.wav"}
+             "voixOff": [{"src": pistes[s], "at": round(at, 2)} for s, at in voix if s in pistes], "musique": "sons2/musique_epique.mp3"}
     dossier = SORTIES / f"{jour}"
     dossier.mkdir(parents=True, exist_ok=True)
     out = render.render("BilanAvis", props, dossier / f"bilan_avis_{jour}.mp4")
