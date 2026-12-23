@@ -28,7 +28,7 @@ export type QuizProps = {
   hook: { big: string; sub: string };
   tl: TL; total: number;
   voixAccroche: string; voixReponse: string;
-  cta: string; outro: [string, string]; abonne: string; police?: string;
+  cta: string; outro: [string, string]; abonne: string; police?: string; titre?: string;
   steps?: { annees: string; club: string }[];
   reponse?: { nom: string; details: string };
   clubs?: [string, string];
@@ -88,22 +88,39 @@ const Marque: React.FC<{ p: QuizProps }> = ({ p }) => {
   );
 };
 
+/* Coupe l'accroche en 2 lignes équilibrées si elle est longue (texte plus gros, lu d'un coup d'œil). */
+const deuxLignes = (s: string): string[] => {
+  const w = s.split(" ");
+  if (s.length <= 12 || w.length < 2) return [s];
+  let best = 1, gap = Infinity;
+  for (let i = 1; i < w.length; i++) {
+    const d = Math.abs(w.slice(0, i).join(" ").length - w.slice(i).join(" ").length);
+    if (d < gap) { gap = d; best = i; }
+  }
+  return [w.slice(0, best).join(" "), w.slice(best).join(" ")];
+};
+
 const Accroche: React.FC<{ p: QuizProps; end: number }> = ({ p, end }) => {
   const t = useT();
   const { couleurs: c } = p;
-  const pop = useSpr(0.15, 9, 200);
+  const pop = useSpr(0, 9, 240); // texte lisible dès la 1re image (miniature, arrêt du scroll)
   const k = ramp(t, end - 0.35, 0.5); // 0 = grand écran, 1 = rangé en haut
   const shake = t < 1.4 ? Math.sin(t * 50) * 6 * Math.max(0, 1.4 - t) : 0;
-  const bigSize = fit(p.hook.big, 960, 128, 0.7);
+  const lignes = deuxLignes(p.hook.big);
+  const kw = p.police === "Anton" ? 0.47 : 0.7;
+  const bigSize = Math.min(...lignes.map((l) => fit(l, 960, 175, kw)));
+  const sub = k < 0.5 ? p.hook.sub : (p.titre || p.hook.sub);
   return (
-    <div style={{ position: "absolute", width: 1080, top: interpolate(k, [0, 1], [640, 205]), display: "flex",
+    <div style={{ position: "absolute", width: 1080, top: interpolate(k, [0, 1], [560, 205]), display: "flex",
       flexDirection: "column", alignItems: "center", gap: 26 }}>
-      <div style={{ opacity: 1 - k, height: interpolate(k, [0, 1], [bigSize * 1.15, 0]), overflow: "visible" }}>
-        <div style={{ fontFamily: QT, fontSize: bigSize, color: c.accent, scale: `${pop}`, translate: `${shake}px 0px`,
-          textAlign: "center", lineHeight: 1.05, textShadow: `0 8px 0 ${c.accent2}, 0 20px 40px rgba(0,0,0,0.5)` }}>{p.hook.big}</div>
+      <div style={{ opacity: 1 - k, height: interpolate(k, [0, 1], [bigSize * 1.08 * lignes.length, 0]), overflow: "visible" }}>
+        <div style={{ fontFamily: QT, fontSize: bigSize, color: c.accent, scale: `${0.82 + 0.18 * pop}`, translate: `${shake}px 0px`,
+          textAlign: "center", lineHeight: 1.02, textShadow: `0 8px 0 ${c.accent2}, 0 20px 40px rgba(0,0,0,0.5)` }}>
+          {lignes.map((l, i) => <div key={i}>{l}</div>)}
+        </div>
       </div>
-      <div style={{ fontFamily: QT, fontSize: interpolate(k, [0, 1], [62, 44]), color: c.texte, textAlign: "center",
-        width: 940, lineHeight: 1.12, opacity: ramp(t, 0.5, 0.4) }}>{p.hook.sub}</div>
+      <div style={{ fontFamily: QT, fontSize: interpolate(k, [0, 1], [70, 44]), color: c.texte, textAlign: "center",
+        width: 960, lineHeight: 1.12, opacity: ramp(t, 0.1, 0.25) * (k > 0.35 && k < 0.65 ? 0 : 1) }}>{sub}</div>
     </div>
   );
 };

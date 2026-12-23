@@ -149,6 +149,7 @@ def next_type(h: dict) -> list[str]:
 def record(h: dict, defi: dict, today: dt.date, now: dt.datetime) -> dict:
     h.setdefault("defis", []).append({"id": defi["id"], "date": today.isoformat(), "quand": now.isoformat(timespec="seconds"),
                                       "type": defi["type"], "cles": defi["cles"], "reponse": defi["reponse_courte"],
+                                      "accroche": defi.get("voix_accroche", ""),
                                       "video": "faite"})
     cut = today - dt.timedelta(days=max(REPOS_JOURS, 30) + 30)
     h["defis"] = [d for d in h["defis"] if d.get("date", "9999") >= cut.isoformat()]
@@ -211,34 +212,63 @@ def _id(kind: str, keys: list[str], today: dt.date) -> str:
     return f"quiz-{kind}-" + hashlib.sha1(f"{kind}|{'|'.join(keys)}|{today}".encode()).hexdigest()[:10]
 
 
+# Accroches (texte en grand, texte dessous, phrase dite par la voix). Rien d'inventé : aucun faux pourcentage,
+# aucune promesse sur le joueur (« légende », « un seul joueur »...) que les données ne garantissent pas.
+# Le robot évite les accroches des 8 derniers quiz du compte (voir pick_hook).
 HOOKS = {
-    "carriere": [("99 % VONT ÉCHOUER", "DEVINE LE JOUEUR GRÂCE À SA CARRIÈRE",
-                  "Devine le joueur grâce à sa carrière. Seuls les vrais fans vont trouver."),
-                 ("SEULS LES VRAIS FANS", "QUI A EU CETTE CARRIÈRE ?",
-                  "Qui a eu cette carrière ? Seuls les vrais fans vont trouver.")],
-    "deux_clubs": [("99 % VONT ÉCHOUER", "CITE UN JOUEUR PASSÉ PAR CES 2 CLUBS",
-                    "Cite un joueur passé par ces deux clubs. 99 % vont échouer."),
-                   ("TU AS 10 SECONDES", "UN JOUEUR QUI A JOUÉ DANS CES 2 CLUBS ?",
-                    "Un joueur qui a joué dans ces deux clubs. Tu as dix secondes.")],
-    "trois_clubs": [("SEULS LES EXPERTS", "QUEL JOUEUR EST PASSÉ PAR CES 3 CLUBS ?",
-                     "Quel joueur est passé par ces trois clubs ? Seuls les experts vont trouver."),
-                    ("1 % VONT TROUVER", "UN JOUEUR, 3 CLUBS. QUI EST-CE ?",
-                     "Un joueur, trois clubs. Un pour cent vont trouver.")],
-    "histoire": [("QUIZ HISTOIRE DU FOOT", "3 QUESTIONS. COMBIEN TU EN AURAS ?",
-                  "Quiz histoire du foot. Trois questions. Combien tu en auras ?"),
-                 ("TU CONNAIS TON FOOT ?", "3 QUESTIONS D'HISTOIRE. 5 SECONDES CHACUNE.",
-                  "Tu connais ton foot ? Trois questions d'histoire, cinq secondes chacune.")],
-    "qui_suis_je": [("QUI SUIS-JE ?", "3 INDICES. ARRÊTE-TOI DÈS QUE TU SAIS.",
-                     "Qui suis-je ? Trois indices. Arrête-toi dès que tu sais."),
-                    ("DEVINE LE JOUEUR", "EN 3 INDICES MAXIMUM",
-                     "Devine le joueur en trois indices maximum.")],
+    "carriere": [
+        ("SEUL UN VRAI VÉTÉRAN", "RECONNAÎTRA CETTE CARRIÈRE", "Seul un vrai vétéran du foot reconnaîtra cette carrière."),
+        ("INTERDIT AUX NOUVEAUX FANS", "QUI A FAIT CETTE CARRIÈRE ?", "Interdit aux nouveaux fans. Qui a fait cette carrière ?"),
+        ("LES ANCIENS LE CONNAISSENT", "ET TOI, TU LE TROUVES ?", "Les anciens le connaissent par cœur. Et toi ?"),
+        ("TU L'AS VU JOUER ?", "PROUVE-LE : TROUVE-LE AVANT LA FIN", "Tu l'as vu jouer ? Prouve-le, trouve-le avant la fin."),
+        ("NE SCROLLE PAS", "SI TU TROUVES, TU ES UN VRAI", "Ne scrolle pas. Si tu trouves ce joueur, tu es un vrai."),
+    ],
+    "qui_suis_je": [
+        ("SEUL UN VRAI VÉTÉRAN", "ME RECONNAÎTRA EN 3 INDICES", "Seul un vrai vétéran du foot me reconnaîtra en trois indices."),
+        ("TROUVÉ AU 1ER INDICE ?", "ALORS TU ES UN VRAI", "Si tu me trouves au premier indice, tu es un vrai."),
+        ("INTERDIT AUX NOUVEAUX FANS", "QUI SUIS-JE ? 3 INDICES", "Interdit aux nouveaux fans. Qui suis-je ?"),
+        ("LES ANCIENS SAVENT", "QUI SUIS-JE ?", "Les anciens savent déjà. Qui suis-je ?"),
+    ],
+    "deux_clubs": [
+        ("SEUL UN VRAI VÉTÉRAN", "EN CITERA UN EN 10 SECONDES", "Seul un vrai vétéran du foot en citera un en dix secondes."),
+        ("LES VRAIS ONT LA RÉPONSE", "UN JOUEUR PASSÉ PAR CES 2 CLUBS ?", "Les vrais ont la réponse. Un joueur passé par ces deux clubs ?"),
+        ("TU AS 10 SECONDES", "CITE UN JOUEUR DES DEUX CLUBS", "Tu as dix secondes. Cite un joueur passé par ces deux clubs."),
+        ("INTERDIT AUX NOUVEAUX FANS", "UN JOUEUR, CES 2 CLUBS : QUI ?", "Interdit aux nouveaux fans. Qui a joué dans ces deux clubs ?"),
+    ],
+    "trois_clubs": [
+        ("SEUL UN VRAI VÉTÉRAN", "RECONNAÎTRA CE JOUEUR", "Seul un vrai vétéran du foot reconnaîtra ce joueur."),
+        ("INTERDIT AUX NOUVEAUX FANS", "3 CLUBS. QUI EST-CE ?", "Interdit aux nouveaux fans. Trois clubs, un joueur. Qui est-ce ?"),
+        ("LES ANCIENS LE CONNAISSENT", "3 CLUBS, UN JOUEUR : ET TOI ?", "Les anciens le connaissent. Trois clubs, un joueur. Et toi ?"),
+        ("NE SCROLLE PAS", "SI TU TROUVES, TU ES UN VRAI", "Ne scrolle pas. Trois clubs, un joueur. Si tu trouves, tu es un vrai."),
+    ],
+    "histoire": [
+        ("SEUL UN VRAI VÉTÉRAN", "AURA 3 SUR 3", "Seul un vrai vétéran du foot aura trois sur trois."),
+        ("3 SUR 3 ?", "ALORS TU ES UN VRAI DE VRAI", "Trois sur trois ? Alors tu es un vrai de vrai."),
+        ("TU CONNAIS TON HISTOIRE ?", "3 QUESTIONS, 5 SECONDES CHACUNE", "Tu connais l'histoire du foot ? Trois questions, cinq secondes chacune."),
+        ("INTERDIT AUX NOUVEAUX FANS", "QUIZ HISTOIRE DU FOOT", "Interdit aux nouveaux fans. Quiz histoire du foot, trois questions."),
+    ],
 }
+
+# Titre gardé en haut de l'écran une fois l'accroche passée.
+TITRES = {"carriere": "QUI A FAIT CETTE CARRIÈRE ?", "qui_suis_je": "QUI SUIS-JE ?",
+          "deux_clubs": "CITE UN JOUEUR PASSÉ PAR CES 2 CLUBS", "trois_clubs": "UN JOUEUR, 3 CLUBS. QUI EST-CE ?",
+          "histoire": "QUIZ HISTOIRE DU FOOT"}
+
+_HIST: dict = {}  # historique du compte, posé par build() pour pick_hook
+
+
+def pick_hook(kind: str, rng: random.Random) -> tuple[str, str, str]:
+    """Accroche au hasard, en évitant celles des 8 derniers quiz du compte."""
+    recent = {d.get("accroche") for d in _HIST.get("defis", [])[-8:]}
+    bank = HOOKS[kind]
+    fresh = [h for h in bank if h[2] not in recent]
+    return rng.choice(fresh or bank)
 
 
 def make_carriere(pl: dict, today: dt.date, rng: random.Random) -> dict | None:
     if not 3 <= len(pl["clubs"]) <= 9:
         return None
-    big, sub, voice = rng.choice(HOOKS["carriere"])
+    big, sub, voice = pick_hook("carriere", rng)
     steps = [{"annees": _years(c), "club": c["name"], "src": c["club"]} for c in pl["clubs"]]
     details = " • ".join(x for x in (pl["pays"], pl["poste"]) if x)
     return {"type": "carriere", "id": _id("carriere", [pl["id"]], today), "cles": [pl["id"]],
@@ -262,7 +292,7 @@ def make_qui_suis_je(pl: dict, today: dt.date, rng: random.Random) -> dict | Non
             two.append(c["name"])
         if len(two) == 2:
             break
-    big, sub, voice = rng.choice(HOOKS["qui_suis_je"])
+    big, sub, voice = pick_hook("qui_suis_je", rng)
     indices = [
         {"titre": "INDICE 1", "lignes": [f"Sélection : {pl['pays']}", f"Poste : {pl['poste']}"]},
         {"titre": "INDICE 2", "lignes": [f"Né en {pl['birth']}", f"{len(distinct)} clubs différents en carrière"]},
@@ -319,7 +349,7 @@ def make_deux_clubs(src: qd.Source, year: int, today: dt.date, rng: random.Rando
             continue
         top = ans[:3]
         na, nb = CLUBS[a], CLUBS[b]
-        big, sub, voice = rng.choice(HOOKS["deux_clubs"])
+        big, sub, voice = pick_hook("deux_clubs", rng)
         reps = [{"nom": r["name"].upper(),
                  "detail": f"{na} ({r['a'][0]}) • {nb} ({r['b'][0]})"} for r in top]
         names = [r["name"] for r in top]
@@ -359,7 +389,7 @@ def make_trois_clubs(src: qd.Source, year: int, today: dt.date, rng: random.Rand
             continue
         top = ans[:3]
         names_c = [CLUBS[c] for c in trio]
-        big, sub, voice = rng.choice(HOOKS["trois_clubs"])
+        big, sub, voice = pick_hook("trois_clubs", rng)
         reps = [{"nom": r["name"].upper(), "id": r["id"],
                  "detail": " • ".join(f"{n} ({sp[0]})" for n, sp in zip(names_c, r["spells"]))} for r in top]
         names = [r["name"] for r in top]
@@ -480,7 +510,7 @@ def make_histoire(src: qd.Source, year: int, today: dt.date, rng: random.Random,
         rng.shuffle(opts)
         questions.append({"q": _question_text(f), "options": opts, "bonne": opts.index(f["nom"]),
                           "reponse": f["nom"], "edition": f["edition"]})
-    big, sub, voice = rng.choice(HOOKS["histoire"])
+    big, sub, voice = pick_hook("histoire", rng)
     return ({"type": "histoire", "id": _id("histoire", [f["edition"] for f in chosen], today),
              "cles": [f["edition"] for f in chosen], "hook": {"big": big, "sub": sub}, "voix_accroche": voice,
              "questions": questions, "voix_reponse": "Alors, combien sur trois ? Dis-le en commentaire !",
@@ -498,6 +528,8 @@ def facts_cache(all_f: list[dict], f: dict) -> list[dict]:
 def build(kind: str, src: qd.Source, today: dt.date, rng: random.Random, hist: dict,
           pairs: list[tuple[str, str]] | None = None, players: list[str] | None = None) -> tuple[dict | None, list[str]]:
     """Construit un défi du type demandé. players / pairs : forcer un choix (exemples, tests)."""
+    global _HIST
+    _HIST = hist
     exclude = recent_keys(hist, today)
     year = today.year
     if kind == "deux_clubs":
@@ -529,7 +561,7 @@ def _round(x: float) -> float:
 
 def timeline(d: dict, hook_dur: float, reveal_dur: float) -> dict:
     """Minutage (secondes) de chaque bloc de la vidéo."""
-    t = max(3.2, hook_dur + 0.4)
+    t = max(2.6, hook_dur + 0.3)   # l'accroche reste à l'écran le temps de la phrase, puis le défi arrive vite
     tl: dict = {"hook": 0.0}
     if d["type"] == "carriere":
         tl["steps"] = [_round(t + 0.3 + i * 2.1) for i in range(len(d["steps"]))]
@@ -581,7 +613,8 @@ def props(d: dict, hook_audio: str = "", hook_dur: float = 0.0, reveal_audio: st
          "photo": photo, "intro": intro, "outroClip": outro,
          "voixAccroche": hook_audio, "voixReponse": reveal_audio,
          "cta": "ÉCRIS TA RÉPONSE EN COMMENTAIRE", "outro": ["TU L'AVAIS TROUVÉ ?", "DIS-LE EN COMMENTAIRE"],
-         "abonne": m.get("abonne") or "ABONNE-TOI : UN DÉFI CHAQUE JOUR", "police": m.get("police") or ""}
+         "abonne": m.get("abonne") or "ABONNE-TOI : UN DÉFI CHAQUE JOUR", "police": m.get("police") or "",
+         "titre": TITRES[d["type"]]}
     if d["type"] == "carriere":
         p.update(steps=d["steps"], reponse=d["reponse"])
     elif d["type"] in ("deux_clubs", "trois_clubs"):
@@ -610,18 +643,20 @@ def captions(d: dict, credit: str = "") -> dict:
     m = marque()
     tags = m.get("tags") or TAGS
     q = d["question"].rstrip(" ?") + " ?"
+    hook = (d.get("voix_accroche") or "").strip()
     if d["type"] in ("deux_clubs", "trois_clubs"):
         ask = f"{q} Tu as 10 secondes !"
     elif d["type"] == "histoire":
-        ask = "Quiz histoire du foot : 3 questions, 5 secondes chacune ⚽ Combien tu en as ?"
+        ask = "3 questions d'histoire du foot, 5 secondes chacune. Combien tu en as ?"
     elif d["type"] == "carriere":
-        ask = f"{q} ⚽ Seuls les vrais fans vont trouver."
+        ask = f"{q} Arrête la vidéo dès que tu sais."
     else:
-        ask = f"{q} ⚽ Arrête-toi dès que tu sais."
-    yt = {"carriere": "Devine le joueur grâce à sa carrière ⚽", "deux_clubs": f"{q} 99 % vont échouer ⚽",
-          "qui_suis_je": "Qui suis-je ? Devine le joueur en 3 indices ⚽",
-          "trois_clubs": "Un joueur, 3 clubs : qui est-ce ? Seuls les experts ⚽",
-          "histoire": "Quiz histoire du foot : combien sur 3 ? ⚽"}[d["type"]]
+        ask = f"{q} Arrête-toi dès que tu sais."
+    ask = f"{hook} ⚽\n{ask}" if hook else ask
+    # Titre YouTube : l'accroche, précédée des clubs quand il y en a (recherche).
+    clubs = d.get("clubs") if d["type"] in ("deux_clubs", "trois_clubs") else None
+    yt = (", ".join(clubs) + " : " + hook[:1].lower() + hook[1:]) if (clubs and hook) else (hook or q)
+    yt = yt.rstrip(".") + " ⚽"
     name = m.get("nom_court") or m["nom"]
     c = f"\n{credit}" if credit else ""
     caps = {
