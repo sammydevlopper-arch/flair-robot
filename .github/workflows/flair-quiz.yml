@@ -122,13 +122,16 @@ jobs:
           for f in sorted(glob.glob("out/quiz/*/quiz_*.json")):
               try:
                   d = json.load(open(f))
+                  if not d.get("defi"):
+                      continue
               except Exception:
                   continue
-              v = d.get("voix", {})
+              v = d.get("voix") or {}
               al = " | ".join(d.get("alerts", []))[:600]
               print(f"::notice title=Quiz::{d['defi']['type']} : {d['defi']['reponse_courte']} ; voix {v.get('moteur') or 'aucune'} ; "
-                    f"publication {d.get('publication', {}).get('message', 'aucune')} ; remarques : {al or 'aucune'}")
+                    f"publication {(d.get('publication') or {}).get('message', 'aucune')} ; remarques : {al or 'aucune'}")
           PY
+          true
 
       - name: Garder la vidéo (7 jours)
         if: always()
