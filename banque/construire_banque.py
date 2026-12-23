@@ -51,13 +51,13 @@ def fd(path: str, params: dict | None = None) -> dict:
 
 def wiki(url: str, params: dict) -> dict:
     for k in range(3):
-        r = requests.get(url, params=params | {"format": "json"}, headers=UA, timeout=30)
+        r = SESSION.get(url, params=params | {"format": "json", "maxlag": 5}, timeout=30)
         if r.status_code in (429, 503):
             print(f"      (Wikimedia demande d'attendre : {r.status_code})", flush=True)
             time.sleep(int(r.headers.get("Retry-After", "0") or 0) or 5 * (k + 1))
             continue
         r.raise_for_status()
-        time.sleep(0.6)
+        time.sleep(1.0)
         return r.json()
     return {}
 
@@ -123,11 +123,57 @@ def vues_recentes(titre: str) -> int:
     url = (f"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/"
            f"{quote(titre.replace(' ', '_'), safe='')}/daily/{debut:%Y%m%d}/{fin:%Y%m%d}")
     try:
-        r = requests.get(url, headers=UA, timeout=20)
-        time.sleep(0.2)
+        r = SESSION.get(url, timeout=20)
+        time.sleep(0.1)
         return sum(x.get("views", 0) for x in r.json().get("items", [])) if r.ok else 0
     except Exception:
         return 0
+
+
+SESSION = requests.Session()
+SESSION.headers.update(UA)
+
+
+def qid_club(nom: str) -> str | None:
+    s = wiki("https://www.wikidata.org/w/api.php", {"action": "wbsearchentities", "search": nom, "language": "en", "type": "item", "limit": 6})
+    for x in s.get("search", []):
+        if re.search(r"football club|association football|soccer|futbol|calcio|fußball", (x.get("description") or ""), re.I) and \
+                not re.search(r"women|féminin|youth|reserve|under-", (x.get("description") or "") + x.get("label", ""), re.I):
+            return x["id"]
+    return None
+
+
+def joueurs_club_sparql(qid: str) -> list[dict]:
+    """Les joueurs actuellement liés au club sur Wikidata (une seule requête), avec image et page anglaise."""
+    q = f"""SELECT ?p ?pLabel ?img ?sl ?en WHERE {{
+      ?p p:P54 ?st. ?st ps:P54 wd:{qid}. FILTER NOT EXISTS {{ ?st pq:P582 ?fin }}
+      ?p wdt:P106 wd:Q937857. ?p wikibase:sitelinks ?sl.
+      OPTIONAL {{ ?p wdt:P18 ?img }}
+      OPTIONAL {{ ?en schema:about ?p; schema:isPartOf <https://en.wikipedia.org/> }}
+      SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en". }}
+    }} ORDER BY DESC(?sl) LIMIT 40"""
+    for k in range(3):
+        r = SESSION.get("https://query.wikidata.org/sparql", params={"query": q, "format": "json"}, timeout=60)
+        if r.status_code == 429:
+            time.sleep(int(r.headers.get("Retry-After", "10") or 10))
+            continue
+        r.raise_for_status()
+        out = []
+        for b in r.json()["results"]["bindings"]:
+            img = b.get("img", {}).get("value", "")
+            out.append({"qid": b["p"]["value"].rsplit("/", 1)[-1], "nom": b.get("pLabel", {}).get("value", ""),
+                        "fichier": requests.utils.unquote(img.rsplit("/", 1)[-1]).replace("_", " ") if img else None,
+                        "sl": int(b["sl"]["value"]),
+                        "titre_en": requests.utils.unquote(b["en"]["value"].rsplit("/", 1)[-1]).replace("_", " ") if b.get("en") else None})
+        time.sleep(1)
+        return out
+    return []
+
+
+def _norm(s: str) -> str:
+    import unicodedata
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z ]", "", s)
 
 
 def fiche_wikidata(nom: str) -> dict | None:
@@ -235,14 +281,31 @@ def club(team: dict, credits: dict) -> None:
         if "midfield" in q:
             return 1
         return 2
-    choisis = [p for p in sorted(squad, key=lambda p: groupe(p.get("position"))) if groupe(p.get("position")) < 3][:12]
-    fiches = fiches_wikidata([p["name"] for p in choisis])
+    choisis = [p for p in sorted(squad, key=lambda p: groupe(p.get("position"))) if groupe(p.get("position")) < 3]
+    postes = {_norm(p["name"]): groupe(p.get("position")) for p in choisis}
+    noms_effectif = set(postes)
+    nom_famille = {n.split()[-1]: n for n in noms_effectif if n.split()}
     cands = []
-    for p in choisis:
-        f = fiches.get(p["name"])
-        if f:
-            g = groupe(p.get("position"))
-            cands.append((f["notoriete"] * (1.5 if g == 0 else 1.2 if g == 1 else 1.0), p["name"], f))
+    qc = qid_club(team.get("name") or team.get("shortName"))
+    sp = joueurs_club_sparql(qc) if qc else []
+    for j in sp:
+        n = _norm(j["nom"])
+        cle = n if n in noms_effectif else nom_famille.get(n.split()[-1]) if n.split() else None
+        if not cle:  # pas dans l'effectif actuel de football-data : prêté, parti ou jeune
+            continue
+        g = postes[cle]
+        if g == 3:
+            continue
+        j["notoriete"] = vues_recentes(j["titre_en"]) if j["titre_en"] else j["sl"]
+        cands.append((j["notoriete"] * (1.5 if g == 0 else 1.2 if g == 1 else 1.0), j["nom"], j))
+    if len(cands) < PAR_CLUB:  # secours : recherche nom par nom
+        choisis = choisis[:12]
+        fiches = fiches_wikidata([p["name"] for p in choisis])
+        for p in choisis:
+            f = fiches.get(p["name"])
+            if f and all(f["qid"] != c[2]["qid"] for c in cands):
+                g = groupe(p.get("position"))
+                cands.append((f["notoriete"] * (1.5 if g == 0 else 1.2 if g == 1 else 1.0), p["name"], f))
     cands.sort(key=lambda x: x[0], reverse=True)
     dossier.mkdir(parents=True, exist_ok=True)
     gardes, manques = [], []
