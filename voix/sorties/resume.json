@@ -1,1 +1,74 @@
-[]
+[
+ {
+  "nom": "7716841420337843495",
+  "duree_s": 136.0,
+  "langue": "fr",
+  "nb_mots": 442,
+  "mots_par_s_global": 3.25,
+  "mots_par_s_parole": 3.95,
+  "pauses_longues_0_4s": 31,
+  "pause_max_s": 0.76,
+  "pause_moyenne_s": 0.05,
+  "part_sans_parole": 0.04
+ },
+ {
+  "nom": "7720708317571534119",
+  "duree_s": 93.3,
+  "langue": "fr",
+  "nb_mots": 36,
+  "mots_par_s_global": 0.39,
+  "mots_par_s_parole": 6.32,
+  "pauses_longues_0_4s": 3,
+  "pause_max_s": 29.34,
+  "pause_moyenne_s": 1.71,
+  "part_sans_parole": 0.85
+ },
+ {
+  "nom": "7721729910204615975",
+  "duree_s": 93.3,
+  "langue": "fr",
+  "nb_mots": 36,
+  "mots_par_s_global": 0.39,
+  "mots_par_s_parole": 6.32,
+  "pauses_longues_0_4s": 3,
+  "pause_max_s": 29.34,
+  "pause_moyenne_s": 1.71,
+  "part_sans_parole": 0.85
+ },
+ {
+  "nom": "7720609947779648807",
+  "duree_s": 90.9,
+  "langue": "fr",
+  "nb_mots": 294,
+  "mots_par_s_global": 3.23,
+  "mots_par_s_parole": 3.76,
+  "pauses_longues_0_4s": 19,
+  "pause_max_s": 0.7,
+  "pause_moyenne_s": 0.04,
+  "part_sans_parole": 0.1
+ },
+ {
+  "nom": "7720980720797142305",
+  "duree_s": 93.3,
+  "langue": "fr",
+  "nb_mots": 36,
+  "mots_par_s_global": 0.39,
+  "mots_par_s_parole": 6.32,
+  "pauses_longues_0_4s": 3,
+  "pause_max_s": 29.34,
+  "pause_moyenne_s": 1.71,
+  "part_sans_parole": 0.85
+ },
+ {
+  "nom": "7722048393505230119",
+  "duree_s": 181.9,
+  "langue": "fr",
+  "nb_mots": 63,
+  "mots_par_s_global": 0.35,
+  "mots_par_s_parole": 7.03,
+  "pauses_longues_0_4s": 6,
+  "pause_max_s": 32.84,
+  "pause_moyenne_s": 2.4,
+  "part_sans_parole": 0.89
+ }
+]

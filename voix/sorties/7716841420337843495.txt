@@ -1,0 +1,44 @@
+[   0.0-   4.4] (3.65 m/s, -15.9 dB) Sur les 16 équipes de mercredi, une seule n'a jamais été derrière à la mi-temps depuis
+[   4.4-   5.3] (2.17 m/s, -19.1 dB) dix matchs.
+[   5.4-   7.3] (4.79 m/s, -15.9 dB) À toi de la trouver avant la fin !
+[   7.3-  11.1] (2.13 m/s, -16.7 dB) On commence à 18h45, le bétis reçoit Combe.
+[  11.3-  15.6] (3.3 m/s, -16.9 dB) Le bétis sort d'un match fou, gagné 6 à 5 chez l'Atlético au dimanche.
+[  16.0-  20.5] (3.54 m/s, -16.7 dB) Sauf que sur les 5 derniers matchs de Combe, les deux équipes n'ont jamais marqué toutes
+[  20.5-  20.8] (5.88 m/s, -18.0 dB) les deux.
+[  21.3-  24.1] (3.21 m/s, -17.0 dB) Donc première avis, les deux équipes ne marquent pas.
+[  24.5-  26.4] (3.13 m/s, -20.3 dB) Et ça, presque personne ne l'attend.
+[  26.4-  30.8] (2.05 m/s, -16.0 dB) À 21h, direction Londres, Arsenal reçoit le Real Madrid.
+[  31.1-  34.4] (3.11 m/s, -17.0 dB) Arsenal a marqué à chacun de ces dix derniers matchs.
+[  34.4-  38.4] (3.75 m/s, -17.1 dB) Mais en face, le Real n'a perdu aucun de ces six derniers matchs à l'extérieur.
+[  39.1-  41.5] (3.31 m/s, -17.4 dB) Donc deuxième avis, le Real ne perd pas.
+[  41.9-  45.3] (2.94 m/s, -15.2 dB) Au même moment, au signal Iduna Park, Dortmund reçoit l'Inter.
+[  45.9-  48.9] (3.27 m/s, -16.6 dB) Et là, aucune des deux attaques ne reste jamais muette.
+[  49.4-  52.5] (3.18 m/s, -17.8 dB) Dortmund a marqué dans chacun de ces dix derniers matchs.
+[  52.5-  54.4] (3.65 m/s, -18.3 dB) Et l'Inter aussi, dix fois sur dix.
+[  54.4-  57.6] (2.22 m/s, -19.2 dB) Donc troisième avis, les deux équipes marquent.
+[  57.9-  61.8] (2.84 m/s, -16.8 dB) À Eindhoven, le PSV reçoit l'Atlético, et c'est le match piège.
+[  62.3-  65.3] (3.33 m/s, -16.0 dB) Le PSV menait à l'amitant dans ces cinq derniers matchs,
+[  65.3-  66.8] (5.26 m/s, -16.8 dB) et a ouvert le score à chaque fois.
+[  67.3-  71.3] (3.79 m/s, -17.9 dB) Et l'Atlético, c'est l'équipe qui vient de prendre six buts à domicile contre le Betis.
+[  71.7-  74.2] (3.69 m/s, -18.5 dB) Donc sur ce match, pas d'avis, on se méfie.
+[  74.6-  77.1] (2.33 m/s, -15.3 dB) Direction Bollart, où Lance reçoit Bodebilt.
+[  77.7-  79.5] (3.85 m/s, -16.4 dB) Le souci pour Lance, c'est la défense.
+[  79.9-  83.7] (3.7 m/s, -18.4 dB) Lance a pris au moins un but dans chacun de ces dix derniers matchs.
+[  83.7-  87.6] (3.11 m/s, -18.5 dB) Et en face, Bodea n'a perdu aucun de ces cinq derniers matchs.
+[  87.6-  90.1] (2.82 m/s, -18.8 dB) Donc quatrième avis, Bodea ne perd pas.
+[  90.5-  92.7] (3.15 m/s, -16.0 dB) L'île joue aussi à 21h, à Stuttgart.
+[  93.3-  96.4] (3.92 m/s, -16.4 dB) Stuttgart a ouvert le score dans ces cinq derniers matchs à domicile.
+[  96.8- 100.6] (3.63 m/s, -17.9 dB) L'île de son côté n'a ouvert le score que trois fois en dix matchs.
+[ 100.6- 103.2] (2.71 m/s, -17.9 dB) Donc cinquième avis, Stuttgart ouvre le score.
+[ 103.7- 105.1] (5.0 m/s, -14.4 dB) Le match à but, c'est à Links.
+[ 105.5- 107.0] (1.95 m/s, -15.9 dB) L'ASC reçoit Fenerebache.
+[ 107.5- 109.9] (3.75 m/s, -16.3 dB) Et avec Fenerebache, ça part dans tous les sens.
+[ 110.2- 113.4] (4.69 m/s, -16.5 dB) Dans neuf de ces dix derniers matchs, il y a eu au moins trois buts.
+[ 113.4- 116.4] (3.4 m/s, -18.2 dB) Donc sixième avis, au moins trois buts dans le match.
+[ 116.8- 118.9] (3.3 m/s, -15.4 dB) Dernier match, et c'est celui qu'on attendait.
+[ 119.2- 121.9] (2.17 m/s, -16.2 dB) À Hanfield, Liverpool reçoit l'équipe mystère.
+[ 122.5- 125.9] (3.87 m/s, -15.9 dB) Sur ces dix derniers matchs, elle n'a jamais été derrière à la mi-temps.
+[ 126.1- 127.0] (4.76 m/s, -17.5 dB) Pas une seule fois.
+[ 127.5- 129.5] (4.55 m/s, -16.3 dB) Elle a ouvert le score neuf fois sur dix.
+[ 129.9- 132.5] (3.82 m/s, -18.0 dB) Et en première mi-temps, elle n'a encaissé qu'une seule fois.
+[ 132.9- 135.9] (2.67 m/s, -16.2 dB) Cette équipe, c'est Porto. Tu l'avais trouvé ?
