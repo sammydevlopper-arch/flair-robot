@@ -4,7 +4,7 @@ name: Sonde des données foot
 on:
   push:
     branches: [claude/project-thread-9295jb]
-    paths: [sonde/lancer.txt, sonde/sonde_donnees.py]
+    paths: [sonde/lancer.txt, sonde/sonde_donnees.py, sonde/diag_banque.py]
 
 permissions:
   contents: write
@@ -12,14 +12,14 @@ permissions:
 jobs:
   sonde:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q requests
+      - run: pip install -q requests pillow cairosvg "rembg[cpu]"
       - name: Sonder
         env:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
-        run: python sonde/sonde_donnees.py $(cat sonde/lancer.txt)
+        run: python sonde/diag_banque.py
       - name: Garder le rapport
         run: |
           git config user.name "flair-robot"; git config user.email "actions@users.noreply.github.com"
