@@ -70,5 +70,29 @@
   "tla": "HUL",
   "logo": "322.png",
   "couleurs": "Orange / Black"
+ },
+ "341": {
+  "nom": "Leeds United",
+  "tla": "LEE",
+  "logo": "341.png",
+  "couleurs": "White / Blue"
+ },
+ "349": {
+  "nom": "Ipswich Town",
+  "tla": "IPS",
+  "logo": "349.png",
+  "couleurs": "Blue / White"
+ },
+ "351": {
+  "nom": "Nottingham",
+  "tla": "NOT",
+  "logo": "351.png",
+  "couleurs": "Red / White"
+ },
+ "354": {
+  "nom": "Crystal Palace",
+  "tla": "CRY",
+  "logo": "354.png",
+  "couleurs": "Red / Blue"
  }
 }
