@@ -71,7 +71,7 @@ def forme(team_id: int, n: int = 10) -> list[dict]:
         adv = m["awayTeam"] if dom else m["homeTeam"]
         out.append({"dom": dom, "gf": gf, "ga": ga, "hf": hf if hf is not None else 0, "ha": ha if ha is not None else 0,
                     "mt": hf is not None, "adv": _equipe_fd(adv) | {"id": adv["id"]}, "date": m["utcDate"][:10],
-                    "comp": NOMS_LIGUE.get(m["competition"]["code"], m["competition"].get("name", ""))})
+                    "comp": NOMS_LIGUE.get((m.get("competition") or {}).get("code"), (m.get("competition") or {}).get("name", ""))})
     return out[:n]
 
 

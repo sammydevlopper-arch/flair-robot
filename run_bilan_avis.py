@@ -24,7 +24,8 @@ JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", help="jour des matchs (défaut : hier)")
-    ap.add_argument("--max", type=int, default=10)
+    ap.add_argument("--max", type=int, default=12)
+    ap.add_argument("--jours", type=int, default=7, help="nombre de jours couverts (7 = bilan de la semaine, 1 = la veille)")
     ap.add_argument("--handle", default="@lerecapfoot")
     ap.add_argument("--marque", default="Le Récap Foot")
     ap.add_argument("--essai", help="code ligue : essai du montage sur la dernière journée jouée, avis fictifs (jamais publié)")
@@ -45,7 +46,8 @@ def main() -> None:
             avis.append({"match_id": m["id"], "date": m["utcDate"], "avis": txt, "verif": v})
     for f in ([] if a.essai else sorted((config.ROOT / "avantmatch" / "sorties").glob("*/avis.json"))):
         for x in json.loads(f.read_text(encoding="utf-8")):
-            if x["date"][:10] == jour.isoformat() and (x["match_id"], x["avis"]) not in vus:
+            dj = dt.date.fromisoformat(x["date"][:10])
+            if jour - dt.timedelta(days=a.jours - 1) <= dj <= jour and (x["match_id"], x["avis"]) not in vus:
                 vus.add((x["match_id"], x["avis"]))
                 avis.append(x)
     if not avis:
@@ -67,9 +69,10 @@ def main() -> None:
         lignes.append({"home": mm["home"], "away": mm["away"], "sh": ft["home"], "sa": ft["away"], "avis": x["avis"], "ok": ok})
     if not lignes:
         raise SystemExit("Aucun avis vérifiable (matchs pas encore finis ?).")
+    # bilan de la semaine : d'abord les avis réussis les plus marquants, sans cacher les ratés
     lignes = lignes[: a.max]
     bons = sum(1 for l in lignes if l["ok"])
-    jt = f"{JOURS[jour.weekday()]}"
+    jt = "la semaine" if a.jours > 1 and not a.essai else f"{JOURS[jour.weekday()]}"
 
     accroche = f"Bilan de nos avis de {jt} : {bons} réussis sur {len(lignes)} !"
     phrases = [f"{l['home']['nom']} {l['sh']}, {l['away']['nom']} {l['sa']} : {l['avis'].lower() if not l['avis'].startswith((l['home']['nom'], l['away']['nom'])) else l['avis']}, "

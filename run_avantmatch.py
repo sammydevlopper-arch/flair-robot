@@ -95,7 +95,7 @@ def choisir_voix(nb_car: int, notes: list[str]) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--format", default="journee", choices=["journee", "soiree", "gros", "pieges"])
+    ap.add_argument("--format", default="journee", choices=["journee", "soiree", "gros", "pieges", "chocs", "match"])
     ap.add_argument("--ligue", default="PL")
     ap.add_argument("--date")
     ap.add_argument("--journee", type=int)
@@ -115,14 +115,14 @@ def main() -> None:
     if not ms:
         raise SystemExit("Aucun match à venir trouvé pour cette demande.")
     ligue = am.NOMS_LIGUE.get(a.ligue, a.ligue) if a.format in ("journee", "soiree") else ""
-    maxi = a.max or {"journee": 10, "soiree": 9, "gros": 5, "pieges": 4}[a.format]
+    maxi = a.max or {"journee": 10, "soiree": 9, "gros": 5, "pieges": 4, "chocs": 3, "match": 1}[a.format]
     print(f"{len(ms)} matchs trouvés ; préparation des chiffres (10 derniers matchs par équipe)…", flush=True)
     blocs, mys, _ = am.preparer(a.format, ms, maxi, f"{a.format}-{a.ligue}-{jour}")
     if not blocs:
         raise SystemExit("Aucun match retenu pour ce format.")
     sc = am.script(a.format, ligue, jour, blocs, mys)
 
-    morceaux = [sc["accroche"]] + [x for b in sc["blocs"] for x in (b["intro"], *b["stats"], b["avis"])] + [sc["fin"]]
+    morceaux = [sc["accroche"]] + [x for b in sc["blocs"] for x in (b["intro"], *b["derniers"], *b["stats"], b["avis"], b["avis2"]) if x] + [sc["fin"]]
     nb_car = sum(len(m) for m in dict.fromkeys(morceaux))
     notes: list[str] = []
     pistes, durs, moteur = {}, {}, "aucune"
@@ -147,6 +147,11 @@ def main() -> None:
         seg = {"debut": round(t, 2)}
         voix_off.append((s["intro"], t + 0.3))
         t += max(2.8, D(s["intro"]) + 0.7)
+        seg["derniers"] = []
+        for x in s["derniers"]:
+            seg["derniers"].append(round(t, 2))
+            voix_off.append((x, t + 0.4))
+            t += max(3.2, D(x) + 1.0)
         seg["stats"] = []
         for x in s["stats"]:
             seg["stats"].append(round(t, 2))
@@ -155,6 +160,11 @@ def main() -> None:
         seg["avis"] = round(t, 2)
         voix_off.append((s["avis"], t + 0.35))
         t += max(2.8, D(s["avis"]) + 0.9)
+        seg["avis2"] = None
+        if s["avis2"]:
+            seg["avis2"] = round(t, 2)
+            voix_off.append((s["avis2"], t + 0.35))
+            t += max(2.8, D(s["avis2"]) + 0.9)
         seg["fin"] = round(t, 2)
         tl_blocs.append(seg)
     fin = round(t, 2)
@@ -166,11 +176,14 @@ def main() -> None:
     photos: list[str] = []
     eq = lambda e: habiller(e, credits, photos)  # noqa: E731
     props = {
-        "pastille": sc["pastille"], "ecran": sc["ecran"], "handle": a.handle, "marque": a.marque,
+        "pastille": sc["pastille"], "ecran": sc["ecran"], "handle": a.handle, "marque": a.marque, "format": a.format,
         "matchs": [{"heure": b["heure"], "ligue": b["ligue"], "home": eq(b["home"]), "away": eq(b["away"]),
                     "piege": b.get("piege"), "mystere": bool(b.get("mystere")), "cartes": b["cartes"],
                     "stats": [{k: s[k] for k in ("titre", "onglet", "k", "n", "cle")} for s in b["avis"]["stats"][: b["nb_stats"]]],
                     "avis": {"texte": b["avis"]["texte"], "preuve": b["avis"].get("preuve", ""), "aucun": b["avis"]["type"] == "aucun"},
+                    "avis2": ({"texte": b["avis2"]["texte"], "preuve": b["avis2"].get("preuve", ""), "aucun": False} if b.get("avis2") else None),
+                    "derniers": [{"titre": d["titre"], "comp": d["comp"], "home": habiller(d["home"], credits, []), "away": habiller(d["away"], credits, []), "sh": d["sh"], "sa": d["sa"]}
+                                 for d in b.get("derniers", [])],
                     "num": i + 1} for i, b in enumerate(blocs)],
         "mystere": ({"equipe": eq(mys["equipe"]), "adversaire": eq(mys["adversaire"]), "libelle": mys["libelle"],
                      "valeur": mys["valeur"], "serie": mys["serie"], "heure": mys["heure"]} if mys else None),
@@ -187,7 +200,8 @@ def main() -> None:
         leg += "\n\nPhotos (Wikimedia Commons) : " + " ; ".join(dict.fromkeys(photos))
     (dossier / "legende.txt").write_text(leg, encoding="utf-8")
     registre = [{"match_id": b["id"], "ligue": b["ligue"], "date": b["utc"], "home": b["home"]["nom"], "away": b["away"]["nom"],
-                 "avis": b["avis"]["texte"], "verif": b["avis"]["verif"], "video": nom} for b in blocs if b["avis"]["verif"]]
+                 "avis": x["texte"], "verif": x["verif"], "video": nom}
+                for b in blocs for x in (b["avis"], b.get("avis2")) if x and x.get("verif")]
     (dossier / "avis.json").write_text(json.dumps(registre, ensure_ascii=False, indent=2), encoding="utf-8")
     (dossier / "resume.json").write_text(json.dumps({"format": a.format, "jour": f"{jour}", "matchs": len(blocs),
                                                      "caracteres_voix": nb_car, "voix": moteur, "texte": sc, "notes": notes},

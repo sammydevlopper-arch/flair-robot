@@ -10,11 +10,13 @@ export const avantFonts = recapFonts;
 type Eq = { nom: string; abbr: string; c1: string; c2: string; logo?: string | null; joueur?: string | null };
 type Carte = { titre: string; sous: string; vh: number; va: number; n: number };
 type Stat = { titre: string; onglet: string; k: number; n: number; cle: string };
+type Dernier = { titre: string; comp: string; home: Eq; away: Eq; sh: number; sa: number };
+type Avis = { texte: string; preuve: string; aucun: boolean };
 type Match = { heure: string; ligue: string; home: Eq; away: Eq; piege?: string | null; mystere: boolean; cartes: Carte[];
-  stats: Stat[]; avis: { texte: string; preuve: string; aucun: boolean }; num: number };
-type Seg = { debut: number; stats: number[]; avis: number; fin: number };
+  stats: Stat[]; avis: Avis; avis2?: Avis | null; derniers?: Dernier[]; num: number };
+type Seg = { debut: number; derniers?: number[]; stats: number[]; avis: number; avis2?: number | null; fin: number };
 export type AvantMatchProps = {
-  pastille: string; ecran: string; handle: string; marque: string;
+  pastille: string; ecran: string; handle: string; marque: string; format?: string;
   matchs: Match[];
   mystere: { equipe: Eq; adversaire: Eq; libelle: string; valeur: number; serie: boolean[]; heure: string } | null;
   tl: { hook: number; blocs: Seg[]; fin: number; total: number };
@@ -311,14 +313,16 @@ const SceneStat: React.FC<{ m: Match; s: Stat; idx: number; t0: number; t1: numb
   );
 };
 
-const SceneAvis: React.FC<{ m: Match; t0: number; t1: number }> = ({ m, t0, t1 }) => {
+const SceneAvis: React.FC<{ m: Match; t0: number; t1: number; a?: Avis; label?: string }> = ({ m, t0, t1, a, label }) => {
   const t = useT();
   const sortie = ramp(t, t1 - 0.3, 0.3);
   const titre = ressort(t, t0, 30, 200);
   const boite = ressort(t, t0 + 0.35, 30, 150);
   const ligne = ressort(t, t0 + 0.75, 30, 150);
   const coche = ramp(t, t0 + 1.1, 0.3);
-  const aucun = m.avis.aucun;
+  const av = a || m.avis;
+  const aucun = av.aucun;
+  const etiquette = label || `Avis ${m.num}`;
   return (
     <AbsoluteFill style={{ alignItems: "center", opacity: 1 - sortie, filter: `blur(${sortie * 10}px)` }}>
       <div style={{ position: "absolute", top: 300, fontFamily: FONT, fontWeight: 900, fontSize: 112, color: aucun ? TXT : BLEU, letterSpacing: -2,
@@ -326,26 +330,101 @@ const SceneAvis: React.FC<{ m: Match; t0: number; t1: number }> = ({ m, t0, t1 }
       <div style={{ position: "absolute", top: 480, width: 860, transform: `translateY(${(1 - boite) * 300}px)`, opacity: boite }}>
         <div style={{ background: aucun ? "#9AA0B2" : BLEU, borderRadius: "24px 24px 24px 0", padding: "26px 34px", color: "#fff", fontFamily: FONT, fontWeight: 900,
           fontSize: 50, lineHeight: 1.15, boxShadow: `0 20px 50px ${aucun ? "rgba(0,0,0,0.15)" : "rgba(47,91,255,0.35)"}` }}>
-          {aucun ? "Les chiffres ne tranchent pas" : `Avis ${m.num} : ${m.avis.texte}`}
+          {aucun ? "Les chiffres ne tranchent pas" : `${etiquette} : ${av.texte}`}
         </div>
         {!aucun ? (
           <div style={{ marginTop: 18, background: "#fff", borderRadius: 18, padding: "20px 26px", display: "flex", alignItems: "center", gap: 16,
             boxShadow: "0 12px 34px rgba(20,27,45,0.14)", transform: `translateX(${(1 - ligne) * -200}px)`, opacity: ligne }}>
-            <span style={{ flex: 1, fontFamily: FONT, fontWeight: 800, fontSize: 36, color: BLEU }}>{m.avis.texte}</span>
+            <span style={{ flex: 1, fontFamily: FONT, fontWeight: 800, fontSize: 36, color: BLEU }}>{av.texte}</span>
             <div style={{ width: 54, height: 54, borderRadius: 54, background: BLEU, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center",
               fontSize: 34, fontWeight: 900, transform: `scale(${coche})` }}>✓</div>
           </div>
         ) : null}
-        {!aucun && m.avis.preuve ? (
+        {!aucun && av.preuve ? (
           <div style={{ marginTop: 26, display: "flex", justifyContent: "center", opacity: ramp(t, t0 + 1.3) }}>
             <div style={{ background: "#fff", borderRadius: 14, padding: "12px 22px", boxShadow: "0 8px 24px rgba(20,27,45,0.10)", fontFamily: FONT, fontWeight: 800, fontSize: 30, color: TXT }}>
-              <span style={{ color: BLEU }}>{m.avis.preuve.split(" · ")[0]}</span> {m.avis.preuve.split(" · ").slice(1).join(" · ")}
+              <span style={{ color: BLEU }}>{av.preuve.split(" · ")[0]}</span> {av.preuve.split(" · ").slice(1).join(" · ")}
             </div>
           </div>
         ) : null}
       </div>
       <div style={{ position: "absolute", top: 1060, opacity: 0.35, filter: "blur(3px)" }}>
         <CarteStats m={m} t={t} at={t0 - 2} flou={3} />
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/* ------------------------------------------------------------ dernier match : score caché puis révélé */
+const SceneDernier: React.FC<{ d: Dernier; t0: number; t1: number }> = ({ d, t0, t1 }) => {
+  const t = useT();
+  const entree = ressort(t, t0, 30, 150);
+  const sortie = ramp(t, t1 - 0.25, 0.25);
+  const rev = ramp(t, t0 + 1.1, 0.35);
+  const score = (v: number) => rev < 0.5 ? "?" : String(v);
+  return (
+    <AbsoluteFill style={{ alignItems: "center", opacity: 1 - sortie, filter: `blur(${sortie * 10}px)` }}>
+      <div style={{ position: "absolute", top: 380, width: 900, transform: `translateY(${(1 - entree) * 400}px) scale(${0.9 + 0.1 * entree})`, opacity: entree }}>
+        <div style={{ display: "inline-block", background: BLEU, color: "#fff", borderRadius: "22px 22px 0 0", padding: "16px 28px", fontFamily: FONT,
+          fontWeight: 900, fontSize: 44, lineHeight: 1.1, maxWidth: 760, boxShadow: "0 -6px 20px rgba(47,91,255,0.25)" }}>{d.titre}</div>
+        <div style={{ background: "#fff", borderRadius: "0 26px 26px 26px", boxShadow: "0 26px 60px rgba(20,27,45,0.16)", padding: "26px 30px 34px" }}>
+          <div style={{ textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 26, color: GRIS }}>Dernier match · {d.comp}</div>
+          <div style={{ marginTop: 22, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+            <div style={{ width: 230, display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
+              <Pastille e={d.home} size={130} /><span style={{ fontFamily: FONT, fontWeight: 800, fontSize: 30, color: TXT, textAlign: "center" }}>{d.home.nom}</span>
+            </div>
+            <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 130, color: rev < 0.5 ? OR : TXT, transform: `scale(${1 + 0.25 * Math.sin(Math.PI * rev)})`,
+              display: "flex", gap: 18 }}>
+              <span>{score(d.sh)}</span><span style={{ color: GRIS }}>–</span><span>{score(d.sa)}</span>
+            </div>
+            <div style={{ width: 230, display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
+              <Pastille e={d.away} size={130} /><span style={{ fontFamily: FONT, fontWeight: 800, fontSize: 30, color: TXT, textAlign: "center" }}>{d.away.nom}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/* ------------------------------------------------------------ accroche d'un seul gros match (photos des deux joueurs) */
+const AccrocheMatch: React.FC<{ p: AvantMatchProps }> = ({ p }) => {
+  const t = useT();
+  const m = p.matchs[0];
+  const sortie = ramp(t, p.tl.hook - 0.45, 0.45);
+  const a = ressort(t, 0.1, 30, 120);
+  return (
+    <AbsoluteFill style={{ alignItems: "center", opacity: 1 - sortie, filter: `blur(${sortie * 12}px)` }}>
+      <AbsoluteFill style={{ background: `linear-gradient(120deg, ${m.home.c1}33 0%, transparent 45%, transparent 55%, ${m.away.c1}33 100%)` }} />
+      <div style={{ marginTop: 150, textAlign: "center", opacity: ramp(t, 0.05) }}>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 44, color: TXT }}>{m.home.nom} - {m.away.nom}</div>
+        <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 30, color: BLEU, marginTop: 6 }}>{p.pastille.charAt(0) + p.pastille.slice(1).toLowerCase()} · {m.ligue}</div>
+      </div>
+      <div style={{ position: "absolute", top: 330, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 10 }}>
+        {[m.home, m.away].map((e, i) => e.joueur ? (
+          <Img key={i} src={staticFile(e.joueur)} style={{ width: 430, height: 540, objectFit: "contain", objectPosition: "bottom",
+            transform: `translateX(${(1 - a) * (i ? 300 : -300)}px)`, opacity: a, filter: "drop-shadow(0 24px 30px rgba(20,27,45,0.35))" }} />
+        ) : (
+          <div key={i} style={{ width: 430, height: 540, display: "flex", alignItems: "flex-end", justifyContent: "center", paddingBottom: 60 }}>
+            <div style={{ transform: `scale(${a})` }}><Pastille e={e} size={300} /></div>
+          </div>
+        ))}
+      </div>
+      <div style={{ position: "absolute", top: 850, width: 900, transform: `scale(${0.8 + 0.2 * ressort(t, 0.4)})` }}>
+        <div style={{ background: BLEU, borderRadius: 30, padding: "30px 20px", textAlign: "center", boxShadow: "0 24px 60px rgba(47,91,255,0.4)" }}>
+          <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 92, color: "#fff", lineHeight: 1 }}>ON ANALYSE</div>
+          <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 58, color: "#fff", marginTop: 12 }}>{m.home.nom.toUpperCase()} - {m.away.nom.toUpperCase()}</div>
+        </div>
+        <div style={{ margin: "0 30px", background: "#fff", borderRadius: "0 0 22px 22px", padding: "18px 24px", display: "flex", alignItems: "center",
+          justifyContent: "space-between", boxShadow: "0 10px 30px rgba(20,27,45,0.10)" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}><Pastille e={m.home} size={60} /><span style={{ fontFamily: FONT, fontWeight: 800, fontSize: 30 }}>{m.home.nom}</span></div>
+          <div style={{ background: BLEU, color: "#fff", borderRadius: 12, padding: "6px 14px", fontFamily: FONT, fontWeight: 900, fontSize: 32 }}>{m.heure}</div>
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}><span style={{ fontFamily: FONT, fontWeight: 800, fontSize: 30 }}>{m.away.nom}</span><Pastille e={m.away} size={60} /></div>
+        </div>
+        {m.avis2 ? (
+          <div style={{ marginTop: 26, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 40, color: TXT, opacity: ramp(t, 1.0) }}>
+            2 avis <span style={{ color: BLEU }}>? ?</span></div>
+        ) : null}
       </div>
     </AbsoluteFill>
   );
@@ -381,18 +460,26 @@ export const AvantMatch: React.FC<AvantMatchProps> = (p) => {
     <AbsoluteFill style={{ background: FOND }}>
       <Fond />
       <AbsoluteFill style={{ transform: `scale(${derive})` }}>
-        {t < p.tl.hook ? <Accroche p={p} /> : null}
+        {t < p.tl.hook ? (p.format === "match" ? <AccrocheMatch p={p} /> : <Accroche p={p} />) : null}
         {actif >= 0 ? (() => {
           const b = blocs[actif];
           const m = p.matchs[actif];
-          const tFinIntro = b.stats.length ? b.stats[0] : b.avis;
+          const ders = b.derniers || [];
+          const tApresDerniers = b.stats.length ? b.stats[0] : b.avis;
+          const tFinIntro = ders.length ? ders[0] : tApresDerniers;
           const scenes: React.ReactNode[] = [];
           if (t < tFinIntro) scenes.push(<SceneIntro key="i" p={p} m={m} t0={b.debut} t1={tFinIntro} />);
+          ders.forEach((d0, j) => {
+            const d1 = j + 1 < ders.length ? ders[j + 1] : tApresDerniers;
+            if (t >= d0 && t < d1 && m.derniers && m.derniers[j]) scenes.push(<SceneDernier key={`d${j}`} d={m.derniers[j]} t0={d0} t1={d1} />);
+          });
           b.stats.forEach((s0, j) => {
             const s1 = j + 1 < b.stats.length ? b.stats[j + 1] : b.avis;
             if (t >= s0 && t < s1 && m.stats[j]) scenes.push(<SceneStat key={`s${j}`} m={m} s={m.stats[j]} idx={j} t0={s0} t1={s1} />);
           });
-          if (t >= b.avis) scenes.push(<SceneAvis key="a" m={m} t0={b.avis} t1={b.fin} />);
+          const finAvis1 = b.avis2 && m.avis2 ? b.avis2 : b.fin;
+          if (t >= b.avis && t < finAvis1) scenes.push(<SceneAvis key="a" m={m} t0={b.avis} t1={finAvis1} label={m.avis2 ? "Avis 1" : undefined} />);
+          if (b.avis2 && m.avis2 && t >= b.avis2) scenes.push(<SceneAvis key="a2" m={m} t0={b.avis2} t1={b.fin} a={m.avis2} label="Avis 2" />);
           const revele = !m.mystere || t > b.debut + 1.3;
           return (<>
             <Bandeau p={p} actif={actif} reveleMystere={revele} />
