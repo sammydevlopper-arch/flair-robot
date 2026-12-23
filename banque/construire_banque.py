@@ -94,7 +94,8 @@ def fiches_wikidata(noms: list[str]) -> dict[str, dict]:
     tous = sorted({i for v in par_nom.values() for i in v})
     ents: dict = {}
     for k in range(0, len(tous), 40):
-        e = wiki("https://www.wikidata.org/w/api.php", {"action": "wbgetentities", "ids": "|".join(tous[k:k + 40]), "props": "claims|sitelinks"})
+        e = wiki("https://www.wikidata.org/w/api.php", {"action": "wbgetentities", "ids": "|".join(tous[k:k + 40]), "props": "claims|sitelinks",
+                                                        "sitefilter": "enwiki|frwiki|eswiki|itwiki|dewiki|ptwiki|arwiki"})
         ents.update(e.get("entities") or {})
     out = {}
     for n, ids in par_nom.items():
@@ -104,11 +105,29 @@ def fiches_wikidata(noms: list[str]) -> dict[str, dict]:
             p18 = ent.get("claims", {}).get("P18") or []
             fichier = p18[0]["mainsnak"].get("datavalue", {}).get("value") if p18 else None
             sl = len(ent.get("sitelinks", {}))
-            if best is None or sl > best["notoriete"]:
-                best = {"qid": q, "fichier": fichier, "notoriete": sl}
+            titre = (ent.get("sitelinks", {}).get("enwiki") or {}).get("title")
+            if best is None or sl > best["sl"]:
+                best = {"qid": q, "fichier": fichier, "sl": sl, "titre_en": titre}
         if best:
+            best["notoriete"] = vues_recentes(best["titre_en"]) if best["titre_en"] else 0
             out[n] = best
     return out
+
+
+def vues_recentes(titre: str) -> int:
+    """Popularité actuelle : vues de la page Wikipédia anglaise sur les 30 derniers jours."""
+    import datetime as dt
+    from urllib.parse import quote
+    fin = dt.date.today() - dt.timedelta(days=1)
+    debut = fin - dt.timedelta(days=30)
+    url = (f"https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/"
+           f"{quote(titre.replace(' ', '_'), safe='')}/daily/{debut:%Y%m%d}/{fin:%Y%m%d}")
+    try:
+        r = requests.get(url, headers=UA, timeout=20)
+        time.sleep(0.2)
+        return sum(x.get("views", 0) for x in r.json().get("items", [])) if r.ok else 0
+    except Exception:
+        return 0
 
 
 def fiche_wikidata(nom: str) -> dict | None:
@@ -132,7 +151,8 @@ def photos_recentes(qid: str, n: int = 12) -> list[str]:
     """Fichiers Commons qui montrent ce joueur (déclaration « dépeint »), les plus récents d'abord."""
     d = wiki("https://commons.wikimedia.org/w/api.php", {"action": "query", "list": "search", "srnamespace": 6, "srlimit": n,
                                                          "srsearch": f"haswbstatement:P180={qid} filetype:bitmap", "srsort": "create_timestamp_desc"})
-    return [x["title"].removeprefix("File:") for x in d.get("query", {}).get("search", [])]
+    fs = [x["title"].removeprefix("File:") for x in d.get("query", {}).get("search", [])]
+    return [f for f in fs if "crop" in f.lower()] + [f for f in fs if "crop" not in f.lower()]
 
 
 def image_libre(fichier: str) -> dict | None:
@@ -160,7 +180,7 @@ def images_libres(fichiers: list[str]) -> list[dict]:
             info = (page.get("imageinfo") or [{}])[0]
             ordre[0]["url"] = info.get("thumburl") or info.get("url")
             ordre[0]["page"] = info.get("descriptionurl")
-    return [x for x in ordre[:1] if x.get("url")]
+    return [x for x in ordre[:1] if x.get("url")] + ordre[1:3]
 
 
 def _info_libre(page: dict) -> dict | None:
@@ -190,6 +210,8 @@ def detourer(data: bytes) -> Image.Image:
     bbox = im.getbbox()
     if bbox:
         im = im.crop(bbox)
+    if im.size[0] > im.size[1] * 1.05:
+        raise ValueError("plusieurs personnes ou photo trop large")
     # garde le haut du corps (tête et épaules), comme sur la vidéo modèle
     w, h = im.size
     if h > w * 1.25:
@@ -220,7 +242,7 @@ def club(team: dict, credits: dict) -> None:
         f = fiches.get(p["name"])
         if f:
             g = groupe(p.get("position"))
-            cands.append((f["notoriete"] + (8 if g == 0 else 4 if g == 1 else 0), p["name"], f))
+            cands.append((f["notoriete"] * (1.5 if g == 0 else 1.2 if g == 1 else 1.0), p["name"], f))
     cands.sort(key=lambda x: x[0], reverse=True)
     dossier.mkdir(parents=True, exist_ok=True)
     gardes, manques = [], []
@@ -228,16 +250,21 @@ def club(team: dict, credits: dict) -> None:
         if len(gardes) >= PAR_CLUB:
             break
         libres = images_libres(photos_recentes(f["qid"]) + ([f["fichier"]] if f.get("fichier") else []))
-        img = libres[0] if libres else None
-        if not img:
-            manques.append(nom)
-            continue
-        try:
-            r = requests.get(img["url"], headers=UA, timeout=60)
-            r.raise_for_status()
-            im = detourer(r.content)
-        except Exception as e:
-            print(f"    {nom} : image ignorée ({e})", flush=True)
+        img, im = None, None
+        for k, cand in enumerate(libres):
+            if not cand.get("url"):
+                u = images_libres([cand["fichier"]])
+                cand = u[0] if u else cand
+            if not cand.get("url"):
+                continue
+            try:
+                r = requests.get(cand["url"], headers=UA, timeout=60)
+                r.raise_for_status()
+                im, img = detourer(r.content), cand
+                break
+            except Exception as e:
+                print(f"    {nom} : photo {k + 1} ignorée ({e})", flush=True)
+        if im is None:
             manques.append(nom)
             continue
         fichier = f"{len(gardes) + 1}.webp"
