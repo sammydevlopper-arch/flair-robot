@@ -1,3 +1,2 @@
 --format journee --ligue PL --theme terrain
---format chocs --date 2026-12-26 --theme terrain
 --format match --date 2026-12-26 --theme terrain
