@@ -466,5 +466,29 @@
   "tla": "RBL",
   "logo": "721.png",
   "couleurs": "White / Red"
+ },
+ "511": {
+  "nom": "Toulouse",
+  "tla": "TOU",
+  "logo": "511.png",
+  "couleurs": "Violet / White"
+ },
+ "512": {
+  "nom": "Brest",
+  "tla": "BRE",
+  "logo": "512.png",
+  "couleurs": "White / Red"
+ },
+ "516": {
+  "nom": "Marseille",
+  "tla": "MAR",
+  "logo": "516.png",
+  "couleurs": "White / Blue"
+ },
+ "519": {
+  "nom": "Auxerre",
+  "tla": "AJA",
+  "logo": "519.png",
+  "couleurs": "White / Blue"
  }
 }
