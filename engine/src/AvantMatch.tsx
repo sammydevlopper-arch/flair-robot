@@ -199,7 +199,7 @@ const CarteStats: React.FC<{ m: Match; t: number; at: number; flou: number; surl
             </div>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
               <span style={{ color: "#AEB6CC", fontFamily: FONT, fontWeight: 700, fontSize: 24 }}>{m.ligue}</span>
-              <span style={{ color: "#fff", fontFamily: FONT, fontWeight: 900, fontSize: 56 }}>{m.heure}</span>
+              <span style={{ color: "#fff", fontFamily: FONT, fontWeight: 900, fontSize: 56, opacity: 0.0 }}>{m.heure}</span>
             </div>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, width: 220 }}>
               <Pastille e={away} size={110} /><span style={{ color: "#fff", fontFamily: FONT, fontWeight: 700, fontSize: 26 }}>{away ? away.nom : "?"}</span>
@@ -232,14 +232,14 @@ const CarteStats: React.FC<{ m: Match; t: number; at: number; flou: number; surl
 const SceneIntro: React.FC<{ p: AvantMatchProps; m: Match; t0: number; t1: number }> = ({ p, m, t0, t1 }) => {
   const t = useT();
   const a = ressort(t, t0 + 0.05, 30, 120);
-  const sortie = ramp(t, t1 - 0.35, 0.35);
+  const sortie = ramp(t, t1 - 0.22, 0.22);
   const mys = p.mystere;
   const revele = m.mystere && mys ? ramp(t, t0 + 1.3, 0.5) : 1;
   const cache = m.mystere && mys && revele < 0.5 ? mys.equipe.nom : null;
   const eqs: (Eq | null)[] = [cache === m.home.nom ? null : m.home, cache === m.away.nom ? null : m.away];
   return (
     <AbsoluteFill style={{ alignItems: "center", opacity: 1 - sortie, filter: `blur(${sortie * 10}px)` }}>
-      <div style={{ position: "absolute", top: 640, transform: `translateY(${(1 - a) * 700}px) perspective(1600px) rotateX(${(1 - a) * 25}deg)` }}>
+      <div style={{ position: "absolute", top: 700, transform: `translateY(${(1 - a) * 700}px) perspective(1600px) rotateX(${(1 - a) * 25}deg)` }}>
         <CarteStats m={m} t={t} at={t0} flou={4} teteSombre cache={cache} />
       </div>
       <div style={{ position: "absolute", top: 70, display: "flex", gap: 120, alignItems: "flex-end" }}>
@@ -304,7 +304,7 @@ const SceneStat: React.FC<{ m: Match; s: Stat; idx: number; t0: number; t1: numb
           })}
         </div>
       </div>
-      <div style={{ position: "absolute", top: 760, transform: `translateY(${(1 - entree) * 600}px) perspective(1600px) rotateX(${(1 - entree) * 18}deg)` }}>
+      <div style={{ position: "absolute", top: 760, transform: `translateY(${(1 - entree) * 260}px) perspective(1600px) rotateX(${(1 - entree) * 18}deg)` }}>
         <CarteStats m={m} t={t} at={t0} flou={5} surligne={idx % 4} onglet={s.onglet} />
       </div>
     </AbsoluteFill>

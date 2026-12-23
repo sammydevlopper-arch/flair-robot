@@ -156,12 +156,20 @@ def avis(m: dict, fh: list[dict], fa: list[dict], deja: dict[str, int]) -> dict:
         inv = tx("invaincu", f)[0]
         vic_dom, k5, n5 = tx("victoire", f, dom, 5)
         vic_opp = tx("victoire", fo)[0]
-        if inv >= 0.8 and vic_opp <= 0.5:
+        if inv >= 0.7 and vic_opp <= 0.5:
             c.append((inv - 0.3 * vic_opp, f"nonperd_{cote}", f"{eq['nom']} ne perd pas",
                       [_stat(eq, f, "invaincu"), _stat(opp, fo, "victoire")], f"nonperd_{cote}"))
         if n5 >= 4 and vic_dom >= 0.8 and tx("defaite", fo)[0] >= 0.4:
             c.append((vic_dom - 0.05, f"gagne_{cote}", f"{eq['nom']} gagne",
                       [_stat(eq, f, "victoire", dom, 5), _stat(opp, fo, "defaite")], f"gagne_{cote}"))
+        vic10 = tx("victoire", f)[0]
+        if vic10 >= 0.7 and tx("defaite", fo)[0] >= 0.4:
+            c.append((vic10, f"gagne_{cote}", f"{eq['nom']} gagne",
+                      [_stat(eq, f, "victoire"), _stat(opp, fo, "defaite")], f"gagne_{cote}"))
+        mq, enc = tx("marque", f)[0], tx("encaisse", fo)[0]
+        if mq >= 0.9 and enc >= 0.6:
+            c.append(((mq + enc) / 2 - 0.04, f"marque_{cote}", f"{eq['nom']} marque au moins un but",
+                      [_stat(eq, f, "marque"), _stat(opp, fo, "encaisse")], f"marque_{cote}"))
         mt = tx("mene_mt", f)[0]
         if mt >= 0.6 and tx("victoire", fo)[0] <= 0.4:
             c.append((mt + 0.1, f"mene_{cote}", f"{eq['nom']} mène à la pause",
@@ -188,8 +196,12 @@ def avis(m: dict, fh: list[dict], fa: list[dict], deja: dict[str, int]) -> dict:
         return x[0] - 0.08 * deja.get(base, 0)
 
     c.sort(key=note, reverse=True)
-    if not c or note(c[0]) < 0.62:
-        st = [_stat(H, fh, "invaincu"), _stat(A, fa, "invaincu")]
+    if not c or note(c[0]) < 0.58:
+        # pas d'avis : on montre quand même le chiffre le plus frappant du match
+        tous = [_stat(e, f, k) for e, f in ((H, fh), (A, fa)) for k in ("invaincu", "marque", "encaisse", "btts", "victoire")]
+        tous = [s for s in tous if s["n"]]
+        tous.sort(key=lambda s: abs(s["taux"] - 0.5), reverse=True)
+        st = tous[:2] or [_stat(H, fh, "invaincu"), _stat(A, fa, "invaincu")]
         return {"type": "aucun", "texte": "Pas d'avis", "stats": st, "verif": None,
                 "voix": "Pas d'avis sur ce match : les chiffres ne tranchent pas."}
     best = c[0]
@@ -349,11 +361,11 @@ def preparer(fmt: str, ms: list[dict], max_matchs: int, graine: str) -> tuple[li
         b["mystere"] = True
         eq, opp = b[mys["cote"]], b["away" if mys["cote"] == "home" else "home"]
         f, fo = formes.get(eq["id"], []), formes.get(opp["id"], [])
-        texte = {"invaincu": f"{eq['nom']} ne perd pas", "victoire": f"{eq['nom']} gagne", "marque": f"{eq['nom']} marque"}[mys["cle"]]
+        texte = {"invaincu": f"{eq['nom']} ne perd pas", "victoire": f"{eq['nom']} gagne", "marque": f"{eq['nom']} marque au moins un but"}[mys["cle"]]
         verif = {"invaincu": "nonperd", "victoire": "gagne", "marque": "marque"}[mys["cle"]] + "_" + mys["cote"]
-        st = [_stat(eq, f, mys["cle"]), _stat(opp, fo, "victoire" if mys["cle"] != "marque" else "encaisse")]
+        st = [_stat(opp, fo, "victoire" if mys["cle"] != "marque" else "encaisse"), _stat(eq, f, mys["cle"])]
         b["avis"] = {"type": verif, "texte": texte, "stats": st, "verif": verif,
-                     "preuve": f"{st[0]['k']}/{st[0]['n']} · {st[0]['titre']}", "voix": f"Notre avis : {texte}."}
+                     "preuve": f"{st[1]['k']}/{st[1]['n']} · {st[1]['titre']}", "voix": f"Notre avis : {texte}."}
         b["piege"] = None
     random.seed(graine)
     return blocs, mys, formes
