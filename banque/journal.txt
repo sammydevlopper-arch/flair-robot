@@ -400,3 +400,14 @@
 19:59:07   Genoa : 0 photos (63 s)
 19:59:10       Wikimedia 429, attente 50 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
 20:00:11   Inter : 0 photos (64 s)
+20:00:13       Wikimedia 429, attente 47 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+20:01:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+20:02:03   Juventus : 0 photos (110 s)
+20:02:12       Wikimedia 429, attente 48 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+20:03:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+20:04:09   Lazio : 0 photos (126 s)
+20:04:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+20:05:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+20:06:01   Parma : 0 photos (112 s)
+20:06:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+20:07:04   Napoli : 0 photos (63 s)

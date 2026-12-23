@@ -682,7 +682,15 @@
  "110": {
   "club": "Lazio",
   "joueurs": [],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Andrea Pinamonti",
+   "Mattia Zaccagni",
+   "Albert Guðmundsson",
+   "Gustav Isaksen",
+   "Matteo Cancellieri",
+   "Tijjani Noslin",
+   "Federico Serra"
+  ]
  },
  "112": {
   "club": "Parma",
