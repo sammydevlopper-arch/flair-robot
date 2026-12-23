@@ -1752,6 +1752,22 @@
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Adrien_Rabiot_France_v_Senegal_16_June_2026-253.jpg",
     "date": "2026-06-16"
+   },
+   {
+    "joueur": "Gonçalo Ramos",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Gon%C3%A7alo_Ramos_USMNT_v_Portugal_Mar_31_2026-32_(cropped).jpg",
+    "date": "2026-03-31"
+   },
+   {
+    "joueur": "Samuel Chukwueze",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Антон Зайцев",
+    "page": "https://commons.wikimedia.org/wiki/File:Samu_Chukwueze.jpg",
+    "date": "2018-10-04"
    }
   ],
   "sans_photo_libre": []
@@ -1782,9 +1798,27 @@
     "auteur": "Timmy96",
     "page": "https://commons.wikimedia.org/wiki/File:Radu_Dr%C4%83gu%C8%99in_25072026_(1).jpg",
     "date": "2026-07-25"
+   },
+   {
+    "joueur": "Wilfried Gnonto",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Wilfried_Gnonto_Leeds_v_Sunderland_30_July_2026-040.jpg",
+    "date": "2026-07-30"
+   },
+   {
+    "joueur": "Nicolò Fagioli",
+    "fichier": "5.webp",
+    "licence": "CC0",
+    "auteur": "Original:  Timmy96 / Derivative work:  Danyele",
+    "page": "https://commons.wikimedia.org/wiki/File:Nicol%C3%B2_Fagioli_25072026_(3)_(cropped).jpg",
+    "date": "2026-07-25"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Mateo Pellegrino"
+  ]
  },
  "100": {
   "club": "Roma",
@@ -1806,17 +1840,32 @@
     "date": "2023-08-12"
    },
    {
-    "joueur": "Nahuel Molina",
+    "joueur": "Lorenzo Pellegrini",
     "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Werner100359",
+    "page": "https://commons.wikimedia.org/wiki/File:FC_Salzburg_gegen_AS_Roma_Pellegrini.jpg",
+    "date": "2023-02-16"
+   },
+   {
+    "joueur": "Nahuel Molina",
+    "fichier": "4.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Nahuel_Molina_Argentina_v_Spain_19_July_2026-023.jpg",
     "date": "2026-07-19"
+   },
+   {
+    "joueur": "Marten de Roon",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Ago76",
+    "page": "https://commons.wikimedia.org/wiki/File:Marten_de_Roon_(2).JPG",
+    "date": "2015-08-30"
    }
   ],
   "sans_photo_libre": [
-   "Bryan Cristante",
-   "Lorenzo Pellegrini"
+   "Bryan Cristante"
   ]
  },
  "102": {

@@ -687,3 +687,8 @@
 23:19:00   Deportivo : 3 photos (42 s)
 23:21:50       Wikimedia 429, attente 15 s
 23:22:11   Santander : 2 photos (191 s)
+23:22:52   Milan : 5 photos (39 s)
+23:23:40       Wikimedia 429, attente 20 s
+23:25:39   Fiorentina : 5 photos (167 s)
+23:26:18   Roma : 5 photos (39 s)
+23:26:42   Atalanta : 3 photos (25 s)
