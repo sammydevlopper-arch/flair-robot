@@ -358,5 +358,29 @@
   "tla": "COM",
   "logo": "7397.png",
   "couleurs": "Sky Blue / White"
+ },
+ "1": {
+  "nom": "1. FC Köln",
+  "tla": "KOE",
+  "logo": "1.png",
+  "couleurs": "Red / White"
+ },
+ "2": {
+  "nom": "Hoffenheim",
+  "tla": "TSG",
+  "logo": "2.png",
+  "couleurs": "Blue / White"
+ },
+ "3": {
+  "nom": "Leverkusen",
+  "tla": "B04",
+  "logo": "3.png",
+  "couleurs": "Red / White / Black"
+ },
+ "4": {
+  "nom": "Dortmund",
+  "tla": "BVB",
+  "logo": "4.png",
+  "couleurs": "Black / Yellow"
  }
 }

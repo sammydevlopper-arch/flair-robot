@@ -691,5 +691,50 @@
   "club": "Como 1907",
   "joueurs": [],
   "sans_photo_libre": []
+ },
+ "1": {
+  "club": "1. FC Köln",
+  "joueurs": [],
+  "sans_photo_libre": []
+ },
+ "2": {
+  "club": "Hoffenheim",
+  "joueurs": [],
+  "sans_photo_libre": []
+ },
+ "3": {
+  "club": "Leverkusen",
+  "joueurs": [],
+  "sans_photo_libre": []
+ },
+ "4": {
+  "club": "Dortmund",
+  "joueurs": [
+   {
+    "joueur": "Jobe Bellingham",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Struway2",
+    "page": "https://commons.wikimedia.org/wiki/File:Jobe_Bellingham_May_2022.jpg",
+    "date": "2022-05-07"
+   },
+   {
+    "joueur": "Ethan Nwaneri",
+    "fichier": "2.webp",
+    "licence": "CC BY 3.0",
+    "auteur": "WorldWide1z",
+    "page": "https://commons.wikimedia.org/wiki/File:Ethan_Nwaneri.png",
+    "date": "2024-11-10"
+   },
+   {
+    "joueur": "Felix Kalu Nmecha",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Felix_Nmecha_Ecuador_v_Germany_25_June_2026-172.jpg",
+    "date": "2026-06-25"
+   }
+  ],
+  "sans_photo_libre": []
  }
 }
