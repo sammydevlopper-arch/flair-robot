@@ -514,5 +514,29 @@
   "tla": "PSG",
   "logo": "524.png",
   "couleurs": "Red / Blue / White"
+ },
+ "525": {
+  "nom": "Lorient",
+  "tla": "FCL",
+  "logo": "525.png",
+  "couleurs": "Orange / Black"
+ },
+ "529": {
+  "nom": "Stade Rennais",
+  "tla": "REN",
+  "logo": "529.png",
+  "couleurs": "Red / Black"
+ },
+ "531": {
+  "nom": "Troyes",
+  "tla": "ETR",
+  "logo": "531.png",
+  "couleurs": "Blue / White"
+ },
+ "532": {
+  "nom": "Angers SCO",
+  "tla": "ANG",
+  "logo": "532.png",
+  "couleurs": "Black / White / Gold"
  }
 }

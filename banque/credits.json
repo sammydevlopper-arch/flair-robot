@@ -885,5 +885,104 @@
    }
   ],
   "sans_photo_libre": []
+ },
+ "525": {
+  "club": "Lorient",
+  "joueurs": [
+   {
+    "joueur": "Montassar Talbi",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Антон Зайцев",
+    "page": "https://commons.wikimedia.org/wiki/File:Montassar_Talbi_2022.jpg",
+    "date": "2022-04-16"
+   },
+   {
+    "joueur": "Théo Le Bris",
+    "fichier": "2.webp",
+    "licence": "CC0",
+    "auteur": "Yoslo30",
+    "page": "https://commons.wikimedia.org/wiki/File:Th%C3%A9o_Le_Bris.jpg",
+    "date": "2025-05-17"
+   },
+   {
+    "joueur": "Dembo Sylla",
+    "fichier": "3.webp",
+    "licence": "Public domain",
+    "auteur": "Fédération Guinéenne Football",
+    "page": "https://commons.wikimedia.org/wiki/File:0K8A7470.jpg",
+    "date": "2025-09-05"
+   }
+  ],
+  "sans_photo_libre": []
+ },
+ "529": {
+  "club": "Stade Rennais",
+  "joueurs": [
+   {
+    "joueur": "Esteban Lepaul",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Ludi Locolo",
+    "page": "https://commons.wikimedia.org/wiki/File:Est%C3%A9ban_Lepaul_%C3%A0_l%27entrainement.jpg",
+    "date": "2026-02-25"
+   },
+   {
+    "joueur": "Boulaye Dia",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bigmatbasket",
+    "page": "https://commons.wikimedia.org/wiki/File:Boulaye_Dia_Reims.jpg",
+    "date": "2019-08-10"
+   },
+   {
+    "joueur": "Musa Al Taamari",
+    "fichier": "3.webp",
+    "licence": "CC0",
+    "auteur": "Paté kroute",
+    "page": "https://commons.wikimedia.org/wiki/File:Al_taamari_asse_mhsc_2425.png",
+    "date": "2024-11-23"
+   }
+  ],
+  "sans_photo_libre": [
+   "Eliezer Mayenda"
+  ]
+ },
+ "531": {
+  "club": "Troyes",
+  "joueurs": [
+   {
+    "joueur": "Ibrahim Traoré",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Кирилл Венедиктов",
+    "page": "https://commons.wikimedia.org/wiki/File:Zenit-Slavia_Pr_(1).jpg",
+    "date": "2018-10-05"
+   },
+   {
+    "joueur": "Kandet Diawara",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Hypotypose1",
+    "page": "https://commons.wikimedia.org/wiki/File:Kandet_Diawara.jpg",
+    "date": "2024-05-10"
+   },
+   {
+    "joueur": "Jérémy Le Douaron",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "SonoGrazy",
+    "page": "https://commons.wikimedia.org/wiki/File:Palermo_FC_v_AS_Cittadella,_3_November_2024_-_03.jpg",
+    "date": "2024-11-03"
+   }
+  ],
+  "sans_photo_libre": [
+   "Karim Dermane"
+  ]
+ },
+ "532": {
+  "club": "Angers SCO",
+  "joueurs": [],
+  "sans_photo_libre": []
  }
 }
