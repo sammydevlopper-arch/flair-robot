@@ -124,7 +124,10 @@ def vues_recentes(titre: str) -> int:
            f"{quote(titre.replace(' ', '_'), safe='')}/daily/{debut:%Y%m%d}/{fin:%Y%m%d}")
     try:
         r = SESSION.get(url, timeout=20)
-        time.sleep(0.1)
+        if r.status_code == 429:
+            time.sleep(3)
+            r = SESSION.get(url, timeout=20)
+        time.sleep(0.3)
         return sum(x.get("views", 0) for x in r.json().get("items", [])) if r.ok else 0
     except Exception:
         return 0
@@ -296,7 +299,7 @@ def club(team: dict, credits: dict) -> None:
         g = postes[cle]
         if g == 3:
             continue
-        j["notoriete"] = vues_recentes(j["titre_en"]) if j["titre_en"] else j["sl"]
+        j["notoriete"] = (vues_recentes(j["titre_en"]) if j["titre_en"] else 0) or j["sl"] * 600  # vues indisponibles : estimation
         cands.append((j["notoriete"] * (1.5 if g == 0 else 1.2 if g == 1 else 1.0), j["nom"], j))
     if len(cands) < PAR_CLUB:  # secours : recherche nom par nom
         choisis = choisis[:12]
