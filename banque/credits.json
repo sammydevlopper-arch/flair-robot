@@ -151,5 +151,35 @@
    }
   ],
   "sans_photo_libre": []
+ },
+ "61": {
+  "club": "Chelsea",
+  "joueurs": [
+   {
+    "joueur": "Danny Welbeck",
+    "fichier": "1.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "Bex Walton",
+    "page": "https://commons.wikimedia.org/wiki/File:Danny_Welbeck_(cropped)_WWFC_vs_Brighton_%26_Hove_Albion_4.3.2022.jpg",
+    "date": "2022-04-30"
+   },
+   {
+    "joueur": "Morgan Rogers",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Morgan_Rogers_England_v_Panama_27_June_26-144_(cropped).jpg",
+    "date": "2026-06-27"
+   },
+   {
+    "joueur": "Cole Palmer",
+    "fichier": "3.webp",
+    "licence": "Public domain",
+    "auteur": "The White House",
+    "page": "https://commons.wikimedia.org/wiki/File:Marc_Cucurella_Chelsea_FIFA_Club_World_Cup_(cropped).jpg",
+    "date": "2025-07-13"
+   }
+  ],
+  "sans_photo_libre": []
  }
 }

@@ -15,3 +15,7 @@
 15:20:28       Wikimedia 429, attente 32 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
 15:22:10       Wikimedia 429, attente 50 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
 15:23:13   Man United : 3 photos (166 s)
+15:26:10   Arsenal : 3 photos (0 s)
+15:26:10   Aston Villa : 3 photos (0 s)
+15:28:14   Chelsea : 3 photos (125 s)
+15:28:14   Everton : 3 photos (0 s)
