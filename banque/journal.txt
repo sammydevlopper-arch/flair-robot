@@ -350,3 +350,10 @@
 19:33:03   Osasuna : 0 photos (109 s)
 19:33:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
 19:34:07   Espanyol : 0 photos (63 s)
+19:34:08   Barça : 3 photos (0 s)
+19:34:12       Wikimedia 429, attente 48 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+19:35:10   Getafe : 0 photos (62 s)
+19:35:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+19:36:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+19:37:02   Málaga : 0 photos (112 s)
+19:37:02   Real Madrid : 3 photos (0 s)
