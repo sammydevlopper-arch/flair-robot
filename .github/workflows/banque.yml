@@ -27,6 +27,8 @@ jobs:
       - name: Construire la banque (une ligue après l'autre, gardée au fur et à mesure)
         env:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+          BANQUE_PAR_CLUB: "5"      # 5 joueurs par club
+          BANQUE_RECHERCHE: "1"     # cherche aussi les photos récentes où le joueur figure, si sa fiche n'en a pas de libre
         run: |
           git config user.name "flair-robot"; git config user.email "actions@users.noreply.github.com"
           python banque/construire_banque.py $(cat banque/lancer.txt)
