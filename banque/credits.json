@@ -1924,10 +1924,21 @@
     "auteur": "Pietro Luca Cassarino",
     "page": "https://commons.wikimedia.org/wiki/File:Riccardo_Orsolini.jpg",
     "date": "2025-05-25"
+   },
+   {
+    "joueur": "Arthur Theate",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Arthur_Theate_USMNT_v_Belgium_Mar_28_2026-22_(cropped).jpg",
+    "date": "2026-03-28"
    }
   ],
   "sans_photo_libre": [
-   "Matteo Darmian"
+   "Matteo Darmian",
+   "Oussama El Azzouzi",
+   "Samuel Mbangula",
+   "Martin Vitík"
   ]
  },
  "104": {
@@ -1959,7 +1970,9 @@
    }
   ],
   "sans_photo_libre": [
-   "Harry Winks"
+   "Harry Winks",
+   "Alessandro Deiola",
+   "Michel Adopo"
   ]
  },
  "107": {
@@ -1974,8 +1987,16 @@
     "date": "2019-10-06"
    },
    {
-    "joueur": "Leo Østigård",
+    "joueur": "Junior Messias",
     "fichier": "2.webp",
+    "licence": "CC BY 3.0",
+    "auteur": "TVSEI",
+    "page": "https://commons.wikimedia.org/wiki/File:Junior_Messias.jpg",
+    "date": "2020-02-24"
+   },
+   {
+    "joueur": "Leo Østigård",
+    "fichier": "3.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Leo_Ostigard_Morocco_v_Norway_7_June_2026-42.jpg",
@@ -1983,16 +2004,23 @@
    },
    {
     "joueur": "Tommaso Baldanzi",
-    "fichier": "3.webp",
+    "fichier": "4.webp",
     "licence": "CC BY-SA 2.0",
     "auteur": "Jimmy Baikovicius from Montevideo, Uruguay",
     "page": "https://commons.wikimedia.org/wiki/File:Tommaso_Baldanzi.jpg",
     "date": "2023-06-11"
+   },
+   {
+    "joueur": "Vítor Oliveira",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Tekkila91",
+    "page": "https://commons.wikimedia.org/wiki/File:Vitinha.jpg",
+    "date": "Taken on 1"
    }
   ],
   "sans_photo_libre": [
    "Stephan El Shaarawy",
-   "Junior Messias",
    "Lorenzo Colombo",
    "Mario Mitaj",
    "Hamed Junior Traoré"
@@ -2024,6 +2052,22 @@
     "auteur": "Steindy (talk) 10:15, 11 April 2016 (UTC)",
     "page": "https://commons.wikimedia.org/wiki/File:AUT_vs._TUR_2016-03-29_(342).jpg",
     "date": "2016-04-10"
+   },
+   {
+    "joueur": "Nicolò Barella",
+    "fichier": "4.webp",
+    "licence": "CC BY 4.0",
+    "auteur": "Biser Todorov",
+    "page": "https://commons.wikimedia.org/wiki/File:Nicol%C3%B2_Barella_in_2021.jpg",
+    "date": "2021-03-28"
+   },
+   {
+    "joueur": "Benjamin Pavard",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Кирилл Венедиктов",
+    "page": "https://commons.wikimedia.org/wiki/File:Benjamin_Pavard_20180709.jpg",
+    "date": "2018-07-09"
    }
   ],
   "sans_photo_libre": []

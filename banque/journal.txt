@@ -692,3 +692,7 @@
 23:25:39   Fiorentina : 5 photos (167 s)
 23:26:18   Roma : 5 photos (39 s)
 23:26:42   Atalanta : 3 photos (25 s)
+23:27:29   Bologna : 4 photos (45 s)
+23:28:04   Cagliari : 3 photos (35 s)
+23:28:47   Genoa : 5 photos (43 s)
+23:29:20   Inter : 5 photos (33 s)
