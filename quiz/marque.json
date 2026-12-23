@@ -1,0 +1,16 @@
+{
+  "_note": "Seul endroit à modifier pour changer le nom, le @ ou les couleurs du compte quiz. Couleurs au format #RRGGBB.",
+  "nom": "DÉFI FOOT",
+  "nom_court": "Défi Foot",
+  "handle": "",
+  "couleurs": {
+    "fond": "#0D0221",
+    "fond2": "#2A0A5E",
+    "accent": "#B6FF3B",
+    "accent2": "#FF3D8B",
+    "texte": "#FFFFFF",
+    "doux": "#B9A8E0",
+    "carte": "#1B0B3D"
+  },
+  "fin_voix": "Abonne-toi pour le défi de demain."
+}

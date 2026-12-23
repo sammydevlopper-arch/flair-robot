@@ -21,7 +21,7 @@ from pathlib import Path
 from . import config, guard
 
 MIN_OCTETS = 100_000
-DUREES = {"Match": (15, 90), "Rapid": (12, 90), "DeepPublic": (15, 180), "Bilan": (10, 60)}  # secondes (Shorts : 3 min max)
+DUREES = {"Match": (15, 90), "Rapid": (12, 90), "DeepPublic": (15, 180), "Bilan": (10, 60), "Quiz": (15, 60)}  # secondes (Shorts : 3 min max)
 LIMITES = {"tiktok": 2200, "instagram": 2200, "facebook": 5000, "youtube_description": 5000}
 
 

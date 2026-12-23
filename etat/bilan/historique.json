@@ -1,0 +1,17 @@
+{
+ "entrees": [
+  {
+   "match_id": 567385,
+   "date": "2026-12-22",
+   "match": "Sporting CP – Estoril Praia",
+   "verdict": "Sporting gagne",
+   "outcome": "home",
+   "score": "3-1",
+   "etat": "valide",
+   "source": "football-data.org + TheSportsDB",
+   "analyse": "flair-2ca388370544",
+   "raison": null,
+   "video": "publiee"
+  }
+ ]
+}

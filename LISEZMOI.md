@@ -222,3 +222,111 @@ cd engine && npm install && cd ..
 pip install -r requirements.txt
 python run_daily.py --data samples/dossier_20dec.json --script samples/script_20dec.json --no-voice --no-rapid
 ```
+
+---
+
+# Compte quiz (2e compte) : un défi foot, 2 fois par jour
+
+Ce compte n'a **aucun lien** avec Le Flair Foot : autre nom, autres couleurs, autre profil Upload-Post,
+autres traces (`etat/quiz/`). Il publie des défis où les gens écrivent leur réponse en commentaire.
+
+## Les 5 défis (ils tournent)
+1. **Carrière** : « Devine le joueur grâce à sa carrière » (clubs et années un par un, compte à rebours 6 s, réponse).
+2. **2 clubs** : « Cite un joueur passé par ces 2 clubs » (« 99 % vont échouer », 10 s, 3 bonnes réponses).
+3. **Qui suis-je ?** : 3 indices (sélection et poste, année de naissance et nombre de clubs, deux clubs), 5 s, réponse.
+4. **Un joueur, 3 clubs** : « Quel joueur est passé par ces 3 clubs ? » (plus dur, 10 s, toutes les bonnes réponses connues).
+5. **Histoire du foot** : 3 questions à 4 choix (Coupe du monde, Euro, Ligue des champions, Ballon d'Or),
+   5 s chacune, bonne réponse en vert, « Combien sur 3 ? ».
+
+Règles propres à l'histoire : un seul vainqueur par édition dans Wikidata (sinon question écartée : l'Euro 2004
+y a par erreur deux vainqueurs), édition terminée, et source citée ou édition vieille d'au moins 3 ans.
+Une question « la toute première… » n'est posée que si la plus ancienne édition connue est bien l'année de création
+de la compétition (oui pour Coupe du monde, Euro et C1 ; non pour le Ballon d'Or, incomplet dans Wikidata).
+
+## Photos des joueurs (facultatif, variable `QUIZ_PHOTOS`, `oui` par défaut)
+À la réponse, la photo du joueur s'affiche si Wikimedia Commons en a une **sous licence libre** qui permet l'usage
+commercial (domaine public, CC0, CC BY, CC BY-SA), **sans restriction signalée** (droit à l'image, marque) et avec
+un auteur connu. Jamais de photo de presse. Le crédit (« Photo : auteur, licence, Wikimedia Commons ») est écrit
+en bas de la vidéo et dans chaque légende. Sans photo valable : la silhouette dessinée.
+
+## Le présentateur (un seul visage pour tout le compte)
+Place ses clips dans `engine/public/presentateur/` : `intro.mp4` (avant le quiz) et `conclusion.mp4` (après).
+Ils sont ajoutés tout seuls au début et à la fin de chaque quiz ; sans eux, le quiz sort seul, comme maintenant.
+
+Vidéos de 27 à 40 s en 1080x1920, sans photo de joueur ni logo (texte, formes, silhouette dessinée),
+sons et musique fabriqués par le robot (`quiz/sons.py`), police Archivo Black (licence libre OFL).
+
+## D'où viennent les réponses
+**Wikidata** (données libres, gratuites, sans clé ni compte). Aucune IA n'écrit les réponses.
+Un défi n'est fait que si les données passent tous ces contrôles (`pipeline/quiz_data.py`) :
+- clubs seniors seulement (sélections, équipes de jeunes, équipes B et réserves retirées) ;
+- chaque passage en club a ses deux dates, et elles sont possibles ;
+- carrière **terminée depuis au moins 2 ans** (aucun « club actuel » qui pourrait être périmé) ;
+- au moins la moitié des passages ont une **source citée** dans Wikidata ;
+- pays et poste sans ambiguïté (sinon pas d'indice sur le poste, ou joueur écarté) ;
+- défi 2 clubs : les deux passages datés **et** sourcés, arrivées entre 1990 et l'an dernier, 3 réponses au minimum.
+
+Pas deux fois le même joueur ni la même paire de clubs avant 120 jours (`etat/quiz/historique.json`).
+
+## La voix (crédits ElevenLabs partagés avec Le Flair Foot)
+Voix très courte : l'**accroche** (6 phrases possibles, payées **une seule fois** puis relues depuis le cache
+`etat/quiz/voix/`) et la **réponse** (« C'était Didier Drogba ! », 20 à 60 caractères).
+- Par vidéo : environ 20 à 60 caractères payés (la 1re fois de chaque accroche : +55 à 75).
+- Par mois (60 vidéos) : environ **2 000 à 2 500 caractères**, plus environ 400 une seule fois pour les accroches.
+  Pour comparer, une seule vidéo Match de Le Flair Foot en prend 450 à 600.
+- Variable `QUIZ_VOIX` : `oui` (accroche + réponse, par défaut), `accroche` (accroche seule : presque 0 crédit
+  par mois une fois le cache rempli) ou `non` (aucune voix, musique et sons seulement).
+
+## Ce qu'il te reste à brancher (le jour où tu dis oui)
+1. **Upload-Post** : crée un 2e profil (par exemple `defifoot`) et relie-y les comptes TikTok, YouTube, Instagram
+   et la Page Facebook du quiz. L'offre Basic que tu as déjà compte 5 profils.
+2. **Variables GitHub** (Settings > Secrets and variables > Actions > onglet Variables) :
+   - `QUIZ_UPLOADPOST_PROFIL` = le nom du profil quiz (jamais `leflairfoot`) ;
+   - `QUIZ_PUBLICATION` = `oui` pour allumer la publication du quiz ;
+   - `QUIZ_TEST_PRIVE` = `oui` pour le 1er essai (TikTok « moi seul », YouTube privé, rien sur Instagram/Facebook) ;
+   - facultatif : `QUIZ_UPLOADPOST_PAGE_FB` (Page Facebook), `QUIZ_HANDLE` (le @ affiché en fin de vidéo),
+     `QUIZ_VOICE_ID` (une autre voix ElevenLabs que celle de Le Flair Foot), `QUIZ_VOIX`.
+   - Les secrets existants servent tels quels (`UPLOADPOST_API_KEY`, `ELEVENLABS_API_KEY`, Telegram).
+3. **Nom et couleurs** : un seul fichier, `quiz/marque.json` (nom affiché, nom court, @, couleurs).
+4. Essai à la main : Actions > « Quiz foot - défi du jour » > Run workflow (voix « non » pour ne rien dépenser).
+
+Horaires : 11h30 et 14h30 UTC (12h30 et 15h30 à Cotonou), loin de l'analyse du matin (9h Cotonou)
+et des Bilans du soir (à partir de 16h15). Pour changer : les lignes `cron` de `.github/workflows/quiz-daily.yml`.
+Consommation GitHub Actions : environ 5 à 7 min par passage, soit 300 à 450 min par mois.
+
+## Tester à la main (sans réseau, sans crédit)
+```
+python run_quiz.py --data samples/quiz --type carriere --joueur Q48892 --no-voice --exemple
+python run_quiz.py --data samples/quiz --type qui_suis_je --joueur Q1255625 --no-voice --exemple
+python run_quiz.py --data samples/quiz --type deux_clubs --paire Q7156,Q631 --no-voice --exemple
+python run_quiz.py --data samples/quiz --type trois_clubs --paire Q180305,Q1422,Q9617 --no-voice --exemple
+python run_quiz.py --data samples/quiz --type histoire --seed 3 --no-voice --exemple
+python -m pytest tests/test_quiz.py -q
+```
+
+## Quiz sur Le Flair Foot (depuis le 23 déc. 2026)
+
+- **Chaque jour à 16h (Cotonou)** : workflow « Le Flair Foot - quiz du jour » (`flair-quiz.yml`), en plus de
+  l'analyse de 9h et du Bilan. Même profil Upload-Post, même variable `FLAIR_PUBLICATION`, même mode test privé.
+- **Les jours sans match** : le passage de 9h publie un quiz à la place de l'analyse (d'un autre type que celui de 16h).
+- Couleurs, police (Anton), @leflairfoot et fin « ANALYSES COMPLÈTES : LIEN EN BIO » : `quiz/marque_leflairfoot.json`.
+- Historique à part (`etat/quiz_leflairfoot/`) : pas deux fois le même joueur ou les mêmes clubs avant 120 jours,
+  et le type de défi tourne d'un passage à l'autre.
+- Wikidata muet : le robot s'arrête après 3 échecs d'affilée et prend un défi dans la banque de secours du dépôt
+  (`samples/quiz/`, réponses déjà vérifiées). Rien de sûr : rien n'est publié et tu es prévenu sur Telegram.
+- Lancer à la main : onglet Actions > « Le Flair Foot - quiz du jour » > Run workflow (type, joueur, clubs imposés,
+  `donnees = secours` pour reprendre exactement un défi déjà vu en aperçu).
+- Variables facultatives : `QUIZ_VOIX` (`oui` par défaut, `accroche` ou `non` pour économiser ElevenLabs),
+  `QUIZ_TYPES`, `QUIZ_PHOTOS`. Aucun nouveau secret.
+- Le workflow du 2e compte (`quiz-daily.yml`) n'a plus d'horaire tant que ce compte n'est pas validé.
+
+### Voix off des quiz (gratuite, sans ElevenLabs)
+- Toute la vidéo est commentée : accroche, chaque club ou indice, « Tu as dix secondes », « Trois, deux, un »,
+  la réponse, puis la fin vers le lien en bio. La vidéo se cale sur la durée de chaque phrase.
+- Variable `QUIZ_TTS` : `edge` (par défaut, voix Microsoft « Henri », rapide), `chatterbox` (Chatterbox
+  Multilingual, licence MIT, plus expressif, émotion réglée par `QUIZ_VOIX_EXPRESSION` de 0.3 à 1.0, mais
+  8 à 9 min de plus par quiz sur GitHub), `piper` (voix libre SIWIS, CC BY 4.0, crédit ajouté aux légendes),
+  `elevenlabs` (ancienne voix payante). `QUIZ_VOIX_EDGE` change la voix Edge (ex. `fr-FR-RemyMultilingualNeural`).
+- La voix Edge passe par le service gratuit « Lire à voix haute » de Microsoft Edge, sans accord officiel de
+  Microsoft : s'il ne répond pas, le robot passe tout seul à Piper. `QUIZ_VOIX = non` coupe la voix.
+- Essai comparatif : branche `essais-voix` (workflow « Essai des voix off »).

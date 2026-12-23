@@ -314,7 +314,10 @@ def main() -> int:
                          "Pas d'analyse aujourd'hui.")
         raise
     if not matches:
-        notify.send_text(f"Le Flair Foot {day} : aucun match des compétitions suivies aujourd'hui.")
+        notify.send_text(f"Le Flair Foot {day} : aucun match des compétitions suivies aujourd'hui. "
+                         "Un quiz part à la place (étape suivante du workflow).")
+        # Repère lu par le workflow : les jours sans match, le passage de 9h publie un quiz à la place.
+        (Path(args.out) / "aucun_match").write_text(day.isoformat())
         return 0
 
     # 1) scripts (le 1er match reçoit la recherche web et la vidéo Match)

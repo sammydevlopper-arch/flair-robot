@@ -1,0 +1,21 @@
+{
+  "_note": "Quiz publié sur les comptes Le Flair Foot (QUIZ_COMPTE=leflairfoot) : couleurs et polices de la marque, fin vers le lien en bio (chaîne WhatsApp).",
+  "nom": "LE FLAIR FOOT",
+  "nom_court": "Le Flair Foot",
+  "handle": "@leflairfoot",
+  "police": "Anton",
+  "abonne": "ANALYSES COMPLÈTES : LIEN EN BIO",
+  "signature": "analyses foot et quiz chaque jour. Analyses complètes : lien en bio.",
+  "ligne_insta": "Analyses complètes : lien en bio.",
+  "tags": "#football #foot #quizfoot #footquiz #leflairfoot",
+  "couleurs": {
+    "fond": "#070B14",
+    "fond2": "#111A2E",
+    "accent": "#FFC83A",
+    "accent2": "#FF9F1C",
+    "texte": "#FFFFFF",
+    "doux": "#9AA6C2",
+    "carte": "#142038"
+  },
+  "fin_voix": "Et pour les analyses complètes, c'est le lien en bio."
+}

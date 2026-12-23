@@ -88,6 +88,39 @@ jobs:
           # Sans risque de doublon : une vidéo déjà publiée est reconnue et sautée.
           python run_daily.py $ARGS || { echo "Nouvel essai dans 2 minutes"; sleep 120; python run_daily.py $ARGS; }
 
+      - name: Quiz à la place de l'analyse (jours sans match)
+        env:
+          QUIZ_COMPTE: leflairfoot
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FLAIR_PUBLIEUR: ${{ vars.FLAIR_PUBLIEUR }}
+          UPLOADPOST_API_KEY: ${{ secrets.UPLOADPOST_API_KEY }}
+          UPLOADPOST_API_URL: ${{ vars.UPLOADPOST_API_URL }}
+          UPLOADPOST_PROFIL: ${{ vars.UPLOADPOST_PROFIL }}
+          UPLOADPOST_PAGE_FB: ${{ vars.UPLOADPOST_PAGE_FB }}
+          UPLOADPOST_RESEAUX: ${{ vars.UPLOADPOST_RESEAUX }}
+          POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
+          POSTIZ_API_URL: ${{ vars.POSTIZ_API_URL }}
+          FLAIR_PUBLICATION: ${{ vars.FLAIR_PUBLICATION }}
+          FLAIR_TEST_PRIVE: ${{ vars.FLAIR_TEST_PRIVE }}
+          FLAIR_TEST_MODELE: ${{ vars.FLAIR_TEST_MODELE }}
+          FLAIR_LABEL_IA: ${{ vars.FLAIR_LABEL_IA }}
+          FLAIR_ESSAIS: ${{ vars.FLAIR_ESSAIS }}
+          QUIZ_VOIX: ${{ vars.QUIZ_VOIX }}
+          QUIZ_TTS: ${{ vars.QUIZ_TTS }}
+          QUIZ_VOIX_EDGE: ${{ vars.QUIZ_VOIX_EDGE }}
+          QUIZ_VOIX_EXPRESSION: ${{ vars.QUIZ_VOIX_EXPRESSION }}
+          QUIZ_PHOTOS: ${{ vars.QUIZ_PHOTOS }}
+          QUIZ_TYPES: ${{ vars.QUIZ_TYPES }}
+        run: |
+          if [ ! -f out/aucun_match ]; then echo "Des matchs aujourd'hui : pas de quiz à 9h (celui de 16h passe quand même)."; exit 0; fi
+          ARGS=""
+          if [ "${{ github.event.inputs.voix }}" = "non" ]; then ARGS="$ARGS --no-voice"; fi
+          if [ -n "${{ github.event.inputs.date }}" ]; then ARGS="$ARGS --date ${{ github.event.inputs.date }}"; fi
+          python run_quiz.py $ARGS
+
       - name: Garder les vidéos (7 jours)
         if: always()
         uses: actions/upload-artifact@v4
