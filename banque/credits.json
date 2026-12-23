@@ -593,6 +593,22 @@
     "auteur": "Nickb1792",
     "page": "https://commons.wikimedia.org/wiki/File:Ethan_Ampadu_With_Wales_2020_(cropped).jpg",
     "date": "2021-01-11"
+   },
+   {
+    "joueur": "Nico Elvedi",
+    "fichier": "4.webp",
+    "licence": "CC BY 4.0",
+    "auteur": "Press Service of the President of the Republic of Azerbaijan",
+    "page": "https://commons.wikimedia.org/wiki/File:Wales-Switzerland_match_at_Euro_2020_in_Baku_(cropped).jpg",
+    "date": "2021-06-12"
+   },
+   {
+    "joueur": "Sean Longstaff",
+    "fichier": "5.webp",
+    "licence": "CC0",
+    "auteur": "Timmy96",
+    "page": "https://commons.wikimedia.org/wiki/File:Sean_Longstaff_13092025_(1).jpg",
+    "date": "2025-09-13"
    }
   ],
   "sans_photo_libre": [
@@ -626,10 +642,22 @@
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Julio_Enciso_France_v_Paraguay_4_July_2026-039.jpg",
     "date": "2026-07-04"
+   },
+   {
+    "joueur": "Saša Lukić",
+    "fichier": "4.webp",
+    "licence": "CC0",
+    "auteur": "Timmy96",
+    "page": "https://commons.wikimedia.org/wiki/File:Sa%C5%A1a_Luki%C4%87_with_a_fan_110502024_(cropped).jpg",
+    "date": "2024-05-11"
    }
   ],
   "sans_photo_libre": [
-   "Daizen Maeda"
+   "Daizen Maeda",
+   "Leif Davis",
+   "Marcelino Núñez",
+   "Sindre Walle Egeli",
+   "Anis Mehmeti"
   ]
  },
  "351": {
@@ -658,6 +686,22 @@
     "auteur": "Supporterhéninois",
     "page": "https://commons.wikimedia.org/wiki/File:Lens_-_Nice_(23-01-2021)_52.jpg",
     "date": "2021-01-23"
+   },
+   {
+    "joueur": "Liam Delap",
+    "fichier": "4.webp",
+    "licence": "Public domain",
+    "auteur": "The White House",
+    "page": "https://commons.wikimedia.org/wiki/File:Liam_Delap_in_2025.jpg",
+    "date": "2025-07-13"
+   },
+   {
+    "joueur": "Xaver Schlager",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Werner100359",
+    "page": "https://commons.wikimedia.org/wiki/File:FC_Liefering_gegen_Austria_Lustenau_SKY_GO_Liga_15.JPG",
+    "date": "2015-04-24"
    }
   ],
   "sans_photo_libre": []
@@ -688,6 +732,22 @@
     "auteur": "Chensiyuan",
     "page": "https://commons.wikimedia.org/wiki/File:1_Eddie_Nketiah_2018.jpg",
     "date": "2018-07-28"
+   },
+   {
+    "joueur": "Takehiro Tomiyasu",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Hans Reefman",
+    "page": "https://commons.wikimedia.org/wiki/File:Takehiro_Tomiyasu_2026.JPG",
+    "date": "11-04-2026"
+   },
+   {
+    "joueur": "Ben Chilwell",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Дмитрий Пукалик",
+    "page": "https://commons.wikimedia.org/wiki/File:Ben_Chilwell_2020.jpg",
+    "date": "2020-10-28"
    }
   ],
   "sans_photo_libre": [
