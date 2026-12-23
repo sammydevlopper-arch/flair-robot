@@ -196,6 +196,22 @@ def club(team: dict, credits: dict) -> None:
     credits[tid] = {"club": team.get("shortName") or team.get("name"), "joueurs": gardes, "sans_photo_libre": manques}
 
 
+def pousser(message: str) -> None:
+    """Enregistre ce qui est fait sur la branche (si on tourne dans GitHub Actions), pour ne rien perdre."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    import subprocess
+    br = os.environ.get("GITHUB_REF_NAME", "")
+    subprocess.run("git add banque/logos banque/joueurs banque/credits.json banque/clubs.json", shell=True)
+    if subprocess.run("git diff --cached --quiet", shell=True).returncode == 0:
+        return
+    subprocess.run(["git", "commit", "-qm", message])
+    for _ in range(3):
+        if subprocess.run(f"git pull --rebase -q origin {br} && git push -q origin HEAD:{br}", shell=True).returncode == 0:
+            return
+        time.sleep(5)
+
+
 def main() -> None:
     codes = sys.argv[1:] or ["PL"]
     credits_f = RACINE / "credits.json"
@@ -204,8 +220,9 @@ def main() -> None:
     index = json.loads(index_f.read_text()) if index_f.exists() else {}
     for code in codes:
         teams = fd(f"/competitions/{code}/teams").get("teams", [])
-        print(f"{code} : {len(teams)} clubs", flush=True)
-        for t in teams:
+        print(f"{code} : {len(teams)} clubs (effectif fourni : {bool(teams and teams[0].get('squad'))})", flush=True)
+        for n, t in enumerate(teams, 1):
+            debut = time.time()
             print(f"  {t.get('shortName')}", flush=True)
             try:
                 lg = logo(t)
@@ -220,6 +237,9 @@ def main() -> None:
                 print(f"    joueurs ignorés ({e})", flush=True)
             credits_f.write_text(json.dumps(credits, ensure_ascii=False, indent=1))
             index_f.write_text(json.dumps(index, ensure_ascii=False, indent=1))
+            print(f"    ({time.time() - debut:.0f} s)", flush=True)
+            if n % 4 == 0 or n == len(teams):
+                pousser(f"Banque d'images : {code} ({n}/{len(teams)} clubs)")
 
 
 if __name__ == "__main__":

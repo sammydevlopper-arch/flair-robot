@@ -29,9 +29,4 @@ jobs:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
         run: |
           git config user.name "flair-robot"; git config user.email "actions@users.noreply.github.com"
-          for code in $(cat banque/lancer.txt); do
-            python banque/construire_banque.py $code || echo "ligue $code incomplète"
-            git add banque/logos banque/joueurs banque/credits.json banque/clubs.json 2>/dev/null || true
-            git commit -qm "Banque d'images : $code" || continue
-            for i in 1 2 3; do git pull --rebase -q origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && break; sleep 5; done
-          done
+          python banque/construire_banque.py $(cat banque/lancer.txt)
