@@ -68,7 +68,7 @@ const Pastille: React.FC<{ e: Eq | null; size: number }> = ({ e, size }) => e &&
 ) : (
   <div style={{ width: size, height: size, borderRadius: size, border: `${Math.max(2, Math.round(size / 16))}px dashed ${BLEU}`,
     background: "#fff", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-    <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: size * 0.5, color: BLEU }}>?</span>
+    <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: size * 0.5, color: PT() }}>?</span>
   </div>
 );
 
@@ -355,7 +355,7 @@ const SceneAvis: React.FC<{ m: Match; t0: number; t1: number; a?: Avis; label?: 
         {!aucun ? (
           <div style={{ marginTop: 18, background: "#fff", borderRadius: 18, padding: "20px 26px", display: "flex", alignItems: "center", gap: 16,
             boxShadow: "0 12px 34px rgba(20,27,45,0.14)", transform: `translateX(${(1 - ligne) * -200}px)`, opacity: ligne }}>
-            <span style={{ flex: 1, fontFamily: FONT, fontWeight: 800, fontSize: 36, color: BLEU }}>{av.texte}</span>
+            <span style={{ flex: 1, fontFamily: FONT, fontWeight: 800, fontSize: 36, color: PT() }}>{av.texte}</span>
             <div style={{ width: 54, height: 54, borderRadius: 54, background: BLEU, color: SUR_P, display: "flex", alignItems: "center", justifyContent: "center",
               fontSize: 34, fontWeight: 900, transform: `scale(${coche})` }}>✓</div>
           </div>
@@ -363,7 +363,7 @@ const SceneAvis: React.FC<{ m: Match; t0: number; t1: number; a?: Avis; label?: 
         {!aucun && av.preuve ? (
           <div style={{ marginTop: 26, display: "flex", justifyContent: "center", opacity: ramp(t, t0 + 1.3) }}>
             <div style={{ background: "#fff", borderRadius: 14, padding: "12px 22px", boxShadow: "0 8px 24px rgba(20,27,45,0.10)", fontFamily: FONT, fontWeight: 800, fontSize: 30, color: TXT }}>
-              <span style={{ color: BLEU }}>{av.preuve.split(" · ")[0]}</span> {av.preuve.split(" · ").slice(1).join(" · ")}
+              <span style={{ color: PT() }}>{av.preuve.split(" · ")[0]}</span> {av.preuve.split(" · ").slice(1).join(" · ")}
             </div>
           </div>
         ) : null}
