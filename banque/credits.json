@@ -2975,17 +2975,92 @@
  },
  "610": {
   "club": "Galatasaray",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Leroy Sané",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "User:Zafer",
+    "page": "https://commons.wikimedia.org/wiki/File:Leroy_San%C3%A9_Galatasaray_20261123_(3)_(cropped).JPG",
+    "date": "2026-11-23"
+   },
+   {
+    "joueur": "Rafael Leão",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Rafael_Leao_Croatia_v_Portugal_2_July_2026-187_(cropped).jpg",
+    "date": "2026-07-02"
+   },
+   {
+    "joueur": "Victor Osimhen",
+    "fichier": "3.webp",
+    "licence": "Public domain",
+    "auteur": "Fédération Guinéenne Football",
+    "page": "https://commons.wikimedia.org/wiki/File:Victor-osimhen-nigeria-2024-3-4.jpg",
+    "date": "2024-01-08"
+   }
+  ],
   "sans_photo_libre": []
  },
  "613": {
   "club": "Fenerbahçe",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Romelu Lukaku",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "User:Zafer",
+    "page": "https://commons.wikimedia.org/wiki/File:Romelu_Lukaku_Fenerbah%C3%A7e_20261103_(1).JPG",
+    "date": "2026-11-03"
+   },
+   {
+    "joueur": "N'Golo Kanté",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "User:Zafer",
+    "page": "https://commons.wikimedia.org/wiki/File:N%27Golo_Kant%C3%A9_91_Fenerbah%C3%A7e_20260805_(2)_(cropped).JPG",
+    "date": "2026-08-05"
+   },
+   {
+    "joueur": "Mason Greenwood",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "User:Zafer",
+    "page": "https://commons.wikimedia.org/wiki/File:Mason_Greenwood_11_Fenerbah%C3%A7e_20260805_(4)_(cropped)_(cropped).JPG",
+    "date": "2026-08-05"
+   }
+  ],
   "sans_photo_libre": []
  },
  "674": {
   "club": "PSV",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Ivan Perišić",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Ivan_Perisic_Croatia_v_Portugal_2_July_2026-033.jpg",
+    "date": "2026-07-02"
+   },
+   {
+    "joueur": "Ruben van Bommel",
+    "fichier": "2.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "Carlo Bruil Fotografie",
+    "page": "https://commons.wikimedia.org/wiki/File:Ruben_van_Bommel_-_Go_Ahead_Eagles_-_AZ_-_53716563287_(2024).jpg",
+    "date": "2024-05-12"
+   },
+   {
+    "joueur": "Ricardo Pepi",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Ricardo_Pepi_Australia_v_USA_19_June_2026-51_(cropped).jpg",
+    "date": "2026-06-19"
+   }
+  ],
   "sans_photo_libre": []
  },
  "675": {
