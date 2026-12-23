@@ -317,3 +317,11 @@
 19:16:52   Liverpool : 3 photos (0 s)
 19:16:52   Man City : 3 photos (0 s)
 19:16:52   Man United : 3 photos (0 s)
+19:17:08   Newcastle : 0 photos (14 s)
+19:17:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+19:18:11   Sunderland : 0 photos (63 s)
+19:18:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+19:19:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+19:20:03   Tottenham : 0 photos (112 s)
+19:20:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+19:21:06   Hull City : 0 photos (63 s)
