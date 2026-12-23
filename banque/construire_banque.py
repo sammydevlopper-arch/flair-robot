@@ -53,7 +53,8 @@ def wiki(url: str, params: dict) -> dict:
     for k in range(3):
         r = requests.get(url, params=params | {"format": "json"}, headers=UA, timeout=30)
         if r.status_code in (429, 503):
-            time.sleep(5 * (k + 1))
+            print(f"      (Wikimedia demande d'attendre : {r.status_code})", flush=True)
+            time.sleep(int(r.headers.get("Retry-After", "0") or 0) or 5 * (k + 1))
             continue
         r.raise_for_status()
         time.sleep(0.6)
@@ -143,14 +144,23 @@ def images_libres(fichiers: list[str]) -> list[dict]:
     """Les fichiers sous licence libre et en hauteur, dans l'ordre donné (un seul appel pour toute la liste)."""
     if not fichiers:
         return []
-    d = wiki("https://commons.wikimedia.org/w/api.php", {"action": "query", "titles": "|".join(f"File:{f}" for f in fichiers[:20]),
-                                                         "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": 900})
+    d = wiki("https://commons.wikimedia.org/w/api.php", {"action": "query", "titles": "|".join(f"File:{f}" for f in fichiers[:15]),
+                                                         "prop": "imageinfo", "iiprop": "size|extmetadata",
+                                                         "iiextmetadatafilter": "LicenseShortName|Artist|DateTimeOriginal|DateTime"})
     trouves = {}
     for page in (d.get("query", {}).get("pages") or {}).values():
         x = _info_libre(page)
         if x:
             trouves[page.get("title", "").removeprefix("File:").replace("_", " ")] = x
-    return [trouves[f.replace("_", " ")] for f in fichiers if f.replace("_", " ") in trouves]
+    ordre = [trouves[f.replace("_", " ")] for f in fichiers if f.replace("_", " ") in trouves]
+    if ordre:  # adresse de la vignette seulement pour la photo retenue (une vignette coûte cher au serveur)
+        u = wiki("https://commons.wikimedia.org/w/api.php", {"action": "query", "titles": f"File:{ordre[0]['fichier']}",
+                                                             "prop": "imageinfo", "iiprop": "url", "iiurlwidth": 900})
+        for page in (u.get("query", {}).get("pages") or {}).values():
+            info = (page.get("imageinfo") or [{}])[0]
+            ordre[0]["url"] = info.get("thumburl") or info.get("url")
+            ordre[0]["page"] = info.get("descriptionurl")
+    return [x for x in ordre[:1] if x.get("url")]
 
 
 def _info_libre(page: dict) -> dict | None:
@@ -162,11 +172,10 @@ def _info_libre(page: dict) -> dict | None:
         if not LICENCES_OK.search(lic):
             return None
         auteur = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value") or "inconnu").strip()
-        if info.get("thumbwidth") and info.get("thumbheight") and info["thumbheight"] < info["thumbwidth"] * 0.9:
+        if info.get("width") and info.get("height") and info["height"] < info["width"] * 0.9:
             return None  # photo en largeur : souvent un groupe ou une action lointaine
         date = re.sub(r"<[^>]+>", "", meta.get("DateTimeOriginal", {}).get("value") or meta.get("DateTime", {}).get("value") or "")[:10]
-        return {"url": info.get("thumburl") or info.get("url"), "licence": lic, "auteur": auteur[:120],
-                "page": info.get("descriptionurl"), "fichier": fichier, "date": date}
+        return {"url": None, "licence": lic, "auteur": auteur[:120], "page": None, "fichier": fichier, "date": date}
 
 
 _rembg = None
