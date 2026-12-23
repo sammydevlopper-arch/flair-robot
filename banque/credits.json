@@ -244,23 +244,130 @@
  },
  "67": {
   "club": "Newcastle",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Anthony Elanga",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Anthony_Elanga_France_v_Sweden_6.30.26-040.jpg",
+    "date": "2026-06-30"
+   },
+   {
+    "joueur": "Fabian Schär",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Светлана Бекетова",
+    "page": "https://commons.wikimedia.org/wiki/File:Fabian_Sch%C3%A4r.jpg",
+    "date": "2018-06-16"
+   },
+   {
+    "joueur": "Matias Fernandez-Pardo",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Matias_Fernandez-Pardo_Belgium_v_USA_6_July_2026-248.jpg",
+    "date": "2026-07-06"
+   }
+  ],
+  "sans_photo_libre": [
+   "Yoane Wissa"
+  ]
  },
  "71": {
   "club": "Sunderland",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Granit Xhaka",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 2.0",
+    "auteur": "@cfcunofficial (Chelsea Debs) London from London, UK",
+    "page": "https://commons.wikimedia.org/wiki/File:Granit_Xhaka_(cropped).jpg",
+    "date": "2018-01-10"
+   },
+   {
+    "joueur": "Brian Brobbey",
+    "fichier": "2.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "Carlo Bruil Fotografie",
+    "page": "https://commons.wikimedia.org/wiki/File:GAE_-_Ajax_-_52788469380_(Brobbey).jpg",
+    "date": "2023-04-02"
+   },
+   {
+    "joueur": "Thomas Meunier",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Thomas_Meunier_USMNT_v_Belgium_Mar_28_2026-16_(cropped).jpg",
+    "date": "2026-03-28"
+   }
+  ],
   "sans_photo_libre": []
  },
  "73": {
   "club": "Tottenham",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Richarlison",
+    "fichier": "1.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "Assembleia Legislativa do Espírito Santo",
+    "page": "https://commons.wikimedia.org/wiki/File:Richarlison_%C3%A9_homenageado_na_ALES_(10.July.2019)_08_(cropped).jpg",
+    "date": "2019-07-10"
+   },
+   {
+    "joueur": "Mykhailo Mudryk",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Dynamomania.com",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB_%D0%9C%D1%83%D0%B4%D1%80%D0%B8%D0%BA._26_%D0%BC%D0%B0%D1%8F_2021_%D0%B3%D0%BE%D0%B4%D0%B0_%E2%80%94_1233123_(cropped).jpg",
+    "date": "2021-05-26"
+   },
+   {
+    "joueur": "Omar Marmoush",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Omar_Marmoush_Argentina_v_Egypt_7_July_2026-018.jpg",
+    "date": "2026-07-07"
+   }
+  ],
   "sans_photo_libre": []
  },
  "322": {
   "club": "Hull City",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Paddy McNair",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Tadeáš Bednarz",
+    "page": "https://commons.wikimedia.org/wiki/File:Paddy_McNair,_CZE-NIR_2019-10-14_(2).jpg",
+    "date": "2019-10-14"
+   },
+   {
+    "joueur": "Abdülkadir Ömür",
+    "fichier": "2.webp",
+    "licence": "CC0",
+    "auteur": "senolsengul at Pixabay",
+    "page": "https://commons.wikimedia.org/wiki/File:Abdus_Omur_2017.jpg",
+    "date": "2017-10-14"
+   },
+   {
+    "joueur": "Ilyas Ansah",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Dirk Einecke",
+    "page": "https://commons.wikimedia.org/wiki/File:Ilyas_Ansah_SC_Paderborn_07_vs_Karlsruher_SC_2025_(cropped).jpg",
+    "date": "2025-05-18"
+   }
+  ],
+  "sans_photo_libre": [
+   "Hidemasa Morita",
+   "Mohamed-Ali Cho",
+   "Matt Targett",
+   "Nobel Mendy"
+  ]
  },
  "341": {
   "club": "Leeds United",

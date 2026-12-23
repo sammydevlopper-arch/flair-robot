@@ -487,3 +487,7 @@
 20:48:31   Liverpool : 3 photos (0 s)
 20:48:31   Man City : 3 photos (0 s)
 20:48:31   Man United : 3 photos (0 s)
+20:50:16   Newcastle : 3 photos (104 s)
+20:50:40   Sunderland : 3 photos (24 s)
+20:51:05   Tottenham : 3 photos (26 s)
+20:51:36   Hull City : 3 photos (31 s)
