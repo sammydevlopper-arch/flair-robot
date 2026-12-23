@@ -2,12 +2,12 @@
   "format": "chocs",
   "jour": "2026-12-26",
   "matchs": 3,
-  "caracteres_voix": 1413,
+  "caracteres_voix": 1331,
   "voix": "edge",
   "texte": {
     "pastille": "SAMEDI",
     "ecran": "LES [3 CHOCS] DE [SAMEDI] !!",
-    "accroche": "Les 3 chocs de ce samedi ! Et parmi les 6 équipes de ce samedi, une seule a marqué dans chacun de ses 10 derniers matchs. À toi de la trouver avant la fin !",
+    "accroche": "Les 3 chocs de ce samedi ! Et parmi ces 6 équipes, une seule a marqué dans chacun de ses 10 derniers matchs. À toi de la trouver avant la fin !",
     "blocs": [
       {
         "intro": "⟨lent⟩On commence à 13 h 30 : Aston Villa reçoit Leeds United. Et attention, c'est le match piège.",
@@ -43,7 +43,6 @@
           "Et de l'autre côté, l'équipe mystère a marqué dans chacun de ses 10 derniers matchs."
         ],
         "revele": [
-          "Rappel : cette équipe a marqué dans chacun de ses 10 derniers matchs.",
           "⟨vif⟩À chaque match.",
           "⟨lent⟩Cette équipe, c'est Man City ! Tu l'avais trouvée ?"
         ],
@@ -54,6 +53,6 @@
     "fin": "Dis-nous en commentaire quel avis tu suis, et abonne-toi pour ne rien rater demain."
   },
   "notes": [
-    "Débit de la voix : 3.84 mots par seconde de parole (modèle : 3,9)."
+    "Débit de la voix : 3.80 mots par seconde de parole (modèle : 3,9)."
   ]
 }
