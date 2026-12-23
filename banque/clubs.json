@@ -562,5 +562,17 @@
   "tla": "ASM",
   "logo": "548.png",
   "couleurs": "Red / White"
+ },
+ "576": {
+  "nom": "Strasbourg",
+  "tla": "RC ",
+  "logo": "576.png",
+  "couleurs": "Blue / White"
+ },
+ "1045": {
+  "nom": "Paris FC",
+  "tla": "PFC",
+  "logo": "1045.png",
+  "couleurs": "Navy Blue / Sky Blue"
  }
 }
