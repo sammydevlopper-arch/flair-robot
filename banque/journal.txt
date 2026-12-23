@@ -429,3 +429,13 @@
 20:16:05   Monza : 0 photos (63 s)
 20:16:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
 20:17:09   Como 1907 : 0 photos (63 s)
+20:17:13       Wikimedia 429, attente 47 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+20:18:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+20:19:30       Wikimedia 429, attente 30 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+20:20:13       Wikimedia 429, attente 47 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+20:21:06   1. FC Köln : 2 photos (235 s)
+20:21:13       Wikimedia 429, attente 47 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+20:22:07   Hoffenheim : 0 photos (61 s)
+20:22:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+20:23:10   Leverkusen : 0 photos (63 s)
+20:23:10   Dortmund : 3 photos (0 s)

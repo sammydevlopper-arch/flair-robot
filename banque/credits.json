@@ -744,8 +744,31 @@
  },
  "1": {
   "club": "1. FC Köln",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Thijs Dallinga",
+    "fichier": "1.webp",
+    "licence": "CC0",
+    "auteur": "Supporterhéninois",
+    "page": "https://commons.wikimedia.org/wiki/File:RC_Lens_-_Toulouse_FC_(24-09-2023)_38_(cropped).jpg",
+    "date": "2023-09-24"
+   },
+   {
+    "joueur": "Jan Thielmann",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Sandro Halank, Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:2021-08-08_FC_Carl_Zeiss_Jena_gegen_1._FC_K%C3%B6ln_(DFB-Pokal)_by_Sandro_Halank%E2%80%93262.jpg",
+    "date": "2021-08-08"
+   }
+  ],
+  "sans_photo_libre": [
+   "Mikey Moore",
+   "Said El Mala",
+   "Reigan Heskey",
+   "Malek El Mala",
+   "Marius Bülter"
+  ]
  },
  "2": {
   "club": "Hoffenheim",
