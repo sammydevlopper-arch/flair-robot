@@ -1,0 +1,10 @@
+[   0.0-   5.0] (3.4 m/s, -15.5 dB) 4GPT voit le PSG gagner 2 à 0 à Toulouse. Notre site voit un match bien différent.
+[   5.6-   7.4] (2.78 m/s, -15.1 dB) Gemini aussi donne Paris vainqueur.
+[   7.8-  11.6] (3.09 m/s, -16.9 dB) Bref, c'est parti. Paris a gagné ses 5 derniers matchs à l'extérieur.
+[  12.1-  14.3] (2.68 m/s, -17.3 dB) Donc première avis, le PSG gagne.
+[  14.7-  17.3] (3.46 m/s, -18.0 dB) Sauf qu'un 2 à 0, ça ne colle pas.
+[  17.7-  21.3] (4.14 m/s, -17.0 dB) Les deux équipes ont marqué dans 4 des 5 derniers matchs de Toulouse à domicile
+[  21.3-  23.4] (3.24 m/s, -17.2 dB) et pareil pour le PSG à l'extérieur.
+[  23.9-  26.4] (2.71 m/s, -18.8 dB) Donc deuxième avis, les deux équipes marquent.
+[  26.4-  31.7] (3.4 m/s, -16.6 dB) Et les 5 derniers matchs du PSG à l'extérieur ont eu au moins 4 buts à chaque fois.
+[  32.2-  34.1] (4.26 m/s, -16.2 dB) Alors, dis-moi ce que t'en penses en commentaire.

@@ -1,0 +1,12 @@
+[   0.0-   2.9] (3.47 m/s, -13.6 dB) Bon, l'OM, ça gagne jeudi ? Oui ou non ?
+[   2.9-   4.5] (5.06 m/s, -16.2 dB) On a fouillé dans les stats de Celta.
+[   4.8-   6.3] (4.05 m/s, -16.8 dB) Les Marseillais, ça va vous plaire.
+[   6.8-  11.2] (2.97 m/s, -17.7 dB) Celta a perdu la deuxième mi-temps à chacun de ces cinq derniers matchs.
+[  11.2-  13.9] (3.65 m/s, -17.1 dB) Et ces cinq derniers matchs, Celta les a tous perdu.
+[  14.4-  16.3] (2.63 m/s, -15.2 dB) Donc première avis, l'OM gagne.
+[  16.6-  18.5] (5.43 m/s, -18.3 dB) Nos stats y croient bien plus que tout le monde.
+[  19.0-  21.6] (3.44 m/s, -16.5 dB) Le truc, c'est que l'OM frappe toujours en premier.
+[  22.0-  25.2] (4.01 m/s, -18.4 dB) Sur ces cinq derniers matchs, Marseille a ouvert le score à chaque fois.
+[  25.5-  27.6] (2.38 m/s, -16.9 dB) Donc deuxième avis, l'OM marque.
+[  27.6-  32.7] (2.94 m/s, -17.9 dB) Et sur ces dix derniers matchs, Celta a gagné la deuxième mi-temps une seule fois.
+[  33.2-  34.7] (3.95 m/s, -17.8 dB) Alors, la question reste la même.

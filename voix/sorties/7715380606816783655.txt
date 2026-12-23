@@ -1,0 +1,36 @@
+[   0.0-   5.5] (3.85 m/s, -16.7 dB) Une équipe n'a plus perdu depuis dix matchs et elle joue samedi, à toi de la trouver avant la fin !
+[   5.5-   7.5] (3.4 m/s, -15.4 dB) On commence à 13h30 avec le choc.
+[   7.9-   9.1] (2.5 m/s, -15.8 dB) Chelsea reçoit Liverpool.
+[   9.8-  14.6] (3.35 m/s, -17.0 dB) Liverpool a ouvert le score dans chacun de ces cinq derniers matchs, donc quatre à l'extérieur.
+[  15.2-  19.8] (3.68 m/s, -18.8 dB) Et en face, Chelsea n'a marqué en premier mi-temps qu'une seule fois sur ces cinq derniers matchs.
+[  19.8-  22.5] (2.61 m/s, -16.6 dB) Donc premier avis, Liverpool ouvre le score.
+[  23.0-  27.4] (3.2 m/s, -16.9 dB) À 16h, Man United reçoit Coventry et c'est le match piège de la journée.
+[  27.4-  33.5] (3.78 m/s, -17.7 dB) Man United a été mené à la mi-temps dans sept de ces dix derniers matchs et n'a ouvert le score qu'une seule fois.
+[  33.9-  36.3] (3.85 m/s, -18.0 dB) Donc sur ce match, pas d'avis, on se méfie.
+[  36.8-  39.2] (3.23 m/s, -15.4 dB) Au même moment, Aston Villa reçoit Crystal Palace.
+[  39.8-  43.7] (3.35 m/s, -17.2 dB) Palace n'a jamais marqué dans les deux mi-temps sur ces dix derniers matchs.
+[  43.7-  46.9] (3.7 m/s, -16.7 dB) Et Villa n'a perdu aucun de ces cinq derniers matchs à domicile.
+[  47.3-  49.9] (3.05 m/s, -16.5 dB) Donc deuxième avis, Aston Villa ne perd pas.
+[  50.3-  52.6] (2.65 m/s, -15.5 dB) Toujours à 16h, direction Elend Road.
+[  52.9-  54.2] (2.27 m/s, -17.0 dB) Leeds reçoit Ipswich.
+[  54.2-  58.0] (2.63 m/s, -18.9 dB) Ipswich a encaissé dans chacun de ces dix derniers matchs.
+[  58.0-  61.6] (4.19 m/s, -18.0 dB) Et sur les cinq derniers, Ipswich en a pris au moins deux à chaque fois.
+[  61.9-  64.4] (4.03 m/s, -17.2 dB) Donc troisième avis, au moins deux buts dans le match.
+[  65.0-  68.0] (2.03 m/s, -16.9 dB) À 18h30, Nottingham Forest reçoit Brighton.
+[  68.3-  72.2] (3.79 m/s, -17.7 dB) Dans les dix derniers matchs de Brighton, les deux équipes n'ont marqué qu'une seule fois.
+[  72.4-  74.2] (3.93 m/s, -17.5 dB) Et plus jamais sur les cinq derniers.
+[  74.6-  77.6] (3.67 m/s, -18.7 dB) Et Brighton n'a marqué que dans cinq de ces dix matchs.
+[  77.6-  80.5] (3.08 m/s, -18.4 dB) Donc quatrième avis, les deux équipes ne marquent pas.
+[  80.5-  85.7] (2.5 m/s, -16.9 dB) À 21h, place au dernier match de la soirée, Brentford reçoit Manchester City.
+[  86.1-  90.4] (3.54 m/s, -16.9 dB) City a encaissé au moins deux buts lors de chacun de ces quatre derniers déplacements.
+[  90.7-  93.7] (3.72 m/s, -17.0 dB) Et Brentford a marqué dans ces cinq derniers matchs à domicile.
+[  94.0-  96.2] (2.23 m/s, -17.7 dB) Donc cinquième avis, Brentford marque.
+[  96.7-  98.2] (5.19 m/s, -14.0 dB) On a gardé le meilleur pour la fin.
+[  98.6-  99.5] (3.33 m/s, -15.6 dB) Retour à 16h.
+[ 100.0- 104.3] (3.02 m/s, -18.0 dB) L'équipe qui n'a pas perdu depuis dix matchs toute compétition joue à domicile.
+[ 104.7- 107.5] (3.6 m/s, -17.0 dB) Sur ces dix matchs, pas une seule deuxième mi-temps perdu.
+[ 107.5- 111.4] (2.82 m/s, -18.4 dB) Et à domicile, aucun but encaissé lors des cinq derniers matchs.
+[ 111.5- 114.7] (2.17 m/s, -16.0 dB) Cette équipe, c'est Bournemouth qui reçoit Hull.
+[ 115.1- 119.1] (3.47 m/s, -16.4 dB) Bournemouth a gagné au moins une mi-temps dans neuf de ces dix derniers matchs.
+[ 119.2- 122.2] (3.02 m/s, -15.9 dB) Donc sixième avis, Bournemouth gagne au moins une mi-temps.
+[ 122.5- 123.2] (5.56 m/s, -15.7 dB) Tu l'avais trouvé ?

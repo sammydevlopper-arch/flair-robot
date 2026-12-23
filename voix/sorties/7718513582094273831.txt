@@ -1,0 +1,10 @@
+[   0.0-   4.8] (3.36 m/s, -16.4 dB) Le choc de ce dimanche, c'est Lyon Marseille ! Tu penses pouvoir trouver le vainqueur ?
+[   4.8-   9.5] (2.97 m/s, -16.0 dB) Je dis, Lyon menait contre l'Union Saint-Giloise et s'est fait rejoindre à la 83e.
+[   9.9-  13.8] (3.39 m/s, -17.7 dB) Sur ces cinq derniers matchs, Lyon a gagné combien de deuxième mi-temps ?
+[  13.8-  14.7] (2.13 m/s, -16.5 dB) Aucune !
+[  14.7-  19.0] (3.5 m/s, -16.4 dB) En face, l'OM n'a jamais été mené à la mi-temps sur ces cinq derniers matchs
+[  19.0-  20.1] (5.26 m/s, -17.2 dB) et a marqué à chaque fois.
+[  20.4-  22.4] (2.5 m/s, -16.0 dB) Donc première avis, l'OM marque.
+[  22.9-  27.3] (3.64 m/s, -17.2 dB) Sauf que sur ces dix derniers matchs, Lyon n'a jamais marqué deux buts en deuxième mi-temps.
+[  27.3-  31.7] (2.98 m/s, -17.6 dB) Donc deuxième avis, Lyon ne marque pas plus d'un but en deuxième mi-temps.
+[  31.9-  33.4] (4.0 m/s, -17.7 dB) Alors, t'as trouvé le vainqueur ?

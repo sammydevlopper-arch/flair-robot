@@ -1,0 +1,29 @@
+[   0.0-   2.7] (3.28 m/s, -15.9 dB) Dix matchs, pas une seule fois menée à l'amitant.
+[   2.9-   5.5] (2.78 m/s, -17.4 dB) Et Mardi, attention, c'est du très lourd.
+[   6.0-   9.1] (3.59 m/s, -16.0 dB) On commence à Manchester avec le match piège de la soirée.
+[   9.5-  11.6] (2.88 m/s, -17.1 dB) City reçoit Bradford en league cup.
+[  12.1-  15.0] (3.45 m/s, -18.5 dB) City n'a gagné que deux de ses dix derniers matchs.
+[  15.0-  19.6] (3.28 m/s, -17.8 dB) Et en face, Bradford a ouvert le score dans chacun de ses cinq derniers matchs
+[  19.6-  21.6] (4.5 m/s, -17.4 dB) et n'a perdu qu'un seul de ses dix derniers.
+[  21.9-  24.4] (3.63 m/s, -17.0 dB) Donc sur ce match, pas d'avis, on se méfie.
+[  24.9-  27.2] (2.61 m/s, -14.8 dB) En coupe d'Italie, Bologna reçoit Palermo.
+[  27.2-  32.1] (2.64 m/s, -16.8 dB) Bologna n'a encaissé aucun but en premier mitten sur ses cinq derniers matchs.
+[  32.1-  35.7] (3.04 m/s, -16.2 dB) Donc première avis, Bologna n'encaisse pas de but en premier mitten.
+[  36.1-  37.9] (4.4 m/s, -16.8 dB) Cap sur l'Espagne et la coupe du Roi.
+[  38.2-  39.7] (2.03 m/s, -16.9 dB) Cartagena reçoit Sevilla.
+[  40.1-  42.4] (3.1 m/s, -17.7 dB) Cartagena reste sur cinq victoires de suite.
+[  42.9-  46.9] (3.0 m/s, -18.0 dB) Et à domicile, Cartagena n'a perdu aucun de ses cinq derniers matchs.
+[  46.9-  49.7] (2.54 m/s, -17.1 dB) Donc deuxième avis, Cartagena ne perd pas.
+[  50.0-  52.9] (3.45 m/s, -15.6 dB) Toujours en coupe du Roi, Villarreal se déplace à Antekela.
+[  53.3-  56.6] (2.74 m/s, -17.5 dB) Comme Cartagena, Villarreal reste sur cinq victoires de suite.
+[  56.6-  61.4] (2.9 m/s, -17.7 dB) Et Villarreal a gagné au moins une mi-temps dans chacun de ses cinq matchs.
+[  61.6-  64.9] (2.69 m/s, -16.1 dB) Donc troisième avis, Villarreal gagne au moins une mi-temps.
+[  65.2-  66.4] (3.33 m/s, -15.2 dB) Reste l'équipe du début.
+[  66.8-  70.1] (3.99 m/s, -17.1 dB) Dix matchs sans défaite et pas une seule fois menée à la mi-temps.
+[  70.5-  71.3] (2.7 m/s, -15.8 dB) C'est Zaragoza.
+[  71.8-  74.9] (2.9 m/s, -15.6 dB) Et le très lourd qui débarque mardi soir, c'est...
+[  74.9-  76.0] (2.68 m/s, -16.5 dB) Le Barça !
+[  76.0-  78.2] (3.64 m/s, -15.4 dB) Le Barça a gagné ses dix derniers matchs
+[  78.2-  80.6] (3.36 m/s, -17.1 dB) et chacun a eu au moins trois buts.
+[  80.6-  83.4] (3.57 m/s, -16.9 dB) Donc quatrième avis, au moins trois buts dans le match.
+[  83.8-  84.5] (5.71 m/s, -16.7 dB) Tu l'avais trouvé ?

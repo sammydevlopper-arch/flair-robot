@@ -1,0 +1,25 @@
+[   0.0-   4.9] (3.25 m/s, -17.3 dB) L'équipe a marqué dans chacun de ces dix derniers matchs mais jamais plus de deux buts.
+[   4.9-   8.1] (4.38 m/s, -15.8 dB) On a analysé les six matchs de première ligue de mercredi pour la trouver.
+[   8.6-  11.4] (2.84 m/s, -15.5 dB) On commence à 20h30. Chelsea reçoit Crystal Palace.
+[  12.0-  15.1] (3.18 m/s, -16.8 dB) Palace a marqué dans chacun de ces cinq derniers matchs.
+[  15.1-  17.5] (2.56 m/s, -17.2 dB) Donc première avis, Crystal Palace marque.
+[  18.1-  20.3] (3.1 m/s, -14.6 dB) Au même moment, Hull reçoit Nottingham Forest.
+[  20.9-  24.2] (3.33 m/s, -16.7 dB) Hull n'a perdu aucun de ces quatre derniers matchs à domicile.
+[  24.6-  26.9] (3.1 m/s, -17.5 dB) Deuxième avis donc, Hull ne perd pas.
+[  26.9-  30.3] (2.06 m/s, -16.8 dB) Toujours à 20h30, Manchester City accueille Leeds.
+[  30.6-  34.6] (3.25 m/s, -17.4 dB) City a marqué en deuxième mi-temps dans chacun de ces cinq derniers matchs.
+[  34.6-  37.7] (2.58 m/s, -17.2 dB) Donc troisième avis, City marque en deuxième mi-temps.
+[  38.2-  40.6] (2.48 m/s, -15.4 dB) Et à Hanfield, Liverpool reçoit Sunderland.
+[  41.0-  45.1] (3.4 m/s, -17.2 dB) Sunderland n'a marqué plus d'un but qu'une seule fois sur ces dix derniers matchs.
+[  45.1-  46.7] (3.12 m/s, -17.3 dB) Et en quatre déplacements, jamais.
+[  47.3-  50.3] (3.29 m/s, -16.3 dB) Quatrième avis donc, Sunderland ne marque pas plus d'un but.
+[  50.8-  54.8] (2.03 m/s, -16.2 dB) À 21h15, direction Villa Park, Aston Villa, Everton.
+[  54.8-  57.5] (2.88 m/s, -16.3 dB) Dans les quatre derniers matchs d'Everton à l'extérieur,
+[  58.0-  60.0] (3.96 m/s, -18.1 dB) les deux équipes n'ont marqué qu'une seule fois.
+[  60.5-  63.7] (3.77 m/s, -18.3 dB) Donc cinquième avis, les deux équipes ne marquent pas toutes les deux.
+[  64.1-  67.3] (3.4 m/s, -15.9 dB) Au même moment, Brentford reçoit l'équipe qui marque à chaque match,
+[  67.4-  69.0] (3.75 m/s, -16.9 dB) mais jamais plus de deux buts.
+[  69.3-  70.9] (2.98 m/s, -17.4 dB) Et cette équipe, c'est Arsenal.
+[  71.7-  76.1] (3.18 m/s, -16.2 dB) En deuxième mi-temps, Arsenal n'a même jamais marqué deux buts sur ces dix matchs.
+[  76.2-  79.7] (3.11 m/s, -17.8 dB) Donc sixième avis, Arsenal ne marque pas plus de deux buts.
+[  79.8-  80.6] (5.0 m/s, -16.1 dB) Tu l'avais trouvé ?

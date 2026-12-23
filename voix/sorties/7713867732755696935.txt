@@ -1,0 +1,10 @@
+[   0.0-   3.8] (3.65 m/s, -17.5 dB) Il y a une chose qui n'est pas arrivée à Galatasaray depuis dix matchs.
+[   3.8-   7.3] (2.89 m/s, -16.2 dB) Lundi soir, dans le derby d'Istanbul, ça pourrait enfin arriver.
+[   8.0-  10.5] (2.87 m/s, -17.2 dB) Galatasaray a gagné ses cinq derniers matchs.
+[  10.5-  13.8] (2.96 m/s, -16.8 dB) Être mené à la mi-temps, zéro fois en dix matchs.
+[  13.8-  18.5] (3.42 m/s, -17.0 dB) Sauf que chez lui, Béchiktas menait à la mi-temps dans trois de ses cinq derniers matchs
+[  18.5-  20.6] (4.81 m/s, -15.5 dB) et a gagné au moins une mi-temps dans les cinq.
+[  21.1-  24.3] (2.83 m/s, -16.3 dB) Donc première avis, Béchiktas gagne au moins une mi-temps.
+[  24.7-  28.3] (3.87 m/s, -15.8 dB) Et les deux équipes ont marqué dans quatre des cinq derniers matchs de Béchiktas.
+[  28.3-  30.8] (2.38 m/s, -17.3 dB) Deuxième avis, les deux équipes marquent.
+[  31.2-  32.3] (6.25 m/s, -16.2 dB) Tu crois que ça arrive lundi ?

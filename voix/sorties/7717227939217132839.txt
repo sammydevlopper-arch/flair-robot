@@ -1,0 +1,38 @@
+[   0.0-   4.9] (3.28 m/s, -15.5 dB) Une équipe d'Europa League a marqué en deuxième mi-temps à chacun de ces dix derniers matchs.
+[   4.9-   7.3] (4.47 m/s, -14.8 dB) On a analysé les neuf matchs de jeudi pour la trouver.
+[   7.9-   9.0] (3.39 m/s, -16.5 dB) On commence à Marseille.
+[   9.6-  12.2] (3.05 m/s, -16.7 dB) Le Celta a perdu ses cinq derniers matchs.
+[  12.2-  16.1] (4.19 m/s, -17.1 dB) Et l'OM n'a pas été mené à la pause une seule fois sur ses cinq derniers.
+[  16.4-  18.7] (2.97 m/s, -16.7 dB) Donc première avis, Marseille ne perd pas.
+[  19.2-  21.3] (2.8 m/s, -15.8 dB) Direction Rennes contre le Dynamo Zagreb.
+[  21.8-  25.5] (4.12 m/s, -17.1 dB) Dans les cinq derniers matchs de Rennes, les deux équipes ont marqué à chaque fois.
+[  26.0-  29.1] (4.22 m/s, -17.6 dB) Le truc, c'est que Rennes n'ouvre le score que deux fois sur dix.
+[  29.1-  32.1] (2.35 m/s, -19.5 dB) Donc deuxième avis, les deux équipes marquent.
+[  32.5-  34.9] (2.07 m/s, -16.1 dB) En Slovénie, Célier reçoit l'Olympiacos.
+[  35.4-  39.9] (3.29 m/s, -16.6 dB) Ni Célier ni l'Olympiacos n'ont été menés à la pause sur leurs dix derniers matchs.
+[  39.9-  43.9] (4.27 m/s, -16.3 dB) Et il y a eu au moins deux buts dans chacun des cinq derniers matchs de l'Olympiacos.
+[  44.3-  46.7] (3.75 m/s, -16.9 dB) Troisième avis, au moins deux buts dans ce match.
+[  47.2-  49.0] (2.78 m/s, -15.7 dB) Ha-Poëlle Bercheva joue la juve.
+[  49.2-  53.5] (3.02 m/s, -17.7 dB) Ha-Poëlle n'a marqué aucun but en premier mi-temps sur ses cinq derniers matchs.
+[  53.5-  56.9] (2.94 m/s, -16.7 dB) Donc quatrième avis, Ha-Poëlle ne marque pas en premier mi-temps.
+[  56.9-  60.2] (2.44 m/s, -16.0 dB) A 21h, la réalle Société d'Ade reçoit Toréens,
+[  60.5-  62.6] (2.86 m/s, -18.5 dB) un club de deuxième division portugaises.
+[  63.0-  66.7] (3.48 m/s, -17.1 dB) La réalle a perdu ses cinq derniers matchs, sans gagner une seule mi-temps.
+[  67.2-  70.8] (4.78 m/s, -18.5 dB) Sauf que dans ses cinq matchs, il y a eu au moins trois buts à chaque fois.
+[  71.2-  73.6] (3.78 m/s, -17.9 dB) Cinquième avis, au moins trois buts dans le match.
+[  74.1-  75.5] (2.74 m/s, -14.4 dB) Le Milan reçoit Sunderland.
+[  76.1-  80.1] (2.78 m/s, -17.4 dB) Sunderland n'a gagné aucune deuxième mi-temps sur ses dix derniers matchs.
+[  80.1-  84.0] (3.85 m/s, -16.7 dB) Et le Milan a gagné au moins une mi-temps à chacun de ses cinq derniers.
+[  84.0-  87.4] (2.92 m/s, -18.1 dB) Donc sixième avis, le Milan gagne au moins une mi-temps.
+[  87.7-  91.6] (3.33 m/s, -15.6 dB) Bournemouth a gagné ses cinq matchs dans cette Europa League et reçoit Pilsen.
+[  92.1-  96.0] (3.54 m/s, -16.8 dB) Bournemouth a marqué au moins deux buts dans huit de ses dix derniers matchs.
+[  96.1-  99.0] (2.82 m/s, -17.1 dB) Septième avis, Bournemouth marque au moins deux buts.
+[  99.4- 101.0] (1.85 m/s, -16.8 dB) Leverkusen accueille Béchiktas.
+[ 101.6- 105.7] (3.41 m/s, -17.3 dB) Leverkusen a marqué au moins deux buts à chacun de ses cinq derniers matchs
+[ 105.7- 108.4] (4.1 m/s, -17.0 dB) et a gagné au moins une mi-temps dans quatre d'entre eux.
+[ 108.7- 111.7] (2.7 m/s, -17.4 dB) Huitième avis, Leverkusen gagne au moins une mi-temps.
+[ 111.9- 113.2] (3.91 m/s, -15.2 dB) Et on finit à Lyon.
+[ 113.2- 118.4] (3.28 m/s, -17.5 dB) En face, une équipe qui a marqué en deuxième mi-temps à chacun de ses dix derniers matchs.
+[ 118.4- 122.9] (3.3 m/s, -17.1 dB) Qui n'a perdu aucune deuxième mi-temps et qui n'a perdu aucun de ses dix matchs.
+[ 123.0- 125.4] (2.16 m/s, -15.9 dB) Cette équipe, c'est l'Union Saint-Giloise.
+[ 125.8- 129.1] (3.37 m/s, -16.9 dB) Donc dernier avis, l'Union ne perd pas. Tu l'avais trouvé ?

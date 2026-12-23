@@ -1,0 +1,29 @@
+[   0.0-   3.7] (3.78 m/s, -16.6 dB) Une équipe de Liga n'a jamais été menée à la mi-temps en 10 matchs.
+[   3.7-   5.7] (4.41 m/s, -14.0 dB) Et ce n'est ni le Réal ni le Barça.
+[   6.3-   7.8] (3.21 m/s, -15.6 dB) On commence dimanche à 14h.
+[   8.1-   9.5] (2.17 m/s, -15.5 dB) Osasuna reçoit Helche.
+[  10.0-  12.7] (3.36 m/s, -16.7 dB) Osasuna a marqué lors de ses 5 derniers matchs.
+[  12.9-  17.0] (2.97 m/s, -18.2 dB) En face, Helche a encaissé à chacun de ses 5 derniers matchs
+[  17.0-  18.0] (4.9 m/s, -15.8 dB) et n'en a gagné aucun.
+[  18.4-  20.5] (2.48 m/s, -17.0 dB) Donc première avis, Osasuna marque.
+[  21.0-  22.9] (2.58 m/s, -16.5 dB) À 16h15, direction San Mames.
+[  23.4-  25.0] (2.5 m/s, -17.1 dB) L'Athlétique reçoit le Réal.
+[  25.4-  27.8] (3.75 m/s, -15.6 dB) Justement, le Réal a été mené à la mi-temps
+[  27.8-  29.8] (4.08 m/s, -17.4 dB) lors de ses 3 derniers matchs à domicile.
+[  30.2-  31.6] (2.74 m/s, -18.3 dB) Dimanche, c'est à l'extérieur.
+[  32.2-  35.4] (3.82 m/s, -16.8 dB) Et le truc, c'est que le Réal n'a perdu aucune deuxième mi-temps
+[  35.4-  37.1] (2.98 m/s, -21.4 dB) sur ses 10 derniers matchs.
+[  37.1-  41.0] (3.52 m/s, -17.2 dB) Et en deuxième mi-temps, le Réal a marqué lors de ses 5 derniers matchs.
+[  41.0-  44.1] (2.98 m/s, -17.0 dB) Donc deuxième avis, le Réal marque en deuxième mi-temps.
+[  44.5-  47.1] (1.91 m/s, -17.3 dB) À 18h30, Retafé reçoit Valence.
+[  47.5-  50.8] (3.01 m/s, -18.6 dB) Retafé n'a marqué dans aucun de ses 5 derniers matchs.
+[  50.8-  54.0] (3.7 m/s, -17.7 dB) Et Valence n'a perdu aucun de ses 5 derniers matchs à l'extérieur.
+[  54.5-  57.1] (2.65 m/s, -18.1 dB) Donc troisième avis, Valence ne perd pas.
+[  57.1-  60.1] (3.97 m/s, -18.3 dB) Et sur celui-là, nos stats y croient plus que tout le monde.
+[  60.5-  62.5] (2.97 m/s, -15.9 dB) On finit dimanche soir à 21h.
+[  62.9-  65.0] (1.92 m/s, -17.7 dB) L'Athlético reçoit l'équipe mystère.
+[  65.5-  69.9] (3.39 m/s, -17.6 dB) Sur ses 10 derniers matchs, l'équipe mystère n'a encaissé qu'un seul but en 1er mi-temps.
+[  70.4-  73.8] (2.63 m/s, -16.6 dB) L'équipe jamais menée à la mi-temps, c'est le Bétis.
+[  74.5-  77.0] (2.73 m/s, -16.3 dB) Atlético-Bétis, c'est le match piège de dimanche.
+[  77.3-  78.6] (3.79 m/s, -15.3 dB) Pas d'avis, on se méfie.
+[  78.9-  80.3] (5.8 m/s, -16.8 dB) Et toi, tu avais pensé à qui ?

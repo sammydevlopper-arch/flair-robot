@@ -1,0 +1,15 @@
+[   0.0-   3.0] (3.62 m/s, -15.7 dB) Liverpool ne gagne plus à la mi-temps depuis cinq matchs !
+[   3.0-   5.1] (3.96 m/s, -16.1 dB) Et t'as pas tout vu ce mercredi !
+[   5.1-   8.2] (2.24 m/s, -16.1 dB) Premier choc, Liverpool, Bournemouth en League Cup.
+[   8.7-  13.1] (3.38 m/s, -17.6 dB) Les cinq derniers matchs de Bournemouth à l'extérieur ont tous eu au moins trois buts.
+[  13.3-  15.6] (4.2 m/s, -16.3 dB) Donc première avis, au moins deux buts dans le match.
+[  16.1-  17.9] (2.87 m/s, -16.1 dB) Direction Naples en Coupe d'Italie.
+[  18.5-  22.7] (3.1 m/s, -17.4 dB) Napoli fait pire, jamais devant à la pause sur ces dix derniers matchs.
+[  22.7-  26.7] (3.52 m/s, -18.6 dB) Sauf que la Fiorentina a perdu cinq de ses six derniers matchs à l'extérieur.
+[  26.7-  29.7] (2.29 m/s, -18.3 dB) Donc deuxième avis, Napoli ne perd pas.
+[  30.1-  31.7] (3.25 m/s, -16.3 dB) Dernier choc en League Cup.
+[  32.0-  36.4] (3.42 m/s, -17.2 dB) Crystal Palace reçoit une équipe qui n'a gagné aucune de ses dix dernières deuxième mi-temps.
+[  36.9-  40.2] (4.19 m/s, -17.2 dB) Les deux équipes ont marqué dans les cinq derniers matchs de Palace à domicile.
+[  40.5-  43.1] (2.67 m/s, -18.5 dB) Donc troisième avis, les deux équipes marquent.
+[  43.4-  46.4] (2.32 m/s, -16.4 dB) Et cette équipe mystère, c'est Sunderland !
+[  46.4-  47.2] (5.13 m/s, -16.5 dB) Tu l'avais trouvé ?

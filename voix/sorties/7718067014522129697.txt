@@ -1,0 +1,26 @@
+[   0.0-   3.9] (3.32 m/s, -17.1 dB) Une équipe a toujours marqué en deuxième mi-temps sur ses dix derniers matchs.
+[   3.9-   6.9] (2.7 m/s, -14.0 dB) On commence samedi à 16h, Liverpool reçoit Leeds.
+[   7.3-  10.6] (4.46 m/s, -15.3 dB) Il a eu au moins deux buts dans neuf des dix derniers matchs de Liverpool.
+[  11.2-  13.9] (3.6 m/s, -16.8 dB) Donc première avis, au moins deux buts dans ce match.
+[  14.5-  17.8] (3.42 m/s, -17.3 dB) Par contre, avec Leeds, ça démarre rarement fort des deux côtés.
+[  18.1-  23.2] (4.15 m/s, -17.6 dB) Dans les dix derniers matchs de Leeds, les deux équipes n'ont marqué toutes les deux en premier mi-temps qu'une seule fois.
+[  23.6-  28.0] (2.75 m/s, -16.6 dB) À 17h15, c'est le derby parisien. Le PSG reçoit le Paris FC.
+[  28.6-  32.7] (4.19 m/s, -17.4 dB) Le Paris FC n'a été mené à la mi-temps qu'une seule fois sur ses dix derniers matchs.
+[  33.0-  37.8] (3.96 m/s, -16.8 dB) Le truc, c'est que le PSG n'a perdu aucun de ses dix derniers matchs et en a gagné huit.
+[  38.2-  40.7] (2.36 m/s, -17.3 dB) Donc deuxième avis, le PSG gagne.
+[  41.2-  44.7] (1.97 m/s, -16.3 dB) Direction Manchester à 18h30, City reçoit Chelsea.
+[  45.3-  48.7] (3.8 m/s, -17.6 dB) Dans huit des dix derniers matchs de City, les deux équipes ont marqué.
+[  49.1-  51.7] (2.71 m/s, -18.4 dB) Donc troisième avis, les deux équipes marquent.
+[  51.7-  55.0] (2.68 m/s, -16.0 dB) Saturday soir, retour en Ligue 1. Nice reçoit Lance.
+[  55.6-  58.7] (4.19 m/s, -16.1 dB) Lance n'a ouvert le score qu'une seule fois sur ses dix derniers matchs.
+[  59.2-  62.8] (3.31 m/s, -17.7 dB) Et à domicile, Nice a gagné quatre de ses cinq derniers matchs.
+[  62.8-  64.9] (2.38 m/s, -17.4 dB) Donc quatrième avis, Nice gagne.
+[  65.3-  67.9] (3.85 m/s, -18.4 dB) Peu de monde voit Nice gagner ce match. Nous, si.
+[  68.3-  73.6] (2.83 m/s, -16.1 dB) Il reste un match, lui aussi à 18h30, en Ligue 1. Malaga reçoit l'équipe mystère.
+[  74.2-  77.3] (3.53 m/s, -16.2 dB) Malaga n'a encore gagné aucun match de Ligue 1 cette saison.
+[  77.3-  82.0] (3.38 m/s, -18.2 dB) En face, c'est la seule des dix équipes de samedi qui a marqué en deuxième mi-temps
+[  82.0-  84.4] (2.92 m/s, -20.0 dB) à chacun de ses dix derniers matchs.
+[  84.4-  87.8] (3.89 m/s, -18.1 dB) Et chacun de ses dix matchs a fini avec au moins trois buts.
+[  88.0-  90.3] (2.21 m/s, -17.0 dB) Cette équipe, c'est le Barça.
+[  90.7-  93.4] (3.68 m/s, -16.4 dB) Donc cinquième avis, au moins trois buts dans ce match.
+[  93.9-  94.6] (5.71 m/s, -16.5 dB) Tu l'avais trouvé ?
