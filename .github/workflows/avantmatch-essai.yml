@@ -1,5 +1,5 @@
 # Le Récap Foot (2e compte) : fabrique un récap de la nuit pour vérification. Ne publie rien.
-# Déclenchement : modifier avantmatch/lancer.txt (1re ligne = options de run_recap.py, ex. « --date 2026-12-20 »,
+# Déclenchement : modifier avantmatch/lancer.txt (1re ligne = options de run_avantmatch.py, ex. « --format journee --ligue PL »),
 # ou « auto » pour les derniers matchs finis), ou bouton « Run workflow » une fois ce fichier présent sur main.
 name: 2e compte - avant-match (essai)
 
