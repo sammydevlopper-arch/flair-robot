@@ -1116,8 +1116,27 @@
  },
  "558": {
   "club": "Celta",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Iago Aspas",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Harpagornis",
+    "page": "https://commons.wikimedia.org/wiki/File:XXIII_Memorial_Quinocho_(RC_Celta_vs_Mainz_05)_-_10.jpg",
+    "date": "2018-08-11"
+   },
+   {
+    "joueur": "Borja Iglesias",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Borja_Iglesias_Argentina_v_Spain_19_July_2026-253_(cropped).jpg",
+    "date": "2026-07-19"
+   }
+  ],
+  "sans_photo_libre": [
+   "Javi Galán"
+  ]
  },
  "559": {
   "club": "Sevilla FC",
@@ -1151,13 +1170,46 @@
  },
  "560": {
   "club": "Deportivo",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Pierre-Emerick Aubameyang",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Chensiyuan",
+    "page": "https://commons.wikimedia.org/wiki/File:1_Pierre-Emerick_Aubameyang_(cropped).jpg",
+    "date": "2018-07-28"
+   },
+   {
+    "joueur": "Adama Traoré",
+    "fichier": "2.webp",
+    "licence": "CC0",
+    "auteur": "Timmy96",
+    "page": "https://commons.wikimedia.org/wiki/File:Adama_Traor%C3%A9_14092024.jpg",
+    "date": "2024-09-14"
+   },
+   {
+    "joueur": "Angeliño",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Steffen Prößdorf",
+    "page": "https://commons.wikimedia.org/wiki/File:2020-03-10_Fu%C3%9Fball,_M%C3%A4nner,_UEFA_Champions_League_Achtelfinale,_RB_Leipzig_-_Tottenham_Hotspur_1DX_3678_by_Stepro.jpg",
+    "date": "2020-03-10"
+   }
+  ],
+  "sans_photo_libre": [
+   "José María Giménez",
+   "Marc Casadó"
+  ]
  },
  "5335": {
   "club": "Santander",
   "joueurs": [],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Asier Villalibre",
+   "Aarón Martín",
+   "Iñigo Vicente",
+   "Pablo García"
+  ]
  },
  "98": {
   "club": "Milan",
