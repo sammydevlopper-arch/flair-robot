@@ -562,3 +562,10 @@
 21:31:15   Mainz : 3 photos (144 s)
 21:31:32   Augsburg : 1 photos (16 s)
 21:32:05   Freiburg : 3 photos (33 s)
+21:32:29   M'gladbach : 3 photos (22 s)
+21:32:56       Wikimedia 429, attente 15 s
+21:34:21   Frankfurt : 2 photos (113 s)
+21:34:46   Union Berlin : 3 photos (25 s)
+21:34:49       Wikimedia 429, attente 15 s
+21:35:40       Wikimedia 429, attente 20 s
+21:37:24   SC Paderborn : 3 photos (158 s)

@@ -2169,23 +2169,130 @@
  },
  "18": {
   "club": "M'gladbach",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Kō Itakura",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "McRonaldo9",
+    "page": "https://commons.wikimedia.org/wiki/File:K%C5%8D_Itakura_-_%E6%9D%BF%E5%80%89%E5%A0%B0.jpg",
+    "date": "2021-05-01"
+   },
+   {
+    "joueur": "Florian Neuhaus",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Sven Mandel",
+    "page": "https://commons.wikimedia.org/wiki/File:Florian_Neuhaus_Champions_for_Charity_2022_(cropped).jpg",
+    "date": "2022-08-24"
+   },
+   {
+    "joueur": "Tim Kleindienst",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Northside",
+    "page": "https://commons.wikimedia.org/wiki/File:Kleindienst,_Tim_Heidenheim_16-17_(3)_WP.jpg",
+    "date": "2017-04-27"
+   }
+  ],
   "sans_photo_libre": []
  },
  "19": {
   "club": "Frankfurt",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Mario Götze",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Steindy (talk) 19:34, 27 June 2011 (UTC)",
+    "page": "https://commons.wikimedia.org/wiki/File:Mario_G%C3%B6tze,_Germany_national_football_team_(07).jpg",
+    "date": "2011-06-03"
+   },
+   {
+    "joueur": "Raphael Onyedika",
+    "fichier": "2.webp",
+    "licence": "Public domain",
+    "auteur": "Fédération Guinéenne Football",
+    "page": "https://commons.wikimedia.org/wiki/File:0K8A7853_(53451306071)_(cropped).jpg",
+    "date": "2024-01-08"
+   }
+  ],
+  "sans_photo_libre": [
+   "Jonathan Burkardt",
+   "Ritsu Doan",
+   "Ansgar Knauff",
+   "Malik Pimpong",
+   "Can Uzun",
+   "Fares Chaïbi",
+   "Ayoube Amaimouni-Echghouyab"
+  ]
  },
  "28": {
   "club": "Union Berlin",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Robert Skov",
+    "fichier": "1.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "Agência Brasília",
+    "page": "https://commons.wikimedia.org/wiki/File:Robert_Skov,_Dinamarca_x_%C3%81frica_do_Sul_-_Olimp%C3%ADadas_Rio_2016_(cropped).jpg",
+    "date": "2016-08-07"
+   },
+   {
+    "joueur": "Christopher Trimmel",
+    "fichier": "2.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "Textilvergehen from Berlin, Deutschland (DE)",
+    "page": "https://commons.wikimedia.org/wiki/File:Christopher_Trimmel_(33832632510)_(cropped).jpg",
+    "date": "2016-07-22"
+   },
+   {
+    "joueur": "Marin Ljubičić",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Werner100359",
+    "page": "https://commons.wikimedia.org/wiki/File:FC_Red_Bull_Salzburg_gegen_Linzer_ASK_(2022-10-01)_29_(cropped).jpg",
+    "date": "2022-10-01"
+   }
+  ],
+  "sans_photo_libre": [
+   "Michel Aebischer",
+   "András Schäfer"
+  ]
  },
  "29": {
   "club": "SC Paderborn",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Steffen Tigges",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Northside",
+    "page": "https://commons.wikimedia.org/wiki/File:Tigges,_Steffen_Osnabr%C3%BCck_15-16_WP_(cropped).jpg",
+    "date": "2017-01-10"
+   },
+   {
+    "joueur": "Oliver Batista-Meier",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Sven Mandel",
+    "page": "https://commons.wikimedia.org/wiki/File:Oliver_Batista-Meier_2019.jpg",
+    "date": "2019-05-27"
+   },
+   {
+    "joueur": "Rayan Philippe",
+    "fichier": "3.webp",
+    "licence": "CC0",
+    "auteur": "Supporterhéninois",
+    "page": "https://commons.wikimedia.org/wiki/File:Lens_-_Dijon_(15-08-2020)_17.jpg",
+    "date": "2020-08-15"
+   }
+  ],
+  "sans_photo_libre": [
+   "Santiago Castañeda",
+   "Stefano Marino",
+   "Gabriel Vidovic"
+  ]
  },
  "719": {
   "club": "Elversberg",
