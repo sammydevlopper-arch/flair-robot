@@ -687,13 +687,63 @@
  },
  "79": {
   "club": "Osasuna",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Ante Budimir",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Ante_Budimir_Croatia_v_Portugal_2_July_2026-034.jpg",
+    "date": "2026-07-02"
+   },
+   {
+    "joueur": "Raúl",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Rolandhino1",
+    "page": "https://commons.wikimedia.org/wiki/File:UEFA_EURO_qualifiers_Sweden_vs_Spain_20191015_136_(cropped).jpg",
+    "date": "2019-10-15"
+   }
+  ],
+  "sans_photo_libre": [
+   "Aimar Oroz",
+   "Romain Del Castillo",
+   "Kike Barja",
+   "Jonathan Dubasin",
+   "Jon Moncayola",
+   "Lucas Torró",
+   "Moi Gómez"
+  ]
  },
  "80": {
   "club": "Espanyol",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Tyrhys Dolan",
+    "fichier": "1.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "Kane Brooker",
+    "page": "https://commons.wikimedia.org/wiki/File:Tyrhys_Dolan_October_2017_(cropped).jpg",
+    "date": "2017-10-14"
+   },
+   {
+    "joueur": "Kike García",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "CAOsasuna",
+    "page": "https://commons.wikimedia.org/wiki/File:Club_Atl%C3%A9tico_Osasuna_(temp_22-23)_Kike_Garc%C3%ADa,_foto_2.jpg",
+    "date": "2022-08-04"
+   }
+  ],
+  "sans_photo_libre": [
+   "Bryan Zaragoza",
+   "Javi Puado",
+   "Alejandro Santiago",
+   "Pere Milla",
+   "Roberto Fernández",
+   "Jofre Carreras Pagès",
+   "Urko González"
+  ]
  },
  "81": {
   "club": "Barça",
