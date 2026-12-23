@@ -1,0 +1,186 @@
+{
+ "pastille": "VENDREDI",
+ "ecran": "ON ANALYSE LES [2 MATCHS] DE [PREMIER LEAGUE] !!",
+ "handle": "@lerecapfoot",
+ "marque": "Le Récap Foot",
+ "matchs": [
+  {
+   "heure": "16h",
+   "ligue": "Premier League",
+   "home": {
+    "nom": "Arsenal",
+    "abbr": "ARS",
+    "c1": "#EF0107",
+    "c2": "#FFFFFF"
+   },
+   "away": {
+    "nom": "Brighton",
+    "abbr": "BHA",
+    "c1": "#0057B8",
+    "c2": "#FFFFFF"
+   },
+   "piege": null,
+   "mystere": false,
+   "cartes": [
+    {
+     "titre": "Les deux équipes marquent",
+     "sous": "Sur les 10 derniers matchs",
+     "vh": 7,
+     "va": 6,
+     "n": 10
+    },
+    {
+     "titre": "Sans défaite",
+     "sous": "Sur les 10 derniers matchs",
+     "vh": 9,
+     "va": 5,
+     "n": 10
+    },
+    {
+     "titre": "A marqué",
+     "sous": "Sur les 10 derniers matchs",
+     "vh": 9,
+     "va": 8,
+     "n": 10
+    },
+    {
+     "titre": "A encaissé",
+     "sous": "Sur les 10 derniers matchs",
+     "vh": 5,
+     "va": 8,
+     "n": 10
+    }
+   ],
+   "stats": [
+    {
+     "titre": "Arsenal · sans défaite",
+     "onglet": "Arsenal · 10 derniers matchs",
+     "k": 9,
+     "n": 10,
+     "cle": "invaincu"
+    }
+   ],
+   "avis": {
+    "texte": "Arsenal ne perd pas",
+    "preuve": "9/10 · Arsenal · sans défaite",
+    "aucun": false
+   },
+   "num": 1
+  },
+  {
+   "heure": "18h30",
+   "ligue": "Premier League",
+   "home": {
+    "nom": "Liverpool",
+    "abbr": "LIV",
+    "c1": "#C8102E",
+    "c2": "#F6EB61"
+   },
+   "away": {
+    "nom": "Man City",
+    "abbr": "MCI",
+    "c1": "#6CABDD",
+    "c2": "#1C2C5B"
+   },
+   "piege": null,
+   "mystere": true,
+   "cartes": [
+    {
+     "titre": "Les deux équipes marquent",
+     "sous": "Sur les 10 derniers matchs",
+     "vh": 7,
+     "va": 6,
+     "n": 10
+    },
+    {
+     "titre": "Sans défaite",
+     "sous": "Sur les 10 derniers matchs",
+     "vh": 9,
+     "va": 5,
+     "n": 10
+    },
+    {
+     "titre": "A marqué",
+     "sous": "Sur les 10 derniers matchs",
+     "vh": 9,
+     "va": 8,
+     "n": 10
+    },
+    {
+     "titre": "A encaissé",
+     "sous": "Sur les 10 derniers matchs",
+     "vh": 5,
+     "va": 8,
+     "n": 10
+    }
+   ],
+   "stats": [
+    {
+     "titre": "Man City · sans défaite",
+     "onglet": "Man City · 10 derniers matchs",
+     "k": 10,
+     "n": 10,
+     "cle": "invaincu"
+    }
+   ],
+   "avis": {
+    "texte": "Man City ne perd pas",
+    "preuve": "10/10 · Man City · sans défaite",
+    "aucun": false
+   },
+   "num": 2
+  }
+ ],
+ "mystere": {
+  "equipe": {
+   "nom": "Man City",
+   "abbr": "MCI",
+   "c1": "#6CABDD",
+   "c2": "#1C2C5B"
+  },
+  "adversaire": {
+   "nom": "Liverpool",
+   "abbr": "LIV",
+   "c1": "#C8102E",
+   "c2": "#F6EB61"
+  },
+  "libelle": "DÉFAITES SUR 10 MATCHS",
+  "valeur": 0,
+  "serie": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "heure": "18h30"
+ },
+ "tl": {
+  "hook": 5,
+  "blocs": [
+   {
+    "debut": 5,
+    "stats": [
+     8
+    ],
+    "avis": 12,
+    "fin": 15
+   },
+   {
+    "debut": 15,
+    "stats": [
+     18
+    ],
+    "avis": 22,
+    "fin": 25
+   }
+  ],
+  "fin": 25,
+  "total": 29
+ }
+}

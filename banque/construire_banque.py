@@ -76,7 +76,7 @@ def logo(team: dict) -> str | None:
         import cairosvg
         data = cairosvg.svg2png(bytestring=data, output_width=512)
     im = Image.open(io.BytesIO(data)).convert("RGBA")
-    im.thumbnail((512, 512))
+    im.thumbnail((400, 400))
     LOGOS.mkdir(parents=True, exist_ok=True)
     im.save(out, optimize=True)
     return out.name
@@ -91,14 +91,19 @@ def fiche_wikidata(nom: str) -> dict | None:
     e = wiki("https://www.wikidata.org/w/api.php", {"action": "wbgetentities", "ids": "|".join(ids[:5]), "props": "claims|sitelinks"})
     best = None
     for q, ent in (e.get("entities") or {}).items():
-        p18 = ent.get("claims", {}).get("P18")
-        if not p18:
-            continue
-        fichier = p18[0]["mainsnak"].get("datavalue", {}).get("value")
+        p18 = ent.get("claims", {}).get("P18") or []
+        fichier = p18[0]["mainsnak"].get("datavalue", {}).get("value") if p18 else None
         n = len(ent.get("sitelinks", {}))
-        if fichier and (best is None or n > best["notoriete"]):
+        if best is None or n > best["notoriete"]:
             best = {"qid": q, "fichier": fichier, "notoriete": n}
     return best
+
+
+def photos_recentes(qid: str, n: int = 12) -> list[str]:
+    """Fichiers Commons qui montrent ce joueur (déclaration « dépeint »), les plus récents d'abord."""
+    d = wiki("https://commons.wikimedia.org/w/api.php", {"action": "query", "list": "search", "srnamespace": 6, "srlimit": n,
+                                                         "srsearch": f"haswbstatement:P180={qid} filetype:bitmap", "srsort": "create_timestamp_desc"})
+    return [x["title"].removeprefix("File:") for x in d.get("query", {}).get("search", [])]
 
 
 def image_libre(fichier: str) -> dict | None:
@@ -111,8 +116,11 @@ def image_libre(fichier: str) -> dict | None:
         if not LICENCES_OK.search(lic):
             return None
         auteur = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value") or "inconnu").strip()
+        if info.get("thumbwidth") and info.get("thumbheight") and info["thumbheight"] < info["thumbwidth"] * 0.9:
+            return None  # photo en largeur : souvent un groupe ou une action lointaine
+        date = re.sub(r"<[^>]+>", "", meta.get("DateTimeOriginal", {}).get("value") or meta.get("DateTime", {}).get("value") or "")[:10]
         return {"url": info.get("thumburl") or info.get("url"), "licence": lic, "auteur": auteur[:120],
-                "page": info.get("descriptionurl"), "fichier": fichier}
+                "page": info.get("descriptionurl"), "fichier": fichier, "date": date}
     return None
 
 
@@ -132,34 +140,46 @@ def detourer(data: bytes) -> Image.Image:
     w, h = im.size
     if h > w * 1.25:
         im = im.crop((0, 0, w, int(w * 1.25)))
-    im.thumbnail((640, 800))
+    im.thumbnail((520, 650))
     return im
 
 
 def club(team: dict, credits: dict) -> None:
     tid = str(team["id"])
     dossier = JOUEURS / tid
-    if dossier.exists() and len(list(dossier.glob("*.png"))) >= PAR_CLUB:
+    if dossier.exists() and len(list(dossier.glob("*.webp"))) >= PAR_CLUB:
         return
     squad = team.get("squad") or fd(f"/teams/{tid}").get("squad", [])
-    ordre = {"Offence": 0, "Midfield": 1, "Defence": 2, "Goalkeeper": 3}
+    def groupe(poste: str) -> int:
+        q = (poste or "").lower()
+        if "goal" in q:
+            return 3
+        if any(w in q for w in ("offence", "forward", "wing", "striker", "attack")):
+            return 0
+        if "midfield" in q:
+            return 1
+        return 2
     cands = []
-    for p in squad:
-        poste = p.get("position") or ""
-        groupe = next((v for k, v in ordre.items() if k.lower() in poste.lower()), 2 if "Back" in poste else 1)
-        if groupe == 3:
+    for p in sorted(squad, key=lambda p: groupe(p.get("position")))[:18]:
+        g = groupe(p.get("position"))
+        if g == 3:
             continue
         f = fiche_wikidata(p["name"])
         if f:
-            cands.append((f["notoriete"] + (8 if groupe == 0 else 4 if groupe == 1 else 0), p["name"], f))
-    cands.sort(reverse=True)
+            cands.append((f["notoriete"] + (8 if g == 0 else 4 if g == 1 else 0), p["name"], f))
+    cands.sort(key=lambda x: x[0], reverse=True)
     dossier.mkdir(parents=True, exist_ok=True)
-    gardes = []
-    for _, nom, f in cands:
+    gardes, manques = [], []
+    for _, nom, f in cands[: PAR_CLUB + 4]:
         if len(gardes) >= PAR_CLUB:
             break
-        img = image_libre(f["fichier"])
+        img = None
+        for fichier in photos_recentes(f["qid"]) + ([f["fichier"]] if f.get("fichier") else []):
+            img = image_libre(fichier)
+            if img:
+                break
         if not img:
+            manques.append(nom)
             continue
         try:
             r = requests.get(img["url"], headers=UA, timeout=60)
@@ -167,12 +187,13 @@ def club(team: dict, credits: dict) -> None:
             im = detourer(r.content)
         except Exception as e:
             print(f"    {nom} : image ignorée ({e})", flush=True)
+            manques.append(nom)
             continue
-        fichier = f"{len(gardes) + 1}.png"
-        im.save(dossier / fichier, optimize=True)
-        gardes.append({"joueur": nom, "fichier": fichier, **{k: img[k] for k in ("licence", "auteur", "page")}})
-        print(f"    {nom} ({img['licence']})", flush=True)
-    credits[tid] = {"club": team.get("shortName") or team.get("name"), "joueurs": gardes}
+        fichier = f"{len(gardes) + 1}.webp"
+        im.save(dossier / fichier, "WEBP", quality=82, method=6)
+        gardes.append({"joueur": nom, "fichier": fichier, **{k: img[k] for k in ("licence", "auteur", "page", "date")}})
+        print(f"    {nom} ({img['licence']}, {img['date']})", flush=True)
+    credits[tid] = {"club": team.get("shortName") or team.get("name"), "joueurs": gardes, "sans_photo_libre": manques}
 
 
 def main() -> None:

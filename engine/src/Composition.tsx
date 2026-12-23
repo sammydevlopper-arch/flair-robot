@@ -88,3 +88,11 @@ export const RecapComp = () => (
     defaultProps={recapDemo as unknown as RecapProps}
     calculateMetadata={async ({ props }) => { await recapFonts; return { durationInFrames: Math.round(((props.intro?.dur || 0) + props.tl.total + (props.outroClip?.dur || 0)) * 30) }; }} />
 );
+
+import { AvantMatch, AvantMatchProps, avantFonts } from "./AvantMatch";
+import avantDemo from "../props/avantmatch_demo.json";
+export const AvantMatchComp = () => (
+  <Composition id="AvantMatch" component={AvantMatch} durationInFrames={900} fps={30} width={1080} height={1920}
+    defaultProps={avantDemo as unknown as AvantMatchProps}
+    calculateMetadata={async ({ props }) => { await avantFonts; return { durationInFrames: Math.round(props.tl.total * 30) }; }} />
+);
