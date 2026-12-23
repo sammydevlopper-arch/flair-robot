@@ -262,5 +262,29 @@
   "tla": "ATA",
   "logo": "102.png",
   "couleurs": "Black / Blue"
+ },
+ "103": {
+  "nom": "Bologna",
+  "tla": "BOL",
+  "logo": "103.png",
+  "couleurs": "Red / Blue / White"
+ },
+ "104": {
+  "nom": "Cagliari",
+  "tla": "CAG",
+  "logo": "104.png",
+  "couleurs": "Red / Navy Blue / White"
+ },
+ "107": {
+  "nom": "Genoa",
+  "tla": "GEN",
+  "logo": "107.png",
+  "couleurs": "Red / Navy Blue"
+ },
+ "108": {
+  "nom": "Inter",
+  "tla": "INT",
+  "logo": "108.png",
+  "couleurs": "Blue / Black"
  }
 }
