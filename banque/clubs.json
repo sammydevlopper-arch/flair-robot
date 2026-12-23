@@ -166,5 +166,29 @@
   "tla": "RMA",
   "logo": "86.png",
   "couleurs": "White / Purple"
+ },
+ "87": {
+  "nom": "Rayo Vallecano",
+  "tla": "RAY",
+  "logo": "87.png",
+  "couleurs": "White / Red"
+ },
+ "88": {
+  "nom": "Levante",
+  "tla": "LEV",
+  "logo": "88.png",
+  "couleurs": "Crimson / Blue"
+ },
+ "90": {
+  "nom": "Real Betis",
+  "tla": "BET",
+  "logo": "90.png",
+  "couleurs": "Green / White"
+ },
+ "92": {
+  "nom": "Real Sociedad",
+  "tla": "RSO",
+  "logo": "92.png",
+  "couleurs": "Blue / White"
  }
 }
