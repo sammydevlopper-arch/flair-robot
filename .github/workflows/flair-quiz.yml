@@ -92,6 +92,9 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
           QUIZ_VOIX: ${{ vars.QUIZ_VOIX }}
+          QUIZ_TTS: ${{ vars.QUIZ_TTS }}
+          QUIZ_VOIX_EDGE: ${{ vars.QUIZ_VOIX_EDGE }}
+          QUIZ_VOIX_EXPRESSION: ${{ vars.QUIZ_VOIX_EXPRESSION }}
           QUIZ_PHOTOS: ${{ vars.QUIZ_PHOTOS }}
           QUIZ_TYPES: ${{ vars.QUIZ_TYPES }}
         run: |

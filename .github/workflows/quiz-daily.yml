@@ -82,6 +82,9 @@ jobs:
           # Voix propre au quiz si la variable QUIZ_VOICE_ID existe, sinon la même voix que Le Flair Foot.
           ELEVENLABS_VOICE_ID: ${{ vars.QUIZ_VOICE_ID || secrets.ELEVENLABS_VOICE_ID }}
           QUIZ_VOIX: ${{ vars.QUIZ_VOIX }}
+          QUIZ_TTS: ${{ vars.QUIZ_TTS }}
+          QUIZ_VOIX_EDGE: ${{ vars.QUIZ_VOIX_EDGE }}
+          QUIZ_VOIX_EXPRESSION: ${{ vars.QUIZ_VOIX_EXPRESSION }}
           QUIZ_PHOTOS: ${{ vars.QUIZ_PHOTOS }}
           QUIZ_HANDLE: ${{ vars.QUIZ_HANDLE }}
           QUIZ_TYPES: ${{ vars.QUIZ_TYPES }}
