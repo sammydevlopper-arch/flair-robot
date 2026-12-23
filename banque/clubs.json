@@ -118,5 +118,29 @@
   "tla": "COV",
   "logo": "1076.png",
   "couleurs": "Sky Blue / White"
+ },
+ "77": {
+  "nom": "Athletic",
+  "tla": "ATH",
+  "logo": "77.png",
+  "couleurs": "Red / White / Black"
+ },
+ "78": {
+  "nom": "Atleti",
+  "tla": "ATL",
+  "logo": "78.png",
+  "couleurs": "Red / White / Blue"
+ },
+ "79": {
+  "nom": "Osasuna",
+  "tla": "OSA",
+  "logo": "79.png",
+  "couleurs": "Red / Navy Blue"
+ },
+ "80": {
+  "nom": "Espanyol",
+  "tla": "ESP",
+  "logo": "80.png",
+  "couleurs": "Blue / White"
  }
 }
