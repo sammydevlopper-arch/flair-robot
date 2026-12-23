@@ -36,13 +36,13 @@ def energie(wav: Path) -> tuple[np.ndarray, int]:
 
 
 def analyser(f: Path, nom: str, modele) -> dict:
-    segs, info = modele.transcribe(str(f), language="fr", word_timestamps=True, vad_filter=False, beam_size=5)
+    x, sr = energie(f)  # son décodé par ffmpeg (évite le décodeur interne, incompatible avec la dernière version de PyAV)
+    segs, info = modele.transcribe(x, language="fr", word_timestamps=True, vad_filter=False, beam_size=5)
     mots, phrases = [], []
     for s in segs:
         phrases.append({"debut": round(s.start, 2), "fin": round(s.end, 2), "texte": s.text.strip(), "sans_parole": round(s.no_speech_prob, 2)})
         for w in s.words or []:
             mots.append({"m": w.word.strip(), "d": round(w.start, 2), "f": round(w.end, 2)})
-    x, sr = energie(f)
     duree = len(x) / sr
     # pauses entre mots
     pauses = [round(mots[i + 1]["d"] - mots[i]["f"], 2) for i in range(len(mots) - 1)]
