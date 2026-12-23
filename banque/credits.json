@@ -181,5 +181,65 @@
    }
   ],
   "sans_photo_libre": []
+ },
+ "63": {
+  "club": "Fulham",
+  "joueurs": [
+   {
+    "joueur": "Calvin Bassey",
+    "fichier": "1.webp",
+    "licence": "CC0",
+    "auteur": "Timmy96",
+    "page": "https://commons.wikimedia.org/wiki/File:Calvin_Bassey.jpg",
+    "date": "2024-09-14"
+   },
+   {
+    "joueur": "Sander Berge",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Werner100359",
+    "page": "https://commons.wikimedia.org/wiki/File:FC_Salzburg_gegen_KRC_Genk_(UEFA_Championsleague_17._September_2019)_16_(cropped).jpg",
+    "date": "2019-09-17"
+   },
+   {
+    "joueur": "Emile Smith Rowe",
+    "fichier": "3.webp",
+    "licence": "CC0",
+    "auteur": "Timmy96",
+    "page": "https://commons.wikimedia.org/wiki/File:Emile_Smith_Rowe_14092024_(cropped2).jpg",
+    "date": "2024-09-14"
+   }
+  ],
+  "sans_photo_libre": []
+ },
+ "64": {
+  "club": "Liverpool",
+  "joueurs": [
+   {
+    "joueur": "Alexander Isak",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Alexander_Isak_France_v_Sweden_6.30.26-043.jpg",
+    "date": "2026-06-30"
+   },
+   {
+    "joueur": "Víctor Muñoz",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Victor_Munoz_Argentina_v_Spain_19_July_2026-020.jpg",
+    "date": "2026-07-19"
+   },
+   {
+    "joueur": "Bradley Barcola",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Bradley_Barcola_France_v_Spain_7.24.26-112_(cropped).jpg",
+    "date": "2026-07-14"
+   }
+  ],
+  "sans_photo_libre": []
  }
 }
