@@ -343,3 +343,10 @@
 19:30:08   Bournemouth : 0 photos (64 s)
 19:30:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
 19:31:11   Coventry City : 0 photos (63 s)
+19:31:14   Athletic : 3 photos (0 s)
+19:31:14   Atleti : 3 photos (0 s)
+19:31:14       Wikimedia 429, attente 46 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+19:32:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+19:33:03   Osasuna : 0 photos (109 s)
+19:33:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+19:34:07   Espanyol : 0 photos (63 s)

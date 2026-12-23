@@ -364,31 +364,8 @@
  },
  "79": {
   "club": "Osasuna",
-  "joueurs": [
-   {
-    "joueur": "Jon Moncayola",
-    "fichier": "1.webp",
-    "licence": "CC0",
-    "auteur": "Daeri",
-    "page": "https://commons.wikimedia.org/wiki/File:Moncayola1.jpg",
-    "date": "2024-03-23"
-   },
-   {
-    "joueur": "Ante Budimir",
-    "fichier": "2.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Ante_Budimir_Croatia_v_Portugal_2_July_2026-031.jpg",
-    "date": "2026-07-02"
-   }
-  ],
-  "sans_photo_libre": [
-   "Aitor Fresán Oroz",
-   "Aimar Oroz",
-   "Romain Del Castillo",
-   "Kike Barja",
-   "Lucas Torró"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "80": {
   "club": "Espanyol",
