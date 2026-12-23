@@ -369,3 +369,30 @@ def preparer(fmt: str, ms: list[dict], max_matchs: int, graine: str) -> tuple[li
         b["piege"] = None
     random.seed(graine)
     return blocs, mys, formes
+
+
+# ------------------------------------------------------------------ bilan des avis (lendemain)
+def verifier(verif: str, ft: dict, ht: dict) -> bool | None:
+    """Vrai si l'avis s'est réalisé ; None si on ne peut pas trancher (score manquant)."""
+    h, a = ft.get("home"), ft.get("away")
+    if h is None or a is None:
+        return None
+    hh, ha = ht.get("home"), ht.get("away")
+    cote = verif.rsplit("_", 1)[-1] if verif.endswith(("_home", "_away")) else ""
+    mien, autre = ((h, a) if cote == "home" else (a, h)) if cote else (h, a)
+    base = verif[: -len(cote) - 1] if cote else verif
+    if base in ("mene", "but2") and (hh is None or ha is None):
+        return None
+    mien_mt = (hh if cote == "home" else ha) if hh is not None else None
+    autre_mt = (ha if cote == "home" else hh) if hh is not None else None
+    return {
+        "les_deux_marquent": h > 0 and a > 0,
+        "nonperd": mien >= autre,
+        "gagne": mien > autre,
+        "marque": mien > 0,
+        "mene": mien_mt is not None and mien_mt > autre_mt,
+        "but2": mien_mt is not None and mien - mien_mt > 0,
+        "max2": mien <= 2,
+        "plus3": h + a >= 3,
+        "moins3": h + a < 3,
+    }.get(base)

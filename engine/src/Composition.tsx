@@ -96,3 +96,13 @@ export const AvantMatchComp = () => (
     defaultProps={avantDemo as unknown as AvantMatchProps}
     calculateMetadata={async ({ props }) => { await avantFonts; return { durationInFrames: Math.round(props.tl.total * 30) }; }} />
 );
+
+import { BilanAvis, BilanAvisProps } from "./BilanAvis";
+const bilanAvisDemo: BilanAvisProps = { titre: "BILAN DE NOS AVIS DE VENDREDI", bons: 1, total_avis: 2, handle: "@lerecapfoot", marque: "Le Récap Foot",
+  lignes: [{ home: { nom: "Arsenal", abbr: "ARS", c1: "#EF0107", c2: "#FFFFFF" }, away: { nom: "Brighton", abbr: "BHA", c1: "#0057B8", c2: "#FFFFFF" }, sh: 2, sa: 1, avis: "Arsenal ne perd pas", ok: true },
+    { home: { nom: "Liverpool", abbr: "LIV", c1: "#C8102E", c2: "#F6EB61" }, away: { nom: "Man City", abbr: "MCI", c1: "#6CABDD", c2: "#1C2C5B" }, sh: 0, sa: 0, avis: "Les deux équipes marquent", ok: false }],
+  tl: { lignes: [4, 7], fin: 10, total: 13 } };
+export const BilanAvisComp = () => (
+  <Composition id="BilanAvis" component={BilanAvis} durationInFrames={390} fps={30} width={1080} height={1920} defaultProps={bilanAvisDemo}
+    calculateMetadata={async ({ props }) => { await avantFonts; return { durationInFrames: Math.round(props.tl.total * 30) }; }} />
+);

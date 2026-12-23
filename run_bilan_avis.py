@@ -1,0 +1,110 @@
+"""2e compte : vidéo « Bilan de nos avis » du lendemain (réussi / raté pour chaque avis publié). Ne publie rien.
+
+Lit les avis des vidéos avant-match (avantmatch/sorties/*/avis.json) des matchs joués à la date demandée,
+va chercher le score final et celui de la mi-temps (football-data.org), et monte la vidéo.
+  python run_bilan_avis.py --date 2026-12-26
+Un même match peut avoir deux avis (deux vidéos différentes) : les deux sont comptés.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+from pathlib import Path
+
+from pipeline import avantmatch as am
+from pipeline import config, data_football, quiz_voix, render
+from run_avantmatch import BANQUE, banque_vers_moteur, choisir_voix
+from run_recap import duree, estimer
+
+SORTIES = config.ROOT / "bilan_avis" / "sorties"
+JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--date", help="jour des matchs (défaut : hier)")
+    ap.add_argument("--max", type=int, default=10)
+    ap.add_argument("--handle", default="@lerecapfoot")
+    ap.add_argument("--marque", default="Le Récap Foot")
+    a = ap.parse_args()
+    jour = dt.date.fromisoformat(a.date) if a.date else dt.date.today() - dt.timedelta(days=1)
+
+    avis, vus = [], set()
+    for f in sorted((config.ROOT / "avantmatch" / "sorties").glob("*/avis.json")):
+        for x in json.loads(f.read_text(encoding="utf-8")):
+            if x["date"][:10] == jour.isoformat() and (x["match_id"], x["avis"]) not in vus:
+                vus.add((x["match_id"], x["avis"]))
+                avis.append(x)
+    if not avis:
+        raise SystemExit(f"Aucun avis publié pour les matchs du {jour}.")
+
+    lignes = []
+    cache: dict[int, dict] = {}
+    for x in avis:
+        if x["match_id"] not in cache:
+            cache[x["match_id"]] = data_football._get(f"/matches/{x['match_id']}")
+        m = cache[x["match_id"]]
+        if m.get("status") != "FINISHED":
+            continue
+        ft, ht = m["score"].get("fullTime") or {}, m["score"].get("halfTime") or {}
+        ok = am.verifier(x["verif"], ft, ht)
+        if ok is None:
+            continue
+        mm = am._match(m)
+        lignes.append({"home": mm["home"], "away": mm["away"], "sh": ft["home"], "sa": ft["away"], "avis": x["avis"], "ok": ok})
+    if not lignes:
+        raise SystemExit("Aucun avis vérifiable (matchs pas encore finis ?).")
+    lignes = lignes[: a.max]
+    bons = sum(1 for l in lignes if l["ok"])
+    jt = f"{JOURS[jour.weekday()]}"
+
+    accroche = f"Bilan de nos avis de {jt} : {bons} réussis sur {len(lignes)} !"
+    phrases = [f"{l['home']['nom']} {l['sh']}, {l['away']['nom']} {l['sa']} : {l['avis'].lower() if not l['avis'].startswith((l['home']['nom'], l['away']['nom'])) else l['avis']}, "
+               f"{'validé' if l['ok'] else 'raté'}." for l in lignes]
+    fin = "Abonne-toi pour les analyses de chaque jour, et retrouve-nous avec le lien en bio."
+    morceaux = [accroche, *phrases, fin]
+    notes: list[str] = []
+    moteur = choisir_voix(sum(len(m) for m in morceaux), notes)
+    v = quiz_voix.Voix(config.ROOT / ".cache" / "voix_bilan_avis", moteur)
+    pistes, durs = {}, {}
+    try:
+        for t, f in v.dire_tout(morceaux).items():
+            pistes[t], durs[t] = render.stage_voice(f), duree(f)
+    except Exception as e:
+        notes.append(f"Voix impossible ({e})")
+    D = lambda s: durs.get(s) or estimer(s)  # noqa: E731
+
+    t = max(3.6, D(accroche) + 0.7)
+    voix = [(accroche, 0.3)]
+    debuts = []
+    for s in phrases:
+        debuts.append(round(t, 2))
+        voix.append((s, t + 0.2))
+        t += max(2.2, D(s) + 0.45)
+    tfin = round(t, 2)
+    voix.append((fin, t + 0.2))
+    total = round(t + max(3.2, D(fin) + 0.7), 2)
+
+    credits = banque_vers_moteur()
+    from run_avantmatch import habiller
+    photos: list[str] = []
+    props = {"titre": f"BILAN DE NOS AVIS DE {jt.upper()}", "bons": bons, "total_avis": len(lignes), "handle": a.handle, "marque": a.marque,
+             "lignes": [{**l, "home": habiller(l["home"], credits, photos), "away": habiller(l["away"], credits, photos)} for l in lignes],
+             "tl": {"lignes": debuts, "fin": tfin, "total": total},
+             "voixOff": [{"src": pistes[s], "at": round(at, 2)} for s, at in voix if s in pistes], "musique": "quiz/musique.wav"}
+    dossier = SORTIES / f"{jour}"
+    dossier.mkdir(parents=True, exist_ok=True)
+    out = render.render("BilanAvis", props, dossier / f"bilan_avis_{jour}.mp4")
+    leg = (f"Bilan de nos avis de {jt} : {bons}/{len(lignes)} ✅\n\n" + "\n".join(
+        f"{'✅' if l['ok'] else '❌'} {l['home']['nom']} {l['sh']}-{l['sa']} {l['away']['nom']} : {l['avis']}" for l in lignes)
+        + "\n\nContenu créé avec l'IA.\n#foot #football #analysefoot")
+    (dossier / "legende.txt").write_text(leg, encoding="utf-8")
+    (dossier / "resume.json").write_text(json.dumps({"jour": f"{jour}", "bons": bons, "total": len(lignes), "notes": notes,
+                                                     "voix": sorted(v.utilise)}, ensure_ascii=False, indent=2), encoding="utf-8")
+    (dossier / f"bilan_avis_{jour}.props.json").unlink(missing_ok=True)
+    print(f"Vidéo prête : {out} ({total:.1f} s, {bons}/{len(lignes)})")
+
+
+if __name__ == "__main__":
+    main()
