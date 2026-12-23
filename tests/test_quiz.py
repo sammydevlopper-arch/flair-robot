@@ -371,3 +371,21 @@ class AucunMatch(unittest.TestCase):
                             "--no-publish", "--out", str(out), "--date", "2026-12-24"],
                            cwd=root, check=True, capture_output=True, env={"PATH": "/usr/bin:/bin"})
             self.assertEqual((out / "aucun_match").read_text(), "2026-12-24")
+
+
+class Accroches(unittest.TestCase):
+    def test_pas_de_faux_chiffres(self):
+        for kind, bank in quiz.HOOKS.items():
+            self.assertGreaterEqual(len(bank), 4, kind)
+            for big, sub, voix in bank:
+                self.assertNotIn("%", big + sub + voix)
+                self.assertLessEqual(len(voix), 80, voix)
+                self.assertEqual(guard.check({"t": big + " " + sub}, {"v": voix}), [])
+
+    def test_pas_la_meme_accroche_que_les_derniers_quiz(self):
+        quiz._HIST = {"defis": [{"accroche": h[2]} for h in quiz.HOOKS["histoire"][:-1]]}
+        try:
+            for seed in range(10):
+                self.assertEqual(quiz.pick_hook("histoire", random.Random(seed)), quiz.HOOKS["histoire"][-1])
+        finally:
+            quiz._HIST = {}
