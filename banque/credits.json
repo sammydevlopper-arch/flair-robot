@@ -1704,22 +1704,107 @@
  },
  "586": {
   "club": "Torino",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Nikola Vlašić",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Nikola_Vlasic_Croatia_v_Portugal_2_July_2026-189.jpg",
+    "date": "2026-07-02"
+   },
+   {
+    "joueur": "Ricardo Rodriguez",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Антон Зайцев",
+    "page": "https://commons.wikimedia.org/wiki/File:Ricardo_Rodr%C3%ADguez_2018.jpg",
+    "date": "2018-06-27"
+   },
+   {
+    "joueur": "Ché Adams",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Che_Adams_Scotland_v_Bolivia_6_June_2026-37_(cropped).jpg",
+    "date": "2026-06-06"
+   }
+  ],
+  "sans_photo_libre": [
+   "Giovanni Simeone",
+   "Duván Zapata",
+   "Zakaria Aboukhlal"
+  ]
  },
  "5890": {
   "club": "Lecce",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Antonino Gallo",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "SonoGrazy",
+    "page": "https://commons.wikimedia.org/wiki/File:Antonino_Gallo_-_2023.jpg",
+    "date": "2023-04-23"
+   }
+  ],
+  "sans_photo_libre": [
+   "Omri Gandelman",
+   "Medon Berisha"
+  ]
  },
  "5911": {
   "club": "Monza",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Keita Balde",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Антон Зайцев",
+    "page": "https://commons.wikimedia.org/wiki/File:Keita_Bald%C3%A9_2022.jpg",
+    "date": "2022-08-30"
+   },
+   {
+    "joueur": "Andrea Colpani",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Nehme1499",
+    "page": "https://commons.wikimedia.org/wiki/File:AC_Monza_2022_Serie_A_celebration_24_(Colpani).jpg",
+    "date": "2022-05-31"
+   }
+  ],
+  "sans_photo_libre": [
+   "Matteo Pessina"
+  ]
  },
  "7397": {
   "club": "Como 1907",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Moise Kean",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Original:  Kirill Venediktov / Derivative work:  Danyele / FMSky",
+    "page": "https://commons.wikimedia.org/wiki/File:FC_Zenit_Saint_Petersburg_vs._Juventus,_20_October_2021_64_-_Moise_Kean_(cropped).jpg",
+    "date": "Taken on 2"
+   },
+   {
+    "joueur": "Nico Paz",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Nico_Paz_Argentina_v_Spain_19_July_2026-057.jpg",
+    "date": "2026-07-19"
+   },
+   {
+    "joueur": "Assane Diao",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Assane_Diao_France_v_Senegal_16_June_2026-241.jpg",
+    "date": "2026-06-16"
+   }
+  ],
   "sans_photo_libre": []
  },
  "1": {
