@@ -780,10 +780,27 @@
     "auteur": "Mikael Hervestad",
     "page": "https://commons.wikimedia.org/wiki/File:Yasin_Ayari_-_Sweden_-_Greece20_(cropped).jpg",
     "date": "2026-06-04"
+   },
+   {
+    "joueur": "Diego Gómez",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Diego_Gomez_France_v_Paraguay_4_July_2026-024.jpg",
+    "date": "2026-07-04"
+   },
+   {
+    "joueur": "Maxim De Cuyper",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Maxim_De_Cuyper_USMNT_v_Belgium_Mar_28_2026-79_(cropped).jpg",
+    "date": "2026-03-28"
    }
   ],
   "sans_photo_libre": [
-   "Kaoru Mitoma"
+   "Kaoru Mitoma",
+   "Yankuba Minteh"
   ]
  },
  "402": {
@@ -818,7 +835,8 @@
    "Callum Wilson",
    "Mikkel Damsgaard",
    "Vitaly Janelt",
-   "Rico Henry"
+   "Rico Henry",
+   "Yehor Yarmolyuk"
   ]
  },
  "1044": {
@@ -847,10 +865,20 @@
     "auteur": "AFC Bournemouth",
     "page": "https://commons.wikimedia.org/wiki/File:Alvaro_Rodriguez_2026.jpg",
     "date": "2026-07-14"
+   },
+   {
+    "joueur": "Adrien Truffert",
+    "fichier": "4.webp",
+    "licence": "CC0",
+    "auteur": "Supporterhéninois",
+    "page": "https://commons.wikimedia.org/wiki/File:Lens_-_Stade_Rennais_(20-08-2023)_14.jpg",
+    "date": "2023-08-20"
    }
   ],
   "sans_photo_libre": [
-   "David Brooks"
+   "David Brooks",
+   "Adam Smith",
+   "Julio Soler"
   ]
  },
  "1076": {
@@ -879,9 +907,28 @@
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Caleb_Yirenkyi_England_v_Ghana_23_June_2026-012.jpg",
     "date": "2026-06-23"
+   },
+   {
+    "joueur": "Sidiki Cherif",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "User:Zafer",
+    "page": "https://commons.wikimedia.org/wiki/File:Sidiki_Ch%C3%A9rif_26_Fenerbah%C3%A7e_20260805_(4).JPG",
+    "date": "2026-08-05"
+   },
+   {
+    "joueur": "Jack Rudoni",
+    "fichier": "5.webp",
+    "licence": "CC0",
+    "auteur": "MilesaMFC",
+    "page": "https://commons.wikimedia.org/wiki/File:Jack_Rudoni.png",
+    "date": "2024-11-02"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Joel Latibeaudiere",
+   "Josh Eccles"
+  ]
  },
  "77": {
   "club": "Athletic",
