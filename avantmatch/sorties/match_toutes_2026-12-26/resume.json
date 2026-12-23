@@ -1,0 +1,33 @@
+{
+  "format": "match",
+  "jour": "2026-12-26",
+  "matchs": 1,
+  "caracteres_voix": 671,
+  "voix": "edge",
+  "texte": {
+    "pastille": "SAMEDI",
+    "ecran": "ON ANALYSE",
+    "accroche": "Newcastle contre Man City : on a sorti les chiffres, et on a deux avis pour toi à la fin !",
+    "blocs": [
+      {
+        "intro": "⟨lent⟩Coup d'envoi à 21 h, en Premier League : Newcastle reçoit Man City.",
+        "derniers": [
+          "Newcastle sort d'un match fou, gagné 4 à 1 contre Brentford.",
+          "Man City reste sur une victoire, 2 à 1 contre Hull City."
+        ],
+        "stats": [
+          "Man City a marqué dans chacun de ses 10 derniers matchs.",
+          "Et en face, Newcastle a encaissé au moins un but dans 7 de ses 10 derniers matchs.",
+          "Et surtout, Man City n'a pas perdu dans 8 de ses 10 derniers matchs."
+        ],
+        "revele": [],
+        "avis": "⟨posé⟩Premier avis : Man City marque au moins un but.",
+        "avis2": "⟨posé⟩Et deuxième avis : Man City ne perd pas."
+      }
+    ],
+    "fin": "Tu es d'accord avec nos deux avis ? Dis-le en commentaire, et abonne-toi pour la suite."
+  },
+  "notes": [
+    "Débit de la voix : 4.25 mots par seconde de parole (modèle : 3,9)."
+  ]
+}

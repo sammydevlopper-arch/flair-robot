@@ -2,85 +2,125 @@
   "format": "journee",
   "jour": "2026-12-26",
   "matchs": 10,
-  "caracteres_voix": 1842,
+  "caracteres_voix": 2318,
   "voix": "edge",
   "texte": {
     "pastille": "JOURNÉE PREMIER LEAGUE",
     "ecran": "ON ANALYSE LES [10 MATCHS] DE LA JOURNÉE DE [PREMIER LEAGUE] !!",
-    "accroche": "On analyse les 10 matchs de la journée de Premier League ! Et regarde bien cette équipe, qui joue contre Newcastle : elle a marqué dans chacun de ses 10 derniers matchs. Qui est-ce ? Réponse à la fin.",
+    "accroche": "On analyse les 10 matchs de la journée de Premier League ! Et parmi les 20 équipes de ce samedi, une seule a marqué dans chacun de ses 10 derniers matchs. À toi de la trouver avant la fin !",
     "blocs": [
       {
-        "intro": "Premier match : Aston Villa contre Leeds United. Le match piège pour Aston Villa.",
+        "intro": "⟨lent⟩On commence à 13 h 30 : Aston Villa reçoit Leeds United. Et attention, c'est le match piège.",
+        "derniers": [],
         "stats": [
           "Leeds United n'a pas perdu dans 8 de ses 10 derniers matchs."
         ],
-        "avis": "Notre avis : Leeds United ne perd pas."
+        "revele": [],
+        "avis": "⟨posé⟩Donc premier avis : Leeds United ne perd pas. Et celle-là, peu de monde l'attend.",
+        "avis2": ""
       },
       {
-        "intro": "Ensuite : Everton contre Sunderland.",
+        "intro": "⟨lent⟩On file à 16 h : Everton contre Sunderland.",
+        "derniers": [],
         "stats": [
           "Everton a encaissé au moins un but dans 9 de ses 10 derniers matchs."
         ],
-        "avis": "Pas d'avis sur ce match : les chiffres ne tranchent pas."
+        "revele": [],
+        "avis": "⟨posé⟩Donc sur ce match, pas d'avis : on préfère se méfier.",
+        "avis2": ""
       },
       {
-        "intro": "Puis : Fulham contre Brighton Hove.",
+        "intro": "⟨lent⟩Au même moment, Fulham reçoit Brighton Hove.",
+        "derniers": [],
         "stats": [
           "Moins de trois buts dans 7 des 10 derniers matchs de Fulham."
         ],
-        "avis": "Notre avis : moins de 3 buts dans le match."
+        "revele": [],
+        "avis": "⟨posé⟩Donc deuxième avis : moins de 3 buts dans le match. Retiens bien celle-là.",
+        "avis2": ""
       },
       {
-        "intro": "On continue avec : Tottenham contre Bournemouth. Le match piège pour Tottenham.",
+        "intro": "⟨lent⟩À la même heure, Tottenham accueille Bournemouth. Et attention, c'est le match piège.",
+        "derniers": [],
         "stats": [
           "Tottenham a marqué au plus deux buts dans ses 5 derniers matchs."
         ],
-        "avis": "Notre avis : Tottenham marque au plus 2 buts."
+        "revele": [],
+        "avis": "⟨posé⟩Donc troisième avis : Tottenham marque au plus 2 buts.",
+        "avis2": ""
       },
       {
-        "intro": "Match suivant : Ipswich Town contre Brentford.",
+        "intro": "⟨lent⟩Au même moment, Ipswich Town reçoit Brentford.",
+        "derniers": [],
         "stats": [
           "Brentford a marqué dans 9 de ses 10 derniers matchs."
         ],
-        "avis": "Notre avis : Brentford marque au moins un but."
+        "revele": [],
+        "avis": "⟨posé⟩Donc quatrième avis : Brentford marque au moins un but.",
+        "avis2": ""
       },
       {
-        "intro": "Ensuite : Hull City contre Liverpool.",
+        "intro": "⟨lent⟩Place à Hull City contre Liverpool, à 18 h 30.",
+        "derniers": [],
         "stats": [
           "Hull City a marqué dans 8 de ses 10 derniers matchs."
         ],
-        "avis": "Pas d'avis sur ce match : les chiffres ne tranchent pas."
+        "revele": [],
+        "avis": "⟨posé⟩Donc sur ce match, pas d'avis : on préfère se méfier.",
+        "avis2": ""
       },
       {
-        "intro": "Puis : Coventry City contre Chelsea.",
+        "intro": "⟨lent⟩À 15 h, Coventry City reçoit Chelsea.",
+        "derniers": [],
         "stats": [
           "Coventry City a encaissé au moins un but dans 9 de ses 10 derniers matchs."
         ],
-        "avis": "Pas d'avis sur ce match : les chiffres ne tranchent pas."
+        "revele": [],
+        "avis": "⟨posé⟩Donc sur ce match, pas d'avis : on préfère se méfier.",
+        "avis2": ""
       },
       {
-        "intro": "On enchaîne avec : Man United contre Nottingham.",
+        "intro": "⟨lent⟩On file à 17 h 30 : Man United contre Nottingham.",
+        "derniers": [
+          "Man United sort d'un match fou, perdu 2 à 3 contre Arsenal."
+        ],
         "stats": [
           "Avec Man United, les deux équipes ont marqué dans 8 de ses 10 derniers matchs."
         ],
-        "avis": "Notre avis : les deux équipes marquent."
+        "revele": [],
+        "avis": "⟨posé⟩Donc cinquième avis : les deux équipes marquent.",
+        "avis2": ""
       },
       {
-        "intro": "Match suivant : Crystal Palace contre Arsenal.",
+        "intro": "⟨lent⟩Place à Crystal Palace contre Arsenal, à 20 h.",
+        "derniers": [
+          "Arsenal sort d'un match fou, gagné 3 à 2 contre Man United."
+        ],
         "stats": [
           "Arsenal a marqué dans chacun de ses 10 derniers matchs."
         ],
-        "avis": "Notre avis : Arsenal marque au moins un but."
+        "revele": [],
+        "avis": "⟨posé⟩Donc sixième avis : Arsenal marque au moins un but.",
+        "avis2": ""
       },
       {
-        "intro": "Et enfin, l'équipe mystère, qui affronte Newcastle. C'était Man City ! Man City a marqué dans chacun de ses 10 derniers matchs.",
+        "intro": "⟨lent⟩Dernier match, et c'est celui qu'on attendait : Newcastle affronte l'équipe mystère.",
+        "derniers": [],
         "stats": [
           "Newcastle a encaissé au moins un but dans 7 de ses 10 derniers matchs."
         ],
-        "avis": "Notre avis : Man City marque au moins un but."
+        "revele": [
+          "Rappel : cette équipe a marqué dans chacun de ses 10 derniers matchs.",
+          "⟨vif⟩À chaque match.",
+          "⟨lent⟩Cette équipe, c'est Man City ! Tu l'avais trouvée ?"
+        ],
+        "avis": "⟨posé⟩Donc septième avis : Man City marque au moins un but.",
+        "avis2": ""
       }
     ],
-    "fin": "Abonne-toi pour les analyses de chaque jour, et retrouve-nous avec le lien en bio."
+    "fin": "Dis-nous en commentaire quel avis tu suis, et abonne-toi pour ne rien rater demain."
   },
-  "notes": []
+  "notes": [
+    "Débit de la voix : 3.84 mots par seconde de parole (modèle : 3,9)."
+  ]
 }

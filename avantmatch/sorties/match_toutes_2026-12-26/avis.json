@@ -1,0 +1,22 @@
+[
+  {
+    "match_id": 560707,
+    "ligue": "Premier League",
+    "date": "2026-12-26T20:00:00Z",
+    "home": "Newcastle",
+    "away": "Man City",
+    "avis": "Man City marque au moins un but",
+    "verif": "marque_away",
+    "video": "match_toutes_2026-12-26"
+  },
+  {
+    "match_id": 560707,
+    "ligue": "Premier League",
+    "date": "2026-12-26T20:00:00Z",
+    "home": "Newcastle",
+    "away": "Man City",
+    "avis": "Man City ne perd pas",
+    "verif": "nonperd_away",
+    "video": "match_toutes_2026-12-26"
+  }
+]
