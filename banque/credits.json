@@ -1336,22 +1336,132 @@
  },
  "103": {
   "club": "Bologna",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Federico Bernardeschi",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Kirill Venediktov",
+    "page": "https://commons.wikimedia.org/wiki/File:FC_Zenit_Saint_Petersburg_vs._Juventus,_20_October_2021_17_(Federico_Bernardeschi).jpg",
+    "date": "2021-10-20"
+   },
+   {
+    "joueur": "Artem Dovbyk",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "СТАНИСЛАВ ВЕДМИДЬ",
+    "page": "https://commons.wikimedia.org/wiki/File:Artem_Dovbyk.jpg",
+    "date": "2016-08-27"
+   },
+   {
+    "joueur": "Riccardo Orsolini",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Pietro Luca Cassarino",
+    "page": "https://commons.wikimedia.org/wiki/File:Riccardo_Orsolini.jpg",
+    "date": "2025-05-25"
+   }
+  ],
+  "sans_photo_libre": [
+   "Matteo Darmian"
+  ]
  },
  "104": {
   "club": "Cagliari",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Yerry Mina",
+    "fichier": "1.webp",
+    "licence": "Public domain",
+    "auteur": "Fotografía oficial de la Presidencia de Colombia",
+    "page": "https://commons.wikimedia.org/wiki/File:Yerry_Mina,_Colombia_NT_presidential_send-off,_Jun_2026.jpg",
+    "date": "2026-06-04"
+   },
+   {
+    "joueur": "Yukinari Sugawara",
+    "fichier": "2.webp",
+    "licence": "CC0",
+    "auteur": "Timmy96",
+    "page": "https://commons.wikimedia.org/wiki/File:Yukinari_Sugawara_2212024_(5).jpg",
+    "date": "2024-12-22"
+   },
+   {
+    "joueur": "Adam Obert",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Antonio Fraioli",
+    "page": "https://commons.wikimedia.org/wiki/File:Adam_Obert,_Frosinone_-_Cagliari_27-11-2022_(cropped).jpg",
+    "date": "2022-11-27"
+   }
+  ],
+  "sans_photo_libre": [
+   "Harry Winks"
+  ]
  },
  "107": {
   "club": "Genoa",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Djibril Sow",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Silesia711",
+    "page": "https://commons.wikimedia.org/wiki/File:DjibrilSow.jpg",
+    "date": "2019-10-06"
+   },
+   {
+    "joueur": "Leo Østigård",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Leo_Ostigard_Morocco_v_Norway_7_June_2026-42.jpg",
+    "date": "2026-06-07"
+   },
+   {
+    "joueur": "Tommaso Baldanzi",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 2.0",
+    "auteur": "Jimmy Baikovicius from Montevideo, Uruguay",
+    "page": "https://commons.wikimedia.org/wiki/File:Tommaso_Baldanzi.jpg",
+    "date": "2023-06-11"
+   }
+  ],
+  "sans_photo_libre": [
+   "Stephan El Shaarawy",
+   "Junior Messias",
+   "Lorenzo Colombo",
+   "Mario Mitaj",
+   "Hamed Junior Traoré"
+  ]
  },
  "108": {
   "club": "Inter",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Lautaro Martínez",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Lautaro_Martinez_Argentina_v_Spain_19_July_2026-049_(cropped).jpg",
+    "date": "2026-07-19"
+   },
+   {
+    "joueur": "Henrikh Mkhitaryan",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Дмитрий Голубович",
+    "page": "https://commons.wikimedia.org/wiki/File:Henrikh_Mkhitaryan_2017.jpg",
+    "date": "2017-09-26"
+   },
+   {
+    "joueur": "Hakan Çalhanoğlu",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Steindy (talk) 10:15, 11 April 2016 (UTC)",
+    "page": "https://commons.wikimedia.org/wiki/File:AUT_vs._TUR_2016-03-29_(342).jpg",
+    "date": "2016-04-10"
+   }
+  ],
   "sans_photo_libre": []
  },
  "109": {
