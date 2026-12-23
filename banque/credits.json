@@ -398,10 +398,27 @@
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Matias_Fernandez-Pardo_Belgium_v_USA_6_July_2026-248.jpg",
     "date": "2026-07-06"
+   },
+   {
+    "joueur": "Harvey Barnes",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Pottercomuneo",
+    "page": "https://commons.wikimedia.org/wiki/File:Harvey_Barnes_2022_(cropped).jpg",
+    "date": "2022-04-23"
+   },
+   {
+    "joueur": "Joe Willock",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Chensiyuan",
+    "page": "https://commons.wikimedia.org/wiki/File:1_joe_willock_2018.jpg",
+    "date": "2018-07-28"
    }
   ],
   "sans_photo_libre": [
-   "Yoane Wissa"
+   "Yoane Wissa",
+   "Joelinton"
   ]
  },
  "71": {
@@ -430,9 +447,27 @@
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Thomas_Meunier_USMNT_v_Belgium_Mar_28_2026-16_(cropped).jpg",
     "date": "2026-03-28"
+   },
+   {
+    "joueur": "Kevin Danso",
+    "fichier": "4.webp",
+    "licence": "CC0",
+    "auteur": "Supporterhéninois",
+    "page": "https://commons.wikimedia.org/wiki/File:RC_Lens_-_Lille_OSC_(17-09-2021)_46.jpg",
+    "date": "2021-09-18"
+   },
+   {
+    "joueur": "Malick Fofana",
+    "fichier": "5.webp",
+    "licence": "CC0",
+    "auteur": "Paté kroute",
+    "page": "https://commons.wikimedia.org/wiki/File:Fofana_asse_ol_2425.png",
+    "date": "2025-04-20"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Nordi Mukiele"
+  ]
  },
  "73": {
   "club": "Tottenham",
@@ -460,6 +495,22 @@
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Omar_Marmoush_Argentina_v_Egypt_7_July_2026-018.jpg",
     "date": "2026-07-07"
+   },
+   {
+    "joueur": "Mohammed Kudus",
+    "fichier": "4.webp",
+    "licence": "CC0",
+    "auteur": "Timmy96",
+    "page": "https://commons.wikimedia.org/wiki/File:Mohammed_Kudus_14092024.jpg",
+    "date": "2024-09-14"
+   },
+   {
+    "joueur": "Rodrigo Bentancur",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 3.0 at",
+    "auteur": "Original:  Ailura / Derivative work:  Danyele",
+    "page": "https://commons.wikimedia.org/wiki/File:20171114_AUT_URU_4518_-_Rodrigo_Bentancur_(cropped)_2.jpg",
+    "date": "Taken on 1"
    }
   ],
   "sans_photo_libre": []
@@ -490,13 +541,30 @@
     "auteur": "Dirk Einecke",
     "page": "https://commons.wikimedia.org/wiki/File:Ilyas_Ansah_SC_Paderborn_07_vs_Karlsruher_SC_2025_(cropped).jpg",
     "date": "2025-05-18"
+   },
+   {
+    "joueur": "Tim Iroegbunam",
+    "fichier": "4.webp",
+    "licence": "CC0",
+    "auteur": "Timmy96",
+    "page": "https://commons.wikimedia.org/wiki/File:Tim_Iroegbunam_and_Oscar_Bobb_17102026_(1).jpg",
+    "date": "2026-10-17"
+   },
+   {
+    "joueur": "Brooke Norton-Cuffy",
+    "fichier": "5.webp",
+    "licence": "CC0",
+    "auteur": "Timmy96",
+    "page": "https://commons.wikimedia.org/wiki/File:Brooke_Norton-Cuffy_and_Tim_Iroegbunam_17102026_(1).jpg",
+    "date": "2026-10-17"
    }
   ],
   "sans_photo_libre": [
    "Hidemasa Morita",
    "Mohamed-Ali Cho",
    "Matt Targett",
-   "Nobel Mendy"
+   "Nobel Mendy",
+   "Christos Mouzakitis"
   ]
  },
  "341": {
