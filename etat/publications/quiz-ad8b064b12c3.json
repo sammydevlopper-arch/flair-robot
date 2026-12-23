@@ -1,0 +1,71 @@
+{
+ "id": "quiz-ad8b064b12c3",
+ "key": "Quiz:quiz-trois_clubs-6acaad1f0a",
+ "service": "uploadpost",
+ "request_id": "quiz-ad8b064b12c3",
+ "label": "Quiz trois clubs : Thierry Henry",
+ "format": "Quiz",
+ "created": "2026-12-23T10:44:29+00:00",
+ "media": null,
+ "captions": {
+  "tiktok": "Seul un vrai vétéran du foot reconnaîtra ce joueur. ⚽\nQuel joueur est passé par Monaco, Juventus et Arsenal ? Tu as 10 secondes !\nTa réponse en commentaire 👇 (la réponse est à la fin)\n#football #foot #quizfoot #footquiz #leflairfoot",
+  "youtube_title": "Monaco, Juventus, Arsenal : seul un vrai vétéran du foot reconnaîtra ce joueur ⚽ #shorts",
+  "youtube_description": "Seul un vrai vétéran du foot reconnaîtra ce joueur. ⚽\nQuel joueur est passé par Monaco, Juventus et Arsenal ? Tu as 10 secondes !\nÉcris ta réponse en commentaire avant la fin !\n\nLe Flair Foot : analyses foot et quiz chaque jour. Analyses complètes : lien en bio.\n\n#football #foot #quizfoot #footquiz #leflairfoot #shorts",
+  "instagram": "Seul un vrai vétéran du foot reconnaîtra ce joueur. ⚽\nQuel joueur est passé par Monaco, Juventus et Arsenal ? Tu as 10 secondes !\n\nTa réponse en commentaire 👇\nAnalyses complètes : lien en bio.\n\n#football #foot #quizfoot #footquiz #leflairfoot",
+  "facebook": "⚽ Seul un vrai vétéran du foot reconnaîtra ce joueur. ⚽\nQuel joueur est passé par Monaco, Juventus et Arsenal ? Tu as 10 secondes !\nÉcris ta réponse en commentaire, la réponse est à la fin !\n#football #foot #quizfoot #footquiz #leflairfoot"
+ },
+ "matches": [
+  {
+   "id": "quiz-trois_clubs-6acaad1f0a",
+   "utc": "2026-12-23T10:42:40+00:00"
+  }
+ ],
+ "corrections": [],
+ "ignored": [],
+ "posts": [
+  {
+   "platform": "tiktok",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.tiktok.com/@leflairfoot/video/7722448537094524173"
+  },
+  {
+   "platform": "youtube",
+   "name": "@leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.youtube.com/watch?v=tqlf_77vrKU"
+  },
+  {
+   "platform": "instagram",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.instagram.com/reel/DhScV4pNFDi/"
+  },
+  {
+   "platform": "facebook",
+   "name": "Page Facebook",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.facebook.com/reel/1728021462376399"
+  }
+ ],
+ "status": "termine",
+ "passes": 2,
+ "quiz": {
+  "type": "trois_clubs",
+  "reponse": "Thierry Henry",
+  "sources": [
+   "wikidata:Q180305",
+   "wikidata:Q1422",
+   "wikidata:Q9617",
+   "wikidata:Q45901"
+  ]
+ }
+}

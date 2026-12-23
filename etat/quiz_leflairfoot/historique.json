@@ -1,0 +1,17 @@
+{
+ "defis": [
+  {
+   "id": "quiz-trois_clubs-6acaad1f0a",
+   "date": "2026-12-23",
+   "quand": "2026-12-23T10:42:40+00:00",
+   "type": "trois_clubs",
+   "cles": [
+    "trio:Q180305-Q1422-Q9617",
+    "Q45901"
+   ],
+   "reponse": "Thierry Henry",
+   "accroche": "Seul un vrai vétéran du foot reconnaîtra ce joueur.",
+   "video": "faite"
+  }
+ ]
+}
