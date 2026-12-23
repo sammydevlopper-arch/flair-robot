@@ -25,7 +25,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from pipeline import checks, config, guard, notify, publisher, quiz, quiz_data, render, voice
+from pipeline import checks, config, guard, notify, publisher, quiz, quiz_data, quiz_voix, render, voice
 
 VOIX_CACHE = quiz.ETAT / "voix"
 PHOTOS = config.ENGINE / "public" / "quiz_photos"
@@ -165,23 +165,34 @@ def main() -> int:
         print(json.dumps({"defi": None, "alerts": alerts}, ensure_ascii=False, indent=1))
         return 0
 
-    # 3) voix courte
+    # 3) voix off complète, gratuite (quiz_voix : voix Microsoft Edge, Piper en secours ; ElevenLabs seulement si
+    #    QUIZ_TTS=elevenlabs). Chaque morceau est dit au moment où son bloc apparaît.
     stats = {"payes": 0, "cache": 0}
     hook_file = rev_file = ""
     hook_dur = rev_dur = 0.0
     mode = "non" if args.no_voice else quiz.VOIX
-    if mode in ("oui", "accroche"):
-        if not (config.ELEVENLABS_API_KEY and config.ELEVENLABS_VOICE_ID):
-            alerts.append("Voix demandée mais clé ElevenLabs absente : vidéo sans voix.")
-        else:
-            try:
-                hook_file, hook_dur = voice_clip(defi["voix_accroche"], alerts, stats)
-                if mode == "oui":
-                    rev_file, rev_dur = voice_clip(defi["voix_reponse"], alerts, stats)
-            except Exception as e:
-                alerts.append(f"Voix ElevenLabs impossible ({e}) : vidéo sans voix.")
-                hook_file = rev_file = ""
-                hook_dur = rev_dur = 0.0
+    voix_props, voix_credit, moteur = None, "", ""
+    sc = quiz_voix.script(defi, m.get("fin_voix") or "")
+    if mode != "non":
+        try:
+            v = quiz_voix.Voix(out / "voix")
+            files = v.dire_tout(quiz_voix.textes(sc))
+            alerts += v.notes
+            moteur = ",".join(sorted(v.utilise))
+            voix_credit = v.credit()
+            pistes: dict = {}
+            durs: dict = {}
+            for k, val in sc.items():
+                if isinstance(val, list):
+                    pistes[k] = [render.stage_voice(files[x]) for x in val]
+                    durs[k] = [duration(files[x]) for x in val]
+                elif val:
+                    pistes[k], durs[k] = render.stage_voice(files[val]), duration(files[val])
+            voix_props = {"src": pistes, "dur": durs}
+            if "elevenlabs" in v.utilise:
+                stats["payes"] = quiz_voix.nb_caracteres(sc)
+        except Exception as e:
+            alerts.append(f"Voix off impossible ({e}) : vidéo sans voix.")
 
     # 4) photo libre, clips du présentateur, vidéo + légendes
     photo = None
@@ -189,13 +200,16 @@ def main() -> int:
         photo = photo_for(src, defi["photo_id"], alerts)
     intro, outro = presenter_clip("intro"), presenter_clip("conclusion")
     p = quiz.props(defi, hook_file, hook_dur, rev_file, rev_dur,
-                   photo={k: photo[k] for k in ("src", "credit")} if photo else None, intro=intro, outro=outro)
-    caps = quiz.captions(defi, photo["credit"] if photo else "")
+                   photo={k: photo[k] for k in ("src", "credit")} if photo else None, intro=intro, outro=outro,
+                   voix=voix_props)
+    credits = "\n".join(x for x in ((photo["credit"] if photo else ""), voix_credit) if x)
+    caps = quiz.captions(defi, credits)
     bad = guard.check(p, caps)
     name = f"quiz_{defi['type']}_{now.strftime('%H%M')}"
     report = {"date": today.isoformat(), "defi": {k: v for k, v in defi.items()}, "props": p, "legendes": caps,
               "photo": photo, "presentateur": {"intro": bool(intro), "conclusion": bool(outro)},
-              "voix": {"mode": mode, "caracteres_payes": stats["payes"], "caracteres_en_cache": stats["cache"]},
+              "voix": {"mode": mode, "moteur": moteur, "texte": quiz_voix.textes(sc),
+                       "caracteres_payes": stats["payes"], "caracteres_en_cache": stats["cache"]},
               "alerts": alerts}
     if bad:
         alerts.append(f"⛔ défi bloqué : mots interdits {bad}")
@@ -237,7 +251,7 @@ def main() -> int:
 
     # message à Jos
     lines = [f"{nom} {today} : défi « {defi['question']} »", f"Réponse : {defi['reponse_courte']} (source : Wikidata)",
-             f"Voix : {stats['payes']} caractères ElevenLabs payés, {stats['cache']} relus depuis le cache."]
+             f"Voix off : {moteur or 'aucune'}" + (f" ({stats['payes']} caractères ElevenLabs payés)" if stats["payes"] else "")]
     if pub:
         lines.append(f"{'✅' if pub['ok'] else '⛔'} {pub['message']}")
     elif not args.exemple:

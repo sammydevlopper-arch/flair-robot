@@ -389,3 +389,25 @@ class Accroches(unittest.TestCase):
                 self.assertEqual(quiz.pick_hook("histoire", random.Random(seed)), quiz.HOOKS["histoire"][-1])
         finally:
             quiz._HIST = {}
+
+
+class VoixOff(unittest.TestCase):
+    def test_script_et_minutage(self):
+        from pipeline import quiz_voix
+        d = {"type": "trois_clubs", "clubs": ["Monaco", "Juventus", "Arsenal"], "voix_accroche": "Seul un vrai vétéran.",
+             "voix_reponse": "C'était Thierry Henry !", "hook": {"big": "A", "sub": "B"}}
+        s = quiz_voix.script(d, "Lien en bio.")
+        self.assertEqual(s["elements"], ["Monaco.", "Juventus.", "Arsenal."])
+        self.assertTrue(s["fin"].endswith("Lien en bio."))
+        dur = {"accroche": 3.0, "elements": [1.5, 1.5, 1.5], "rebours": 1.2, "compte": [0.5, 0.5, 0.5],
+               "reponse": 1.4, "fin": 5.0}
+        tl = quiz.timeline(d, dur=dur)
+        cues = tl["voix"]
+        self.assertEqual(cues[0], ("accroche", 0, 0.2))
+        self.assertGreaterEqual(tl["clubs"][0], 3.4)                      # après l'accroche
+        self.assertGreaterEqual(tl["clubs"][1] - tl["clubs"][0], 1.7)     # le temps de dire le club
+        starts = [x for _, _, x in cues]
+        self.assertEqual(starts, sorted(starts))                          # jamais deux phrases dans le désordre
+        self.assertGreaterEqual(tl["total"], tl["outro"] + 5.0)          # la fin est dite en entier
+        for name in ("piper", "edge"):
+            self.assertIn(name, quiz_voix.MOTEURS)

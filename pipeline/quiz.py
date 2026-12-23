@@ -53,7 +53,7 @@ def marque() -> dict:
 
 
 # --- Réglages (variables GitHub, toutes facultatives) ---
-VOIX = _env("QUIZ_VOIX", "oui").lower()          # oui (accroche + réponse) | accroche | non
+VOIX = _env("QUIZ_VOIX", "oui").lower()          # oui (voix off complète, voir quiz_voix.py) | non
 SITELINKS_MIN = int(_env("QUIZ_SITELINKS_MIN", "40"))  # notoriété minimale (pages Wikipédia du joueur)
 NE_APRES = int(_env("QUIZ_NE_APRES", "1965"))       # joueurs nés à partir de cette année
 REF_MIN = float(_env("QUIZ_REF_MIN", "0.5"))         # part minimale des passages en club avec une source
@@ -559,59 +559,105 @@ def _round(x: float) -> float:
     return round(x * FPS) / FPS
 
 
-def timeline(d: dict, hook_dur: float, reveal_dur: float) -> dict:
-    """Minutage (secondes) de chaque bloc de la vidéo."""
-    t = max(2.6, hook_dur + 0.3)   # l'accroche reste à l'écran le temps de la phrase, puis le défi arrive vite
+def timeline(d: dict, hook_dur: float = 0.0, reveal_dur: float = 0.0, dur: dict | None = None) -> dict:
+    """Minutage (secondes) de chaque bloc de la vidéo, calé sur la durée de chaque morceau de voix off (dur :
+    mêmes clés que quiz_voix.script, en secondes). Renvoie aussi tl["voix"] : [(clé, indice, début)]."""
+    dur = dur or {}
+    D = lambda k: float(dur.get(k) or 0.0)                                   # noqa: E731
+    L = lambda k, i: float((dur.get(k) or [0.0] * 99)[i] if i < len(dur.get(k) or []) else 0.0)  # noqa: E731
+    cues: list[tuple[str, int, float]] = []
+    h = D("accroche") or hook_dur
+    if D("accroche"):
+        cues.append(("accroche", 0, 0.2))
+    t = max(2.6, 0.2 + h + 0.25)   # l'accroche reste le temps de la phrase, puis le défi arrive vite
     tl: dict = {"hook": 0.0}
+
+    def pops(first: float, n: int, gap: float, extra: float) -> list[float]:
+        out, x = [], first
+        for i in range(n):
+            out.append(_round(x))
+            if L("elements", i):
+                cues.append(("elements", i, x + 0.05))
+            x += max(gap, L("elements", i) + extra)
+        return out
+
     if d["type"] == "carriere":
-        tl["steps"] = [_round(t + 0.3 + i * 2.1) for i in range(len(d["steps"]))]
-        t = tl["steps"][-1] + 2.4
+        tl["steps"] = pops(t + 0.3, len(d["steps"]), 2.1, 0.5)
+        t = tl["steps"][-1] + max(2.4, L("elements", len(d["steps"]) - 1) + 0.6)
         cd = 6
     elif d["type"] in ("deux_clubs", "trois_clubs"):
         n = len(d["clubs"])
-        tl["clubs"] = [_round(t + 0.2 + i * 1.0) for i in range(n)]
+        tl["clubs"] = pops(t + 0.2, n, 1.0, 0.25)
         tl["clubA"], tl["clubB"] = tl["clubs"][0], tl["clubs"][1]
-        t += 1.0 * n + 1.0
+        t = tl["clubs"][-1] + max(1.0, L("elements", n - 1) + 0.3) + 0.2
         cd = 10
     elif d["type"] == "histoire":
         qs = []
         for i in range(len(d["questions"])):
             q0 = _round(t + 0.2)
-            qs.append({"start": q0, "options": _round(q0 + 0.7), "countdown": _round(q0 + 1.6),
-                       "reveal": _round(q0 + 6.6), "end": _round(q0 + 9.0)})
-            t = q0 + 9.0
+            if L("elements", i):
+                cues.append(("elements", i, q0 + 0.1))
+            c0 = q0 + max(1.6, L("elements", i) + 0.4)
+            rv = c0 + 5
+            if L("reponses", i):
+                cues.append(("reponses", i, rv + 0.15))
+            end = rv + max(2.4, L("reponses", i) + 0.6)
+            qs.append({"start": q0, "options": _round(q0 + 0.7), "countdown": _round(c0), "reveal": _round(rv),
+                       "end": _round(end)})
+            t = end
         tl["questions"] = qs
         tl["countdown"], tl["countdownLen"] = qs[0]["countdown"], 5
         tl["reveal"] = _round(t)
-        t += max(2.6, reveal_dur + 0.8)
+        t += max(2.6, reveal_dur + 0.8) if not dur else 0.4
         tl["outro"] = _round(t)
-        tl["total"] = _round(t + 3.6)
+        if D("fin"):
+            cues.append(("fin", 0, t + 0.2))
+        tl["total"] = _round(t + max(3.6, D("fin") + 1.0))
+        tl["voix"] = [(k, i, _round(x)) for k, i, x in cues]
         return tl
     else:
-        tl["indices"] = [_round(t + 0.2 + i * 4.0) for i in range(3)]
-        t = tl["indices"][-1] + 4.2
+        tl["indices"] = pops(t + 0.2, 3, 4.0, 0.8)
+        t = tl["indices"][-1] + max(4.2, L("elements", 2) + 0.8)
         cd = 5
     tl["countdown"], tl["countdownLen"] = _round(t), cd
+    if D("rebours"):
+        cues.append(("rebours", 0, t + 0.1))
+    for i in range(len(dur.get("compte") or [])):
+        cues.append(("compte", i, t + cd - 3 + i + 0.05))
     t += cd
     tl["reveal"] = _round(t)
-    t += max(5.0 if d["type"] not in ("deux_clubs", "trois_clubs") else 7.5, reveal_dur + 3.0)
+    rd = D("reponse") or reveal_dur
+    if D("reponse"):
+        cues.append(("reponse", 0, t + 0.45))
+    t += max(5.0 if d["type"] not in ("deux_clubs", "trois_clubs") else 7.5, rd + 3.0)
     tl["outro"] = _round(t)
-    tl["total"] = _round(t + 3.6)
+    if D("fin"):
+        cues.append(("fin", 0, t + 0.2))
+    tl["total"] = _round(t + max(3.6, D("fin") + 1.0))
+    tl["voix"] = [(k, i, _round(x)) for k, i, x in cues]
     return tl
 
 
 def props(d: dict, hook_audio: str = "", hook_dur: float = 0.0, reveal_audio: str = "", reveal_dur: float = 0.0,
-          photo: dict | None = None, intro: dict | None = None, outro: dict | None = None) -> dict:
+          photo: dict | None = None, intro: dict | None = None, outro: dict | None = None,
+          voix: dict | None = None) -> dict:
     """photo : {"src", "credit"} (photo libre du joueur de la réponse) ;
     intro / outro : {"src", "dur"} clips du présentateur avant et après le quiz (facultatifs)."""
     m = marque()
-    tl = timeline(d, hook_dur, reveal_dur)
+    # voix : {"dur": durées par morceau (clés de quiz_voix.script), "src": fichiers par morceau (mêmes clés)}
+    tl = timeline(d, hook_dur, reveal_dur, dur=(voix or {}).get("dur"))
+    pistes = []
+    for k, i, at in tl.pop("voix", []):
+        src = (voix or {}).get("src", {}).get(k)
+        src = src[i] if isinstance(src, list) else src
+        if src:
+            pistes.append({"src": src, "at": at})
     pre = round(intro["dur"], 3) if intro else 0.0
     post = round(outro["dur"], 3) if outro else 0.0
     p = {"type": d["type"], "nom": m["nom"], "handle": m["handle"], "couleurs": m["couleurs"],
          "hook": d["hook"], "tl": tl, "total": _round(pre + tl["total"] + post),
          "photo": photo, "intro": intro, "outroClip": outro,
-         "voixAccroche": hook_audio, "voixReponse": reveal_audio,
+         "voixAccroche": hook_audio, "voixReponse": reveal_audio, "voixOff": pistes,
          "cta": "ÉCRIS TA RÉPONSE EN COMMENTAIRE", "outro": ["TU L'AVAIS TROUVÉ ?", "DIS-LE EN COMMENTAIRE"],
          "abonne": m.get("abonne") or "ABONNE-TOI : UN DÉFI CHAQUE JOUR", "police": m.get("police") or "",
          "titre": TITRES[d["type"]]}

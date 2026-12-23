@@ -27,7 +27,7 @@ export type QuizProps = {
   nom: string; handle: string; couleurs: Couleurs;
   hook: { big: string; sub: string };
   tl: TL; total: number;
-  voixAccroche: string; voixReponse: string;
+  voixAccroche: string; voixReponse: string; voixOff?: { src: string; at: number }[];
   cta: string; outro: [string, string]; abonne: string; police?: string; titre?: string;
   steps?: { annees: string; club: string }[];
   reponse?: { nom: string; details: string };
@@ -397,10 +397,13 @@ const Sons: React.FC<{ p: QuizProps }> = ({ p }) => {
   const pops = tl.steps || tl.indices || tl.clubs || (qs.length ? qs.map((q) => q.start) : [tl.clubA || 0, tl.clubB || 0]);
   const cds = qs.length ? qs.map((q) => ({ a: q.countdown, r: q.reveal })) : [{ a: tl.countdown, r: tl.reveal }];
   const voiceEnd = (p.voixReponse ? tl.reveal + 3 : tl.reveal);
+  const off = p.voixOff || [];
   return (
     <>
       <Audio src={staticFile("quiz/musique.wav")} loop
-        volume={(fr) => { const s = fr / fps; return (s < 3.4 || (s > tl.reveal && s < voiceEnd)) && (p.voixAccroche || p.voixReponse) ? 0.12 : 0.26; }} />
+        volume={(fr) => { const s = fr / fps; if (off.length) return 0.09;
+          return (s < 3.4 || (s > tl.reveal && s < voiceEnd)) && (p.voixAccroche || p.voixReponse) ? 0.12 : 0.26; }} />
+      {off.map((v, i) => <Sequence key={`v${i}`} from={f(v.at)}><Audio src={staticFile(v.src)} /></Sequence>)}
       {p.voixAccroche ? <Sequence from={f(0.25)}><Audio src={staticFile(p.voixAccroche)} /></Sequence> : null}
       {pops.map((s, i) => <Sequence key={`w${i}`} from={f(s)} durationInFrames={f(0.6)}><Audio src={staticFile("quiz/swoosh.wav")} volume={0.5} /></Sequence>)}
       {cds.map((cd, k) => (
