@@ -46,5 +46,29 @@
   "tla": "MUN",
   "logo": "66.png",
   "couleurs": "Red / White"
+ },
+ "67": {
+  "nom": "Newcastle",
+  "tla": "NEW",
+  "logo": "67.png",
+  "couleurs": "Black / White"
+ },
+ "71": {
+  "nom": "Sunderland",
+  "tla": "SUN",
+  "logo": "71.png",
+  "couleurs": "Red / White"
+ },
+ "73": {
+  "nom": "Tottenham",
+  "tla": "TOT",
+  "logo": "73.png",
+  "couleurs": "Navy Blue / White"
+ },
+ "322": {
+  "nom": "Hull City",
+  "tla": "HUL",
+  "logo": "322.png",
+  "couleurs": "Orange / Black"
  }
 }
