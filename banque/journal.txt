@@ -552,3 +552,8 @@
 21:22:37       Wikimedia 429, attente 23 s
 21:24:30   Leverkusen : 3 photos (148 s)
 21:24:30   Dortmund : 3 photos (0 s)
+21:24:56   Bayern : 3 photos (24 s)
+21:25:59   Schalke : 3 photos (63 s)
+21:25:59   HSV : 3 photos (0 s)
+21:26:39       Wikimedia 429, attente 21 s
+21:28:24   Stuttgart : 3 photos (145 s)
