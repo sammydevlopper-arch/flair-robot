@@ -1612,6 +1612,30 @@
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Borja_Iglesias_Argentina_v_Spain_19_July_2026-253_(cropped).jpg",
     "date": "2026-07-19"
+   },
+   {
+    "joueur": "Ilaix Moriba",
+    "fichier": "3.webp",
+    "licence": "Public domain",
+    "auteur": "Mamadou Saliou Barry - Fédération Guinéenne de football",
+    "page": "https://commons.wikimedia.org/wiki/File:Ilaixmoriba_(cropped).jpg",
+    "date": "2023-11-17"
+   },
+   {
+    "joueur": "Ferran Jutglà",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 2.0",
+    "auteur": "Marc Santaeugenia Ribas from Barcelona",
+    "page": "https://commons.wikimedia.org/wiki/File:Ferran_Jutgl%C3%A0_-_UE_Sant_Andreu.jpg",
+    "date": "2019-03-24"
+   },
+   {
+    "joueur": "Couhaib Driouech",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Hans Reefman",
+    "page": "https://commons.wikimedia.org/wiki/File:Couhaib_driouech-1772637324_(cropped).JPG",
+    "date": "28-02-2026"
    }
   ],
   "sans_photo_libre": [
@@ -1622,31 +1646,20 @@
   "club": "Sevilla FC",
   "joueurs": [
    {
-    "joueur": "Jon Guridi",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 2.0",
-    "auteur": "Giovanni Batista Rodriguez from San Sebastian-Donostia, España",
-    "page": "https://commons.wikimedia.org/wiki/File:Andoni_Zubiaurre.jpg",
-    "date": "2018-12-31"
-   },
-   {
     "joueur": "Youssouf Fofana",
-    "fichier": "2.webp",
+    "fichier": "1.webp",
     "licence": "CC BY 2.0",
     "auteur": "Pedro  Semitiel",
-    "page": "https://commons.wikimedia.org/wiki/File:Youssouf_Fofana_(footballer,_born_1999).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Youssouf_Fofana_(footballer,_born_1999)_(cropped).jpg",
     "date": "2019-03-23"
-   },
-   {
-    "joueur": "Ruben Vargas",
-    "fichier": "3.webp",
-    "licence": "CC BY 3.0",
-    "auteur": "Schweizerischer Fussballverband (SFV / ASF)",
-    "page": "https://commons.wikimedia.org/wiki/File:Ruben_Vargas_SFV_2019.jpg",
-    "date": "2019-03-24"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Ruben Vargas",
+   "Giorgi Kochorashvili",
+   "Marcão",
+   "Jon Guridi"
+  ]
  },
  "560": {
   "club": "Deportivo",
@@ -1683,12 +1696,34 @@
  },
  "5335": {
   "club": "Santander",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Yassir Zabiri",
+    "fichier": "1.webp",
+    "licence": "CC BY 4.0",
+    "auteur": "Abdelali Bentarki",
+    "page": "https://commons.wikimedia.org/wiki/File:Yassir_Zabiri_(cropped).jpg",
+    "date": "2026-03-31"
+   },
+   {
+    "joueur": "Matteo Prati",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 2.0",
+    "auteur": "Jimmy Baikovicius from Montevideo, Uruguay",
+    "page": "https://commons.wikimedia.org/wiki/File:Matteo_Prati.jpg",
+    "date": "2023-06-11"
+   }
+  ],
   "sans_photo_libre": [
    "Asier Villalibre",
    "Aarón Martín",
    "Iñigo Vicente",
-   "Pablo García"
+   "Pablo García",
+   "Iker Luque",
+   "Íñigo Sainz Maza",
+   "André Almeida",
+   "Iván Martín",
+   "Giorgi Guliashvili"
   ]
  },
  "98": {
