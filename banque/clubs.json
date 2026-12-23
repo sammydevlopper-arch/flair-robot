@@ -382,5 +382,29 @@
   "tla": "BVB",
   "logo": "4.png",
   "couleurs": "Black / Yellow"
+ },
+ "5": {
+  "nom": "Bayern",
+  "tla": "FCB",
+  "logo": "5.png",
+  "couleurs": "Red / White / Blue"
+ },
+ "6": {
+  "nom": "Schalke",
+  "tla": "S04",
+  "logo": "6.png",
+  "couleurs": "Blue / White"
+ },
+ "7": {
+  "nom": "HSV",
+  "tla": "HSV",
+  "logo": "7.png",
+  "couleurs": "White / Red / Blue"
+ },
+ "10": {
+  "nom": "Stuttgart",
+  "tla": "VFB",
+  "logo": "10.png",
+  "couleurs": "White / Red"
  }
 }
