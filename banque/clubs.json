@@ -622,5 +622,29 @@
   "tla": "SLP",
   "logo": "930.png",
   "couleurs": "Red / White"
+ },
+ "1887": {
+  "nom": "Shaktar",
+  "tla": "SHD",
+  "logo": "1887.png",
+  "couleurs": "Orange / Black"
+ },
+ "1899": {
+  "nom": "PAE AEK",
+  "tla": "AEK",
+  "logo": "1899.png",
+  "couleurs": "Yellow / Black"
+ },
+ "2016": {
+  "nom": "LASK",
+  "tla": "LIN",
+  "logo": "2016.png",
+  "couleurs": "Black / White"
+ },
+ "5720": {
+  "nom": "Viking",
+  "tla": "VIK",
+  "logo": "5720.png",
+  "couleurs": "Dark Blue / White"
  }
 }
