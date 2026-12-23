@@ -2705,8 +2705,27 @@
  },
  "532": {
   "club": "Angers SCO",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Amine Sbaï",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Amine_Sbai_Brazil_V_Morocco_13_June_2026-64.jpg",
+    "date": "2026-06-13"
+   },
+   {
+    "joueur": "Branco van den Boomen",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Gaillac",
+    "page": "https://commons.wikimedia.org/wiki/File:VanDenBommen_(2020-09-14)_(cropped).jpg",
+    "date": "2020-09-14"
+   }
+  ],
+  "sans_photo_libre": [
+   "Amine El Ouazzani"
+  ]
  },
  "533": {
   "club": "Le Havre",
