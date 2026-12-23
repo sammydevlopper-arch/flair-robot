@@ -801,5 +801,30 @@
   "club": "Freiburg",
   "joueurs": [],
   "sans_photo_libre": []
+ },
+ "18": {
+  "club": "M'gladbach",
+  "joueurs": [],
+  "sans_photo_libre": []
+ },
+ "19": {
+  "club": "Frankfurt",
+  "joueurs": [],
+  "sans_photo_libre": []
+ },
+ "28": {
+  "club": "Union Berlin",
+  "joueurs": [],
+  "sans_photo_libre": []
+ },
+ "29": {
+  "club": "SC Paderborn",
+  "joueurs": [],
+  "sans_photo_libre": [
+   "Tom Baack",
+   "Albert Millgramm",
+   "Lasse Eickel",
+   "Sebastian Klaas"
+  ]
  }
 }

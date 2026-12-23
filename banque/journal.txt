@@ -177,3 +177,13 @@
 17:05:03   Augsburg : 0 photos (112 s)
 17:05:12       Wikimedia 429, attente 48 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
 17:06:06   Freiburg : 0 photos (63 s)
+17:06:14       Wikimedia 429, attente 46 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+17:07:09   M'gladbach : 0 photos (61 s)
+17:07:12       Wikimedia 429, attente 48 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+17:08:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+17:09:01   Frankfurt : 0 photos (112 s)
+17:09:12       Wikimedia 429, attente 48 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+17:10:04   Union Berlin : 0 photos (63 s)
+17:10:12       Wikimedia 429, attente 48 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+17:11:34       Wikimedia 429, attente 26 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+17:12:04   SC Paderborn : 0 photos (120 s)

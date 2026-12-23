@@ -430,5 +430,29 @@
   "tla": "SCF",
   "logo": "17.png",
   "couleurs": "Red / White"
+ },
+ "18": {
+  "nom": "M'gladbach",
+  "tla": "BMG",
+  "logo": "18.png",
+  "couleurs": "Black / White / Green"
+ },
+ "19": {
+  "nom": "Frankfurt",
+  "tla": "SGE",
+  "logo": "19.png",
+  "couleurs": "Red / Black"
+ },
+ "28": {
+  "nom": "Union Berlin",
+  "tla": "UNB",
+  "logo": "28.png",
+  "couleurs": "Red / White"
+ },
+ "29": {
+  "nom": "SC Paderborn",
+  "tla": "SCP",
+  "logo": "29.png",
+  "couleurs": "Black / Blue"
  }
 }
