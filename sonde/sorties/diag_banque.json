@@ -1,5 +1,5 @@
 {
- "fiches_s": 5.5,
+ "fiches_s": 5.9,
  "fiches": {
   "Bukayo Saka": {
    "qid": "Q59306386",
@@ -33,7 +33,7 @@
   }
  },
  "Bukayo Saka": {
-  "s": 1.6,
+  "s": 2.3,
   "premiere": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Bukayo_Saka_England_v_Panama_27_June_26-108_%28cropped%29.jpg/960px-Bukayo_Saka_England_v_Panama_27_June_26-108_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "licence": "CC BY-SA 4.0",
@@ -42,15 +42,22 @@
    "fichier": "Bukayo Saka England v Panama 27 June 26-108 (cropped).jpg",
    "date": "2026-06-27"
   },
-  "nb": 6
+  "nb": 1
  },
  "Declan Rice": {
-  "s": 31.0,
-  "premiere": null,
-  "nb": 0
+  "s": 47.4,
+  "premiere": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Declan_Rice_England_v_Ghana_23_June_2026-150_%28cropped%29.jpg/960px-Declan_Rice_England_v_Ghana_23_June_2026-150_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "licence": "CC BY-SA 4.0",
+   "auteur": "Bryan Berlin",
+   "page": "https://commons.wikimedia.org/wiki/File:Declan_Rice_England_v_Ghana_23_June_2026-150_(cropped).jpg",
+   "fichier": "Declan Rice England v Ghana 23 June 2026-150 (cropped).jpg",
+   "date": "2026-06-23"
+  },
+  "nb": 1
  },
  "Martin Ødegaard": {
-  "s": 16.6,
+  "s": 2.3,
   "premiere": {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Martin_Odegaard_France_v_Norway_26_June_26-014.jpg/960px-Martin_Odegaard_France_v_Norway_26_June_26-014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "licence": "CC BY-SA 4.0",
@@ -59,6 +66,6 @@
    "fichier": "Martin Odegaard France v Norway 26 June 26-014.jpg",
    "date": "2026-06-26"
   },
-  "nb": 12
+  "nb": 1
  }
 }
