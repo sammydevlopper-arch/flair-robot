@@ -667,3 +667,10 @@
 23:01:39       Wikimedia 429, attente 21 s
 23:02:33   Málaga : 1 photos (160 s)
 23:03:10   Real Madrid : 5 photos (37 s)
+23:03:47       Wikimedia 429, attente 15 s
+23:05:53   Rayo Vallecano : 4 photos (161 s)
+23:06:22   Levante : 3 photos (29 s)
+23:06:59   Real Betis : 5 photos (37 s)
+23:07:33       Wikimedia 429, attente 27 s
+23:09:53       Wikimedia 429, attente 15 s
+23:10:22   Real Sociedad : 5 photos (203 s)

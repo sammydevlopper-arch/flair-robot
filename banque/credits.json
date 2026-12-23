@@ -1262,8 +1262,16 @@
     "date": "2019-07-03"
    },
    {
-    "joueur": "Pathé Ciss",
+    "joueur": "Isi Palazón",
     "fichier": "2.webp",
+    "licence": "CC0",
+    "auteur": "MaestroDash",
+    "page": "https://commons.wikimedia.org/wiki/File:IsiPalazonShkedinja.png",
+    "date": "2025-10-02"
+   },
+   {
+    "joueur": "Pathé Ciss",
+    "fichier": "3.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Path%C3%A9_Ciss_France_v_Senegal_16_June_2026-484_(cropped).jpg",
@@ -1271,7 +1279,7 @@
    },
    {
     "joueur": "Unai López",
-    "fichier": "3.webp",
+    "fichier": "4.webp",
     "licence": "CC0",
     "auteur": "MaestroDash",
     "page": "https://commons.wikimedia.org/wiki/File:Unai_Lopez_en_2026.jpg",
@@ -1281,7 +1289,10 @@
   "sans_photo_libre": [
    "Sergio Camello",
    "Jorge de Frutos",
-   "Alexandre Alemão"
+   "Alexandre Alemão",
+   "Georgiy Tsitaishvili",
+   "Fran Perez",
+   "Óscar Valentín"
   ]
  },
  "88": {
@@ -1312,37 +1323,58 @@
     "date": "2016-10-11"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Jon Ander Olasagasti",
+   "Axel Tape"
+  ]
  },
  "90": {
   "club": "Real Betis",
   "joueurs": [
    {
-    "joueur": "Troy Parrott",
+    "joueur": "Dani Ceballos",
     "fichier": "1.webp",
-    "licence": "CC BY 3.0",
-    "auteur": "Irish Football Fan TV",
-    "page": "https://commons.wikimedia.org/wiki/File:Troy_Parrott_2025.png",
-    "date": "2025-10-07"
+    "licence": "CC BY 2.0",
+    "auteur": "Fotografías Archimadrid.es",
+    "page": "https://commons.wikimedia.org/wiki/File:Dani_Ceballos,_Real_Madrid,_2022.jpg",
+    "date": "2022-05-29"
+   },
+   {
+    "joueur": "Giovani Lo Celso",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Giovani_Lo_Celso_Argentina_v_Egypt_7_July_2026-038.jpg",
+    "date": "2026-07-07"
+   },
+   {
+    "joueur": "Héctor Bellerín",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Chensiyuan",
+    "page": "https://commons.wikimedia.org/wiki/File:1_hector_bellerin_2015.jpg",
+    "date": "2015-07-18"
+   },
+   {
+    "joueur": "Cucho Hernández",
+    "fichier": "4.webp",
+    "licence": "Public domain",
+    "auteur": "Fotografía oficial de la Presidencia de Colombia",
+    "page": "https://commons.wikimedia.org/wiki/File:Cucho_Hern%C3%A1ndez,_Colombia_NT_presidential_send-off,_Jun_2026.jpg",
+    "date": "2026-06-04"
    },
    {
     "joueur": "Abde Ezzalzouli",
-    "fichier": "2.webp",
+    "fichier": "5.webp",
     "licence": "CC BY-SA 4.0",
-    "auteur": "TheSoccerBoy",
-    "page": "https://commons.wikimedia.org/wiki/File:Barcelona_Training_Miami_2022_04_(cropped).jpg",
-    "date": "2023-03-14"
-   },
-   {
-    "joueur": "Isco",
-    "fichier": "3.webp",
-    "licence": "CC BY-SA 3.0",
-    "auteur": "Антон Зайцев",
-    "page": "https://commons.wikimedia.org/wiki/File:Liver-RM_(5)_(cropped).jpg",
-    "date": "2018-06-02"
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Abdessamad_Ezzalzouli_Morocco_v_Norway_7_June_2026-38.jpg",
+    "date": "2026-06-07"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Isco"
+  ]
  },
  "92": {
   "club": "Real Sociedad",
@@ -1356,20 +1388,36 @@
     "date": "2026-07-14"
    },
    {
-    "joueur": "Luka Sučić",
+    "joueur": "Takefusa Kubo",
     "fichier": "2.webp",
     "licence": "CC BY-SA 4.0",
+    "auteur": "Ali Mohammed Mahdi",
+    "page": "https://commons.wikimedia.org/wiki/File:Takefusa_Kubo_(cropped).jpg",
+    "date": "2026-10-05"
+   },
+   {
+    "joueur": "Gonçalo Guedes",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
     "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Luka_Sucic_Croatia_v_Portugal_2_July_2026-167.jpg",
-    "date": "2026-07-02"
+    "page": "https://commons.wikimedia.org/wiki/File:Gon%C3%A7alo_Guedes_USMNT_v_Portugal_Mar_31_2026-64_(cropped).jpg",
+    "date": "2026-03-31"
    },
    {
     "joueur": "Arsen Zakharyan",
-    "fichier": "3.webp",
+    "fichier": "4.webp",
     "licence": "CC BY-SA 3.0",
     "auteur": "ФК \"Динамо\" Москва",
     "page": "https://commons.wikimedia.org/wiki/File:Arsen_Zakharyan_2020.jpg",
     "date": "2020-09-13"
+   },
+   {
+    "joueur": "Yangel Herrera",
+    "fichier": "5.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "Jamie Smed",
+    "page": "https://commons.wikimedia.org/wiki/File:Yangel_Herrera_(cropped).jpg",
+    "date": "2019-06-09"
    }
   ],
   "sans_photo_libre": [
