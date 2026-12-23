@@ -1,0 +1,26 @@
+{
+ "57": {
+  "nom": "Arsenal",
+  "tla": "ARS",
+  "logo": "57.png",
+  "couleurs": "Red / White"
+ },
+ "58": {
+  "nom": "Aston Villa",
+  "tla": "AVL",
+  "logo": "58.png",
+  "couleurs": "Claret / Sky Blue"
+ },
+ "61": {
+  "nom": "Chelsea",
+  "tla": "CHE",
+  "logo": "61.png",
+  "couleurs": "Royal Blue / White"
+ },
+ "62": {
+  "nom": "Everton",
+  "tla": "EVE",
+  "logo": "62.png",
+  "couleurs": "Blue / White"
+ }
+}

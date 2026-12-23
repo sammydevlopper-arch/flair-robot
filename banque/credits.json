@@ -1,0 +1,122 @@
+{
+ "57": {
+  "club": "Arsenal",
+  "joueurs": [
+   {
+    "joueur": "Bukayo Saka",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Bukayo_Saka_England_v_Panama_27_June_26-108_(cropped).jpg",
+    "date": "2026-06-27"
+   },
+   {
+    "joueur": "Kai Havertz",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Kai_Havertz_Ecuador_v_Germany_25_June_2026-173.jpg",
+    "date": "2026-06-25"
+   },
+   {
+    "joueur": "Declan Rice",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Declan_Rice_England_v_Ghana_23_June_2026-150_(cropped).jpg",
+    "date": "2026-06-23"
+   }
+  ],
+  "sans_photo_libre": []
+ },
+ "58": {
+  "club": "Aston Villa",
+  "joueurs": [
+   {
+    "joueur": "Leon Goretzka",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Leon_Goretzka_Ecuador_v_Germany_25_June_2026-159.jpg",
+    "date": "2026-06-25"
+   },
+   {
+    "joueur": "Ross Barkley",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 2.0",
+    "auteur": "https://www.flickr.com/photos/cfcunofficial/",
+    "page": "https://commons.wikimedia.org/wiki/File:Ross_Barkley_in_2019.jpg",
+    "date": "2019-08-21"
+   },
+   {
+    "joueur": "Nicolas Jackson",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Nicolas_Jackson_France_v_Senegal_16_June_2026-369_(cropped).jpg",
+    "date": "2026-06-16"
+   }
+  ],
+  "sans_photo_libre": []
+ },
+ "61": {
+  "club": "Chelsea",
+  "joueurs": [
+   {
+    "joueur": "Jordan Henderson",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Jordan_Henderson_England_v_Panama_27_June_26-249.jpg",
+    "date": "2026-06-27"
+   },
+   {
+    "joueur": "Danny Welbeck",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Кирилл Венедиктов",
+    "page": "https://commons.wikimedia.org/wiki/File:Danny_Welbeck_2018-06-13_1.jpg",
+    "date": "2018-06-13"
+   },
+   {
+    "joueur": "João Pedro",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Joao_Cancelo_Croatia_v_Portugal_2_July_2026-220.jpg",
+    "date": "2026-07-02"
+   }
+  ],
+  "sans_photo_libre": []
+ },
+ "62": {
+  "club": "Everton",
+  "joueurs": [
+   {
+    "joueur": "Jack Grealish",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Steffen Prößdorf",
+    "page": "https://commons.wikimedia.org/wiki/File:2023-10-04_Fu%C3%9Fball,_M%C3%A4nner,_UEFA_Champions_League,_RB_Leipzig_-_Manchester_City_FC_1DX_2779.jpg",
+    "date": "2023-10-04"
+   },
+   {
+    "joueur": "Christian Nørgaard",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Chensiyuan",
+    "page": "https://commons.wikimedia.org/wiki/File:1_Christian_N%C3%B8rgaard_2026_(cropped).jpg",
+    "date": "2026-05-24"
+   },
+   {
+    "joueur": "Ainsley Maitland-Niles",
+    "fichier": "3.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "Kieran Clarke",
+    "page": "https://commons.wikimedia.org/wiki/File:Ainsley_Maitland-Niles_(cropped).jpg",
+    "date": "2013-11-25"
+   }
+  ],
+  "sans_photo_libre": []
+ }
+}
