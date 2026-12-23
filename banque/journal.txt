@@ -603,3 +603,7 @@
 21:55:18   Liverpool : 3 photos (0 s)
 21:55:18   Man City : 3 photos (0 s)
 21:55:18   Man United : 3 photos (0 s)
+21:55:19   Atleti : 3 photos (0 s)
+21:55:19   Barça : 3 photos (0 s)
+21:55:19   Real Madrid : 3 photos (0 s)
+21:55:19   Real Betis : 3 photos (0 s)
