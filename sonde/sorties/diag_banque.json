@@ -1,0 +1,62 @@
+[
+ {
+  "etape": "wikidata Bukayo Saka",
+  "s": 0.94,
+  "ok": true,
+  "res": "{'qid': 'Q59306386', 'fichier': 'Bukayo Saka England v Ghana 23 June 2026-057 (cropped).jpg', 'notoriete': 72}"
+ },
+ {
+  "etape": "commons recherche",
+  "s": 0.47,
+  "ok": true,
+  "res": "['Bukayo Saka England v Panama 27 June 26-108 (cropped).jpg', 'Jose Luis Rodriguez Bukayo Saka England v Panama 27 June 26-099.jpg', 'Jorge Gutierrez Bukayo Saka England v Panama 27 June 26-096.jpg', 'Jorge Gutierrez Bukayo Saka England v Panama 27 June 26-063.jpg', 'Bukayo Saka England v Panama 27 "
+ },
+ {
+  "etape": "imageinfo Bukayo Saka England v Panama 27 June 26-",
+  "s": 0.41,
+  "ok": true,
+  "res": "{'url': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Bukayo_Saka_England_v_Panama_27_June_26-108_%28cropped%29.jpg/960px-Bukayo_Saka_England_v_Panama_27_June_26-108_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail', 'licence': 'CC BY-SA 4.0"
+ },
+ {
+  "etape": "telechargement",
+  "s": 0.85,
+  "ok": true,
+  "res": "b'\\xff\\xd8\\xff\\xe2\\x02\\x1cICC_PROFILE\\x00\\x01\\x01\\x00\\x00\\x02\\x0clcms\\x02\\x10\\x00\\x00mntrRGB XYZ \\x07\\xdc\\x00\\x01\\x00\\x19\\x00\\x03\\x00)\\x009acspAPPL\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\xf6\\xd6\\x00\\x01\\x00\\x00\\x00\\x00\\xd3-lcms\\x00\\x00"
+ },
+ {
+  "etape": "detourage",
+  "s": 39.24,
+  "ok": true,
+  "res": "<PIL.Image.Image image mode=RGBA size=520x650 at 0x7F1759A23850>"
+ },
+ {
+  "etape": "wikidata Erling Haaland",
+  "s": 1.04,
+  "ok": true,
+  "res": "{'qid': 'Q28967995', 'fichier': 'Erling Haaland France v Norway 26 June 26-008.jpg', 'notoriete': 99}"
+ },
+ {
+  "etape": "commons recherche",
+  "s": 0.47,
+  "ok": true,
+  "res": "['Erling Haaland France v Norway 26 June 26-008 (cropped).jpg', 'Erling Haaland Morocco v Norway 7 June 2026-51 (cropped).jpg', 'Erling Braut Haaland Norway.jpg', 'Erling Braut Haaland France v Norway 26 June 26-001.jpg', 'Erling Haaland France v Norway 26 June 26-008.jpg', 'Erling Haaland Morocco v"
+ },
+ {
+  "etape": "imageinfo Erling Haaland France v Norway 26 June 2",
+  "s": 0.42,
+  "ok": true,
+  "res": "{'url': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Erling_Haaland_France_v_Norway_26_June_26-008_%28cropped%29.jpg/960px-Erling_Haaland_France_v_Norway_26_June_26-008_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail', 'licence': 'CC BY-SA"
+ },
+ {
+  "etape": "telechargement",
+  "s": 0.16,
+  "ok": true,
+  "res": "b'\\xff\\xd8\\xff\\xe2\\x02\\x1cICC_PROFILE\\x00\\x01\\x01\\x00\\x00\\x02\\x0clcms\\x02\\x10\\x00\\x00mntrRGB XYZ \\x07\\xdc\\x00\\x01\\x00\\x19\\x00\\x03\\x00)\\x009acspAPPL\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\xf6\\xd6\\x00\\x01\\x00\\x00\\x00\\x00\\xd3-lcms\\x00\\x00"
+ },
+ {
+  "etape": "detourage",
+  "s": 1.46,
+  "ok": true,
+  "res": "<PIL.Image.Image image mode=RGBA size=520x650 at 0x7F175BECFE90>"
+ }
+]
