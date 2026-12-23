@@ -2857,13 +2857,57 @@
  },
  "576": {
   "club": "Strasbourg",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Gessime Yassine",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Gessime_Yassine_France_v_Morocco_9_July_2026-081.jpg",
+    "date": "2026-07-09"
+   },
+   {
+    "joueur": "Samir El Mourabet",
+    "fichier": "2.webp",
+    "licence": "CC BY 4.0",
+    "auteur": "Abdelali Bentarki",
+    "page": "https://commons.wikimedia.org/wiki/File:Samir_El_Mourabet_vs_Paraguay_(cropped).jpg",
+    "date": "2026-03-31"
+   },
+   {
+    "joueur": "Sebastian Nanasi",
+    "fichier": "3.webp",
+    "licence": "CC0",
+    "auteur": "Paté kroute",
+    "page": "https://commons.wikimedia.org/wiki/File:Nanasi_asse_rcsa_2425.jpg",
+    "date": "2024-11-02"
+   }
+  ],
   "sans_photo_libre": []
  },
  "1045": {
   "club": "Paris FC",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Jonathan Ikoné",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "34 super héros",
+    "page": "https://commons.wikimedia.org/wiki/File:Jonathan_Ikon%C3%A9.jpg",
+    "date": "2018-05-08"
+   },
+   {
+    "joueur": "Maxime Lopez",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Werner100359",
+    "page": "https://commons.wikimedia.org/wiki/File:Maxime_Lopez_2017.jpg",
+    "date": "2017-09-28"
+   }
+  ],
+  "sans_photo_libre": [
+   "Moses Simon"
+  ]
  },
  "498": {
   "club": "Sporting CP",
