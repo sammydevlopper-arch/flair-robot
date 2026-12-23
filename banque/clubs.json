@@ -286,5 +286,29 @@
   "tla": "INT",
   "logo": "108.png",
   "couleurs": "Blue / Black"
+ },
+ "109": {
+  "nom": "Juventus",
+  "tla": "JUV",
+  "logo": "109.png",
+  "couleurs": "White / Black"
+ },
+ "110": {
+  "nom": "Lazio",
+  "tla": "LAZ",
+  "logo": "110.png",
+  "couleurs": "White / Sky Blue"
+ },
+ "112": {
+  "nom": "Parma",
+  "tla": "PAR",
+  "logo": "112.png",
+  "couleurs": "White / Black"
+ },
+ "113": {
+  "nom": "Napoli",
+  "tla": "NAP",
+  "logo": "113.png",
+  "couleurs": "Sky Blue / White"
  }
 }
