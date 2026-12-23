@@ -30,10 +30,15 @@ on:
         description: "Tirage imposé (vide = automatique)"
         required: false
       voix:
-        description: "Avec la voix ElevenLabs (non = aucun crédit dépensé)"
+        description: "Avec la voix off (non = vidéo sans voix)"
         type: choice
         options: ["oui", "non"]
         default: "oui"
+      essai:
+        description: "Essai : vidéo fabriquée mais rien publié ni enregistré"
+        type: choice
+        options: ["non", "oui"]
+        default: "non"
 
 concurrency:
   group: flair             # même groupe que l'analyse, le Bilan et la vérification : jamais deux écritures de etat/
@@ -105,8 +110,25 @@ jobs:
           if [ -n "${{ github.event.inputs.paire }}" ]; then ARGS="$ARGS --paire ${{ github.event.inputs.paire }}"; fi
           if [ -n "${{ github.event.inputs.seed }}" ]; then ARGS="$ARGS --seed ${{ github.event.inputs.seed }}"; fi
           if [ "${{ github.event.inputs.donnees }}" = "secours" ]; then ARGS="$ARGS --data samples/quiz"; fi
+          if [ "${{ github.event.inputs.essai }}" = "oui" ]; then ARGS="$ARGS --exemple"; fi
           # Pas de 2e essai automatique : il pourrait publier un 2e quiz. Wikidata muet -> banque de secours.
           python run_quiz.py $ARGS
+
+      - name: Résumé du quiz
+        if: always()
+        run: |
+          python - <<'PY'
+          import glob, json
+          for f in sorted(glob.glob("out/quiz/*/quiz_*.json")):
+              try:
+                  d = json.load(open(f))
+              except Exception:
+                  continue
+              v = d.get("voix", {})
+              al = " | ".join(d.get("alerts", []))[:600]
+              print(f"::notice title=Quiz::{d['defi']['type']} : {d['defi']['reponse_courte']} ; voix {v.get('moteur') or 'aucune'} ; "
+                    f"publication {d.get('publication', {}).get('message', 'aucune')} ; remarques : {al or 'aucune'}")
+          PY
 
       - name: Garder la vidéo (7 jours)
         if: always()
