@@ -1213,22 +1213,125 @@
  },
  "98": {
   "club": "Milan",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Luka Modrić",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Luka_Modric_Croatia_v_Portugal_2_July_2026-055.jpg",
+    "date": "2026-07-02"
+   },
+   {
+    "joueur": "Christian Pulisic",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Christian_Pulisic_USMNT_v_Belgium_Mar_28_2026-73_(cropped).jpg",
+    "date": "2026-03-28"
+   },
+   {
+    "joueur": "Adrien Rabiot",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Adrien_Rabiot_France_v_Senegal_16_June_2026-253.jpg",
+    "date": "2026-06-16"
+   }
+  ],
   "sans_photo_libre": []
  },
  "99": {
   "club": "Fiorentina",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Franco Mastantuono",
+    "fichier": "1.webp",
+    "licence": "CC0",
+    "auteur": "Crispybeatle",
+    "page": "https://commons.wikimedia.org/wiki/File:Franco_Mastantuono_in_2025_(cropped).jpg",
+    "date": "11 May 202"
+   },
+   {
+    "joueur": "Pedro António Pereira Gonçalves",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Pedro_Gon%C3%A7alves_USMNT_v_Portugal_Mar_31_2026-7.jpg",
+    "date": "2026-03-31"
+   },
+   {
+    "joueur": "Radu Drăgușin",
+    "fichier": "3.webp",
+    "licence": "CC0",
+    "auteur": "Timmy96",
+    "page": "https://commons.wikimedia.org/wiki/File:Radu_Dr%C4%83gu%C8%99in_25072026_(1).jpg",
+    "date": "2026-07-25"
+   }
+  ],
   "sans_photo_libre": []
  },
  "100": {
   "club": "Roma",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Paulo Dybala",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Olga Shcherbytska",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%82%D1%87_%C2%AB%D0%94%D0%B8%D0%BD%D0%B0%D0%BC%D0%BE%C2%BB_-_%C2%AB%D0%AE%D0%B2%D0%B5%D0%BD%D1%82%D1%83%D1%81%C2%BB_0-2._20_%D0%BE%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D1%8F_2020_%D0%B3%D0%BE%D0%B4%D0%B0_%E2%80%94_1153905_(cropped).jpg",
+    "date": "Taken on 2"
+   },
+   {
+    "joueur": "Donyell Malen",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Sandro Halank, Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:DONYELL_MALEN_%E2%80%93_2023.08.12_(02).jpg",
+    "date": "2023-08-12"
+   },
+   {
+    "joueur": "Nahuel Molina",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Nahuel_Molina_Argentina_v_Spain_19_July_2026-023.jpg",
+    "date": "2026-07-19"
+   }
+  ],
+  "sans_photo_libre": [
+   "Bryan Cristante",
+   "Lorenzo Pellegrini"
+  ]
  },
  "102": {
   "club": "Atalanta",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Franck Kessié",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Franck_Kessie_Cote_D%27Ivoire_v_Ecuador_14_June_2026-15_(cropped).jpg",
+    "date": "2026-06-14"
+   },
+   {
+    "joueur": "Mario Pašalić",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Mario_Pasalic_Croatia_v_Portugal_2_July_2026-023.jpg",
+    "date": "2026-07-02"
+   },
+   {
+    "joueur": "Charles De Ketelaere",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Charles_De_Ketelaere_Belgium_v_USA_6_July_2026-197.jpg",
+    "date": "2026-07-06"
+   }
+  ],
   "sans_photo_libre": []
  },
  "103": {
