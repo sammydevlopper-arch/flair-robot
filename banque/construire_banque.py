@@ -49,12 +49,22 @@ def fd(path: str, params: dict | None = None) -> dict:
     raise RuntimeError(f"football-data.org refuse {path}")
 
 
+JOURNAL = RACINE / "journal.txt"
+
+
+def noter(msg: str) -> None:
+    print(msg, flush=True)
+    with JOURNAL.open("a", encoding="utf-8") as f:
+        f.write(time.strftime("%H:%M:%S ") + msg + "\n")
+
+
 def wiki(url: str, params: dict) -> dict:
-    for k in range(3):
+    for k in range(6):
         r = SESSION.get(url, params=params | {"format": "json", "maxlag": 5}, timeout=30)
         if r.status_code in (429, 503):
-            print(f"      (Wikimedia demande d'attendre : {r.status_code})", flush=True)
-            time.sleep(int(r.headers.get("Retry-After", "0") or 0) or 5 * (k + 1))
+            att = int(r.headers.get("Retry-After", "0") or 0) or min(90, 6 * 2 ** k)
+            noter(f"      Wikimedia {r.status_code}, attente {att} s : {r.text[:160]!r}")
+            time.sleep(att)
             continue
         r.raise_for_status()
         time.sleep(1.0)
@@ -155,10 +165,12 @@ def joueurs_club_sparql(qid: str) -> list[dict]:
       OPTIONAL {{ ?en schema:about ?p; schema:isPartOf <https://en.wikipedia.org/> }}
       SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en". }}
     }} ORDER BY DESC(?sl) LIMIT 40"""
-    for k in range(3):
+    for k in range(5):
         r = SESSION.get("https://query.wikidata.org/sparql", params={"query": q, "format": "json"}, timeout=60)
-        if r.status_code == 429:
-            time.sleep(int(r.headers.get("Retry-After", "10") or 10))
+        if r.status_code in (429, 503):
+            att = int(r.headers.get("Retry-After", "0") or 0) or min(90, 8 * 2 ** k)
+            noter(f"      SPARQL {r.status_code}, attente {att} s : {r.text[:160]!r}")
+            time.sleep(att)
             continue
         r.raise_for_status()
         out = []
@@ -346,7 +358,7 @@ def pousser(message: str) -> None:
         return
     import subprocess
     br = os.environ.get("GITHUB_REF_NAME", "")
-    subprocess.run("git add banque/logos banque/joueurs banque/credits.json banque/clubs.json", shell=True)
+    subprocess.run("git add banque/logos banque/joueurs banque/credits.json banque/clubs.json banque/journal.txt", shell=True)
     if subprocess.run("git diff --cached --quiet", shell=True).returncode == 0:
         return
     subprocess.run(["git", "commit", "-qm", message])
@@ -381,7 +393,7 @@ def main() -> None:
                 print(f"    joueurs ignorés ({e})", flush=True)
             credits_f.write_text(json.dumps(credits, ensure_ascii=False, indent=1))
             index_f.write_text(json.dumps(index, ensure_ascii=False, indent=1))
-            print(f"    ({time.time() - debut:.0f} s)", flush=True)
+            noter(f"  {t.get('shortName')} : {len((credits.get(str(t['id'])) or {}).get('joueurs', []))} photos ({time.time() - debut:.0f} s)")
             if n % 4 == 0 or n == len(teams):
                 pousser(f"Banque d'images : {code} ({n}/{len(teams)} clubs)")
 
