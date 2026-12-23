@@ -27,11 +27,23 @@ def main() -> None:
     ap.add_argument("--max", type=int, default=10)
     ap.add_argument("--handle", default="@lerecapfoot")
     ap.add_argument("--marque", default="Le Récap Foot")
+    ap.add_argument("--essai", help="code ligue : essai du montage sur la dernière journée jouée, avis fictifs (jamais publié)")
     a = ap.parse_args()
     jour = dt.date.fromisoformat(a.date) if a.date else dt.date.today() - dt.timedelta(days=1)
 
     avis, vus = [], set()
-    for f in sorted((config.ROOT / "avantmatch" / "sorties").glob("*/avis.json")):
+    if a.essai:
+        fins = data_football._get(f"/competitions/{a.essai}/matches", {"status": "FINISHED"}).get("matches", [])
+        der = max(fins, key=lambda m: m["utcDate"])
+        jour = dt.date.fromisoformat(der["utcDate"][:10])
+        choix = ["les_deux_marquent", "nonperd_home", "plus3", "gagne_away", "moins3", "marque_home"]
+        textes = {"les_deux_marquent": "Les deux équipes marquent", "plus3": "Au moins 3 buts dans le match", "moins3": "Moins de 3 buts dans le match"}
+        for k, m in enumerate([m for m in fins if m["utcDate"][:10] == jour.isoformat()][:8]):
+            v = choix[k % len(choix)]
+            h, aw = m["homeTeam"].get("shortName"), m["awayTeam"].get("shortName")
+            txt = textes.get(v) or {"nonperd_home": f"{h} ne perd pas", "gagne_away": f"{aw} gagne", "marque_home": f"{h} marque au moins un but"}[v]
+            avis.append({"match_id": m["id"], "date": m["utcDate"], "avis": txt, "verif": v})
+    for f in ([] if a.essai else sorted((config.ROOT / "avantmatch" / "sorties").glob("*/avis.json"))):
         for x in json.loads(f.read_text(encoding="utf-8")):
             if x["date"][:10] == jour.isoformat() and (x["match_id"], x["avis"]) not in vus:
                 vus.add((x["match_id"], x["avis"]))
