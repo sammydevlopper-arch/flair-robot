@@ -94,5 +94,29 @@
   "tla": "CRY",
   "logo": "354.png",
   "couleurs": "Red / Blue"
+ },
+ "397": {
+  "nom": "Brighton Hove",
+  "tla": "BHA",
+  "logo": "397.png",
+  "couleurs": "Blue / White"
+ },
+ "402": {
+  "nom": "Brentford",
+  "tla": "BRE",
+  "logo": "402.png",
+  "couleurs": "Red / White / Black"
+ },
+ "1044": {
+  "nom": "Bournemouth",
+  "tla": "BOU",
+  "logo": "1044.png",
+  "couleurs": "Red / Black"
+ },
+ "1076": {
+  "nom": "Coventry City",
+  "tla": "COV",
+  "logo": "1076.png",
+  "couleurs": "Sky Blue / White"
  }
 }

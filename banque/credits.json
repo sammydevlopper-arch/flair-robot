@@ -281,5 +281,44 @@
   "club": "Crystal Palace",
   "joueurs": [],
   "sans_photo_libre": []
+ },
+ "397": {
+  "club": "Brighton Hove",
+  "joueurs": [],
+  "sans_photo_libre": []
+ },
+ "402": {
+  "club": "Brentford",
+  "joueurs": [],
+  "sans_photo_libre": []
+ },
+ "1044": {
+  "club": "Bournemouth",
+  "joueurs": [],
+  "sans_photo_libre": []
+ },
+ "1076": {
+  "club": "Coventry City",
+  "joueurs": [
+   {
+    "joueur": "Gustavo Hamer",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "KlaasHamer",
+    "page": "https://commons.wikimedia.org/wiki/File:Guga_Wiki_2.45.jpg",
+    "date": "2019-04-29"
+   },
+   {
+    "joueur": "Matt Grimes",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "The2Coming",
+    "page": "https://commons.wikimedia.org/wiki/File:Matt_Grimes_2022.png",
+    "date": "2022-03-19"
+   }
+  ],
+  "sans_photo_libre": [
+   "Victor Torp"
+  ]
  }
 }
