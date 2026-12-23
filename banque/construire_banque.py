@@ -175,9 +175,13 @@ def joueurs_club_sparql(qid: str) -> list[dict]:
             time.sleep(att)
             continue
         r.raise_for_status()
-        out = []
+        out, vus = [], set()
         for b in r.json()["results"]["bindings"]:
             img = b.get("img", {}).get("value", "")
+            qp = b["p"]["value"].rsplit("/", 1)[-1]
+            if qp in vus:  # une ligne par image ou par page : un joueur peut revenir plusieurs fois
+                continue
+            vus.add(qp)
             out.append({"qid": b["p"]["value"].rsplit("/", 1)[-1], "nom": b.get("pLabel", {}).get("value", ""),
                         "fichier": requests.utils.unquote(img.rsplit("/", 1)[-1]).replace("_", " ") if img else None,
                         "sl": int(b["sl"]["value"]),
@@ -301,13 +305,14 @@ def club(team: dict, credits: dict) -> None:
     choisis = [p for p in sorted(squad, key=lambda p: groupe(p.get("position"))) if groupe(p.get("position")) < 3]
     postes = {_norm(p["name"]): groupe(p.get("position")) for p in choisis}
     noms_effectif = set(postes)
-    nom_famille = {n.split()[-1]: n for n in noms_effectif if n.split()}
+    # nom de famille + initiale du prénom (évite de confondre deux joueurs qui ont le même nom)
+    nom_famille = {(n.split()[-1], n.split()[0][0]): n for n in noms_effectif if len(n.split()) >= 2}
     cands = []
     qc = qid_club(team.get("name") or team.get("shortName"))
     sp = joueurs_club_sparql(qc) if qc else []
     for j in sp:
         n = _norm(j["nom"])
-        cle = n if n in noms_effectif else nom_famille.get(n.split()[-1]) if n.split() else None
+        cle = n if n in noms_effectif else (nom_famille.get((n.split()[-1], n.split()[0][0])) if len(n.split()) >= 2 else None)
         if not cle:  # pas dans l'effectif actuel de football-data : prêté, parti ou jeune
             continue
         g = postes[cle]
@@ -323,7 +328,12 @@ def club(team: dict, credits: dict) -> None:
             if f and all(f["qid"] != c[2]["qid"] for c in cands):
                 g = groupe(p.get("position"))
                 cands.append((f["notoriete"] * (1.5 if g == 0 else 1.2 if g == 1 else 1.0), p["name"], f))
-    cands.sort(key=lambda x: x[0], reverse=True)
+    uniques, vus_q = [], set()
+    for c in sorted(cands, key=lambda x: x[0], reverse=True):
+        if c[2]["qid"] not in vus_q:
+            vus_q.add(c[2]["qid"])
+            uniques.append(c)
+    cands = uniques
     dossier.mkdir(parents=True, exist_ok=True)
     gardes, manques = [], []
     for _, nom, f in cands[: PAR_CLUB + 4]:
