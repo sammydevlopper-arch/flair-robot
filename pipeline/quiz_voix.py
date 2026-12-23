@@ -9,6 +9,9 @@ Synthèse (variable QUIZ_TTS) :
     s'il ne répond pas, le robot passe tout seul à Piper.
   - piper : voix libre Piper « siwis » (jeu de données SIWIS, licence CC BY 4.0, usage commercial permis avec
     crédit) ; le modèle est téléchargé au premier passage. Le crédit est ajouté aux légendes quand elle sert.
+  - chatterbox : Chatterbox Multilingual (Resemble AI, licence MIT), expressif, émotion réglable par
+    QUIZ_VOIX_EXPRESSION (0.3 calme à 1.0 très enthousiaste), voix imitée d'un enregistrement QUIZ_VOIX_REFERENCE
+    (facultatif). Tourne sur le processeur de GitHub, plus lent (quelques minutes par vidéo).
   - elevenlabs : l'ancienne voix payante (chaque phrase gardée en cache).
 """
 from __future__ import annotations
@@ -81,7 +84,7 @@ def nb_caracteres(s: dict) -> int:
 
 # ------------------------------------------------------------------ synthèse
 def _cle(moteur: str, texte: str) -> str:
-    return hashlib.sha1(f"{moteur}|{EDGE_VOIX}|{EDGE_DEBIT}|{texte}".encode()).hexdigest()[:16]
+    return hashlib.sha1(f"{moteur}|{EDGE_VOIX}|{EDGE_DEBIT}|{CB_EXPR}|{CB_REF}|{texte}".encode()).hexdigest()[:16]
 
 
 def _edge(texte: str, out: Path) -> None:
@@ -119,12 +122,53 @@ def _piper(texte: str, out: Path) -> None:
     wav.unlink(missing_ok=True)
 
 
+_CB: dict = {}
+CB_EXPR = float(os.environ.get("QUIZ_VOIX_EXPRESSION") or 0.6)   # 0.3 calme … 1.0 très enthousiaste
+CB_REF = os.environ.get("QUIZ_VOIX_REFERENCE") or ""             # enregistrement de la voix à imiter (facultatif)
+
+
+def _chatterbox(texte: str, out: Path) -> None:
+    """Chatterbox Multilingual (Resemble AI, licence MIT) sur processeur : voix expressive, émotion réglable."""
+    try:
+        import chatterbox  # noqa: F401
+    except ImportError:
+        subprocess.run(["python", "-m", "pip", "install", "-q", "torch==2.6.0", "torchaudio==2.6.0",
+                        "--index-url", "https://download.pytorch.org/whl/cpu"], check=True, timeout=900)
+        subprocess.run(["python", "-m", "pip", "install", "-q", "chatterbox-tts"], check=True, timeout=900)
+    import torch
+    import torchaudio as ta
+    if "m" not in _CB:
+        from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+        _CB["m"] = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+    m = _CB["m"]
+    torch.manual_seed(42)
+    kw = {"language_id": "fr", "exaggeration": CB_EXPR, "cfg_weight": 0.5}
+    if CB_REF and Path(CB_REF).exists():
+        kw["audio_prompt_path"] = CB_REF
+    wav = out.with_suffix(".wav")
+    ta.save(str(wav), m.generate(texte, **kw), m.sr)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(wav), "-b:a", "128k", str(out)], check=True)
+    wav.unlink(missing_ok=True)
+
+
 def _elevenlabs(texte: str, out: Path) -> None:
     from . import voice
     voice.elevenlabs(texte, out)
 
 
-MOTEURS = {"edge": _edge, "piper": _piper, "elevenlabs": _elevenlabs}
+def couper_silences(f: Path) -> None:
+    """Enlève le silence au début et à la fin (la voix Edge en ajoute ~1 s) : la vidéo se cale sur la parole."""
+    tmp = f.with_name("c_" + f.name)
+    filt = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.04,areverse,"
+            "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse")
+    r = subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(f), "-af", filt, "-b:a", "128k", str(tmp)])
+    if r.returncode == 0 and tmp.exists() and tmp.stat().st_size > 500:
+        tmp.replace(f)
+    else:
+        tmp.unlink(missing_ok=True)
+
+
+MOTEURS = {"edge": _edge, "piper": _piper, "chatterbox": _chatterbox, "elevenlabs": _elevenlabs}
 
 
 class Voix:
@@ -148,6 +192,7 @@ class Voix:
                 return out
             try:
                 MOTEURS[m](texte, out)
+                couper_silences(out)
                 self.utilise.add(m)
                 return out
             except Exception as e:  # moteur en panne : on passe au suivant pour toute la vidéo

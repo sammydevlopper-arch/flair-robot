@@ -319,3 +319,14 @@ python -m pytest tests/test_quiz.py -q
 - Variables facultatives : `QUIZ_VOIX` (`oui` par défaut, `accroche` ou `non` pour économiser ElevenLabs),
   `QUIZ_TYPES`, `QUIZ_PHOTOS`. Aucun nouveau secret.
 - Le workflow du 2e compte (`quiz-daily.yml`) n'a plus d'horaire tant que ce compte n'est pas validé.
+
+### Voix off des quiz (gratuite, sans ElevenLabs)
+- Toute la vidéo est commentée : accroche, chaque club ou indice, « Tu as dix secondes », « Trois, deux, un »,
+  la réponse, puis la fin vers le lien en bio. La vidéo se cale sur la durée de chaque phrase.
+- Variable `QUIZ_TTS` : `edge` (par défaut, voix Microsoft « Henri », rapide), `chatterbox` (Chatterbox
+  Multilingual, licence MIT, plus expressif, émotion réglée par `QUIZ_VOIX_EXPRESSION` de 0.3 à 1.0, mais
+  8 à 9 min de plus par quiz sur GitHub), `piper` (voix libre SIWIS, CC BY 4.0, crédit ajouté aux légendes),
+  `elevenlabs` (ancienne voix payante). `QUIZ_VOIX_EDGE` change la voix Edge (ex. `fr-FR-RemyMultilingualNeural`).
+- La voix Edge passe par le service gratuit « Lire à voix haute » de Microsoft Edge, sans accord officiel de
+  Microsoft : s'il ne répond pas, le robot passe tout seul à Piper. `QUIZ_VOIX = non` coupe la voix.
+- Essai comparatif : branche `essais-voix` (workflow « Essai des voix off »).
