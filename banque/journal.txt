@@ -517,3 +517,7 @@
 21:06:00   Levante : 3 photos (25 s)
 21:06:00   Real Betis : 3 photos (0 s)
 21:06:00   Real Sociedad : 3 photos (0 s)
+21:06:27   Villarreal : 3 photos (26 s)
+21:06:54   Valencia : 3 photos (26 s)
+21:06:54   Alavés : 3 photos (0 s)
+21:06:54   Elche : 3 photos (0 s)

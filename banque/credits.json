@@ -990,13 +990,65 @@
  },
  "94": {
   "club": "Villarreal",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Gerard Moreno",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Rolandhino1",
+    "page": "https://commons.wikimedia.org/wiki/File:UEFA_EURO_qualifiers_Sweden_vs_Spain_20191015_138_(cropped).jpg",
+    "date": "2019-10-15"
+   },
+   {
+    "joueur": "Ayoze Pérez",
+    "fichier": "2.webp",
+    "licence": "CC0",
+    "auteur": "David J Nelson Sports Photography",
+    "page": "https://commons.wikimedia.org/wiki/File:Ayoze_Perez_20150710.jpg",
+    "date": "2015-07-10"
+   },
+   {
+    "joueur": "Georges Mikautadze",
+    "fichier": "3.webp",
+    "licence": "CC0",
+    "auteur": "Paté kroute",
+    "page": "https://commons.wikimedia.org/wiki/File:Mikautadze_asse_ol_2425.png",
+    "date": "2025-04-20"
+   }
+  ],
   "sans_photo_libre": []
  },
  "95": {
   "club": "Valencia",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Harvey Elliott",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Steffen Prößdorf",
+    "page": "https://commons.wikimedia.org/wiki/File:2022-07-21_Fu%C3%9Fball,_M%C3%A4nner,Freundschaftsspiel,_RB_Leipzig_-_FC_Liverpool_1DX_2224_by_Stepro.jpg",
+    "date": "2022-07-21"
+   },
+   {
+    "joueur": "Guido Rodríguez",
+    "fichier": "2.webp",
+    "licence": "CC BY 3.0",
+    "auteur": "Los Doble 7",
+    "page": "https://commons.wikimedia.org/wiki/File:Guido_Rodr%C3%ADguez.png",
+    "date": "2018-09-24"
+   },
+   {
+    "joueur": "Sergi Canós",
+    "fichier": "3.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "Castroquini-FCB",
+    "page": "https://commons.wikimedia.org/wiki/File:2012_2013_-_Sergi_Can%C3%B3s_-_Flickr_-_Castroquini-FCB.jpg",
+    "date": "2012-10-06"
+   }
+  ],
+  "sans_photo_libre": [
+   "Arnaut Danjuma"
+  ]
  },
  "263": {
   "club": "Alavés",
