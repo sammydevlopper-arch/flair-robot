@@ -406,5 +406,29 @@
   "tla": "VFB",
   "logo": "10.png",
   "couleurs": "White / Red"
+ },
+ "12": {
+  "nom": "Bremen",
+  "tla": "SVW",
+  "logo": "12.png",
+  "couleurs": "Green / White"
+ },
+ "15": {
+  "nom": "Mainz",
+  "tla": "M05",
+  "logo": "15.png",
+  "couleurs": "Red / White"
+ },
+ "16": {
+  "nom": "Augsburg",
+  "tla": "FCA",
+  "logo": "16.png",
+  "couleurs": "Red / Green / White"
+ },
+ "17": {
+  "nom": "Freiburg",
+  "tla": "SCF",
+  "logo": "17.png",
+  "couleurs": "Red / White"
  }
 }

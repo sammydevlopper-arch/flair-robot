@@ -781,5 +781,25 @@
   "club": "Stuttgart",
   "joueurs": [],
   "sans_photo_libre": []
+ },
+ "12": {
+  "club": "Bremen",
+  "joueurs": [],
+  "sans_photo_libre": []
+ },
+ "15": {
+  "club": "Mainz",
+  "joueurs": [],
+  "sans_photo_libre": []
+ },
+ "16": {
+  "club": "Augsburg",
+  "joueurs": [],
+  "sans_photo_libre": []
+ },
+ "17": {
+  "club": "Freiburg",
+  "joueurs": [],
+  "sans_photo_libre": []
  }
 }
