@@ -62,11 +62,15 @@ def matchs_finis(jour: dt.date) -> list[dict]:
     for rang, (code, ligue) in enumerate(LIGUES):
         try:
             data = results._get_json(results.ESPN.format(league=code), {"dates": f"{jour:%Y%m%d}", "limit": 100})
-        except Exception:
+        except Exception as e:
+            print(f"  {ligue} : flux illisible ({e})", flush=True)
             continue
-        for ev in data.get("events") or []:
+        evs = data.get("events") or []
+        print(f"  {ligue} {jour} : {len(evs)} match(s) dans le flux", flush=True)
+        for ev in evs:
             p = results.parse_espn_event(ev)
             if not (p["completed"] and p["status"] in results.FINI_ESPN):
+                print(f"    écarté (statut {p['status']}, fini={p['completed']})", flush=True)
                 continue
             comp = (ev.get("competitions") or [{}])[0]
             teams = {c.get("homeAway"): c.get("team") or {} for c in comp.get("competitors") or []}
