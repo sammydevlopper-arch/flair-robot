@@ -310,5 +310,29 @@
   "tla": "NAP",
   "logo": "113.png",
   "couleurs": "Sky Blue / White"
+ },
+ "115": {
+  "nom": "Udinese",
+  "tla": "UDI",
+  "logo": "115.png",
+  "couleurs": "White / Black"
+ },
+ "454": {
+  "nom": "Venezia FC",
+  "tla": "VEN",
+  "logo": "454.png",
+  "couleurs": "Orange / Black / Green"
+ },
+ "470": {
+  "nom": "Frosinone",
+  "tla": "FRO",
+  "logo": "470.png",
+  "couleurs": "Yellow / Blue"
+ },
+ "471": {
+  "nom": "Sassuolo",
+  "tla": "SAS",
+  "logo": "471.png",
+  "couleurs": "Green / Black"
  }
 }
