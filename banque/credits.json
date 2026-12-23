@@ -146,22 +146,38 @@
    {
     "joueur": "Erling Haaland",
     "fichier": "1.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Erling_Haaland_France_v_Norway_26_June_26-008_(cropped).jpg",
-    "date": "2026-06-26"
+    "licence": "CC BY 4.0",
+    "auteur": "Jahrenvisuals",
+    "page": "https://commons.wikimedia.org/wiki/File:Erling_Braut_Haaland_Norway.jpg",
+    "date": "2026-09-24"
    },
    {
-    "joueur": "Rayan Cherki",
+    "joueur": "Phil Foden",
     "fichier": "2.webp",
     "licence": "CC BY-SA 4.0",
+    "auteur": "Steffen Prößdorf",
+    "page": "https://commons.wikimedia.org/wiki/File:2023-10-04_Fu%C3%9Fball,_M%C3%A4nner,_UEFA_Champions_League,_RB_Leipzig_-_Manchester_City_FC_1DX_2613,_Phil_Foden.jpg",
+    "date": "2023-10-04"
+   },
+   {
+    "joueur": "Mateo Kovačić",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
     "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Rayan_Cherki_France_v_Norway_26_June_26-114.jpg",
-    "date": "2026-06-26"
+    "page": "https://commons.wikimedia.org/wiki/File:Mateo_Kovacic_Croatia_v_Portugal_2_July_2026-132.jpg",
+    "date": "2026-07-02"
+   },
+   {
+    "joueur": "Jérémy Doku",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Jeremy_Doku_Belgium_v_USA_6_July_2026-156.jpg",
+    "date": "2026-07-06"
    },
    {
     "joueur": "Enzo Fernández",
-    "fichier": "3.webp",
+    "fichier": "5.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Enzo_Fernandez_Argentina_v_Spain_19_July_2026-050_(cropped).jpg",
@@ -177,9 +193,9 @@
     "joueur": "Marcus Rashford",
     "fichier": "1.webp",
     "licence": "CC BY-SA 4.0",
-    "auteur": "Ardfern",
-    "page": "https://commons.wikimedia.org/wiki/File:Manchester_United_v_Southampton,_12_February_2022_(23)_(Tino_Livramento_cropped).jpg",
-    "date": "2022-02-12"
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Marcus_Rashford_England_v_Panama_27_June_26-047.jpg",
+    "date": "2026-06-27"
    },
    {
     "joueur": "Bruno Fernandes",
@@ -190,12 +206,28 @@
     "date": "2026-03-31"
    },
    {
-    "joueur": "Joshua Zirkzee",
+    "joueur": "Matheus Cunha",
     "fichier": "3.webp",
     "licence": "CC BY-SA 4.0",
-    "auteur": "Sven Mandel",
-    "page": "https://commons.wikimedia.org/wiki/File:Joshua_Zirkzee_2019.jpg",
-    "date": "2019-05-27"
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Matheus_Cunha_Brazil_V_Morocco_13_June_2026-178_(cropped).jpg",
+    "date": "2026-06-13"
+   },
+   {
+    "joueur": "Mason Mount",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Brian Minkoff London-Pixels",
+    "page": "https://commons.wikimedia.org/wiki/File:Mountbrightonoct3_2019_(cropped).jpg",
+    "date": "2019-09-28"
+   },
+   {
+    "joueur": "Youri Tielemans",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Youri_Tielemans_USMNT_v_Belgium_Mar_28_2026-20_(cropped).jpg",
+    "date": "2026-03-28"
    }
   ],
   "sans_photo_libre": []
@@ -250,50 +282,68 @@
   "club": "Fulham",
   "joueurs": [
    {
-    "joueur": "Calvin Bassey",
+    "joueur": "Alex Iwobi",
     "fichier": "1.webp",
-    "licence": "CC0",
-    "auteur": "Timmy96",
-    "page": "https://commons.wikimedia.org/wiki/File:Calvin_Bassey.jpg",
-    "date": "2024-09-14"
+    "licence": "CC BY 4.0",
+    "auteur": "Quintin Soloviev",
+    "page": "https://commons.wikimedia.org/wiki/File:Alex_Iwobi_(cropped).jpg",
+    "date": "2025-12-13"
    },
    {
     "joueur": "Sander Berge",
     "fichier": "2.webp",
     "licence": "CC BY-SA 4.0",
-    "auteur": "Werner100359",
-    "page": "https://commons.wikimedia.org/wiki/File:FC_Salzburg_gegen_KRC_Genk_(UEFA_Championsleague_17._September_2019)_16_(cropped).jpg",
-    "date": "2019-09-17"
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Sander_Berge_France_v_Norway_26_June_26-025.jpg",
+    "date": "2026-06-26"
    },
    {
-    "joueur": "Emile Smith Rowe",
+    "joueur": "Timothy Castagne",
     "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Timothy_Castagne_USMNT_v_Belgium_Mar_28_2026-17_(cropped).jpg",
+    "date": "2026-03-28"
+   },
+   {
+    "joueur": "Ryan Sessegnon",
+    "fichier": "4.webp",
     "licence": "CC0",
     "auteur": "Timmy96",
-    "page": "https://commons.wikimedia.org/wiki/File:Emile_Smith_Rowe_14092024_(cropped2).jpg",
-    "date": "2024-09-14"
+    "page": "https://commons.wikimedia.org/wiki/File:Ryan_Sessegnon_24082024_(2).jpg",
+    "date": "2024-08-24"
+   },
+   {
+    "joueur": "Tom Cairney",
+    "fichier": "5.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "Nick from Bristol, UK",
+    "page": "https://commons.wikimedia.org/wiki/File:Tom_Cairney_2016.jpg",
+    "date": "2016-09-10"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Emile Smith Rowe"
+  ]
  },
  "64": {
   "club": "Liverpool",
   "joueurs": [
    {
-    "joueur": "Alexander Isak",
+    "joueur": "Cody Gakpo",
     "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "User:Zafer",
+    "page": "https://commons.wikimedia.org/wiki/File:Cody_Gakpo_Liverpool_FC_20261103_(1)_(cropped).JPG",
+    "date": "2026-11-03"
+   },
+   {
+    "joueur": "Alexander Isak",
+    "fichier": "2.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Alexander_Isak_France_v_Sweden_6.30.26-043.jpg",
     "date": "2026-06-30"
-   },
-   {
-    "joueur": "Víctor Muñoz",
-    "fichier": "2.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Victor_Munoz_Argentina_v_Spain_19_July_2026-020.jpg",
-    "date": "2026-07-19"
    },
    {
     "joueur": "Bradley Barcola",
@@ -302,6 +352,22 @@
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Bradley_Barcola_France_v_Spain_7.24.26-112_(cropped).jpg",
     "date": "2026-07-14"
+   },
+   {
+    "joueur": "Virgil van Dijk",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 3.0 at",
+    "auteur": "Ailura",
+    "page": "https://commons.wikimedia.org/wiki/File:20160604_AUT_NED_8876_(cropped).jpg",
+    "date": "2016-06-04"
+   },
+   {
+    "joueur": "Florian Wirtz",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Florian_Wirtz_Ecuador_v_Germany_25_June_2026-181_(cropped).jpg",
+    "date": "2026-06-25"
    }
   ],
   "sans_photo_libre": []
