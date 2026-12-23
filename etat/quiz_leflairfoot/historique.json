@@ -12,6 +12,18 @@
    "reponse": "Thierry Henry",
    "accroche": "Seul un vrai vétéran du foot reconnaîtra ce joueur.",
    "video": "faite"
+  },
+  {
+   "id": "quiz-carriere-bc607b950b",
+   "date": "2026-12-23",
+   "quand": "2026-12-23T15:40:50+00:00",
+   "type": "carriere",
+   "cles": [
+    "Q68060"
+   ],
+   "reponse": "Gianluigi Buffon",
+   "accroche": "Les anciens le connaissent par cœur. Et toi ?",
+   "video": "faite"
   }
  ]
 }

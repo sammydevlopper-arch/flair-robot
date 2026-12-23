@@ -1,0 +1,73 @@
+{
+ "id": "quiz-27afa3d0d264",
+ "key": "Quiz:quiz-carriere-bc607b950b",
+ "service": "uploadpost",
+ "request_id": "quiz-27afa3d0d264",
+ "label": "Quiz carriere : Gianluigi Buffon",
+ "format": "Quiz",
+ "created": "2026-12-23T15:43:48+00:00",
+ "media": null,
+ "captions": {
+  "tiktok": "Les anciens le connaissent par cœur. Et toi ? ⚽\nDevine le joueur grâce à sa carrière ? Arrête la vidéo dès que tu sais.\nTa réponse en commentaire 👇 (la réponse est à la fin)\n#football #foot #quizfoot #footquiz #leflairfoot\nPhoto : Doha Stadium Plus Qatar from Doha, Qatar, CC BY 2.0, Wikimedia Commons",
+  "youtube_title": "Les anciens le connaissent par cœur. Et toi ? ⚽ #shorts",
+  "youtube_description": "Les anciens le connaissent par cœur. Et toi ? ⚽\nDevine le joueur grâce à sa carrière ? Arrête la vidéo dès que tu sais.\nÉcris ta réponse en commentaire avant la fin !\n\nLe Flair Foot : analyses foot et quiz chaque jour. Analyses complètes : lien en bio.\n\n#football #foot #quizfoot #footquiz #leflairfoot #shorts\nPhoto : Doha Stadium Plus Qatar from Doha, Qatar, CC BY 2.0, Wikimedia Commons",
+  "instagram": "Les anciens le connaissent par cœur. Et toi ? ⚽\nDevine le joueur grâce à sa carrière ? Arrête la vidéo dès que tu sais.\n\nTa réponse en commentaire 👇\nAnalyses complètes : lien en bio.\n\n#football #foot #quizfoot #footquiz #leflairfoot\nPhoto : Doha Stadium Plus Qatar from Doha, Qatar, CC BY 2.0, Wikimedia Commons",
+  "facebook": "⚽ Les anciens le connaissent par cœur. Et toi ? ⚽\nDevine le joueur grâce à sa carrière ? Arrête la vidéo dès que tu sais.\nÉcris ta réponse en commentaire, la réponse est à la fin !\n#football #foot #quizfoot #footquiz #leflairfoot\nPhoto : Doha Stadium Plus Qatar from Doha, Qatar, CC BY 2.0, Wikimedia Commons"
+ },
+ "matches": [
+  {
+   "id": "quiz-carriere-bc607b950b",
+   "utc": "2026-12-23T15:40:50+00:00"
+  }
+ ],
+ "corrections": [],
+ "ignored": [],
+ "posts": [
+  {
+   "platform": "tiktok",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.tiktok.com/@leflairfoot/video/7722525605706681614"
+  },
+  {
+   "platform": "youtube",
+   "name": "@leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.youtube.com/watch?v=Jkq5yokza7g"
+  },
+  {
+   "platform": "instagram",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.instagram.com/reel/DhS-s5JJeGe/"
+  },
+  {
+   "platform": "facebook",
+   "name": "Page Facebook",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.facebook.com/reel/1148165118088656"
+  }
+ ],
+ "status": "termine",
+ "passes": 3,
+ "quiz": {
+  "type": "carriere",
+  "reponse": "Gianluigi Buffon",
+  "sources": [
+   "wikidata:Q68060",
+   "wikidata:Q2693",
+   "wikidata:Q1422",
+   "wikidata:Q483020",
+   "wikidata:Q1422",
+   "wikidata:Q2693"
+  ]
+ }
+}
