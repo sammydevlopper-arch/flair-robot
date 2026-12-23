@@ -14,3 +14,4 @@ for n, x in list(f.items())[:3]:
 print(json.dumps(rep, ensure_ascii=False, indent=1))
 Path("sonde/sorties").mkdir(parents=True, exist_ok=True)
 Path("sonde/sorties/diag_banque.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1))
+# relance 1798036584
