@@ -142,5 +142,29 @@
   "tla": "ESP",
   "logo": "80.png",
   "couleurs": "Blue / White"
+ },
+ "81": {
+  "nom": "Barça",
+  "tla": "FCB",
+  "logo": "81.png",
+  "couleurs": "Red / Navy Blue / Orange"
+ },
+ "82": {
+  "nom": "Getafe",
+  "tla": "GET",
+  "logo": "82.png",
+  "couleurs": "Blue / White"
+ },
+ "84": {
+  "nom": "Málaga",
+  "tla": "MAL",
+  "logo": "84.png",
+  "couleurs": "Blue / White"
+ },
+ "86": {
+  "nom": "Real Madrid",
+  "tla": "RMA",
+  "logo": "86.png",
+  "couleurs": "White / Purple"
  }
 }
