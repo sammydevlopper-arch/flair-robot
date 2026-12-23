@@ -586,5 +586,23 @@
   "tla": "FCP",
   "logo": "503.png",
   "couleurs": "Blue / White"
+ },
+ "610": {
+  "nom": "Galatasaray",
+  "tla": "GAL",
+  "logo": "610.png",
+  "couleurs": "Red / Yellow"
+ },
+ "613": {
+  "nom": "Fenerbahçe",
+  "tla": "FEN",
+  "logo": "613.png",
+  "couleurs": "Yellow / Blue"
+ },
+ "674": {
+  "nom": "PSV",
+  "tla": "PSV",
+  "logo": "674.png",
+  "couleurs": "Red / White"
  }
 }
