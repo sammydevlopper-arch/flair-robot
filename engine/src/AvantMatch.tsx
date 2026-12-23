@@ -14,7 +14,7 @@ type Dernier = { titre: string; comp: string; home: Eq; away: Eq; sh: number; sa
 type Avis = { texte: string; preuve: string; aucun: boolean };
 type Match = { heure: string; ligue: string; home: Eq; away: Eq; piege?: string | null; mystere: boolean; cartes: Carte[];
   stats: Stat[]; avis: Avis; avis2?: Avis | null; derniers?: Dernier[]; num: number };
-type Seg = { debut: number; derniers?: number[]; stats: number[]; avis: number; avis2?: number | null; fin: number };
+type Seg = { debut: number; derniers?: number[]; stats: number[]; revele?: number | null; avis: number; avis2?: number | null; fin: number };
 export type AvantMatchProps = {
   pastille: string; ecran: string; handle: string; marque: string; format?: string;
   matchs: Match[];
@@ -231,12 +231,12 @@ const CarteStats: React.FC<{ m: Match; t: number; at: number; flou: number; surl
 };
 
 /* ------------------------------------------------------------ scènes d'un match */
-const SceneIntro: React.FC<{ p: AvantMatchProps; m: Match; t0: number; t1: number }> = ({ p, m, t0, t1 }) => {
+const SceneIntro: React.FC<{ p: AvantMatchProps; m: Match; t0: number; t1: number; revealAt?: number }> = ({ p, m, t0, t1, revealAt }) => {
   const t = useT();
   const a = ressort(t, t0 + 0.05, 30, 120);
   const sortie = ramp(t, t1 - 0.22, 0.22);
   const mys = p.mystere;
-  const revele = m.mystere && mys ? ramp(t, t0 + 1.3, 0.5) : 1;
+  const revele = m.mystere && mys ? ramp(t, revealAt ?? t0 + 1.3, 0.5) : 1;
   const cache = m.mystere && mys && revele < 0.5 ? mys.equipe.nom : null;
   const eqs: (Eq | null)[] = [cache === m.home.nom ? null : m.home, cache === m.away.nom ? null : m.away];
   return (
@@ -277,7 +277,7 @@ const SceneIntro: React.FC<{ p: AvantMatchProps; m: Match; t0: number; t1: numbe
   );
 };
 
-const SceneStat: React.FC<{ m: Match; s: Stat; idx: number; t0: number; t1: number }> = ({ m, s, idx, t0, t1 }) => {
+const SceneStat: React.FC<{ m: Match; s: Stat; idx: number; t0: number; t1: number; cache?: string | null }> = ({ m, s, idx, t0, t1, cache }) => {
   const t = useT();
   const entree = ressort(t, t0, 30, 140);
   const sortie = ramp(t, t1 - 0.3, 0.3);
@@ -307,7 +307,7 @@ const SceneStat: React.FC<{ m: Match; s: Stat; idx: number; t0: number; t1: numb
         </div>
       </div>
       <div style={{ position: "absolute", top: 760, transform: `translateY(${(1 - entree) * 260}px) perspective(1600px) rotateX(${(1 - entree) * 18}deg)` }}>
-        <CarteStats m={m} t={t} at={t0} flou={5} surligne={idx % 4} onglet={s.onglet} />
+        <CarteStats m={m} t={t} at={t0} flou={5} surligne={idx % 4} onglet={s.onglet} cache={cache} />
       </div>
     </AbsoluteFill>
   );
@@ -468,19 +468,22 @@ export const AvantMatch: React.FC<AvantMatchProps> = (p) => {
           const tApresDerniers = b.stats.length ? b.stats[0] : b.avis;
           const tFinIntro = ders.length ? ders[0] : tApresDerniers;
           const scenes: React.ReactNode[] = [];
-          if (t < tFinIntro) scenes.push(<SceneIntro key="i" p={p} m={m} t0={b.debut} t1={tFinIntro} />);
+          // équipe mystère : cachée pendant tout le match, révélée à la fin de son bloc (après les chiffres)
+          const tRevele = b.revele ?? null;
+          if (t < tFinIntro) scenes.push(<SceneIntro key="i" p={p} m={m} t0={b.debut} t1={tFinIntro} revealAt={tRevele !== null ? 1e9 : undefined} />);
+          if (tRevele !== null && t >= tRevele && t < b.avis) scenes.push(<SceneIntro key="r" p={p} m={m} t0={tRevele} t1={b.avis} revealAt={tRevele + 1.1} />);
           ders.forEach((d0, j) => {
             const d1 = j + 1 < ders.length ? ders[j + 1] : tApresDerniers;
             if (t >= d0 && t < d1 && m.derniers && m.derniers[j]) scenes.push(<SceneDernier key={`d${j}`} d={m.derniers[j]} t0={d0} t1={d1} />);
           });
           b.stats.forEach((s0, j) => {
-            const s1 = j + 1 < b.stats.length ? b.stats[j + 1] : b.avis;
-            if (t >= s0 && t < s1 && m.stats[j]) scenes.push(<SceneStat key={`s${j}`} m={m} s={m.stats[j]} idx={j} t0={s0} t1={s1} />);
+            const s1 = j + 1 < b.stats.length ? b.stats[j + 1] : (b.revele ?? b.avis);
+            if (t >= s0 && t < s1 && m.stats[j]) scenes.push(<SceneStat key={`s${j}`} m={m} s={m.stats[j]} idx={j} t0={s0} t1={s1} cache={m.mystere && p.mystere ? p.mystere.equipe.nom : null} />);
           });
           const finAvis1 = b.avis2 && m.avis2 ? b.avis2 : b.fin;
           if (t >= b.avis && t < finAvis1) scenes.push(<SceneAvis key="a" m={m} t0={b.avis} t1={finAvis1} label={m.avis2 ? "Avis 1" : undefined} />);
           if (b.avis2 && m.avis2 && t >= b.avis2) scenes.push(<SceneAvis key="a2" m={m} t0={b.avis2} t1={b.fin} a={m.avis2} label="Avis 2" />);
-          const revele = !m.mystere || t > b.debut + 1.3;
+          const revele = !m.mystere || t > (b.revele != null ? b.revele + 1.1 : b.debut + 1.3);
           return (<>
             <Bandeau p={p} actif={actif} reveleMystere={revele} />
             {scenes}

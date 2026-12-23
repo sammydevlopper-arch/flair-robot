@@ -42,6 +42,14 @@ def banque_vers_moteur() -> dict:
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
 
 
+def cacher(st: dict, b: dict, mys: dict | None) -> dict:
+    """Dans le match de l'équipe mystère, son nom ne s'affiche pas sur les cartes de chiffres."""
+    if b.get("mystere") and mys:
+        nm = mys["equipe"]["nom"]
+        st = {k: (v.replace(nm, "Équipe mystère") if isinstance(v, str) else v) for k, v in st.items()}
+    return st
+
+
 def habiller(e: dict, credits: dict, utilises: list) -> dict:
     """Ajoute logo et photo du joueur phare si la banque les a."""
     out = {k: e[k] for k in ("nom", "abbr", "c1", "c2")}
@@ -122,12 +130,17 @@ def main() -> None:
         raise SystemExit("Aucun match retenu pour ce format.")
     sc = am.script(a.format, ligue, jour, blocs, mys)
 
-    morceaux = [sc["accroche"]] + [x for b in sc["blocs"] for x in (b["intro"], *b["derniers"], *b["stats"], b["avis"], b["avis2"]) if x] + [sc["fin"]]
+    morceaux = [sc["accroche"]] + [x for b in sc["blocs"] for x in (b["intro"], *b["derniers"], *b["stats"], *b["revele"], b["avis"], b["avis2"]) if x] + [sc["fin"]]
     nb_car = sum(len(m) for m in dict.fromkeys(morceaux))
     notes: list[str] = []
     pistes, durs, moteur = {}, {}, "aucune"
     if not a.sans_voix:
         moteur = choisir_voix(nb_car, notes)
+        if moteur == "elevenlabs":  # voix du 2e compte : plus d'émotion et de relief que celle de Le Flair Foot
+            os.environ.setdefault("ELEVENLABS_STABILITE", os.environ.get("AVANT_EL_STABILITE") or "0.36")
+            os.environ.setdefault("ELEVENLABS_STYLE", os.environ.get("AVANT_EL_STYLE") or "0.5")
+        # débit relevé sur les vidéos modèles : environ 3,9 mots par seconde quand la voix parle
+        quiz_voix.EDGE_DEBIT = os.environ.get("AVANT_VOIX_DEBIT") or "+16%"
         v = quiz_voix.Voix(config.ROOT / ".cache" / "voix_avantmatch", moteur)
         try:
             for t, f in v.dire_tout(morceaux).items():
@@ -137,34 +150,44 @@ def main() -> None:
             notes.append(f"Voix impossible ({e}) : vidéo sans voix.")
         notes += v.notes
     D = lambda txt: durs.get(txt) or estimer(txt)  # noqa: E731
+    if durs:
+        mots = sum(len(quiz_voix.sans_ton(x).split()) for x in durs)
+        notes.append(f"Débit de la voix : {mots / max(1e-6, sum(durs.values())):.2f} mots par seconde de parole (modèle : 3,9).")
 
     voix_off, tl_blocs = [], []
     t = 0.0
-    hook = max(4.5, D(sc["accroche"]) + 0.8)
-    voix_off.append((sc["accroche"], 0.3))
+    hook = max(4.5, D(sc["accroche"]) + 0.5)
+    voix_off.append((sc["accroche"], 0.2))
     t = hook
     for b, s in zip(blocs, sc["blocs"]):
         seg = {"debut": round(t, 2)}
-        voix_off.append((s["intro"], t + 0.3))
-        t += max(2.8, D(s["intro"]) + 0.7)
+        voix_off.append((s["intro"], t + 0.2))
+        t += max(2.6, D(s["intro"]) + 0.4)
         seg["derniers"] = []
         for x in s["derniers"]:
             seg["derniers"].append(round(t, 2))
-            voix_off.append((x, t + 0.4))
-            t += max(3.2, D(x) + 1.0)
+            voix_off.append((x, t + 0.3))
+            t += max(3.0, D(x) + 0.6)
         seg["stats"] = []
         for x in s["stats"]:
             seg["stats"].append(round(t, 2))
-            voix_off.append((x, t + 0.55))
-            t += max(3.4, D(x) + 1.0)
+            voix_off.append((x, t + 0.35))
+            t += max(3.0, D(x) + 0.55)
+        seg["revele"] = None
+        if s["revele"]:
+            seg["revele"] = round(t, 2)
+            for x in s["revele"]:
+                voix_off.append((x, t + 0.15))
+                t += D(x) + 0.3
+            t = max(t, seg["revele"] + 3.2)
         seg["avis"] = round(t, 2)
-        voix_off.append((s["avis"], t + 0.35))
-        t += max(2.8, D(s["avis"]) + 0.9)
+        voix_off.append((s["avis"], t + 0.25))
+        t += max(2.6, D(s["avis"]) + 0.6)
         seg["avis2"] = None
         if s["avis2"]:
             seg["avis2"] = round(t, 2)
-            voix_off.append((s["avis2"], t + 0.35))
-            t += max(2.8, D(s["avis2"]) + 0.9)
+            voix_off.append((s["avis2"], t + 0.25))
+            t += max(2.6, D(s["avis2"]) + 0.6)
         seg["fin"] = round(t, 2)
         tl_blocs.append(seg)
     fin = round(t, 2)
@@ -179,7 +202,7 @@ def main() -> None:
         "pastille": sc["pastille"], "ecran": sc["ecran"], "handle": a.handle, "marque": a.marque, "format": a.format,
         "matchs": [{"heure": b["heure"], "ligue": b["ligue"], "home": eq(b["home"]), "away": eq(b["away"]),
                     "piege": b.get("piege"), "mystere": bool(b.get("mystere")), "cartes": b["cartes"],
-                    "stats": [{k: s[k] for k in ("titre", "onglet", "k", "n", "cle")} for s in b["avis"]["stats"][: b["nb_stats"]]],
+                    "stats": [cacher({k: s[k] for k in ("titre", "onglet", "k", "n", "cle")}, b, mys) for s in b["avis"]["stats"][: b["nb_stats"]]],
                     "avis": {"texte": b["avis"]["texte"], "preuve": b["avis"].get("preuve", ""), "aucun": b["avis"]["type"] == "aucun"},
                     "avis2": ({"texte": b["avis2"]["texte"], "preuve": b["avis2"].get("preuve", ""), "aucun": False} if b.get("avis2") else None),
                     "derniers": [{"titre": d["titre"], "comp": d["comp"], "home": habiller(d["home"], credits, []), "away": habiller(d["away"], credits, []), "sh": d["sh"], "sa": d["sa"]}

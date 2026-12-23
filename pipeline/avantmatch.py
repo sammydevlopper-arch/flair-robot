@@ -94,8 +94,10 @@ def dernier_match(eq: dict, f: list[dict]) -> dict | None:
     else:
         titre, force = f"{T} reste sur un nul", 0
     contre = f"{gf} à {ga} contre {adv['nom']}" if gf != ga else f"{gf} partout contre {adv['nom']}"
+    if force >= 2 and gf != ga:
+        contre = ("gagné " if gf > ga else "perdu ") + contre
     home, away, sh, sa = (eq, adv, gf, ga) if r["dom"] else (adv, eq, ga, gf)
-    return {"titre": titre, "force": force, "voix": f"{titre} : {contre}.", "comp": r.get("comp", ""),
+    return {"titre": titre, "force": force, "voix": f"{titre}, {contre}.", "comp": r.get("comp", ""),
             "home": home, "away": away, "sh": sh, "sa": sa, "equipe": T}
 
 
@@ -318,35 +320,106 @@ def titre(fmt: str, ligue: str, n: int, jour: dt.date | None) -> tuple[str, str,
     return (jj, f"ON ANALYSE LES [{n} MATCHS] DE [{ligue.upper()}] !!", f"Ce {j}, on analyse les {n} matchs de {ligue} !")
 
 
+# Façon de parler (relevée sur les vidéos modèles, transcrites avec Whisper, sans reprendre leurs phrases) :
+#  - accroche = un défi au spectateur (l'équipe mystère à trouver), dite vite ;
+#  - chaque match s'ouvre sur l'heure et le lieu (« 21 h, direction Londres »), dit plus lentement ;
+#  - un fait de contexte (dernier match), puis le chiffre, puis un contrepoint (« Mais en face… ») ;
+#  - la conclusion tombe toujours de la même façon (« Donc deuxième avis : … »), d'un ton plus posé ;
+#  - de temps en temps une réaction courte qui fait réagir ; la révélation est ralentie ;
+#  - environ 3,3 mots par seconde au total, presque sans blanc entre les phrases.
+NUM = ["premier", "deuxième", "troisième", "quatrième", "cinquième", "sixième", "septième", "huitième", "neuvième", "dixième",
+       "onzième", "douzième"]
+REACTIONS = ["Et celle-là, peu de monde l'attend.", "Et ça, beaucoup vont passer à côté.", "Celle-là, on la sent bien.",
+             "Retiens bien celle-là."]
+CONTRE = ["Et en face, ", "Mais en face, ", "Et de l'autre côté, "]
+
+
+def _h(heure: str) -> str:
+    """15h30 -> « 15 h 30 », 21h00 -> « 21 h » (lu naturellement par la voix)."""
+    hh, _, mm = heure.partition("h")
+    return f"{int(hh)} h" + (f" {mm}" if mm and mm != "00" else "")
+
+
+def _ouverture(i: int, n: int, b: dict, prec: dict | None) -> str:
+    H, A = b["home"]["nom"], b["away"]["nom"]
+    if i == 0:
+        return f"⟨lent⟩On commence à {_h(b['heure'])} : {H} reçoit {A}."
+    if i == n - 1:
+        return f"⟨lent⟩Dernier match, et c'est le plus attendu : {H} reçoit {A}."
+    if prec and prec["heure"] == b["heure"]:
+        modeles = [f"⟨lent⟩Au même moment, {H} reçoit {A}.", f"⟨lent⟩À la même heure, {H} accueille {A}."]
+    else:
+        modeles = [f"⟨lent⟩À {_h(b['heure'])}, {H} reçoit {A}.", f"⟨lent⟩On file à {_h(b['heure'])} : {H} contre {A}.",
+                   f"⟨lent⟩Place à {H} contre {A}, à {_h(b['heure'])}."]
+    return modeles[i % len(modeles)]
+
+
 def script(fmt: str, ligue: str, jour: dt.date | None, blocs: list[dict], mys: dict | None) -> dict:
     pastille, ecran, accroche = titre(fmt, ligue, len(blocs), jour)
+    j = f"de ce {JOURS[jour.weekday()]}" if jour else "du jour"
     if fmt == "match" and blocs:
         b = blocs[0]
-        accroche = f"{accroche} {b['home']['nom']} contre {b['away']['nom']} : {'deux avis' if b.get('avis2') else 'notre avis'} à la fin !"
+        accroche = (f"{b['home']['nom']} contre {b['away']['nom']} : on a sorti les chiffres, "
+                    f"et {'on a deux avis' if b.get('avis2') else 'on a un avis'} pour toi à la fin !")
     if mys:
-        accroche += f" Et regarde bien cette équipe, qui joue contre {mys['adversaire']['nom']} : {mys['vp']}. Qui est-ce ? Réponse à la fin."
-    out_blocs = []
+        vp = mys["vp"].replace("elle ", "", 1)
+        accroche = (f"{accroche} Et parmi les {2 * len(blocs)} équipes {j}, une seule {vp}. "
+                    f"⟨vif⟩À toi de la trouver avant la fin !")
+    # « ⟨vif⟩ » au milieu ne sert à rien : la voix ne lit qu'un repère en tête ; on l'enlève
+    accroche = accroche.replace("⟨vif⟩", "")
+    out_blocs, num, reac = [], 0, 0
     for i, b in enumerate(blocs):
-        if b.get("mystere") and mys:
-            intro = (f"Et enfin, l'équipe mystère, qui affronte {mys['adversaire']['nom']}. C'était {mys['equipe']['nom']} ! "
-                     f"{mys['indice'].replace('Cette équipe', mys['equipe']['nom'])}.")
-        else:
-            intro = f"{ORD[min(i, len(ORD) - 1)] if i < len(blocs) - 1 else 'Et enfin'} : {b['home']['nom']} contre {b['away']['nom']}."
-            if b.get("piege"):
-                intro += f" Le match piège pour {b['piege']}."
+        H, A = b["home"]["nom"], b["away"]["nom"]
         if fmt == "match":
-            intro = f"{b['home']['nom']} contre {b['away']['nom']}, {b['ligue']}, à {b['heure'].replace('h', ' heures ')}."
-        stats = [s["voix"] for s in b["avis"]["stats"][: b["nb_stats"]]]
+            intro = f"⟨lent⟩Coup d'envoi à {_h(b['heure'])}, en {b['ligue']} : {H} reçoit {A}."
+        elif b.get("mystere") and mys:
+            intro = f"⟨lent⟩Dernier match, et c'est celui qu'on attendait : {mys['adversaire']['nom']} affronte l'équipe mystère."
+        else:
+            intro = _ouverture(i, len(blocs), b, blocs[i - 1] if i else None)
+            if b.get("piege"):
+                intro = intro.rstrip(".") + ". Et attention, c'est le match piège."
+        derniers = [d["voix"] for d in b.get("derniers", [])]
+        st = b["avis"]["stats"][: b["nb_stats"]]
         if b.get("avis2"):
-            stats += [s["voix"] for s in b["avis2"]["stats"][:1] if s["voix"] not in stats]
-        a1 = b["avis"]["voix"]
+            st += [s for s in b["avis2"]["stats"][:1] if s["voix"] not in [x["voix"] for x in st]]
+        stats = []
+        for k, s in enumerate(st):
+            v = s["voix"]
+            if k == 1 and s.get("equipe") and s["equipe"] != st[0].get("equipe"):
+                v = CONTRE[i % len(CONTRE)] + (v if v.startswith((H, A)) else v[0].lower() + v[1:])
+            elif k >= 2:
+                v = "Et surtout, " + (v if v.startswith((H, A)) else v[0].lower() + v[1:])
+            stats.append(v)
+        revele = []
+        if b.get("mystere") and mys:  # le nom reste caché dans les chiffres, puis relance courte et révélation ralentie
+            nm = mys["equipe"]["nom"]
+            derniers = [x.replace(nm, "L'équipe mystère", 1) for x in derniers]
+            stats = [x.replace(nm, "l'équipe mystère" if not x.startswith(nm) else "L'équipe mystère", 1) for x in stats]
+            relance = {"invaincu": "⟨vif⟩Pas une seule défaite." if mys["valeur"] == 0 else "⟨vif⟩Presque parfait.",
+                       "marque": "⟨vif⟩À chaque match." if mys["valeur"] == 0 else "⟨vif⟩Ou presque."}.get(mys["cle"], "⟨vif⟩Rien que ça.")
+            revele = [f"Rappel : {mys['indice'][0].lower()}{mys['indice'][1:]}.", relance,
+                      f"⟨lent⟩Cette équipe, c'est {nm} ! Tu l'avais trouvée ?"]
+        a = b["avis"]
+        if a["type"] == "aucun":
+            a1 = "⟨posé⟩Donc sur ce match, pas d'avis : on préfère se méfier."
+        elif fmt == "match":
+            a1 = f"⟨posé⟩Premier avis : {a['voix'].split(':', 1)[1].strip()}"
+        else:
+            a1 = f"⟨posé⟩Donc {NUM[min(num, len(NUM) - 1)]} avis : {a['voix'].split(':', 1)[1].strip()}"
+            num += 1
+            if a["type"] in ("moins3", "max2") or (a["type"].startswith("nonperd") and A in a["texte"]):
+                if reac < 2 and i < len(blocs) - 1:
+                    a1 += " " + REACTIONS[(i + reac) % len(REACTIONS)]
+                    reac += 1
         a2 = ""
         if b.get("avis2"):
-            a1 = a1.replace("Notre avis :", "Avis numéro un :")
-            a2 = b["avis2"]["voix"].replace("Notre avis :", "Avis numéro deux :")
-        out_blocs.append({"intro": intro, "derniers": [d["voix"] for d in b.get("derniers", [])], "stats": stats, "avis": a1, "avis2": a2})
-    fin = "Abonne-toi pour les analyses de chaque jour, et retrouve-nous avec le lien en bio."
-    return {"pastille": pastille, "ecran": ecran, "accroche": accroche, "blocs": out_blocs, "fin": fin.strip()}
+            a2 = f"⟨posé⟩Et deuxième avis : {b['avis2']['voix'].split(':', 1)[1].strip()}"
+        out_blocs.append({"intro": intro, "derniers": derniers, "stats": stats, "revele": revele, "avis": a1, "avis2": a2})
+    if fmt == "match":
+        fin = "Tu es d'accord avec nos deux avis ? Dis-le en commentaire, et abonne-toi pour la suite."
+    else:
+        fin = "Dis-nous en commentaire quel avis tu suis, et abonne-toi pour ne rien rater demain."
+    return {"pastille": pastille, "ecran": ecran, "accroche": accroche, "blocs": out_blocs, "fin": fin}
 
 
 def legende(fmt: str, ligue: str, blocs: list[dict], jour: dt.date | None) -> str:
@@ -430,6 +503,7 @@ def preparer(fmt: str, ms: list[dict], max_matchs: int, graine: str) -> tuple[li
         mys["index"] = len(blocs) - 1
         b = blocs[-1]
         b["mystere"] = True
+        b["derniers"] = []  # son dernier match donnerait son nom avant la révélation
         eq, opp = b[mys["cote"]], b["away" if mys["cote"] == "home" else "home"]
         f, fo = formes.get(eq["id"], []), formes.get(opp["id"], [])
         texte = {"invaincu": f"{eq['nom']} ne perd pas", "victoire": f"{eq['nom']} gagne", "marque": f"{eq['nom']} marque au moins un but"}[mys["cle"]]

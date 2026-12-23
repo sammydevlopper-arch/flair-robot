@@ -10,6 +10,7 @@ longueur. La vidéo sort avec musique et sous-titres animés, sans voix.
 from __future__ import annotations
 
 import base64
+import os
 import re
 from pathlib import Path
 
@@ -40,7 +41,7 @@ def _words_from_chars(chars: list[str], starts: list[float], ends: list[float]) 
     return words
 
 
-def elevenlabs(text: str, out_mp3: Path) -> list[Word]:
+def elevenlabs(text: str, out_mp3: Path, vitesse: float = 1.0, style: float | None = None) -> list[Word]:
     if not (config.ELEVENLABS_API_KEY and config.ELEVENLABS_VOICE_ID):
         raise RuntimeError("ELEVENLABS_API_KEY ou ELEVENLABS_VOICE_ID manquant.")
     r = requests.post(
@@ -48,8 +49,9 @@ def elevenlabs(text: str, out_mp3: Path) -> list[Word]:
         params={"output_format": "mp3_44100_128"},
         headers={"xi-api-key": config.ELEVENLABS_API_KEY, "Content-Type": "application/json"},
         json={"text": text, "model_id": config.ELEVENLABS_MODEL,
-              "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.35,
-                                 "speed": config.ELEVENLABS_SPEED}},
+              "voice_settings": {"stability": float(os.environ.get("ELEVENLABS_STABILITE") or 0.45), "similarity_boost": 0.8,
+                                 "style": style if style is not None else float(os.environ.get("ELEVENLABS_STYLE") or 0.35),
+                                 "speed": max(0.7, min(1.2, config.ELEVENLABS_SPEED * vitesse))}},
         timeout=120,
     )
     if r.status_code >= 400:

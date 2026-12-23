@@ -83,15 +83,38 @@ def nb_caracteres(s: dict) -> int:
 
 
 # ------------------------------------------------------------------ synthèse
+# Ton d'un morceau : un repère en tête du texte, retiré avant la synthèse.
+#   ⟨lent⟩ : transitions et révélations (on ralentit pour le suspense)
+#   ⟨vif⟩  : relances courtes (« Pas une seule fois. », « Tu la trouves ? »)
+#   ⟨posé⟩ : la conclusion d'un match (« Donc premier avis… »), un ton plus bas et plus calme
+TONS = {"lent": (-12, -2, 0.90), "vif": (8, 2, 1.07), "posé": (-4, -3, 0.96)}   # (points de débit Edge, Hz, vitesse ElevenLabs)
+_RE_TON = re.compile(r"^⟨(\w+)⟩\s*")
+
+
+def ton(texte: str) -> tuple[str, str]:
+    m = _RE_TON.match(texte)
+    if m and m.group(1) in TONS:
+        return m.group(1), texte[m.end():]
+    return "", texte
+
+
+def sans_ton(texte: str) -> str:
+    return ton(texte)[1]
+
+
 def _cle(moteur: str, texte: str) -> str:
     return hashlib.sha1(f"{moteur}|{EDGE_VOIX}|{EDGE_DEBIT}|{CB_EXPR}|{CB_REF}|{texte}".encode()).hexdigest()[:16]
 
 
 def _edge(texte: str, out: Path) -> None:
     import edge_tts
+    nom, texte = ton(texte)
+    base = int(EDGE_DEBIT.replace("%", "") or 0)
+    pts, hz, _ = TONS.get(nom, (0, 0, 1.0))
+    debit, hauteur = f"{base + pts:+d}%", f"{hz:+d}Hz"
 
     async def run():
-        await edge_tts.Communicate(texte, EDGE_VOIX, rate=EDGE_DEBIT).save(str(out))
+        await edge_tts.Communicate(texte, EDGE_VOIX, rate=debit, pitch=hauteur).save(str(out))
     asyncio.run(run())
     if not out.exists() or out.stat().st_size < 1000:
         raise RuntimeError("fichier vide")
@@ -111,6 +134,7 @@ def _piper_modele() -> Path:
 
 
 def _piper(texte: str, out: Path) -> None:
+    texte = sans_ton(texte)
     try:
         import piper  # noqa: F401
     except ImportError:  # installé seulement le jour où il sert (secours)
@@ -128,6 +152,7 @@ CB_REF = os.environ.get("QUIZ_VOIX_REFERENCE") or ""             # enregistremen
 
 
 def _chatterbox(texte: str, out: Path) -> None:
+    texte = sans_ton(texte)
     """Chatterbox Multilingual (Resemble AI, licence MIT) sur processeur : voix expressive, émotion réglable."""
     try:
         import chatterbox  # noqa: F401
@@ -153,7 +178,8 @@ def _chatterbox(texte: str, out: Path) -> None:
 
 def _elevenlabs(texte: str, out: Path) -> None:
     from . import voice
-    voice.elevenlabs(texte, out)
+    nom, texte = ton(texte)
+    voice.elevenlabs(texte, out, vitesse=TONS.get(nom, (0, 0, 1.0))[2])
 
 
 def couper_silences(f: Path) -> None:

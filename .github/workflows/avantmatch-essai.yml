@@ -48,9 +48,13 @@ jobs:
           QUIZ_TTS: edge
           QUIZ_VOIX_EDGE: fr-FR-HenriNeural
         run: |
-          if [ -n "${{ github.event.inputs.options }}" ]; then O="${{ github.event.inputs.options }}"; else O="$(head -n1 avantmatch/lancer.txt)"; fi
-          [ "$O" = "auto" ] && O=""
-          python run_avantmatch.py $O
+          # une vidéo par ligne de avantmatch/lancer.txt ; une ligne en échec n'arrête pas les autres
+          if [ -n "${{ github.event.inputs.options }}" ]; then echo "${{ github.event.inputs.options }}" > /tmp/lignes; else grep -v '^\s*$' avantmatch/lancer.txt > /tmp/lignes; fi
+          while read -r O; do
+            [ "$O" = "auto" ] && O=""
+            echo "=== run_avantmatch.py $O"
+            python run_avantmatch.py $O || echo "échec : $O"
+          done < /tmp/lignes
       - name: Images de contrôle
         run: |
           for f in avantmatch/sorties/*/*.mp4; do
