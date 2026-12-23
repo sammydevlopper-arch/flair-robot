@@ -1,71 +1,167 @@
 {
- "fiches_s": 5.9,
- "fiches": {
-  "Bukayo Saka": {
-   "qid": "Q59306386",
-   "fichier": "Bukayo Saka England v Ghana 23 June 2026-057 (cropped).jpg",
-   "notoriete": 72
-  },
-  "Declan Rice": {
-   "qid": "Q30007142",
-   "fichier": "Declan Rice England v Ghana 23 June 2026-150 (cropped).jpg",
-   "notoriete": 66
-  },
-  "Martin Ødegaard": {
-   "qid": "Q16902219",
-   "fichier": "Martin Odegaard Morocco v Norway 7 June 2026-56 (cropped).jpg",
-   "notoriete": 64
-  },
-  "Gabriel Martinelli": {
-   "qid": "Q61460651",
-   "fichier": "Gabriel Martinelli Brazil V Morocco 13 June 2026-144.jpg",
-   "notoriete": 54
-  },
-  "Viktor Gyökeres": {
-   "qid": "Q47075606",
-   "fichier": "Viktor Gyokeres France v Sweden 6.30.26-123 (cropped).jpg",
-   "notoriete": 58
-  },
-  "Eberechi Eze": {
-   "qid": "Q28445512",
-   "fichier": "Eberechi Eze England v Ghana 23 June 2026-039.jpg",
-   "notoriete": 50
-  }
+ "Arsenal FC": {
+  "qid": "Q9617",
+  "nb": 40,
+  "s": 7.6,
+  "top": [
+   [
+    "Declan Rice",
+    77812,
+    66,
+    true
+   ],
+   [
+    "Martin Ødegaard",
+    73905,
+    64,
+    true
+   ],
+   [
+    "Viktor Gyökeres",
+    73260,
+    58,
+    true
+   ],
+   [
+    "Bukayo Saka",
+    64761,
+    72,
+    true
+   ],
+   [
+    "Kai Havertz",
+    61270,
+    67,
+    true
+   ],
+   [
+    "David Raya",
+    52247,
+    53,
+    true
+   ],
+   [
+    "Kepa Arrizabalaga",
+    40175,
+    62,
+    true
+   ],
+   [
+    "Mikel Merino",
+    37523,
+    57,
+    true
+   ]
+  ]
  },
- "Bukayo Saka": {
-  "s": 2.3,
-  "premiere": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Bukayo_Saka_England_v_Panama_27_June_26-108_%28cropped%29.jpg/960px-Bukayo_Saka_England_v_Panama_27_June_26-108_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "licence": "CC BY-SA 4.0",
-   "auteur": "Bryan Berlin",
-   "page": "https://commons.wikimedia.org/wiki/File:Bukayo_Saka_England_v_Panama_27_June_26-108_(cropped).jpg",
-   "fichier": "Bukayo Saka England v Panama 27 June 26-108 (cropped).jpg",
-   "date": "2026-06-27"
-  },
-  "nb": 1
+ "FC Barcelona": {
+  "qid": "Q7156",
+  "nb": 40,
+  "s": 12.9,
+  "top": [
+   [
+    "Lamine Yamal",
+    225476,
+    102,
+    true
+   ],
+   [
+    "Gabriel Jesus",
+    95849,
+    61,
+    true
+   ],
+   [
+    "Rodri",
+    59387,
+    76,
+    true
+   ],
+   [
+    "Pedri",
+    44519,
+    71,
+    true
+   ],
+   [
+    "Dani Olmo",
+    38158,
+    63,
+    true
+   ],
+   [
+    "Gavi",
+    30495,
+    67,
+    true
+   ],
+   [
+    "Marc-André ter Stegen",
+    28676,
+    69,
+    true
+   ],
+   [
+    "Wojciech Szczęsny",
+    26783,
+    72,
+    true
+   ]
+  ]
  },
- "Declan Rice": {
-  "s": 47.4,
-  "premiere": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Declan_Rice_England_v_Ghana_23_June_2026-150_%28cropped%29.jpg/960px-Declan_Rice_England_v_Ghana_23_June_2026-150_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "licence": "CC BY-SA 4.0",
-   "auteur": "Bryan Berlin",
-   "page": "https://commons.wikimedia.org/wiki/File:Declan_Rice_England_v_Ghana_23_June_2026-150_(cropped).jpg",
-   "fichier": "Declan Rice England v Ghana 23 June 2026-150 (cropped).jpg",
-   "date": "2026-06-23"
-  },
-  "nb": 1
- },
- "Martin Ødegaard": {
-  "s": 2.3,
-  "premiere": {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Martin_Odegaard_France_v_Norway_26_June_26-014.jpg/960px-Martin_Odegaard_France_v_Norway_26_June_26-014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "licence": "CC BY-SA 4.0",
-   "auteur": "Bryan Berlin",
-   "page": "https://commons.wikimedia.org/wiki/File:Martin_Odegaard_France_v_Norway_26_June_26-014.jpg",
-   "fichier": "Martin Odegaard France v Norway 26 June 26-014.jpg",
-   "date": "2026-06-26"
-  },
-  "nb": 1
+ "Paris Saint-Germain FC": {
+  "qid": "Q483020",
+  "nb": 40,
+  "s": 5.5,
+  "top": [
+   [
+    "Ousmane Dembélé",
+    47714,
+    86,
+    true
+   ],
+   [
+    "Achraf Hakimi",
+    0,
+    74,
+    true
+   ],
+   [
+    "Ferran Torres",
+    0,
+    70,
+    true
+   ],
+   [
+    "Khvicha Kvaratskhelia",
+    0,
+    67,
+    true
+   ],
+   [
+    "Lucas Hernandez",
+    0,
+    58,
+    true
+   ],
+   [
+    "Désiré Doué",
+    0,
+    58,
+    true
+   ],
+   [
+    "Lucas Digne",
+    0,
+    57,
+    true
+   ],
+   [
+    "Marquinhos",
+    0,
+    56,
+    true
+   ]
+  ]
  }
 }
