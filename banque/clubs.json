@@ -604,5 +604,23 @@
   "tla": "PSV",
   "logo": "674.png",
   "couleurs": "Red / White"
+ },
+ "675": {
+  "nom": "Feyenoord",
+  "tla": "FEY",
+  "logo": "675.png",
+  "couleurs": "Red / White / Black"
+ },
+ "851": {
+  "nom": "Club Brugge",
+  "tla": "BRU",
+  "logo": "851.png",
+  "couleurs": "Blue / Black"
+ },
+ "930": {
+  "nom": "Slavia Praha",
+  "tla": "SLP",
+  "logo": "930.png",
+  "couleurs": "Red / White"
  }
 }
