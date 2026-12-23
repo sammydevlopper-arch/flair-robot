@@ -1,0 +1,64 @@
+# Essai comparatif de voix off libres (branche essais-voix seulement). Ne publie rien.
+name: Essai des voix off
+
+on:
+  push:
+    branches: [essais-voix]
+    paths: [".github/workflows/essai-voix.yml", "outils/essai_voix.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        moteur: [edge, kokoro, piper, chatterbox]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Installer
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+          pip install -q requests soundfile numpy
+          case "${{ matrix.moteur }}" in
+            edge) pip install -q edge-tts ;;
+            kokoro) pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q "kokoro>=0.9" ;;
+            piper) pip install -q piper-tts ;;
+            chatterbox) pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts ;;
+          esac
+      - name: Synthèse
+        continue-on-error: true
+        run: python outils/essai_voix.py ${{ matrix.moteur }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voix-${{ matrix.moteur }}
+          path: essais_voix/
+          retention-days: 3
+
+  enregistrer:
+    needs: voix
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: art
+      - name: Enregistrer les essais sur la branche
+        run: |
+          mkdir -p essais_voix
+          for d in art/*/; do cp -r "$d"* essais_voix/ 2>/dev/null || true; done
+          rm -f essais_voix/*.onnx essais_voix/*.onnx.json
+          git config user.name "flair-robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add essais_voix
+          git commit -q -m "essais de voix off [skip ci]" || true
+          git push -q
