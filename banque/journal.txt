@@ -479,3 +479,7 @@
 20:44:07   Marseille : 0 photos (63 s)
 20:44:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
 20:45:11   Auxerre : 0 photos (63 s)
+20:48:29   Arsenal : 3 photos (0 s)
+20:48:29   Aston Villa : 3 photos (0 s)
+20:48:29   Chelsea : 3 photos (0 s)
+20:48:29   Everton : 3 photos (0 s)
