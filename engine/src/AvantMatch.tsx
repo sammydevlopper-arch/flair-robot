@@ -12,7 +12,7 @@ type Carte = { titre: string; sous: string; vh: number; va: number; n: number };
 type Stat = { titre: string; onglet: string; k: number; n: number; cle: string };
 type Dernier = { titre: string; comp: string; home: Eq; away: Eq; sh: number; sa: number };
 type Avis = { texte: string; preuve: string; aucun: boolean };
-type Match = { heure: string; ligue: string; home: Eq; away: Eq; piege?: string | null; mystere: boolean; cartes: Carte[];
+type Match = { numAvis?: number; heure: string; ligue: string; home: Eq; away: Eq; piege?: string | null; mystere: boolean; cartes: Carte[];
   stats: Stat[]; avis: Avis; avis2?: Avis | null; derniers?: Dernier[]; num: number };
 type Seg = { debut: number; derniers?: number[]; stats: number[]; revele?: number | null; avis: number; avis2?: number | null; fin: number };
 export type AvantMatchProps = {
@@ -322,7 +322,7 @@ const SceneAvis: React.FC<{ m: Match; t0: number; t1: number; a?: Avis; label?: 
   const coche = ramp(t, t0 + 1.1, 0.3);
   const av = a || m.avis;
   const aucun = av.aucun;
-  const etiquette = label || `Avis ${m.num}`;
+  const etiquette = label || `Avis ${m.numAvis ?? m.num}`;
   return (
     <AbsoluteFill style={{ alignItems: "center", opacity: 1 - sortie, filter: `blur(${sortie * 10}px)` }}>
       <div style={{ position: "absolute", top: 300, fontFamily: FONT, fontWeight: 900, fontSize: 112, color: aucun ? TXT : BLEU, letterSpacing: -2,

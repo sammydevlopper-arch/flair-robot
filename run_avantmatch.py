@@ -42,6 +42,14 @@ def banque_vers_moteur() -> dict:
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
 
 
+def cartes_chiffres(b: dict) -> list[dict]:
+    """Une carte par chiffre dit à la voix, dans le même ordre que am.script (sinon écran vide pendant une phrase)."""
+    st = list(b["avis"]["stats"][: b["nb_stats"]])
+    if b.get("avis2"):
+        st += [s for s in b["avis2"]["stats"][:1] if s["voix"] not in [x["voix"] for x in st]]
+    return st
+
+
 def cacher(st: dict, b: dict, mys: dict | None) -> dict:
     """Dans le match de l'équipe mystère, son nom ne s'affiche pas sur les cartes de chiffres."""
     if b.get("mystere") and mys:
@@ -198,16 +206,20 @@ def main() -> None:
     credits = banque_vers_moteur()
     photos: list[str] = []
     eq = lambda e: habiller(e, credits, photos)  # noqa: E731
+    num_avis, n = [], 0  # le numéro affiché suit celui de la voix (« deuxième avis ») : les matchs sans avis ne comptent pas
+    for b in blocs:
+        n += b["avis"]["type"] != "aucun"
+        num_avis.append(n)
     props = {
         "pastille": sc["pastille"], "ecran": sc["ecran"], "handle": a.handle, "marque": a.marque, "format": a.format,
         "matchs": [{"heure": b["heure"], "ligue": b["ligue"], "home": eq(b["home"]), "away": eq(b["away"]),
                     "piege": b.get("piege"), "mystere": bool(b.get("mystere")), "cartes": b["cartes"],
-                    "stats": [cacher({k: s[k] for k in ("titre", "onglet", "k", "n", "cle")}, b, mys) for s in b["avis"]["stats"][: b["nb_stats"]]],
+                    "stats": [cacher({k: s[k] for k in ("titre", "onglet", "k", "n", "cle")}, b, mys) for s in cartes_chiffres(b)],
                     "avis": {"texte": b["avis"]["texte"], "preuve": b["avis"].get("preuve", ""), "aucun": b["avis"]["type"] == "aucun"},
                     "avis2": ({"texte": b["avis2"]["texte"], "preuve": b["avis2"].get("preuve", ""), "aucun": False} if b.get("avis2") else None),
                     "derniers": [{"titre": d["titre"], "comp": d["comp"], "home": habiller(d["home"], credits, []), "away": habiller(d["away"], credits, []), "sh": d["sh"], "sa": d["sa"]}
                                  for d in b.get("derniers", [])],
-                    "num": i + 1} for i, b in enumerate(blocs)],
+                    "num": i + 1, "numAvis": num_avis[i]} for i, b in enumerate(blocs)],
         "mystere": ({"equipe": eq(mys["equipe"]), "adversaire": eq(mys["adversaire"]), "libelle": mys["libelle"],
                      "valeur": mys["valeur"], "serie": mys["serie"], "heure": mys["heure"]} if mys else None),
         "tl": {"hook": hook, "blocs": tl_blocs, "fin": fin, "total": total},

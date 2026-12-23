@@ -53,7 +53,7 @@ jobs:
           while read -r O; do
             [ "$O" = "auto" ] && O=""
             echo "=== run_avantmatch.py $O"
-            python run_avantmatch.py $O || echo "échec : $O"
+            python run_avantmatch.py $O < /dev/null || echo "échec : $O"
           done < /tmp/lignes
       - name: Images de contrôle
         run: |
