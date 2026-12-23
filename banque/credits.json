@@ -2296,12 +2296,65 @@
  },
  "719": {
   "club": "Elversberg",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Lukas Pinckert",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Sandro Halank, Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:2022-05-21_VSG_Altglienicke_gegen_FC_Viktoria_1889_Berlin_(Finale_AOK-Landespokal_Berlin_2021-22)_by_Sandro_Halank%E2%80%93211.jpg",
+    "date": "2022-05-21"
+   },
+   {
+    "joueur": "Luca Sirch",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Sandro Halank, Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:2021-05-29_1._FC_Lokomotive_Leipzig_gegen_Chemnitzer_FC_(Finale_Wernesgr%C3%BCner_Sachsenpokal_2020-21)_by_Sandro_Halank%E2%80%93040_(cropped).jpg",
+    "date": "2021-05-29"
+   },
+   {
+    "joueur": "Lukas Petkov",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Biso",
+    "page": "https://commons.wikimedia.org/wiki/File:Lukas_Petkov.jpg",
+    "date": "2025-09-04"
+   }
+  ],
+  "sans_photo_libre": [
+   "Cole Campbell",
+   "Noel Futkeu"
+  ]
  },
  "721": {
   "club": "RB Leipzig",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Christopher Nkunku",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Steffen Prößdorf",
+    "page": "https://commons.wikimedia.org/wiki/File:2022-07-30_Fu%C3%9Fball,_M%C3%A4nner,_DFL-Supercup,_RB_Leipzig_-_FC_Bayern_M%C3%BCnchen_1DX_3321_by_Stepro_(cropped).jpg",
+    "date": "2022-07-30"
+   },
+   {
+    "joueur": "Antonio Nusa",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Antonio_Nusa_Morocco_v_Norway_7_June_2026-110_(cropped).jpg",
+    "date": "2026-06-07"
+   },
+   {
+    "joueur": "Christoph Baumgartner",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "--Steindy (talk) 18:47, 13 October 2019 (UTC)",
+    "page": "https://commons.wikimedia.org/wiki/File:Austria_national_under-21_football_team_-_Teamcamp_October_2019_(60).jpg",
+    "date": "2019-10-09"
+   }
+  ],
   "sans_photo_libre": []
  },
  "511": {

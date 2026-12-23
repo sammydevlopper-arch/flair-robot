@@ -569,3 +569,7 @@
 21:34:49       Wikimedia 429, attente 15 s
 21:35:40       Wikimedia 429, attente 20 s
 21:37:24   SC Paderborn : 3 photos (158 s)
+21:37:48       Wikimedia 429, attente 15 s
+21:39:29   Elversberg : 3 photos (124 s)
+21:39:37       Wikimedia 429, attente 23 s
+21:40:19   RB Leipzig : 3 photos (50 s)
