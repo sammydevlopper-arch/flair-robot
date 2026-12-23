@@ -2098,11 +2098,28 @@
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Nicolas_Gonzalez_Argentina_v_Egypt_7_July_2026-037.jpg",
     "date": "2026-07-07"
+   },
+   {
+    "joueur": "Nick Woltemade",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Nick_Woltemade_Ecuador_v_Germany_25_June_2026-069.jpg",
+    "date": "2026-06-25"
+   },
+   {
+    "joueur": "Kerim Alajbegović",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Werner100359",
+    "page": "https://commons.wikimedia.org/wiki/File:Jahresbeginnfeier_FC_RB_Salzburg_(2026-01-25_RB_Arena)_10.jpg",
+    "date": "2026-01-25"
    }
   ],
   "sans_photo_libre": [
    "Arkadiusz Milik",
-   "Kenan Yıldız"
+   "Kenan Yıldız",
+   "Manuel Locatelli"
   ]
  },
  "110": {
@@ -2131,13 +2148,31 @@
     "auteur": "Светлана Бекетова",
     "page": "https://commons.wikimedia.org/wiki/File:Albert_Gu%C3%B0mundsson_(cropped).jpg",
     "date": "2018-06-26"
+   },
+   {
+    "joueur": "Nicolò Rovella",
+    "fichier": "4.webp",
+    "licence": "CC BY 4.0",
+    "auteur": "MichaelEmilio",
+    "page": "https://commons.wikimedia.org/wiki/File:Norway_Italy_-_June_2025_A_22_(cropped).jpg",
+    "date": "2025-06-06"
+   },
+   {
+    "joueur": "Danilo Cataldi",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Кирилл Венедикто",
+    "page": "https://commons.wikimedia.org/wiki/File:Danilo_Cataldi_2020.jpg",
+    "date": "2020-11-04"
    }
   ],
   "sans_photo_libre": [
    "Gustav Isaksen",
    "Davide Frattesi",
    "Kenneth Taylor",
-   "Fisayo Dele-Bashiru"
+   "Fisayo Dele-Bashiru",
+   "Andrea Pinamonti",
+   "Matteo Cancellieri"
   ]
  },
  "112": {
@@ -2152,8 +2187,16 @@
     "date": "2018-08-03"
    },
    {
-    "joueur": "Pontus Almqvist",
+    "joueur": "Adrián Bernabé",
     "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Like tears in rain",
+    "page": "https://commons.wikimedia.org/wiki/File:Uzbekistan_vs._Spain,_2024_Summer_Olympic_men%27s_association_football,_2024-07-24_(449)_-_Adri%C3%A1n_Bernab%C3%A9.jpg",
+    "date": "2024-07-24"
+   },
+   {
+    "joueur": "Pontus Almqvist",
+    "fichier": "3.webp",
     "licence": "CC BY-SA 3.0",
     "auteur": "Анна Нэсси",
     "page": "https://commons.wikimedia.org/wiki/File:Pontus_Almqvist_in_2021.jpg",
@@ -2163,11 +2206,12 @@
   "sans_photo_libre": [
    "Mandela Keita",
    "Ousmane Diallo",
-   "Simone Lontani",
    "Nesta Elphege",
    "El Bilal Touré",
    "Thomas de Martis",
-   "Matija Frigan"
+   "Hans Nicolussi Caviglia",
+   "Matija Frigan",
+   "Vincent Sierro"
   ]
  },
  "113": {
@@ -2196,9 +2240,27 @@
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Scott_McTominay_Scotland_v_Bolivia_6_June_2026-41.jpg",
     "date": "2026-06-06"
+   },
+   {
+    "joueur": "David Neres",
+    "fichier": "4.webp",
+    "licence": "CC BY 3.0",
+    "auteur": "Sport Lisboa e Benfica",
+    "page": "https://commons.wikimedia.org/wiki/File:Club_Brugge_x_SL_Benfica_07.png",
+    "date": "2023-02-17"
+   },
+   {
+    "joueur": "André-Frank Zambo Anguissa",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Дмитрий Садовник",
+    "page": "https://commons.wikimedia.org/wiki/File:Andr%C3%A9-Frank_Zambo_Anguissa.jpg",
+    "date": "2017-06-19"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Matteo Politano"
+  ]
  },
  "115": {
   "club": "Udinese",
