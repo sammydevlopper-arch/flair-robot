@@ -573,3 +573,10 @@
 21:39:29   Elversberg : 3 photos (124 s)
 21:39:37       Wikimedia 429, attente 23 s
 21:40:19   RB Leipzig : 3 photos (50 s)
+21:40:56       Wikimedia 429, attente 15 s
+21:42:31   Toulouse : 3 photos (129 s)
+21:43:31       Wikimedia 429, attente 29 s
+21:45:29   Brest : 3 photos (177 s)
+21:45:53   Marseille : 3 photos (24 s)
+21:46:32       Wikimedia 429, attente 28 s
+21:48:11   Auxerre : 1 photos (138 s)
