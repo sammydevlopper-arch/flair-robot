@@ -498,22 +498,131 @@
  },
  "397": {
   "club": "Brighton Hove",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Pascal Groß",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Pascal_Gross_Ecuador_v_Germany_25_June_2026-065.jpg",
+    "date": "2026-06-25"
+   },
+   {
+    "joueur": "Evan Ferguson",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "YantsImages",
+    "page": "https://commons.wikimedia.org/wiki/File:Evan_Ferguson_YantsImages_-_Asatur_Yesayants_626_(cropped).jpg",
+    "date": "2025-10-14"
+   },
+   {
+    "joueur": "Yasin Ayari",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Mikael Hervestad",
+    "page": "https://commons.wikimedia.org/wiki/File:Yasin_Ayari_-_Sweden_-_Greece20_(cropped).jpg",
+    "date": "2026-06-04"
+   }
+  ],
+  "sans_photo_libre": [
+   "Kaoru Mitoma"
+  ]
  },
  "402": {
   "club": "Brentford",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Mathias Jensen",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Harpagornis",
+    "page": "https://commons.wikimedia.org/wiki/File:Mathias_Jensen_XXIII_Memorial_Quinocho_(RC_Celta_vs_Mainz_05)_(cropped).jpg",
+    "date": "2018-08-11"
+   },
+   {
+    "joueur": "El Hadji Malick Diouf",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:El_Hadji_Malick_Diouf_France_v_Senegal_16_June_2026-384_(cropped).jpg",
+    "date": "2026-06-16"
+   },
+   {
+    "joueur": "Keane Lewis-Potter",
+    "fichier": "3.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "dom fellowes",
+    "page": "https://commons.wikimedia.org/wiki/File:Keane_Lewis-Potter_2022_(2)_(cropped).jpg",
+    "date": "2022-02-26"
+   }
+  ],
+  "sans_photo_libre": [
+   "Callum Wilson",
+   "Mikkel Damsgaard",
+   "Vitaly Janelt",
+   "Rico Henry"
+  ]
  },
  "1044": {
   "club": "Bournemouth",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Tyler Adams",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Tyler_Adams_Belgium_v_USA_6_July_2026-202.jpg",
+    "date": "2026-07-06"
+   },
+   {
+    "joueur": "Lewis Cook",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Thechampionshipguru",
+    "page": "https://commons.wikimedia.org/wiki/File:Lewis_Cook_Leeds.jpg",
+    "date": "2015-11-16"
+   },
+   {
+    "joueur": "Álvaro Rodríguez",
+    "fichier": "3.webp",
+    "licence": "CC BY 3.0",
+    "auteur": "AFC Bournemouth",
+    "page": "https://commons.wikimedia.org/wiki/File:Alvaro_Rodriguez_2026.jpg",
+    "date": "2026-07-14"
+   }
+  ],
+  "sans_photo_libre": [
+   "David Brooks"
+  ]
  },
  "1076": {
   "club": "Coventry City",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Taiwo Awoniyi",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Steffen Prößdorf",
+    "page": "https://commons.wikimedia.org/wiki/File:2022-04-20_Fu%C3%9Fball,_M%C3%A4nner,_DFB-Pokal,_RB_Leipzig_-_1._FC_Union_Berlin_1DX_8274_by_Stepro.jpg",
+    "date": "2022-04-20"
+   },
+   {
+    "joueur": "Haji Wright",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Haji_Wright_Australia_v_USA_19_June_2026-76.jpg",
+    "date": "2026-06-19"
+   },
+   {
+    "joueur": "Caleb Yirenkyi",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Caleb_Yirenkyi_England_v_Ghana_23_June_2026-012.jpg",
+    "date": "2026-06-23"
+   }
+  ],
   "sans_photo_libre": []
  },
  "77": {
