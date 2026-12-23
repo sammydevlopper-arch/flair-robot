@@ -190,5 +190,29 @@
   "tla": "RSO",
   "logo": "92.png",
   "couleurs": "Blue / White"
+ },
+ "94": {
+  "nom": "Villarreal",
+  "tla": "VIL",
+  "logo": "94.png",
+  "couleurs": "Yellow / Blue"
+ },
+ "95": {
+  "nom": "Valencia",
+  "tla": "VAL",
+  "logo": "95.png",
+  "couleurs": "White / Orange / Black"
+ },
+ "263": {
+  "nom": "Alavés",
+  "tla": "ALA",
+  "logo": "263.png",
+  "couleurs": "Blue / White"
+ },
+ "285": {
+  "nom": "Elche",
+  "tla": "ELC",
+  "logo": "285.png",
+  "couleurs": "White / Green"
  }
 }

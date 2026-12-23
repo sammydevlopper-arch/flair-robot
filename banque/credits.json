@@ -453,5 +453,79 @@
   "club": "Real Sociedad",
   "joueurs": [],
   "sans_photo_libre": []
+ },
+ "94": {
+  "club": "Villarreal",
+  "joueurs": [],
+  "sans_photo_libre": []
+ },
+ "95": {
+  "club": "Valencia",
+  "joueurs": [],
+  "sans_photo_libre": []
+ },
+ "263": {
+  "club": "Alavés",
+  "joueurs": [
+   {
+    "joueur": "Denís Suárez",
+    "fichier": "1.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "Catherine Kõrtsmik from Tallinn, Estonia",
+    "page": "https://commons.wikimedia.org/wiki/File:Denis_Su%C3%A1rez_(3)_(cropped).jpg",
+    "date": "2012-07-06"
+   },
+   {
+    "joueur": "Ander Guevara",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 2.0",
+    "auteur": "Giovanni Batista Rodriguez from San Sebastian-Donostia, España",
+    "page": "https://commons.wikimedia.org/wiki/File:DSC_2424_(51299094836)_(Guevara).jpg",
+    "date": "2021-07-08"
+   },
+   {
+    "joueur": "Carlos Benavidez",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 2.0",
+    "auteur": "Agencia de Noticias ANDES",
+    "page": "https://commons.wikimedia.org/wiki/File:URUGUAY_vs_BRASIL_SUDAMERICANO_SUB_20_(Carlos_Benav%C3%ADde).jpg",
+    "date": "2017-02-02"
+   }
+  ],
+  "sans_photo_libre": [
+   "Ángel Pérez",
+   "Abde Rebbach",
+   "Aitor Mañas"
+  ]
+ },
+ "285": {
+  "club": "Elche",
+  "joueurs": [
+   {
+    "joueur": "Thomas Lemar",
+    "fichier": "1.webp",
+    "licence": "CC BY 4.0",
+    "auteur": "Russian Presidential Press and Information Office",
+    "page": "https://commons.wikimedia.org/wiki/File:France_champion_of_the_Football_World_Cup_Russia_2018_(Mabpp%C3%A9,_Griezmann,_Nabil_Fekir,_Olivier_Giroud)).jpg",
+    "date": "2018-07-15"
+   },
+   {
+    "joueur": "Federico Redondo",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Federico_Redondo_NE_Revolution_Inter_Miami_7.9.25-049_(cropped).jpg",
+    "date": "2025-07-09"
+   },
+   {
+    "joueur": "Ezequiel Ponce",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Анна Нэсси",
+    "page": "https://commons.wikimedia.org/wiki/File:Ezequiel_Ponce_(SPA-KHI21).jpg",
+    "date": "2021-09-11"
+   }
+  ],
+  "sans_photo_libre": []
  }
 }
