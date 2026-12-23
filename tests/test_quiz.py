@@ -311,3 +311,63 @@ class Presentateur(unittest.TestCase):
                         outro={"src": "presentateur/conclusion.mp4", "dur": 3.0})
         self.assertAlmostEqual(p1["total"], p0["total"] + 7.0, places=1)
         self.assertEqual(p1["tl"], p0["tl"])  # le quiz garde son minutage, décalé dans la vidéo
+
+
+class CompteLeFlairFoot(unittest.TestCase):
+    """Quiz publié sur Le Flair Foot (QUIZ_COMPTE=leflairfoot) : marque, historique à part, pas de mot de paris."""
+
+    def setUp(self):
+        import importlib
+        import os
+        self._old = os.environ.get("QUIZ_COMPTE")
+        os.environ["QUIZ_COMPTE"] = "leflairfoot"
+        from pipeline import quiz as q
+        self.q = importlib.reload(q)
+
+    def tearDown(self):
+        import importlib
+        import os
+        if self._old is None:
+            os.environ.pop("QUIZ_COMPTE", None)
+        else:
+            os.environ["QUIZ_COMPTE"] = self._old
+        from pipeline import quiz as q
+        importlib.reload(q)
+
+    def test_marque_et_historique(self):
+        m = self.q.marque()
+        self.assertEqual(m["handle"], "@leflairfoot")
+        self.assertEqual(m["police"], "Anton")
+        self.assertTrue(str(self.q.ETAT).endswith("etat/quiz_leflairfoot"))
+        self.assertIn("LIEN EN BIO", m["abonne"])
+
+    def test_props_et_legendes(self):
+        import datetime as dt
+        import random
+        from pipeline import guard, quiz_data
+        src = quiz_data.Source(Path(__file__).resolve().parents[1] / "samples" / "quiz")
+        d, _ = self.q.build("histoire", src, dt.date(2026, 12, 23), random.Random(1), {"defis": []})
+        self.assertIsNotNone(d)
+        p = self.q.props(d)
+        caps = self.q.captions(d)
+        self.assertEqual(p["police"], "Anton")
+        self.assertEqual(p["handle"], "@leflairfoot")
+        self.assertIn("#leflairfoot", caps["tiktok"])
+        self.assertIn("lien en bio", caps["instagram"])
+        self.assertEqual(guard.check(p, caps), [])
+
+
+class AucunMatch(unittest.TestCase):
+    def test_repere_jour_sans_match(self):
+        import subprocess
+        import sys
+        import tempfile
+        root = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as tmp:
+            empty = Path(tmp) / "matchs.json"
+            empty.write_text("[]")
+            out = Path(tmp) / "out"
+            subprocess.run([sys.executable, "run_daily.py", "--data", str(empty), "--no-voice", "--no-render",
+                            "--no-publish", "--out", str(out), "--date", "2026-12-24"],
+                           cwd=root, check=True, capture_output=True, env={"PATH": "/usr/bin:/bin"})
+            self.assertEqual((out / "aucun_match").read_text(), "2026-12-24")

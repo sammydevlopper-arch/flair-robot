@@ -303,3 +303,19 @@ python run_quiz.py --data samples/quiz --type trois_clubs --paire Q180305,Q1422,
 python run_quiz.py --data samples/quiz --type histoire --seed 3 --no-voice --exemple
 python -m pytest tests/test_quiz.py -q
 ```
+
+## Quiz sur Le Flair Foot (depuis le 23 déc. 2026)
+
+- **Chaque jour à 16h (Cotonou)** : workflow « Le Flair Foot - quiz du jour » (`flair-quiz.yml`), en plus de
+  l'analyse de 9h et du Bilan. Même profil Upload-Post, même variable `FLAIR_PUBLICATION`, même mode test privé.
+- **Les jours sans match** : le passage de 9h publie un quiz à la place de l'analyse (d'un autre type que celui de 16h).
+- Couleurs, police (Anton), @leflairfoot et fin « ANALYSES COMPLÈTES : LIEN EN BIO » : `quiz/marque_leflairfoot.json`.
+- Historique à part (`etat/quiz_leflairfoot/`) : pas deux fois le même joueur ou les mêmes clubs avant 120 jours,
+  et le type de défi tourne d'un passage à l'autre.
+- Wikidata muet : le robot s'arrête après 3 échecs d'affilée et prend un défi dans la banque de secours du dépôt
+  (`samples/quiz/`, réponses déjà vérifiées). Rien de sûr : rien n'est publié et tu es prévenu sur Telegram.
+- Lancer à la main : onglet Actions > « Le Flair Foot - quiz du jour » > Run workflow (type, joueur, clubs imposés,
+  `donnees = secours` pour reprendre exactement un défi déjà vu en aperçu).
+- Variables facultatives : `QUIZ_VOIX` (`oui` par défaut, `accroche` ou `non` pour économiser ElevenLabs),
+  `QUIZ_TYPES`, `QUIZ_PHOTOS`. Aucun nouveau secret.
+- Le workflow du 2e compte (`quiz-daily.yml`) n'a plus d'horaire tant que ce compte n'est pas validé.

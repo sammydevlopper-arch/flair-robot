@@ -1,5 +1,5 @@
-/* Vidéo « Quiz » du 2e compte (défis foot). Identité visuelle à part, sans lien avec Le Flair Foot :
-   nom, @ et couleurs viennent des props (fichier quiz/marque.json côté robot).
+/* Vidéo « Quiz » (défis foot). Nom, @, couleurs et police viennent des props : quiz/marque.json pour le 2e compte,
+   quiz/marque_leflairfoot.json quand le quiz est publié sur Le Flair Foot (variable QUIZ_COMPTE).
    Aucune photo de joueur, aucun logo : texte, formes et silhouette dessinées. */
 import React from "react";
 import { AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
@@ -11,7 +11,10 @@ export const quizFonts = Promise.all([
   loadFont({ family: Q_TITLE, url: staticFile("quiz/ArchivoBlack.woff2") }),
   loadFont({ family: Q_TITLE, url: staticFile("quiz/ArchivoBlack-ext.woff2") }),
   loadFont({ family: Q_BODY, url: staticFile("Montserrat.ttf"), weight: "100 900" }),
+  loadFont({ family: "Anton", url: staticFile("Anton.ttf") }),
 ]);
+/* Police des titres : Archivo Black (2e compte) ou celle de la marque (props.police, ex. « Anton » pour Le Flair Foot). */
+const QT = "var(--qt), ArchivoBlack";
 
 type Couleurs = { fond: string; fond2: string; accent: string; accent2: string; texte: string; doux: string; carte: string };
 type QTL = { start: number; options: number; countdown: number; reveal: number; end: number };
@@ -25,7 +28,7 @@ export type QuizProps = {
   hook: { big: string; sub: string };
   tl: TL; total: number;
   voixAccroche: string; voixReponse: string;
-  cta: string; outro: [string, string]; abonne: string;
+  cta: string; outro: [string, string]; abonne: string; police?: string;
   steps?: { annees: string; club: string }[];
   reponse?: { nom: string; details: string };
   clubs?: [string, string];
@@ -65,7 +68,7 @@ const Fond: React.FC<{ c: Couleurs }> = ({ c }) => {
       }} />
       {marks.map((m, i) => {
         const y = (((m.y - t * m.v) % 2100) + 2100) % 2100 - 100;
-        return <div key={i} style={{ position: "absolute", left: m.x, top: y, fontFamily: Q_TITLE, fontSize: m.s,
+        return <div key={i} style={{ position: "absolute", left: m.x, top: y, fontFamily: QT, fontSize: m.s,
           color: i % 3 === 0 ? c.accent2 : c.accent, opacity: 0.07 + 0.04 * Math.sin(t + m.ph), rotate: `${m.r + 6 * Math.sin(t * 0.7 + m.ph)}deg` }}>?</div>;
       })}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 40%, transparent 50%, rgba(0,0,0,0.6) 100%)" }} />
@@ -79,7 +82,7 @@ const Marque: React.FC<{ p: QuizProps }> = ({ p }) => {
   const { couleurs: c } = p;
   return (
     <div style={{ position: "absolute", top: 90, width: 1080, display: "flex", justifyContent: "center" }}>
-      <div style={{ scale: `${s}`, rotate: "-2deg", background: c.accent, color: c.fond, fontFamily: Q_TITLE, fontSize: 40,
+      <div style={{ scale: `${s}`, rotate: "-2deg", background: c.accent, color: c.fond, fontFamily: QT, fontSize: 40,
         padding: "10px 30px", borderRadius: 14, letterSpacing: 2, boxShadow: `0 10px 0 ${c.accent2}` }}>{p.nom}</div>
     </div>
   );
@@ -96,10 +99,10 @@ const Accroche: React.FC<{ p: QuizProps; end: number }> = ({ p, end }) => {
     <div style={{ position: "absolute", width: 1080, top: interpolate(k, [0, 1], [640, 205]), display: "flex",
       flexDirection: "column", alignItems: "center", gap: 26 }}>
       <div style={{ opacity: 1 - k, height: interpolate(k, [0, 1], [bigSize * 1.15, 0]), overflow: "visible" }}>
-        <div style={{ fontFamily: Q_TITLE, fontSize: bigSize, color: c.accent, scale: `${pop}`, translate: `${shake}px 0px`,
+        <div style={{ fontFamily: QT, fontSize: bigSize, color: c.accent, scale: `${pop}`, translate: `${shake}px 0px`,
           textAlign: "center", lineHeight: 1.05, textShadow: `0 8px 0 ${c.accent2}, 0 20px 40px rgba(0,0,0,0.5)` }}>{p.hook.big}</div>
       </div>
-      <div style={{ fontFamily: Q_TITLE, fontSize: interpolate(k, [0, 1], [62, 44]), color: c.texte, textAlign: "center",
+      <div style={{ fontFamily: QT, fontSize: interpolate(k, [0, 1], [62, 44]), color: c.texte, textAlign: "center",
         width: 940, lineHeight: 1.12, opacity: ramp(t, 0.5, 0.4) }}>{p.hook.sub}</div>
     </div>
   );
@@ -132,7 +135,7 @@ const Carriere: React.FC<{ p: QuizProps }> = ({ p }) => {
         <div key={i} style={{ height: rowH, display: "flex", alignItems: "center" }}>
           <Carte c={c} at={times[i]} from={i % 2 ? "right" : "left"} style={{ width: 940, height: rowH - 16, display: "flex", alignItems: "center",
             borderLeft: `14px solid ${i % 2 ? c.accent2 : c.accent}` }}>
-            <div style={{ width: 300, paddingLeft: 26, fontFamily: Q_TITLE, fontSize: fs * 0.86, color: i % 2 ? c.accent2 : c.accent }}>{s.annees}</div>
+            <div style={{ width: 300, paddingLeft: 26, fontFamily: QT, fontSize: fs * 0.86, color: i % 2 ? c.accent2 : c.accent }}>{s.annees}</div>
             <div style={{ flex: 1, fontFamily: Q_BODY, fontWeight: 800, fontSize: fit(s.club, 600, fs, 0.6), color: c.texte,
               whiteSpace: "nowrap", overflow: "hidden" }}>{s.club}</div>
           </Carte>
@@ -154,7 +157,7 @@ const Clubs: React.FC<{ p: QuizProps }> = ({ p }) => {
   const box = (name: string, at: number, col: string, from: "left" | "right") => (
     <Carte c={c} at={at} from={from} style={{ width: 900, height: interpolate(up, [0, 1], [h0, n === 3 ? 92 : 130]), display: "flex",
       alignItems: "center", justifyContent: "center", border: `5px solid ${col}` }}>
-      <div style={{ fontFamily: Q_TITLE, fontSize: interpolate(up, [0, 1], [fit(name, 820, n === 3 ? 84 : 96, 0.72), fit(name, 820, n === 3 ? 48 : 64, 0.72)]),
+      <div style={{ fontFamily: QT, fontSize: interpolate(up, [0, 1], [fit(name, 820, n === 3 ? 84 : 96, 0.72), fit(name, 820, n === 3 ? 48 : 64, 0.72)]),
         color: c.texte, textAlign: "center" }}>{name}</div>
     </Carte>
   );
@@ -164,7 +167,7 @@ const Clubs: React.FC<{ p: QuizProps }> = ({ p }) => {
       flexDirection: "column", alignItems: "center", gap: interpolate(up, [0, 1], [n === 3 ? 14 : 30, 8]) }}>
       {list.map((name, i) => (
         <React.Fragment key={i}>
-          {i > 0 ? <div style={{ fontFamily: Q_TITLE, fontSize: interpolate(up, [0, 1], [n === 3 ? 80 : 110, 44]), color: c.accent2,
+          {i > 0 ? <div style={{ fontFamily: QT, fontSize: interpolate(up, [0, 1], [n === 3 ? 80 : 110, 44]), color: c.accent2,
             scale: `${plus0}`, lineHeight: 1 }}>+</div> : null}
           {box(name, times[i] || 0, cols[i % 3], i % 2 ? "right" : "left")}
         </React.Fragment>
@@ -181,7 +184,7 @@ const Indices: React.FC<{ p: QuizProps }> = ({ p }) => {
     <div style={{ position: "absolute", top: 390, left: 70, width: 940, display: "flex", flexDirection: "column", gap: 26 }}>
       {list.map((ind, i) => (
         <Carte key={i} c={c} at={times[i]} from="up" style={{ padding: "26px 34px", borderLeft: `14px solid ${i === 1 ? c.accent2 : c.accent}` }}>
-          <div style={{ display: "inline-block", background: i === 1 ? c.accent2 : c.accent, color: c.fond, fontFamily: Q_TITLE,
+          <div style={{ display: "inline-block", background: i === 1 ? c.accent2 : c.accent, color: c.fond, fontFamily: QT,
             fontSize: 34, padding: "4px 16px", borderRadius: 10, marginBottom: 12 }}>{ind.titre}</div>
           {ind.lignes.map((l, j) => (
             <div key={j} style={{ fontFamily: Q_BODY, fontWeight: 800, fontSize: fit(l, 860, 54, 0.58), color: c.texte, lineHeight: 1.25 }}>{l}</div>
@@ -207,7 +210,7 @@ const Histoire: React.FC<{ p: QuizProps }> = ({ p }) => {
   const letters = ["A", "B", "C", "D"];
   return (
     <div style={{ position: "absolute", top: 360, left: 60, width: 960, opacity: 1 - out }}>
-      <div style={{ textAlign: "center", fontFamily: Q_TITLE, fontSize: 38, color: c.accent2, marginBottom: 16 }}>QUESTION {i + 1}/{qs.length}</div>
+      <div style={{ textAlign: "center", fontFamily: QT, fontSize: 38, color: c.accent2, marginBottom: 16 }}>QUESTION {i + 1}/{qs.length}</div>
       <Carte c={c} at={tq.start} from="up" style={{ padding: "30px 34px", scale: `${0.9 + 0.1 * s}`, border: `4px solid ${c.accent}` }}>
         <div style={{ fontFamily: Q_BODY, fontWeight: 800, fontSize: fit(q.q, 2400, 54, 0.6), color: c.texte, textAlign: "center", lineHeight: 1.2 }}>{q.q}</div>
       </Carte>
@@ -218,10 +221,10 @@ const Histoire: React.FC<{ p: QuizProps }> = ({ p }) => {
           return (
             <Carte key={j} c={c} at={tq.options + j * 0.12} from={j % 2 ? "right" : "left"} style={{ display: "flex", alignItems: "center",
               height: 104, background: bg, opacity: shown && !good ? 0.45 : 1, border: `3px solid ${shown && good ? c.accent : c.accent + "55"}` }}>
-              <div style={{ width: 96, height: 104, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: Q_TITLE,
+              <div style={{ width: 96, height: 104, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: QT,
                 fontSize: 50, color: shown && good ? c.fond : c.accent2 }}>{letters[j]}</div>
               <div style={{ flex: 1, fontFamily: Q_BODY, fontWeight: 800, fontSize: fit(o, 760, 50, 0.6), color: shown && good ? c.fond : c.texte }}>{o}</div>
-              {shown && good ? <div style={{ paddingRight: 30, fontFamily: Q_TITLE, fontSize: 54, color: c.fond }}>✓</div> : null}
+              {shown && good ? <div style={{ paddingRight: 30, fontFamily: QT, fontSize: 54, color: c.fond }}>✓</div> : null}
             </Carte>
           );
         })}
@@ -255,9 +258,9 @@ const Rebours: React.FC<{ p: QuizProps; y: number; at?: number; len?: number; ct
             transform={`rotate(-90 ${R + 20} ${R + 20})`} />
         </svg>
         <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center",
-          fontFamily: Q_TITLE, fontSize: 124, color: urgent ? c.accent2 : c.texte }}>{num}</div>
+          fontFamily: QT, fontSize: 124, color: urgent ? c.accent2 : c.texte }}>{num}</div>
       </div>
-      {cta !== "" ? <div style={{ marginTop: 26, fontFamily: Q_TITLE, fontSize: 40, color: c.texte, textAlign: "center", width: 900 }}>{cta ?? p.cta}</div> : null}
+      {cta !== "" ? <div style={{ marginTop: 26, fontFamily: QT, fontSize: 40, color: c.texte, textAlign: "center", width: 900 }}>{cta ?? p.cta}</div> : null}
     </div>
   );
 };
@@ -294,9 +297,9 @@ const Reponse: React.FC<{ p: QuizProps }> = ({ p }) => {
       ))}
       {multi ? <Reponses p={p} /> : (
         <div style={{ position: "absolute", top: 560, width: 1080, display: "flex", flexDirection: "column", alignItems: "center", gap: 28, scale: `${s}` }}>
-          <div style={{ background: c.accent2, color: c.texte, fontFamily: Q_TITLE, fontSize: 40, padding: "8px 26px", borderRadius: 12, rotate: "-2deg" }}>C'ÉTAIT…</div>
+          <div style={{ background: c.accent2, color: c.texte, fontFamily: QT, fontSize: 40, padding: "8px 26px", borderRadius: 12, rotate: "-2deg" }}>C'ÉTAIT…</div>
           {p.photo ? <Photo p={p} size={300} /> : <Silhouette c={c} size={250} />}
-          <div style={{ fontFamily: Q_TITLE, fontSize: fit(p.reponse?.nom || "", 980, 112, 0.74), color: c.accent, textAlign: "center",
+          <div style={{ fontFamily: QT, fontSize: fit(p.reponse?.nom || "", 980, 112, 0.74), color: c.accent, textAlign: "center",
             textShadow: `0 7px 0 ${c.accent2}`, lineHeight: 1.05, width: 1000 }}>{p.reponse?.nom}</div>
           <div style={{ fontFamily: Q_BODY, fontWeight: 700, fontSize: 38, color: c.doux, textAlign: "center", width: 900, lineHeight: 1.3 }}>{p.reponse?.details}</div>
         </div>
@@ -326,15 +329,15 @@ const Reponses: React.FC<{ p: QuizProps }> = ({ p }) => {
   return (
     <div style={{ position: "absolute", top: p.type === "trois_clubs" ? 760 : 820, left: 70, width: 940, display: "flex", flexDirection: "column", gap: 22 }}>
       {p.photo && p.type === "trois_clubs" ? <div style={{ alignSelf: "center", scale: `${ramp(t, at, 0.4)}` }}><Photo p={p} size={220} /></div> : null}
-      <div style={{ alignSelf: "center", background: c.accent2, color: c.texte, fontFamily: Q_TITLE, fontSize: 40, padding: "8px 26px",
+      <div style={{ alignSelf: "center", background: c.accent2, color: c.texte, fontFamily: QT, fontSize: 40, padding: "8px 26px",
         borderRadius: 12, opacity: ramp(t, at, 0.3) }}>{p.type === "trois_clubs" ? ((p.reponses || []).length > 1 ? "LES BONNES RÉPONSES" : "LA RÉPONSE") : "QUELQUES BONNES RÉPONSES"}</div>
       {(p.reponses || []).map((r, i) => (
         <Carte key={i} c={c} at={at + 0.35 + i * 0.55} from={i % 2 ? "right" : "left"} style={{ padding: "18px 28px", borderLeft: `14px solid ${c.accent}` }}>
-          <div style={{ fontFamily: Q_TITLE, fontSize: fit(r.nom, 860, 66, 0.72), color: c.accent }}>{r.nom}</div>
+          <div style={{ fontFamily: QT, fontSize: fit(r.nom, 860, 66, 0.72), color: c.accent }}>{r.nom}</div>
           <div style={{ fontFamily: Q_BODY, fontWeight: 700, fontSize: 32, color: c.doux }}>{r.detail}</div>
         </Carte>
       ))}
-      {p.plus ? <div style={{ alignSelf: "center", fontFamily: Q_TITLE, fontSize: 38, color: c.texte, marginTop: 6,
+      {p.plus ? <div style={{ alignSelf: "center", fontFamily: QT, fontSize: 38, color: c.texte, marginTop: 6,
         opacity: ramp(t, at + 2.2, 0.4) }}>{p.plus}</div> : null}
     </div>
   );
@@ -350,9 +353,9 @@ const Fin: React.FC<{ p: QuizProps }> = ({ p }) => {
   return (
     <AbsoluteFill style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-end",
       paddingBottom: p.type === "deux_clubs" || p.type === "trois_clubs" ? 110 : 230, gap: 22 }}>
-      <div style={{ scale: `${s}`, background: c.accent, color: c.fond, fontFamily: Q_TITLE, fontSize: 54, padding: "16px 34px",
+      <div style={{ scale: `${s}`, background: c.accent, color: c.fond, fontFamily: QT, fontSize: 54, padding: "16px 34px",
         borderRadius: 18, textAlign: "center", lineHeight: 1.15, boxShadow: `0 10px 0 ${c.accent2}` }}>{p.outro[0]}<br />{p.outro[1]}</div>
-      <div style={{ scale: `${s2}`, fontFamily: Q_TITLE, fontSize: 40, color: c.texte, textAlign: "center" }}>{p.abonne}</div>
+      <div style={{ scale: `${s2}`, fontFamily: QT, fontSize: 40, color: c.texte, textAlign: "center" }}>{p.abonne}</div>
       {p.handle ? <div style={{ scale: `${s2}`, fontFamily: Q_BODY, fontWeight: 800, fontSize: 38, color: c.doux }}>{p.handle}</div> : null}
     </AbsoluteFill>
   );
@@ -422,7 +425,7 @@ const QuizBody: React.FC<QuizProps> = (p) => {
   const hideContent = t >= p.tl.reveal + 0.5 && p.type !== "deux_clubs";
   const yCd = p.type === "carriere" ? 1300 : p.type === "deux_clubs" ? 1130 : p.type === "trois_clubs" ? 1230 : 1170;
   return (
-    <AbsoluteFill style={{ fontFamily: Q_BODY }}>
+    <AbsoluteFill style={{ fontFamily: Q_BODY, ["--qt" as string]: p.police || Q_TITLE } as React.CSSProperties}>
       <Fond c={p.couleurs} />
       <Progression p={p} />
       <Marque p={p} />

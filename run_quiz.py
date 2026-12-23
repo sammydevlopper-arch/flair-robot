@@ -30,6 +30,8 @@ from pipeline import checks, config, guard, notify, publisher, quiz, quiz_data, 
 VOIX_CACHE = quiz.ETAT / "voix"
 PHOTOS = config.ENGINE / "public" / "quiz_photos"
 PRESENTATEUR = config.ENGINE / "public" / "presentateur"
+SECOURS = config.ROOT / "samples" / "quiz"          # réponses Wikidata enregistrées et vérifiées
+SECOURS_TYPES = ("carriere", "qui_suis_je", "histoire")  # types que la banque de secours peut fournir
 
 
 def photo_for(src: quiz_data.Source, qid: str, alerts: list) -> dict | None:
@@ -143,6 +145,21 @@ def main() -> int:
             defi = None
         if defi:
             break
+    if not defi and not args.data and not (args.joueur or args.paire):
+        # Wikidata injoignable ou rien de sûr : banque de secours (réponses Wikidata déjà vérifiées, dans le dépôt).
+        secours = quiz_data.Source(SECOURS)
+        for kind in ([args.type] if args.type else quiz.next_type(hist)):
+            if kind not in SECOURS_TYPES:
+                continue
+            try:
+                defi, notes = quiz.build(kind, secours, today, rng, hist)
+            except quiz_data.SourceError as e:
+                notes, defi = [f"secours {kind} : {e}"], None
+            if defi:
+                src = secours
+                alerts.append(f"Wikidata en direct sans défi sûr : défi pris dans la banque de secours ({kind}).")
+                break
+            alerts += notes[:2]
     if not defi:
         notify.send_text(f"⚠️ {nom} {today} : aucun défi sûr aujourd'hui, rien n'est publié.\n- " + "\n- ".join(alerts))
         print(json.dumps({"defi": None, "alerts": alerts}, ensure_ascii=False, indent=1))

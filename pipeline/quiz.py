@@ -29,7 +29,11 @@ from pathlib import Path
 from . import config, quiz_data as qd
 
 QUIZ_DIR = config.ROOT / "quiz"
-ETAT = config.ROOT / "etat" / "quiz"
+# Compte qui publie le quiz : « quiz » (2e compte, quiz/marque.json) ou « leflairfoot » (quiz/marque_leflairfoot.json).
+# Chaque compte a sa marque et son propre historique (pas de répétition d'un jour à l'autre sur le même compte).
+COMPTE = re.sub(r"[^a-z0-9_]", "", (os.environ.get("QUIZ_COMPTE") or "quiz").strip().lower()) or "quiz"
+MARQUE = QUIZ_DIR / ("marque.json" if COMPTE == "quiz" else f"marque_{COMPTE}.json")
+ETAT = config.ROOT / "etat" / ("quiz" if COMPTE == "quiz" else f"quiz_{COMPTE}")
 HISTORIQUE = ETAT / "historique.json"
 TYPES = ("carriere", "deux_clubs", "qui_suis_je", "trois_clubs", "histoire")
 FPS = 30
@@ -40,7 +44,7 @@ def _env(name: str, default: str) -> str:
 
 
 def marque() -> dict:
-    m = json.loads((QUIZ_DIR / "marque.json").read_text())
+    m = json.loads(MARQUE.read_text())
     handle = _env("QUIZ_HANDLE", m.get("handle") or "")
     if handle and not handle.startswith("@"):
         handle = "@" + handle
@@ -577,7 +581,7 @@ def props(d: dict, hook_audio: str = "", hook_dur: float = 0.0, reveal_audio: st
          "photo": photo, "intro": intro, "outroClip": outro,
          "voixAccroche": hook_audio, "voixReponse": reveal_audio,
          "cta": "ÉCRIS TA RÉPONSE EN COMMENTAIRE", "outro": ["TU L'AVAIS TROUVÉ ?", "DIS-LE EN COMMENTAIRE"],
-         "abonne": "ABONNE-TOI : UN DÉFI CHAQUE JOUR"}
+         "abonne": m.get("abonne") or "ABONNE-TOI : UN DÉFI CHAQUE JOUR", "police": m.get("police") or ""}
     if d["type"] == "carriere":
         p.update(steps=d["steps"], reponse=d["reponse"])
     elif d["type"] in ("deux_clubs", "trois_clubs"):
@@ -598,33 +602,35 @@ def voice_cost(d: dict) -> dict:
 
 # ------------------------------------------------------------------ légendes
 TAGS = "#football #foot #quizfoot #footquiz #defifoot"
+SIGNATURE = "un défi foot chaque jour."
 
 
 def captions(d: dict, credit: str = "") -> dict:
     """credit : crédit de la photo libre affichée (obligatoire pour CC BY / CC BY-SA), ajouté à chaque légende."""
     m = marque()
-    q = d["question"]
+    tags = m.get("tags") or TAGS
+    q = d["question"].rstrip(" ?") + " ?"
     if d["type"] in ("deux_clubs", "trois_clubs"):
-        ask = f"{q} ⚽ Tu as 10 secondes !"
+        ask = f"{q} Tu as 10 secondes !"
     elif d["type"] == "histoire":
         ask = "Quiz histoire du foot : 3 questions, 5 secondes chacune ⚽ Combien tu en as ?"
     elif d["type"] == "carriere":
         ask = f"{q} ⚽ Seuls les vrais fans vont trouver."
     else:
         ask = f"{q} ⚽ Arrête-toi dès que tu sais."
-    yt = {"carriere": "Devine le joueur grâce à sa carrière ⚽", "deux_clubs": f"{q} ? 99 % vont échouer ⚽",
+    yt = {"carriere": "Devine le joueur grâce à sa carrière ⚽", "deux_clubs": f"{q} 99 % vont échouer ⚽",
           "qui_suis_je": "Qui suis-je ? Devine le joueur en 3 indices ⚽",
           "trois_clubs": "Un joueur, 3 clubs : qui est-ce ? Seuls les experts ⚽",
           "histoire": "Quiz histoire du foot : combien sur 3 ? ⚽"}[d["type"]]
     name = m.get("nom_court") or m["nom"]
     c = f"\n{credit}" if credit else ""
     caps = {
-        "tiktok": f"{ask}\nTa réponse en commentaire 👇 (la réponse est à la fin)\n{TAGS}",
+        "tiktok": f"{ask}\nTa réponse en commentaire 👇 (la réponse est à la fin)\n{tags}",
         "youtube_title": f"{yt} #shorts"[:100],
-        "youtube_description": (f"{ask}\nÉcris ta réponse en commentaire avant la fin !\n\n{name} : un défi foot chaque jour."
-                                f"\n\n{TAGS} #shorts"),
-        "instagram": f"{ask}\n\nTa réponse en commentaire 👇\nUn nouveau défi chaque jour.\n\n{TAGS}",
-        "facebook": f"⚽ {ask}\nÉcris ta réponse en commentaire, la réponse est à la fin !\n{TAGS}",
+        "youtube_description": (f"{ask}\nÉcris ta réponse en commentaire avant la fin !\n\n{name} : {m.get('signature') or SIGNATURE}"
+                                f"\n\n{tags} #shorts"),
+        "instagram": f"{ask}\n\nTa réponse en commentaire 👇\n{m.get('ligne_insta') or 'Un nouveau défi chaque jour.'}\n\n{tags}",
+        "facebook": f"⚽ {ask}\nÉcris ta réponse en commentaire, la réponse est à la fin !\n{tags}",
     }
     if c:
         for k in ("tiktok", "youtube_description", "instagram", "facebook"):

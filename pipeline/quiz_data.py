@@ -149,8 +149,20 @@ class Source:
         self.dossier = Path(dossier) if dossier else None
         self.pause = pause
         self.calls = 0
+        self.echecs = 0  # requêtes échouées d'affilée : au-delà de 3, Wikidata est considéré hors service
 
     def _live(self, query: str) -> dict:
+        if self.echecs >= 3:
+            raise SourceError("Wikidata hors service pour ce passage (3 échecs d'affilée)")
+        try:
+            data = self._live_once(query)
+        except SourceError:
+            self.echecs += 1
+            raise
+        self.echecs = 0
+        return data
+
+    def _live_once(self, query: str) -> dict:
         last = None
         for i in range(3):
             if self.calls:

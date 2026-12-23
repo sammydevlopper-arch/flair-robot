@@ -4,10 +4,12 @@
 # donné par QUIZ_UPLOADPOST_PROFIL (jamais celui de Le Flair Foot). QUIZ_TEST_PRIVE = oui pour un essai privé.
 name: Quiz foot - défi du jour
 
+# Horaires coupés tant que le 2e compte n'est pas validé (le quiz passe pour l'instant sur Le Flair Foot,
+# workflow flair-quiz.yml). Pour les rallumer : remettre le bloc « schedule » ci-dessous.
+#   schedule:
+#     - cron: "30 11 * * *"      # 11h30 UTC = 12h30 Cotonou
+#     - cron: "30 14 * * *"      # 14h30 UTC = 15h30 Cotonou
 on:
-  schedule:
-    - cron: "30 11 * * *"      # 11h30 UTC = 12h30 Cotonou (Le Flair Foot : 9h Cotonou ; Bilan : à partir de 16h15)
-    - cron: "30 14 * * *"      # 14h30 UTC = 15h30 Cotonou
   workflow_dispatch:
     inputs:
       type:
