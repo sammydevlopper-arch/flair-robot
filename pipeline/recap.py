@@ -11,7 +11,7 @@ import datetime as dt
 import random
 import re
 
-from . import config, results
+from . import config, data_football, results
 
 # Ligues suivies, dans l'ordre d'importance pour le public (Ligue des champions d'abord).
 LIGUES = [
@@ -84,10 +84,64 @@ def matchs_finis(jour: dt.date) -> list[dict]:
     return out
 
 
+# Codes football-data.org -> nom de la ligue en français (source de secours, clé gratuite déjà utilisée).
+LIGUES_FD = {"CL": ("Ligue des champions", 0), "PL": ("Premier League", 1), "PD": ("Liga", 2), "FL1": ("Ligue 1", 3),
+             "SA": ("Serie A", 4), "BL1": ("Bundesliga", 5), "EC": ("Euro", 6), "WC": ("Coupe du monde", 8),
+             "PPL": ("Liga Portugal", 9), "DED": ("Eredivisie", 10), "ELC": ("Championship", 11), "BSA": ("Brésil", 12)}
+PALETTE = ["#C8102E", "#1D428A", "#00843D", "#F4A300", "#6A1B9A", "#0B7A75", "#D35400", "#2C3E50", "#B71C1C", "#1565C0"]
+
+
+def _equipe_fd(t: dict) -> dict:
+    short = t.get("shortName") or t.get("name") or "?"
+    full = t.get("name") or short
+    nom = NOMS_FR.get(full) or NOMS_FR.get(short) or short
+    connu = config.TEAMS.get(short) or config.TEAMS.get(nom)
+    if connu:
+        abbr, _, c1, c2 = connu
+    else:
+        abbr = (t.get("tla") or nom[:3]).upper()[:4]
+        c1, c2 = PALETTE[sum(map(ord, full)) % len(PALETTE)], "#FFFFFF"
+    return {"nom": nom, "nomLong": full, "abbr": abbr, "c1": c1, "c2": c2}
+
+
+def matchs_finis_fd(jour: dt.date) -> list[dict]:
+    """Même chose via football-data.org (score seulement : l'offre gratuite ne donne pas les buteurs)."""
+    data = data_football._get("/matches", {"dateFrom": jour.isoformat(), "dateTo": (jour + dt.timedelta(days=1)).isoformat(),
+                                           "competitions": ",".join(LIGUES_FD), "status": "FINISHED"})
+    out = []
+    for m in data.get("matches", []):
+        if m["utcDate"][:10] != jour.isoformat():
+            continue
+        ft = (m.get("score") or {}).get("fullTime") or {}
+        if ft.get("home") is None or ft.get("away") is None:
+            continue
+        code = m["competition"]["code"]
+        ligue, rang = LIGUES_FD.get(code, (m["competition"].get("name") or code, 20))
+        noms = {(m[k].get("name") or "").lower() for k in ("homeTeam", "awayTeam")}
+        gros = sum(any(g in n for g in GROS) for n in noms)
+        out.append({"ligue": ligue, "rang": rang, "gros": gros, "home": _equipe_fd(m["homeTeam"]),
+                    "away": _equipe_fd(m["awayTeam"]), "score": {"home": ft["home"], "away": ft["away"]},
+                    "faits": [], "detail": "", "date": m["utcDate"]})
+    out.sort(key=lambda m: (m["rang"] - 2 * m["gros"], -(m["score"]["home"] + m["score"]["away"])))
+    return out
+
+
+def matchs_du_jour(jour: dt.date) -> tuple[list[dict], str]:
+    """ESPN d'abord (avec les buteurs), football-data.org en secours (scores seulement)."""
+    ms = matchs_finis(jour)
+    if ms:
+        return ms, "ESPN"
+    try:
+        return matchs_finis_fd(jour), "football-data.org"
+    except Exception as e:
+        print(f"  football-data.org illisible ({e})", flush=True)
+        return [], ""
+
+
 def dernier_jour_avec_matchs(depuis: dt.date, jours: int = 7) -> tuple[dt.date, list[dict]]:
     for k in range(jours):
         j = depuis - dt.timedelta(days=k)
-        ms = matchs_finis(j)
+        ms, _ = matchs_du_jour(j)
         if ms:
             return j, ms
     return depuis, []

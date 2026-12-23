@@ -44,6 +44,7 @@ jobs:
         run: pip install -r requirements.txt
       - name: Fabriquer le récap
         env:
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
           QUIZ_TTS: edge
           QUIZ_VOIX_EDGE: fr-FR-HenriNeural
         run: |

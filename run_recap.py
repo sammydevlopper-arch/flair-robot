@@ -63,7 +63,7 @@ def main() -> None:
         jour, ms = dt.date.fromisoformat(d["date"]), d["matchs"]
     else:
         depuis = dt.date.fromisoformat(a.date) if a.date else dt.date.today() - dt.timedelta(days=1)
-        jour, ms = (depuis, recap.matchs_finis(depuis)) if a.date else recap.dernier_jour_avec_matchs(depuis)
+        jour, ms = (depuis, recap.matchs_du_jour(depuis)[0]) if a.date else recap.dernier_jour_avec_matchs(depuis)
     if not ms:
         raise SystemExit("Aucun match fini trouvé : pas de récap aujourd'hui.")
 
