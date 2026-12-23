@@ -77,6 +77,41 @@ def apercu(props: dict, themes: list[str], dossier: Path, fmt: str) -> None:
         print(f"Aperçu {th} : {len(ims)} images", flush=True)
 
 
+FORMATS = ["journee", "soiree", "gros", "pieges", "chocs", "match"]
+
+
+def choisir_musique(fmt: str, jour) -> str:
+    """Une musique de la banque (sons/sons_2e.py), qui change d'un jour et d'un format à l'autre."""
+    liste = json.loads((config.ROOT / "sons" / "sons_2e.json").read_text())["musiques"]
+    n = (jour.toordinal() if jour else 0) * 3 + (FORMATS.index(fmt) if fmt in FORMATS else 0)
+    return liste[n % len(liste)]
+
+
+def bruitages(tl: dict) -> list[dict]:
+    """Bruitages calés sur les scènes : passage à chaque scène, impact quand un chiffre ou un score se révèle,
+    montée puis révélation pour l'équipe mystère, petit son sur chaque avis."""
+    out = [{"src": "sons2/impact.wav", "at": 0.05, "vol": 0.45}]
+    def add(src, at, vol):
+        if at is not None and at >= 0:
+            out.append({"src": f"sons2/{src}.wav", "at": round(at, 2), "vol": vol})
+    for b in tl["blocs"]:
+        add("passage", b["debut"] - 0.12, 0.35)
+        for d in b.get("derniers") or []:
+            add("passage", d - 0.12, 0.3)
+            add("impact", d + 1.1, 0.35)
+        for x in b["stats"]:
+            add("passage", x - 0.12, 0.3)
+            add("impact", x + 1.0, 0.4)
+        if b.get("revele"):
+            add("montee", b["revele"] - 0.5, 0.45)
+            add("revelation", b["revele"] + 1.1, 0.6)
+        add("avis", b["avis"] + 0.15, 0.45)
+        if b.get("avis2"):
+            add("avis", b["avis2"] + 0.15, 0.45)
+    add("passage", tl["fin"] - 0.12, 0.35)
+    return out
+
+
 def cartes_chiffres(b: dict) -> list[dict]:
     """Une carte par chiffre dit à la voix, dans le même ordre que am.script (sinon écran vide pendant une phrase)."""
     st = list(b["avis"]["stats"][: b["nb_stats"]])
@@ -261,7 +296,8 @@ def main() -> None:
                      "valeur": mys["valeur"], "serie": mys["serie"], "heure": mys["heure"]} if mys else None),
         "tl": {"hook": hook, "blocs": tl_blocs, "fin": fin, "total": total},
         "voixOff": [{"src": pistes[x], "at": round(at, 2)} for x, at in voix_off if x in pistes],
-        "musique": "quiz/musique.wav",
+        "musique": choisir_musique(a.format, jour),
+        "bruitages": bruitages({"hook": hook, "blocs": tl_blocs, "fin": fin}),
     }
     nom = f"{a.format}_{a.ligue if a.format in ('journee', 'soiree') else 'toutes'}_{jour}"
     dossier = SORTIES / nom

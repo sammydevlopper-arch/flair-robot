@@ -1,0 +1,10 @@
+{
+ "musiques": [
+  "sons2/musique_suspense.mp3",
+  "sons2/musique_energique.mp3",
+  "sons2/musique_epique.mp3",
+  "sons2/musique_calme.mp3",
+  "sons2/musique_nuit.mp3",
+  "sons2/musique_tambours.mp3"
+ ]
+}

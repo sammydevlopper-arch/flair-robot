@@ -17,6 +17,7 @@ type Match = { numAvis?: number; heure: string; ligue: string; home: Eq; away: E
 type Seg = { debut: number; derniers?: number[]; stats: number[]; revele?: number | null; avis: number; avis2?: number | null; fin: number };
 export type AvantMatchProps = {
   pastille: string; ecran: string; handle: string; marque: string; format?: string; theme?: string;
+  bruitages?: { src: string; at: number; vol: number }[];
   matchs: Match[];
   mystere: { equipe: Eq; adversaire: Eq; libelle: string; valeur: number; serie: boolean[]; heure: string } | null;
   tl: { hook: number; blocs: Seg[]; fin: number; total: number };
@@ -515,7 +516,10 @@ export const AvantMatch: React.FC<AvantMatchProps> = (p) => {
       <div style={{ position: "absolute", bottom: 46, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 24, color: GF, letterSpacing: 1 }}>
         {p.marque} · contenu créé avec l'IA
       </div>
-      {p.musique ? <Audio src={staticFile(p.musique)} volume={0.08} loop /> : null}
+      {p.musique ? <Audio src={staticFile(p.musique)} volume={0.1} loop /> : null}
+      {(p.bruitages || []).map((b, i) => (
+        <Sequence key={`b${i}`} from={Math.max(0, Math.round(b.at * fps))}><Audio src={staticFile(b.src)} volume={b.vol} /></Sequence>
+      ))}
       {(p.voixOff || []).map((v, i) => (
         <Sequence key={i} from={Math.round(v.at * fps)}><Audio src={staticFile(v.src)} volume={1} /></Sequence>
       ))}
