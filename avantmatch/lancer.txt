@@ -1,2 +1,1 @@
---format chocs --date 2026-12-26
---format match --date 2026-12-26
+--format journee --ligue PL --sans-voix --apercu terrain,braise,violet

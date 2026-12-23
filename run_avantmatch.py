@@ -42,6 +42,41 @@ def banque_vers_moteur() -> dict:
     return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
 
 
+def apercu(props: dict, themes: list[str], dossier: Path, fmt: str) -> None:
+    """Quelques images clés par palette, côte à côte (pour choisir les couleurs sans tout rendre)."""
+    import subprocess
+    from PIL import Image
+    tl = props["tl"]
+    b0, bl = tl["blocs"][0], tl["blocs"][-1]
+    moments = [min(3.6, tl["hook"] - 0.4), b0["debut"] + 1.2]
+    if b0.get("derniers"):
+        moments.append(b0["derniers"][0] + 1.6)
+    if b0["stats"]:
+        moments.append(b0["stats"][0] + 1.9)
+    moments.append(b0["avis"] + 1.3)
+    if bl.get("revele"):
+        moments.append(bl["revele"] + 2.0)
+    moments.append(tl["fin"] + 1.6)
+    moments = moments[:6]
+    for th in themes:
+        props["theme"] = th
+        pf = dossier / f"apercu_{th}.props.json"
+        pf.write_text(json.dumps(props, ensure_ascii=False))
+        ims = []
+        for k, m in enumerate(moments):
+            png = dossier / f"_a_{th}_{k}.png"
+            subprocess.run(["npx", "remotion", "still", "AvantMatch", str(png.resolve()), f"--props={pf.resolve()}",
+                            f"--frame={int(m * 30)}", "--log=error"], cwd=config.ENGINE, check=True)
+            ims.append(Image.open(png).convert("RGB").resize((360, 640)))
+            png.unlink()
+        planche = Image.new("RGB", (360 * len(ims) + 10 * (len(ims) - 1), 640), "white")
+        for k, im in enumerate(ims):
+            planche.paste(im, (k * 370, 0))
+        planche.save(dossier / f"apercu_{fmt}_{th}.jpg", quality=86)
+        pf.unlink()
+        print(f"Aperçu {th} : {len(ims)} images", flush=True)
+
+
 def cartes_chiffres(b: dict) -> list[dict]:
     """Une carte par chiffre dit à la voix, dans le même ordre que am.script (sinon écran vide pendant une phrase)."""
     st = list(b["avis"]["stats"][: b["nb_stats"]])
@@ -119,6 +154,8 @@ def main() -> None:
     ap.add_argument("--sans-voix", action="store_true")
     ap.add_argument("--marque", default="Le Récap Foot")
     ap.add_argument("--handle", default="@lerecapfoot")
+    ap.add_argument("--theme", default=os.environ.get("AVANT_THEME") or "terrain", help="palette : terrain, braise, violet (modele = l'ancienne)")
+    ap.add_argument("--apercu", help="liste de palettes séparées par des virgules : images clés seulement, pas de vidéo")
     a = ap.parse_args()
 
     jour = dt.date.fromisoformat(a.date) if a.date else None
@@ -211,7 +248,7 @@ def main() -> None:
         n += b["avis"]["type"] != "aucun"
         num_avis.append(n)
     props = {
-        "pastille": sc["pastille"], "ecran": sc["ecran"], "handle": a.handle, "marque": a.marque, "format": a.format,
+        "pastille": sc["pastille"], "ecran": sc["ecran"], "handle": a.handle, "marque": a.marque, "format": a.format, "theme": a.theme,
         "matchs": [{"heure": b["heure"], "ligue": b["ligue"], "home": eq(b["home"]), "away": eq(b["away"]),
                     "piege": b.get("piege"), "mystere": bool(b.get("mystere")), "cartes": b["cartes"],
                     "stats": [cacher({k: s[k] for k in ("titre", "onglet", "k", "n", "cle")}, b, mys) for s in cartes_chiffres(b)],
@@ -229,6 +266,9 @@ def main() -> None:
     nom = f"{a.format}_{a.ligue if a.format in ('journee', 'soiree') else 'toutes'}_{jour}"
     dossier = SORTIES / nom
     dossier.mkdir(parents=True, exist_ok=True)
+    if a.apercu:
+        apercu(props, a.apercu.split(","), dossier, a.format)
+        return
     out = render.render("AvantMatch", props, dossier / f"{nom}.mp4")
     leg = am.legende(a.format, ligue, blocs, jour)
     if photos:

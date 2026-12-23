@@ -16,7 +16,7 @@ type Match = { numAvis?: number; heure: string; ligue: string; home: Eq; away: E
   stats: Stat[]; avis: Avis; avis2?: Avis | null; derniers?: Dernier[]; num: number };
 type Seg = { debut: number; derniers?: number[]; stats: number[]; revele?: number | null; avis: number; avis2?: number | null; fin: number };
 export type AvantMatchProps = {
-  pastille: string; ecran: string; handle: string; marque: string; format?: string;
+  pastille: string; ecran: string; handle: string; marque: string; format?: string; theme?: string;
   matchs: Match[];
   mystere: { equipe: Eq; adversaire: Eq; libelle: string; valeur: number; serie: boolean[]; heure: string } | null;
   tl: { hook: number; blocs: Seg[]; fin: number; total: number };
@@ -24,7 +24,27 @@ export type AvantMatchProps = {
   musique?: string;
 };
 
-const BLEU = "#2F5BFF", NUIT = "#141B2D", OR = "#E8B400", FOND = "#F1F2F6", GRIS = "#8A90A2", TXT = "#121826";
+/* Palettes du 2e compte (aucune ne reprend le gris clair + bleu du compte modèle ni le bleu nuit + or de Le Flair Foot).
+   P = couleur principale, SUR_P = texte posé sur P, A = accent, ENT = en-tête des cartes, F1..F3 = fond,
+   TF = texte posé sur le fond, GF = texte discret sur le fond. Les cartes restent blanches (TXT, GRIS). */
+export const THEMES: Record<string, { P: string; SUR_P: string; A: string; ENT: string; ENT2: string; F1: string; F2: string; F3: string; TF: string; GF: string }> = {
+  modele: { P: "#2F5BFF", SUR_P: "#FFFFFF", A: "#E8B400", ENT: "#141B2D", ENT2: "#232C45", F1: "#FFFFFF", F2: "#F1F2F6", F3: "#E4E7EF", TF: "#121826", GF: "#8A90A2" },
+  terrain: { P: "#B8F22B", SUR_P: "#0B2A1F", A: "#FFFFFF", ENT: "#0B2A1F", ENT2: "#16432F", F1: "#1C6B4A", F2: "#0F4A33", F3: "#082A1D", TF: "#FFFFFF", GF: "#9FD3B8" },
+  braise: { P: "#E8402F", SUR_P: "#FFFFFF", A: "#1B1B1B", ENT: "#1B1B1B", ENT2: "#3A3330", F1: "#FFF8EF", F2: "#FCE9D6", F3: "#F6D3B4", TF: "#1B1B1B", GF: "#9A7B66" },
+  violet: { P: "#FF3D8B", SUR_P: "#FFFFFF", A: "#2DE2E6", ENT: "#2B1658", ENT2: "#43217F", F1: "#3A1A78", F2: "#24104A", F3: "#12082A", TF: "#FFFFFF", GF: "#B9A6E6" },
+};
+let BLEU = "#2F5BFF", NUIT = "#141B2D", NUIT2 = "#232C45", OR = "#E8B400", FOND = "#F1F2F6", FOND1 = "#FFFFFF", FOND3 = "#E4E7EF",
+  SUR_P = "#FFFFFF", TF = "#121826", GF = "#8A90A2";
+const GRIS = "#8A90A2", TXT = "#121826";
+function appliquerTheme(nom?: string) {
+  const th = THEMES[nom || "terrain"] || THEMES.terrain;
+  BLEU = th.P; SUR_P = th.SUR_P; OR = th.A; NUIT = th.ENT; NUIT2 = th.ENT2; FOND1 = th.F1; FOND = th.F2; FOND3 = th.F3; TF = th.TF; GF = th.GF;
+}
+const PT = () => (contraste(BLEU) === TXT ? NUIT : BLEU); // couleur principale lisible sur une carte blanche
+const alpha = (hex: string, a: number) => {
+  const h = hex.replace("#", "");
+  return `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},${a})`;
+};
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const OUTE = Easing.bezier(0.16, 1, 0.3, 1);
 const useT = () => { const f = useCurrentFrame(); const { fps } = useVideoConfig(); return f / fps; };
@@ -54,7 +74,7 @@ const Pastille: React.FC<{ e: Eq | null; size: number }> = ({ e, size }) => e &&
 
 /* Titre avec les parties [entre crochets] en bleu */
 const Bicolore: React.FC<{ txt: string; size: number }> = ({ txt, size }) => (
-  <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: size, color: TXT, textAlign: "center", lineHeight: 1.12, letterSpacing: -0.5 }}>
+  <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: size, color: TF, textAlign: "center", lineHeight: 1.12, letterSpacing: -0.5 }}>
     {txt.split(/(\[[^\]]+\])/).map((p, i) => p.startsWith("[") ? <span key={i} style={{ color: BLEU }}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>)}
   </div>
 );
@@ -62,8 +82,8 @@ const Bicolore: React.FC<{ txt: string; size: number }> = ({ txt, size }) => (
 const Fond: React.FC = () => {
   const t = useT();
   return (
-    <AbsoluteFill style={{ background: `radial-gradient(120% 80% at 50% 35%, #FFFFFF 0%, ${FOND} 55%, #E4E7EF 100%)` }}>
-      <AbsoluteFill style={{ opacity: 0.5, background: `radial-gradient(circle at ${50 + 25 * Math.sin(t / 4)}% ${40 + 10 * Math.cos(t / 5)}%, rgba(47,91,255,0.10), transparent 50%)` }} />
+    <AbsoluteFill style={{ background: `radial-gradient(120% 80% at 50% 35%, ${FOND1} 0%, ${FOND} 55%, ${FOND3} 100%)` }}>
+      <AbsoluteFill style={{ opacity: 0.5, background: `radial-gradient(circle at ${50 + 25 * Math.sin(t / 4)}% ${40 + 10 * Math.cos(t / 5)}%, ${alpha(BLEU, 0.10)}, transparent 50%)` }} />
     </AbsoluteFill>
   );
 };
@@ -76,10 +96,10 @@ const CarteMystere: React.FC<{ p: AvantMatchProps; t: number; revele: boolean; a
   return (
     <div style={{ width: 820, transform: `scale(${pulse})` }}>
       <div style={{ background: BLEU, borderRadius: 26, padding: "18px 22px", display: "flex", alignItems: "center", gap: 18,
-        boxShadow: `0 0 0 6px rgba(47,91,255,0.15), 0 18px 50px rgba(47,91,255,${0.35 + 0.15 * Math.sin(t * 4)})` }}>
-        <div style={{ background: "#fff", color: BLEU, borderRadius: 12, padding: "6px 12px", fontFamily: FONT, fontWeight: 900, fontSize: 30 }}>{m.heure}</div>
+        boxShadow: `0 0 0 6px ${alpha(BLEU, 0.15)}, 0 18px 50px ${alpha(BLEU, 0.35 + 0.15 * Math.sin(t * 4))}` }}>
+        <div style={{ background: "#fff", color: PT(), borderRadius: 12, padding: "6px 12px", fontFamily: FONT, fontWeight: 900, fontSize: 30 }}>{m.heure}</div>
         <Pastille e={m.adversaire} size={62} />
-        <div style={{ flex: 1, color: "#fff", fontFamily: FONT, fontWeight: 900, fontSize: 40 }}>{m.adversaire.nom} - {revele ? m.equipe.nom : "?"}</div>
+        <div style={{ flex: 1, color: SUR_P, fontFamily: FONT, fontWeight: 900, fontSize: 40 }}>{m.adversaire.nom} - {revele ? m.equipe.nom : "?"}</div>
         <Pastille e={revele ? m.equipe : null} size={62} />
       </div>
       <div style={{ margin: "0 26px", background: "#fff", borderRadius: "0 0 22px 22px", padding: "16px 20px 14px", boxShadow: "0 10px 30px rgba(20,27,45,0.10)" }}>
@@ -89,11 +109,11 @@ const CarteMystere: React.FC<{ p: AvantMatchProps; t: number; revele: boolean; a
             const ok = m.serie[i];
             return <div key={i} style={{ width: 46, height: 46, borderRadius: 46, border: `4px solid ${BLEU}`, background: on && ok ? BLEU : "#fff",
               display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${0.85 + 0.15 * on})` }}>
-              {on > 0.5 && ok ? <span style={{ color: "#fff", fontSize: 26, fontWeight: 900, fontFamily: FONT }}>✓</span> : null}</div>;
+              {on > 0.5 && ok ? <span style={{ color: SUR_P, fontSize: 26, fontWeight: 900, fontFamily: FONT }}>✓</span> : null}</div>;
           })}
         </div>
         <div style={{ textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 18, color: GRIS, marginTop: 10, letterSpacing: 2 }}>TOUTES COMPÉTITIONS</div>
-        <div style={{ marginTop: 10, background: BLEU, color: "#fff", borderRadius: 10, padding: "10px 0", textAlign: "center",
+        <div style={{ marginTop: 10, background: BLEU, color: SUR_P, borderRadius: 10, padding: "10px 0", textAlign: "center",
           fontFamily: FONT, fontWeight: 900, fontSize: 30 }}>{m.libelle} : {revele || t > at + 0.15 * n + 0.6 ? m.valeur : "?"}</div>
       </div>
     </div>
@@ -113,7 +133,7 @@ const Accroche: React.FC<{ p: AvantMatchProps }> = ({ p }) => {
         boxShadow: "0 6px 20px rgba(20,27,45,0.10)", opacity: ramp(t, 0.05), transform: `translateY(${(1 - ramp(t, 0.05)) * -30}px)` }}>
         <div style={{ width: 34, height: 34, borderRadius: 9, background: BLEU, display: "flex", alignItems: "center", justifyContent: "center",
           color: "#fff", fontFamily: FONT, fontWeight: 900, fontSize: 22 }}>⚽</div>
-        <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 32, color: BLEU }}>{p.pastille}</span>
+        <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 32, color: PT() }}>{p.pastille}</span>
       </div>
       <div style={{ marginTop: 34, width: 960, opacity: ramp(t, 0.2), transform: `translateY(${(1 - ramp(t, 0.2)) * 30}px)` }}>
         <Bicolore txt={p.ecran} size={54} />
@@ -124,7 +144,7 @@ const Accroche: React.FC<{ p: AvantMatchProps }> = ({ p }) => {
           return (
             <div key={i} style={{ height: rowH, borderRadius: 16, background: "linear-gradient(180deg,#FFFFFF,#F4F5F9)", display: "flex", alignItems: "center",
               padding: "0 16px", gap: 16, boxShadow: "0 4px 14px rgba(20,27,45,0.10)", opacity: a, transform: `translateX(${(1 - a) * 120}px)` }}>
-              <div style={{ background: BLEU, color: "#fff", borderRadius: 8, padding: "4px 10px", fontFamily: FONT, fontWeight: 800, fontSize: rowH * 0.32, minWidth: 74, textAlign: "center" }}>{m.heure}</div>
+              <div style={{ background: BLEU, color: SUR_P, borderRadius: 8, padding: "4px 10px", fontFamily: FONT, fontWeight: 800, fontSize: rowH * 0.32, minWidth: 74, textAlign: "center" }}>{m.heure}</div>
               <Pastille e={m.home} size={rowH * 0.62} />
               <div style={{ flex: 1, textAlign: "center", fontFamily: FONT, fontWeight: 800, fontSize: Math.min(32, rowH * 0.42), color: TXT }}>{m.home.nom} - {m.away.nom}</div>
               <Pastille e={m.away} size={rowH * 0.62} />
@@ -158,13 +178,13 @@ const Bandeau: React.FC<{ p: AvantMatchProps; actif: number; reveleMystere: bool
           const aa = cacheX && mys && mys.equipe.nom === x.away.nom ? null : x.away;
           return (
             <div key={i} style={{ display: "flex", gap: 3, padding: on ? "6px 8px" : "2px", borderRadius: 14, background: on ? "#fff" : "transparent",
-              border: on ? `3px solid ${BLEU}` : "3px solid transparent", opacity: on ? 1 : 0.55, boxShadow: on ? "0 4px 14px rgba(47,91,255,0.25)" : "none" }}>
+              border: on ? `3px solid ${BLEU}` : "3px solid transparent", opacity: on ? 1 : 0.55, boxShadow: on ? `0 4px 14px ${alpha(BLEU, 0.25)}` : "none" }}>
               <Pastille e={hh} size={on ? 40 : 26} /><Pastille e={aa} size={on ? 40 : 26} />
             </div>
           );
         })}
       </div>
-      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 36, color: TXT }}>{nomH} - {nomA}</div>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 36, color: TF }}>{nomH} - {nomA}</div>
     </div>
   );
 };
@@ -187,15 +207,15 @@ const CarteStats: React.FC<{ m: Match; t: number; at: number; flou: number; surl
   return (
     <div style={{ width: 900, position: "relative" }}>
       {onglet ? (
-        <div style={{ position: "absolute", top: -78, left: 0, background: BLEU, color: "#fff", borderRadius: "20px 20px 0 0", padding: "16px 28px",
-          fontFamily: FONT, fontWeight: 900, fontSize: 36, boxShadow: "0 -6px 20px rgba(47,91,255,0.25)" }}>{onglet}</div>
+        <div style={{ position: "absolute", top: -78, left: 0, background: BLEU, color: SUR_P, borderRadius: "20px 20px 0 0", padding: "16px 28px",
+          fontFamily: FONT, fontWeight: 900, fontSize: 36, boxShadow: `0 -6px 20px ${alpha(BLEU, 0.25)}` }}>{onglet}</div>
       ) : null}
       <div style={{ background: "#fff", borderRadius: onglet ? "0 24px 24px 24px" : 24, overflow: "hidden", boxShadow: "0 24px 60px rgba(20,27,45,0.16)" }}>
         <div style={{ height: 14, background: NUIT, display: "flex", gap: 6, padding: "0 12px", alignItems: "center" }}>
           {["#FF5F57", "#FEBC2E", "#28C840"].map((c) => <div key={c} style={{ width: 7, height: 7, borderRadius: 7, background: c }} />)}
         </div>
         {teteSombre ? (
-          <div style={{ background: `linear-gradient(180deg, ${NUIT}, #232C45)`, padding: "26px 40px 22px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ background: `linear-gradient(180deg, ${NUIT}, ${NUIT2})`, padding: "26px 40px 22px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, width: 220 }}>
               <Pastille e={home} size={110} /><span style={{ color: "#fff", fontFamily: FONT, fontWeight: 700, fontSize: 26 }}>{home ? home.nom : "?"}</span>
             </div>
@@ -262,15 +282,15 @@ const SceneIntro: React.FC<{ p: AvantMatchProps; m: Match; t0: number; t1: numbe
               display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 22,
               transform: `translateY(${(1 - b) * 400}px) rotate(${(i ? 4 : -4) * b}deg) scaleX(${flip})` }}>
               <Pastille e={e} size={160} />
-              <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 34, color: e ? TXT : BLEU }}>{e ? e.nom : "?"}</span>
+              <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 34, color: e ? TXT : PT() }}>{e ? e.nom : "?"}</span>
             </div>
           );
         })}
-        <div style={{ position: "absolute", left: "50%", top: 270, transform: `translateX(-50%) scale(${ressort(t, t0 + 0.6)})`, background: BLEU, color: "#fff",
-          borderRadius: 14, padding: "8px 16px", fontFamily: FONT, fontWeight: 900, fontSize: 32, boxShadow: "0 8px 24px rgba(47,91,255,0.4)" }}>{m.heure}</div>
+        <div style={{ position: "absolute", left: "50%", top: 270, transform: `translateX(-50%) scale(${ressort(t, t0 + 0.6)})`, background: BLEU, color: SUR_P,
+          borderRadius: 14, padding: "8px 16px", fontFamily: FONT, fontWeight: 900, fontSize: 32, boxShadow: `0 8px 24px ${alpha(BLEU, 0.4)}` }}>{m.heure}</div>
       </div>
       {m.piege ? (
-        <div style={{ position: "absolute", top: 1660, background: OR, color: TXT, borderRadius: 16, padding: "14px 30px", fontFamily: FONT, fontWeight: 900, fontSize: 40,
+        <div style={{ position: "absolute", top: 1660, background: OR, color: contraste(OR), borderRadius: 16, padding: "14px 30px", fontFamily: FONT, fontWeight: 900, fontSize: 40,
           transform: `scale(${ressort(t, t0 + 0.9)}) rotate(-3deg)`, boxShadow: "0 10px 30px rgba(232,180,0,0.4)" }}>⚠ LE MATCH PIÈGE</div>
       ) : null}
     </AbsoluteFill>
@@ -287,14 +307,14 @@ const SceneStat: React.FC<{ m: Match; s: Stat; idx: number; t0: number; t1: numb
   return (
     <AbsoluteFill style={{ alignItems: "center", opacity: 1 - sortie, filter: `blur(${sortie * 10}px)` }}>
       <div style={{ position: "absolute", top: 250, width: 960, textAlign: "center", opacity: ramp(t, t0 + 0.1), transform: `translateY(${(1 - ramp(t, t0 + 0.1)) * 20}px)` }}>
-        <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 46, color: TXT }}>{s.titre}</div>
+        <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 46, color: TF }}>{s.titre}</div>
         <div style={{ marginTop: 6, display: "flex", justifyContent: "center", alignItems: "baseline", gap: 16, height: 190 }}>
           {rev < 0.05 ? (
             <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 190, color: OR, transform: `rotate(${6 * Math.sin(t * 8)}deg)`, display: "inline-block" }}>?</span>
           ) : (
             <>
               <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 190, color: BLEU, transform: `scale(${1 + 0.15 * (1 - rev)})`, display: "inline-block" }}>{val}</span>
-              <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 74, color: TXT }}>sur {s.n}</span>
+              <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 74, color: TF }}>sur {s.n}</span>
             </>
           )}
         </div>
@@ -325,18 +345,18 @@ const SceneAvis: React.FC<{ m: Match; t0: number; t1: number; a?: Avis; label?: 
   const etiquette = label || `Avis ${m.numAvis ?? m.num}`;
   return (
     <AbsoluteFill style={{ alignItems: "center", opacity: 1 - sortie, filter: `blur(${sortie * 10}px)` }}>
-      <div style={{ position: "absolute", top: 300, fontFamily: FONT, fontWeight: 900, fontSize: 112, color: aucun ? TXT : BLEU, letterSpacing: -2,
+      <div style={{ position: "absolute", top: 300, fontFamily: FONT, fontWeight: 900, fontSize: 112, color: aucun ? TF : BLEU, letterSpacing: -2,
         transform: `scale(${0.6 + 0.4 * titre})`, opacity: titre }}>{aucun ? "PAS D'AVIS" : "NOTRE AVIS"}</div>
       <div style={{ position: "absolute", top: 480, width: 860, transform: `translateY(${(1 - boite) * 300}px)`, opacity: boite }}>
-        <div style={{ background: aucun ? "#9AA0B2" : BLEU, borderRadius: "24px 24px 24px 0", padding: "26px 34px", color: "#fff", fontFamily: FONT, fontWeight: 900,
-          fontSize: 50, lineHeight: 1.15, boxShadow: `0 20px 50px ${aucun ? "rgba(0,0,0,0.15)" : "rgba(47,91,255,0.35)"}` }}>
+        <div style={{ background: aucun ? "#9AA0B2" : BLEU, borderRadius: "24px 24px 24px 0", padding: "26px 34px", color: SUR_P, fontFamily: FONT, fontWeight: 900,
+          fontSize: 50, lineHeight: 1.15, boxShadow: `0 20px 50px ${aucun ? "rgba(0,0,0,0.15)" : `${alpha(BLEU, 0.35)}`}` }}>
           {aucun ? "Les chiffres ne tranchent pas" : `${etiquette} : ${av.texte}`}
         </div>
         {!aucun ? (
           <div style={{ marginTop: 18, background: "#fff", borderRadius: 18, padding: "20px 26px", display: "flex", alignItems: "center", gap: 16,
             boxShadow: "0 12px 34px rgba(20,27,45,0.14)", transform: `translateX(${(1 - ligne) * -200}px)`, opacity: ligne }}>
             <span style={{ flex: 1, fontFamily: FONT, fontWeight: 800, fontSize: 36, color: BLEU }}>{av.texte}</span>
-            <div style={{ width: 54, height: 54, borderRadius: 54, background: BLEU, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center",
+            <div style={{ width: 54, height: 54, borderRadius: 54, background: BLEU, color: SUR_P, display: "flex", alignItems: "center", justifyContent: "center",
               fontSize: 34, fontWeight: 900, transform: `scale(${coche})` }}>✓</div>
           </div>
         ) : null}
@@ -365,15 +385,15 @@ const SceneDernier: React.FC<{ d: Dernier; t0: number; t1: number }> = ({ d, t0,
   return (
     <AbsoluteFill style={{ alignItems: "center", opacity: 1 - sortie, filter: `blur(${sortie * 10}px)` }}>
       <div style={{ position: "absolute", top: 380, width: 900, transform: `translateY(${(1 - entree) * 400}px) scale(${0.9 + 0.1 * entree})`, opacity: entree }}>
-        <div style={{ display: "inline-block", background: BLEU, color: "#fff", borderRadius: "22px 22px 0 0", padding: "16px 28px", fontFamily: FONT,
-          fontWeight: 900, fontSize: 44, lineHeight: 1.1, maxWidth: 760, boxShadow: "0 -6px 20px rgba(47,91,255,0.25)" }}>{d.titre}</div>
+        <div style={{ display: "inline-block", background: BLEU, color: SUR_P, borderRadius: "22px 22px 0 0", padding: "16px 28px", fontFamily: FONT,
+          fontWeight: 900, fontSize: 44, lineHeight: 1.1, maxWidth: 760, boxShadow: `0 -6px 20px ${alpha(BLEU, 0.25)}` }}>{d.titre}</div>
         <div style={{ background: "#fff", borderRadius: "0 26px 26px 26px", boxShadow: "0 26px 60px rgba(20,27,45,0.16)", padding: "26px 30px 34px" }}>
           <div style={{ textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 26, color: GRIS }}>Dernier match · {d.comp}</div>
           <div style={{ marginTop: 22, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ width: 230, display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
               <Pastille e={d.home} size={130} /><span style={{ fontFamily: FONT, fontWeight: 800, fontSize: 30, color: TXT, textAlign: "center" }}>{d.home.nom}</span>
             </div>
-            <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 130, color: rev < 0.5 ? OR : TXT, transform: `scale(${1 + 0.25 * Math.sin(Math.PI * rev)})`,
+            <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 130, color: rev < 0.5 ? PT() : TXT, transform: `scale(${1 + 0.25 * Math.sin(Math.PI * rev)})`,
               display: "flex", gap: 18 }}>
               <span>{score(d.sh)}</span><span style={{ color: GRIS }}>–</span><span>{score(d.sa)}</span>
             </div>
@@ -397,7 +417,7 @@ const AccrocheMatch: React.FC<{ p: AvantMatchProps }> = ({ p }) => {
     <AbsoluteFill style={{ alignItems: "center", opacity: 1 - sortie, filter: `blur(${sortie * 12}px)` }}>
       <AbsoluteFill style={{ background: `linear-gradient(120deg, ${m.home.c1}33 0%, transparent 45%, transparent 55%, ${m.away.c1}33 100%)` }} />
       <div style={{ marginTop: 150, textAlign: "center", opacity: ramp(t, 0.05) }}>
-        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 44, color: TXT }}>{m.home.nom} - {m.away.nom}</div>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 44, color: TF }}>{m.home.nom} - {m.away.nom}</div>
         <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: 30, color: BLEU, marginTop: 6 }}>{p.pastille.charAt(0) + p.pastille.slice(1).toLowerCase()} · {m.ligue}</div>
       </div>
       <div style={{ position: "absolute", top: 330, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 10 }}>
@@ -411,18 +431,18 @@ const AccrocheMatch: React.FC<{ p: AvantMatchProps }> = ({ p }) => {
         ))}
       </div>
       <div style={{ position: "absolute", top: 850, width: 900, transform: `scale(${0.8 + 0.2 * ressort(t, 0.4)})` }}>
-        <div style={{ background: BLEU, borderRadius: 30, padding: "30px 20px", textAlign: "center", boxShadow: "0 24px 60px rgba(47,91,255,0.4)" }}>
-          <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 92, color: "#fff", lineHeight: 1 }}>ON ANALYSE</div>
-          <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 58, color: "#fff", marginTop: 12 }}>{m.home.nom.toUpperCase()} - {m.away.nom.toUpperCase()}</div>
+        <div style={{ background: BLEU, borderRadius: 30, padding: "30px 20px", textAlign: "center", boxShadow: `0 24px 60px ${alpha(BLEU, 0.4)}` }}>
+          <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 92, color: SUR_P, lineHeight: 1 }}>ON ANALYSE</div>
+          <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 58, color: SUR_P, marginTop: 12 }}>{m.home.nom.toUpperCase()} - {m.away.nom.toUpperCase()}</div>
         </div>
         <div style={{ margin: "0 30px", background: "#fff", borderRadius: "0 0 22px 22px", padding: "18px 24px", display: "flex", alignItems: "center",
           justifyContent: "space-between", boxShadow: "0 10px 30px rgba(20,27,45,0.10)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}><Pastille e={m.home} size={60} /><span style={{ fontFamily: FONT, fontWeight: 800, fontSize: 30 }}>{m.home.nom}</span></div>
-          <div style={{ background: BLEU, color: "#fff", borderRadius: 12, padding: "6px 14px", fontFamily: FONT, fontWeight: 900, fontSize: 32 }}>{m.heure}</div>
+          <div style={{ background: BLEU, color: SUR_P, borderRadius: 12, padding: "6px 14px", fontFamily: FONT, fontWeight: 900, fontSize: 32 }}>{m.heure}</div>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}><span style={{ fontFamily: FONT, fontWeight: 800, fontSize: 30 }}>{m.away.nom}</span><Pastille e={m.away} size={60} /></div>
         </div>
         {m.avis2 ? (
-          <div style={{ marginTop: 26, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 40, color: TXT, opacity: ramp(t, 1.0) }}>
+          <div style={{ marginTop: 26, textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 40, color: TF, opacity: ramp(t, 1.0) }}>
             2 avis <span style={{ color: BLEU }}>? ?</span></div>
         ) : null}
       </div>
@@ -436,20 +456,21 @@ const Fin: React.FC<{ p: AvantMatchProps; t0: number }> = ({ p, t0 }) => {
   return (
     <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", gap: 40 }}>
       <div style={{ transform: `scale(${0.7 + 0.3 * a})`, opacity: a, textAlign: "center" }}>
-        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 96, color: TXT, lineHeight: 1.05 }}>ABONNE-TOI</div>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 96, color: TF, lineHeight: 1.05 }}>ABONNE-TOI</div>
         <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 60, color: BLEU, marginTop: 12 }}>une analyse chaque jour</div>
       </div>
-      <div style={{ background: BLEU, color: "#fff", borderRadius: 22, padding: "24px 44px", fontFamily: FONT, fontWeight: 900, fontSize: 52,
-        transform: `translateY(${(1 - ressort(t, t0 + 0.5)) * 200}px) scale(${1 + 0.03 * Math.sin(t * 5)})`, boxShadow: "0 18px 50px rgba(47,91,255,0.4)" }}>
+      <div style={{ background: BLEU, color: SUR_P, borderRadius: 22, padding: "24px 44px", fontFamily: FONT, fontWeight: 900, fontSize: 52,
+        transform: `translateY(${(1 - ressort(t, t0 + 0.5)) * 200}px) scale(${1 + 0.03 * Math.sin(t * 5)})`, boxShadow: `0 18px 50px ${alpha(BLEU, 0.4)}` }}>
         LIEN EN BIO 👆
       </div>
-      <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 34, color: GRIS, opacity: ramp(t, t0 + 0.8) }}>{p.handle}</div>
+      <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 34, color: GF, opacity: ramp(t, t0 + 0.8) }}>{p.handle}</div>
     </AbsoluteFill>
   );
 };
 
 /* ------------------------------------------------------------ vidéo complète */
 export const AvantMatch: React.FC<AvantMatchProps> = (p) => {
+  appliquerTheme(p.theme);  // avant tout le reste : les scènes lisent les couleurs du thème
   const t = useT();
   const { fps } = useVideoConfig();
   const blocs = p.tl.blocs;
@@ -491,7 +512,7 @@ export const AvantMatch: React.FC<AvantMatchProps> = (p) => {
         })() : null}
         {enFin ? <Fin p={p} t0={p.tl.fin} /> : null}
       </AbsoluteFill>
-      <div style={{ position: "absolute", bottom: 46, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 24, color: GRIS, letterSpacing: 1 }}>
+      <div style={{ position: "absolute", bottom: 46, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 24, color: GF, letterSpacing: 1 }}>
         {p.marque} · contenu créé avec l'IA
       </div>
       {p.musique ? <Audio src={staticFile(p.musique)} volume={0.08} loop /> : null}
