@@ -334,3 +334,12 @@
 19:25:05   Nottingham : 0 photos (63 s)
 19:25:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
 19:26:08   Crystal Palace : 0 photos (63 s)
+19:26:12       Wikimedia 429, attente 48 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+19:27:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+19:28:01   Brighton Hove : 0 photos (111 s)
+19:28:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+19:29:04   Brentford : 0 photos (63 s)
+19:29:10       Wikimedia 429, attente 50 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+19:30:08   Bournemouth : 0 photos (64 s)
+19:30:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+19:31:11   Coventry City : 0 photos (63 s)
