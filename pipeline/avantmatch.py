@@ -110,16 +110,18 @@ TESTS = {
     "marque": lambda r: r["gf"] > 0,
     "encaisse": lambda r: r["ga"] > 0,
     "plus3": lambda r: r["gf"] + r["ga"] >= 3,
+    "plus2": lambda r: r["gf"] + r["ga"] >= 2,
+    "moins5": lambda r: r["gf"] + r["ga"] <= 4,
     "moins3": lambda r: r["gf"] + r["ga"] < 3,
     "mene_mt": lambda r: r["hf"] > r["ha"],
     "but_2mt": lambda r: r["gf"] - r["hf"] > 0,
     "max2": lambda r: r["gf"] <= 2,
 }
 LIBELLE = {"btts": "Les deux équipes marquent", "invaincu": "Sans défaite", "victoire": "Victoires", "defaite": "Défaites",
-           "marque": "A marqué", "encaisse": "A encaissé", "plus3": "3 buts ou plus", "moins3": "Moins de 3 buts",
+           "marque": "A marqué", "encaisse": "A encaissé", "plus3": "3 buts ou plus", "moins3": "Moins de 3 buts", "plus2": "2 buts ou plus", "moins5": "4 buts au plus",
            "mene_mt": "Mène à la pause", "but_2mt": "But en 2e mi-temps", "max2": "Au plus 2 buts marqués"}
 TITRE = {"btts": "Les deux équipes", "invaincu": "sans défaite", "victoire": "victoires", "defaite": "défaites",
-         "marque": "a marqué", "encaisse": "a encaissé", "plus3": "3 buts ou plus", "moins3": "moins de 3 buts",
+         "marque": "a marqué", "encaisse": "a encaissé", "plus3": "3 buts ou plus", "moins3": "moins de 3 buts", "plus2": "2 buts ou plus", "moins5": "4 buts au plus",
          "mene_mt": "mène à la pause", "but_2mt": "but en 2e mi-temps", "max2": "au plus 2 buts"}
 
 
@@ -141,11 +143,14 @@ def phrase(nom: str, cle: str, k: int, n: int, ou: str = "") -> str:
         "marque": (f"{nom} a marqué dans chacun de {de}." if tous else f"{nom} a marqué dans {de}."),
         "encaisse": (f"{nom} a encaissé dans chacun de {de}." if tous else f"{nom} a encaissé au moins un but dans {de}."),
         "plus3": f"Il y a eu au moins trois buts dans {k} des {n} derniers matchs de {nom}{ou}.",
+        "plus2": f"Il y a eu au moins deux buts dans {k} des {n} derniers matchs de {nom}{ou}.",
+        "moins5": f"Au plus quatre buts dans {k} des {n} derniers matchs de {nom}{ou}.",
         "moins3": f"Moins de trois buts dans {k} des {n} derniers matchs de {nom}{ou}.",
         "mene_mt": f"{nom} menait à la pause dans {k} de ses {n} derniers matchs{ou}.",
         "but_2mt": (f"{nom} a marqué en deuxième mi-temps dans chacun de {de}." if tous else f"{nom} a marqué en deuxième mi-temps dans {de}."),
         "max2": f"{nom} a marqué au plus deux buts dans {de}.",
     }[cle]
+    p = p.replace(f"dans {n} des {n} derniers", f"dans chacun des {n} derniers")
     return p.replace("ses 1 derniers matchs", "son dernier match")
 
 
@@ -219,14 +224,37 @@ def avis(m: dict, fh: list[dict], fa: list[dict], deja: dict[str, int], exclure:
         c.append(((m3h + m3a) / 2, "moins3", "Moins de 3 buts dans le match",
                   [_stat(H, fh, "moins3"), _stat(A, fa, "moins3")], "moins3"))
 
+    # secours, calculés à chaque fois : on donne TOUJOURS un avis, le plus solide des chiffres disponibles
+    secours = []
+    p2h, p2a = tx("plus2", fh)[0], tx("plus2", fa)[0]
+    secours.append(((p2h + p2a) / 2 - 0.12, "plus2", "Au moins 2 buts dans le match",
+                    [_stat(H, fh, "plus2"), _stat(A, fa, "plus2")], "plus2"))
+    m5h, m5a = tx("moins5", fh)[0], tx("moins5", fa)[0]
+    secours.append(((m5h + m5a) / 2 - 0.2, "moins5", "Pas plus de 4 buts dans le match",
+                    [_stat(H, fh, "moins5"), _stat(A, fa, "moins5")], "moins5"))
+    for eq, f, opp, fo, cote in ((H, fh, A, fa, "home"), (A, fa, H, fh, "away")):
+        inv, vo = tx("invaincu", f)[0], tx("victoire", fo)[0]
+        secours.append((0.85 * inv - 0.25 * vo + 0.1, f"nonperd_{cote}", f"{eq['nom']} ne perd pas",
+                        [_stat(eq, f, "invaincu"), _stat(opp, fo, "victoire")], f"nonperd_{cote}"))
+        mq, enc = tx("marque", f)[0], tx("encaisse", fo)[0]
+        secours.append(((mq + enc) / 2 - 0.08, f"marque_{cote}", f"{eq['nom']} marque au moins un but",
+                        [_stat(eq, f, "marque"), _stat(opp, fo, "encaisse")], f"marque_{cote}"))
+    secours.append(((bh + ba) / 2 - 0.1, "btts", "Les deux équipes marquent",
+                    [_stat(H, fh, "btts"), _stat(A, fa, "encaisse")], "les_deux_marquent"))
+    secours.append(((m3h + m3a) / 2 - 0.1, "moins3", "Moins de 3 buts dans le match",
+                    [_stat(H, fh, "moins3"), _stat(A, fa, "moins3")], "moins3"))
+
     def note(x):
         base = x[1].split("_")[0]
         return x[0] - 0.08 * deja.get(base, 0)
 
     if exclure:
         c = [x for x in c if x[1].split("_")[0] != exclure and x[4] != exclure]
+        secours = [x for x in secours if x[1].split("_")[0] != exclure and x[4] != exclure]
     c.sort(key=note, reverse=True)
-    if not c or note(c[0]) < 0.58:
+    if (not c or note(c[0]) < 0.58) and any(s["n"] for x in secours for s in x[3]):
+        c = sorted(c + [x for x in secours if all(s["n"] for s in x[3])], key=note, reverse=True)
+    if not c:
         # pas d'avis : on montre quand même le chiffre le plus frappant du match
         tous = [_stat(e, f, k) for e, f in ((H, fh), (A, fa)) for k in ("invaincu", "marque", "encaisse", "btts", "victoire")]
         tous = [s for s in tous if s["n"]]
@@ -542,4 +570,6 @@ def verifier(verif: str, ft: dict, ht: dict) -> bool | None:
         "max2": mien <= 2,
         "plus3": h + a >= 3,
         "moins3": h + a < 3,
+        "plus2": h + a >= 2,
+        "moins5": h + a <= 4,
     }.get(base)
