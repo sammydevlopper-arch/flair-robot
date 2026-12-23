@@ -310,12 +310,13 @@ def club(team: dict, credits: dict) -> None:
     cands = []
     qc = qid_club(team.get("name") or team.get("shortName"))
     sp = joueurs_club_sparql(qc) if qc else []
+    sans_effectif = not noms_effectif  # football-data n'a pas l'effectif de certains clubs : on se fie à Wikidata
     for j in sp:
         n = _norm(j["nom"])
         cle = n if n in noms_effectif else (nom_famille.get((n.split()[-1], n.split()[0][0])) if len(n.split()) >= 2 else None)
-        if not cle:  # pas dans l'effectif actuel de football-data : prêté, parti ou jeune
+        if not cle and not sans_effectif:  # pas dans l'effectif actuel de football-data : prêté, parti ou jeune
             continue
-        g = postes[cle]
+        g = postes[cle] if cle else 1
         if g == 3:
             continue
         j["notoriete"] = (vues_recentes(j["titre_en"]) if j["titre_en"] else 0) or j["sl"] * 900  # vues indisponibles : estimation
