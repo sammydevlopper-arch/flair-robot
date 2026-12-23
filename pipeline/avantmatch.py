@@ -68,9 +68,35 @@ def forme(team_id: int, n: int = 10) -> list[dict]:
         dom = m["homeTeam"]["id"] == team_id
         gf, ga = (ft["home"], ft["away"]) if dom else (ft["away"], ft["home"])
         hf, ha = ((ht.get("home"), ht.get("away")) if dom else (ht.get("away"), ht.get("home")))
+        adv = m["awayTeam"] if dom else m["homeTeam"]
         out.append({"dom": dom, "gf": gf, "ga": ga, "hf": hf if hf is not None else 0, "ha": ha if ha is not None else 0,
-                    "mt": hf is not None})
+                    "mt": hf is not None, "adv": _equipe_fd(adv) | {"id": adv["id"]}, "date": m["utcDate"][:10],
+                    "comp": NOMS_LIGUE.get(m["competition"]["code"], m["competition"].get("name", ""))})
     return out[:n]
+
+
+# ------------------------------------------------------------------ dernier match (score caché puis révélé)
+def dernier_match(eq: dict, f: list[dict]) -> dict | None:
+    if not f or "adv" not in f[0]:
+        return None
+    r = f[0]
+    gf, ga, T, adv = r["gf"], r["ga"], eq["nom"], r["adv"]
+    if gf + ga >= 5:
+        titre, force = f"{T} sort d'un match fou", 3
+    elif gf - ga >= 3:
+        titre, force = f"{T} sort d'une large victoire", 2
+    elif ga - gf >= 3:
+        titre, force = f"{T} sort d'une lourde défaite", 2
+    elif gf > ga:
+        titre, force = f"{T} reste sur une victoire", 1
+    elif gf < ga:
+        titre, force = f"{T} reste sur une défaite", 1
+    else:
+        titre, force = f"{T} reste sur un nul", 0
+    contre = f"{gf} à {ga} contre {adv['nom']}" if gf != ga else f"{gf} partout contre {adv['nom']}"
+    home, away, sh, sa = (eq, adv, gf, ga) if r["dom"] else (adv, eq, ga, gf)
+    return {"titre": titre, "force": force, "voix": f"{titre} : {contre}.", "comp": r.get("comp", ""),
+            "home": home, "away": away, "sh": sh, "sa": sa, "equipe": T}
 
 
 # ------------------------------------------------------------------ chiffres
@@ -140,7 +166,7 @@ def _cartes(m: dict, fh: list[dict], fa: list[dict]) -> list[dict]:
     return lignes
 
 
-def avis(m: dict, fh: list[dict], fa: list[dict], deja: dict[str, int]) -> dict:
+def avis(m: dict, fh: list[dict], fa: list[dict], deja: dict[str, int], exclure: str | None = None) -> dict:
     H, A = m["home"], m["away"]
     c = []  # (score, type, texte, [stats], verif)
 
@@ -195,6 +221,8 @@ def avis(m: dict, fh: list[dict], fa: list[dict], deja: dict[str, int]) -> dict:
         base = x[1].split("_")[0]
         return x[0] - 0.08 * deja.get(base, 0)
 
+    if exclure:
+        c = [x for x in c if x[1].split("_")[0] != exclure and x[4] != exclure]
     c.sort(key=note, reverse=True)
     if not c or note(c[0]) < 0.58:
         # pas d'avis : on montre quand même le chiffre le plus frappant du match
@@ -283,11 +311,18 @@ def titre(fmt: str, ligue: str, n: int, jour: dt.date | None) -> tuple[str, str,
         return (jj, f"ON ANALYSE LES [{n} GROS MATCHS] DE [CE {jj}] !!", f"Ce {j}, on analyse les {n} gros matchs du jour !")
     if fmt == "pieges":
         return (jj, f"LES [{n} MATCHS PIÈGES] DE [CE {jj}] !!", f"Ce {j}, attention aux {n} matchs pièges !")
+    if fmt == "chocs":
+        return (jj, f"LES [{n} CHOCS] DE [{jj}] !!", f"Les {n} chocs de ce {j} !")
+    if fmt == "match":
+        return (jj, "ON ANALYSE", f"Ce {j}, on analyse")
     return (jj, f"ON ANALYSE LES [{n} MATCHS] DE [{ligue.upper()}] !!", f"Ce {j}, on analyse les {n} matchs de {ligue} !")
 
 
 def script(fmt: str, ligue: str, jour: dt.date | None, blocs: list[dict], mys: dict | None) -> dict:
     pastille, ecran, accroche = titre(fmt, ligue, len(blocs), jour)
+    if fmt == "match" and blocs:
+        b = blocs[0]
+        accroche = f"{accroche} {b['home']['nom']} contre {b['away']['nom']} : {'deux avis' if b.get('avis2') else 'notre avis'} à la fin !"
     if mys:
         accroche += f" Et regarde bien cette équipe, qui joue contre {mys['adversaire']['nom']} : {mys['vp']}. Qui est-ce ? Réponse à la fin."
     out_blocs = []
@@ -299,17 +334,30 @@ def script(fmt: str, ligue: str, jour: dt.date | None, blocs: list[dict], mys: d
             intro = f"{ORD[min(i, len(ORD) - 1)] if i < len(blocs) - 1 else 'Et enfin'} : {b['home']['nom']} contre {b['away']['nom']}."
             if b.get("piege"):
                 intro += f" Le match piège pour {b['piege']}."
-        out_blocs.append({"intro": intro, "stats": [s["voix"] for s in b["avis"]["stats"][: b["nb_stats"]]], "avis": b["avis"]["voix"]})
+        if fmt == "match":
+            intro = f"{b['home']['nom']} contre {b['away']['nom']}, {b['ligue']}, à {b['heure'].replace('h', ' heures ')}."
+        stats = [s["voix"] for s in b["avis"]["stats"][: b["nb_stats"]]]
+        if b.get("avis2"):
+            stats += [s["voix"] for s in b["avis2"]["stats"][:1] if s["voix"] not in stats]
+        a1 = b["avis"]["voix"]
+        a2 = ""
+        if b.get("avis2"):
+            a1 = a1.replace("Notre avis :", "Avis numéro un :")
+            a2 = b["avis2"]["voix"].replace("Notre avis :", "Avis numéro deux :")
+        out_blocs.append({"intro": intro, "derniers": [d["voix"] for d in b.get("derniers", [])], "stats": stats, "avis": a1, "avis2": a2})
     fin = "Abonne-toi pour les analyses de chaque jour, et retrouve-nous avec le lien en bio."
     return {"pastille": pastille, "ecran": ecran, "accroche": accroche, "blocs": out_blocs, "fin": fin.strip()}
 
 
 def legende(fmt: str, ligue: str, blocs: list[dict], jour: dt.date | None) -> str:
     _, _, phrase_titre = titre(fmt, ligue, len(blocs), jour)
+    if fmt == "match" and blocs:
+        phrase_titre += f" {blocs[0]['home']['nom']} – {blocs[0]['away']['nom']} !"
     lignes = [phrase_titre, ""]
     for b in blocs:
         a = b["avis"]
-        lignes.append(f"• {b['home']['nom']} – {b['away']['nom']} ({b['heure']}) : {a['texte']}")
+        lignes.append(f"• {b['home']['nom']} – {b['away']['nom']} ({b['heure']}) : {a['texte']}"
+                      + (f" ; {b['avis2']['texte']}" if b.get("avis2") else ""))
     tags = {"Premier League": "#premierleague", "Liga": "#laliga", "Serie A": "#seriea", "Bundesliga": "#bundesliga",
             "Ligue 1": "#ligue1", "Ligue des champions": "#liguedeschampions"}
     lignes += ["", "Analyse basée sur les 10 derniers matchs de chaque équipe. Contenu créé avec l'IA.",
@@ -330,9 +378,16 @@ def preparer(fmt: str, ms: list[dict], max_matchs: int, graine: str) -> tuple[li
                 formes[eq["id"]] = []
         return formes[eq["id"]]
 
+    ordre_gros = lambda m: (-(est_gros(m["home"]) + est_gros(m["away"])), PRIORITE.index(m["code"]) if m["code"] in PRIORITE else 99)  # noqa: E731
     if fmt in ("gros", "pieges"):
-        ms = sorted(ms, key=lambda m: (-(est_gros(m["home"]) + est_gros(m["away"])), PRIORITE.index(m["code"]) if m["code"] in PRIORITE else 99))
+        ms = sorted(ms, key=ordre_gros)
         ms = [m for m in ms if est_gros(m["home"]) or est_gros(m["away"])][: max_matchs * (2 if fmt == "pieges" else 1)]
+    elif fmt == "chocs":  # les affiches entre deux gros, sinon celles qui ont au moins un gros
+        ms = sorted([m for m in ms if est_gros(m["home"]) or est_gros(m["away"])], key=ordre_gros)
+        deux = [m for m in ms if est_gros(m["home"]) and est_gros(m["away"])]
+        ms = (deux + [m for m in ms if m not in deux])[:max_matchs]
+    elif fmt == "match":  # la plus grosse affiche du jour
+        ms = sorted(ms, key=ordre_gros)[:1]
     else:
         ms = ms[:max_matchs]
     blocs, deja = [], {}
@@ -342,18 +397,34 @@ def preparer(fmt: str, ms: list[dict], max_matchs: int, graine: str) -> tuple[li
         b["piege"] = piege(m, fh, fa)
         b["avis"] = avis(m, fh, fa, deja)
         b["cartes"] = _cartes(m, fh, fa)
-        b["nb_stats"] = 2 if fmt in ("gros", "pieges") else 1
+        b["nb_stats"] = 3 if fmt == "match" else 2 if fmt in ("gros", "pieges", "chocs") else 1
+        if fmt == "match":  # deux avis sur le même match
+            a2 = avis(m, fh, fa, deja, exclure=(b["avis"]["type"].split("_")[0] if b["avis"]["verif"] else None))
+            b["avis2"] = a2 if a2["verif"] else None
+        dh, da = dernier_match(m["home"], fh), dernier_match(m["away"], fa)
+        if fmt == "match":
+            b["derniers"] = [d for d in (dh, da) if d]
+        elif fmt in ("gros", "pieges", "chocs"):
+            b["derniers"] = [d for d in sorted([x for x in (dh, da) if x], key=lambda d: -d["force"])[:1]]
+        else:
+            b["derniers"] = [d for d in sorted([x for x in (dh, da) if x and x["force"] >= 2], key=lambda d: -d["force"])[:1]]
         blocs.append(b)
     if fmt == "pieges":
         blocs = [b for b in blocs if b["piege"]][:max_matchs]
-    elif fmt != "gros":
+    elif fmt not in ("gros", "chocs", "match"):
         vus = 0
         for b in blocs:
             if b["piege"]:
                 vus += 1
                 if vus > 2:
                     b["piege"] = None
-    mys = mystere(blocs, formes, graine)
+    if fmt in ("journee", "soiree"):  # au plus 3 « dernier match » par vidéo, les plus frappants
+        tous = sorted([(d["force"], i) for i, b in enumerate(blocs) for d in b["derniers"]], reverse=True)
+        garder = {i for _, i in tous[:3]}
+        for i, b in enumerate(blocs):
+            if i not in garder:
+                b["derniers"] = []
+    mys = mystere(blocs, formes, graine) if fmt != "match" else None
     if mys:  # comme la vidéo modèle : le match de l'équipe mystère passe en dernier, son nom est révélé à la fin
         blocs.append(blocs.pop(mys["index"]))
         mys["index"] = len(blocs) - 1

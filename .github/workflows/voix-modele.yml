@@ -1,0 +1,31 @@
+# Comprendre la voix des vidéos modèles (transcription gratuite, débit, pauses). Ne publie rien.
+# Les sons ne sont pas gardés : seules la transcription et les mesures vont dans voix/sorties.
+name: Analyse de la voix modèle
+
+on:
+  push:
+    branches: [claude/project-thread-9295jb]
+    paths: [voix/lancer.txt]
+
+permissions:
+  contents: write
+
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q yt-dlp faster-whisper numpy
+      - run: python voix/analyser_voix.py small
+      - name: Garder la transcription (pas les sons)
+        run: |
+          git config user.name "flair-robot"; git config user.email "actions@users.noreply.github.com"
+          git rm -q --cached voix/entrees/*.mp3 2>/dev/null || true
+          git add voix/sorties
+          git commit -qm "Analyse de la voix modèle : transcriptions et mesures" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && break; sleep 5; done
