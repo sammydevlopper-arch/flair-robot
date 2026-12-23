@@ -646,5 +646,23 @@
   "tla": "VIK",
   "logo": "5720.png",
   "couleurs": "Dark Blue / White"
+ },
+ "5721": {
+  "nom": "Bodø/Glimt",
+  "tla": "FK",
+  "logo": "5721.png",
+  "couleurs": "Yellow / Black"
+ },
+ "7509": {
+  "nom": "Sl. Bratislava",
+  "tla": "SBA",
+  "logo": "7509.png",
+  "couleurs": "Light Blue / White"
+ },
+ "10233": {
+  "nom": "Sabah FK",
+  "tla": "SAB",
+  "logo": "10233.png",
+  "couleurs": null
  }
 }
