@@ -454,5 +454,17 @@
   "tla": "SCP",
   "logo": "29.png",
   "couleurs": "Black / Blue"
+ },
+ "719": {
+  "nom": "Elversberg",
+  "tla": "ELV",
+  "logo": "719.png",
+  "couleurs": "Black / White"
+ },
+ "721": {
+  "nom": "RB Leipzig",
+  "tla": "RBL",
+  "logo": "721.png",
+  "couleurs": "White / Red"
  }
 }
