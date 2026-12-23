@@ -1451,6 +1451,22 @@
     "auteur": "Paté kroute",
     "page": "https://commons.wikimedia.org/wiki/File:Mikautadze_asse_ol_2425.png",
     "date": "2025-04-20"
+   },
+   {
+    "joueur": "Tajon Buchanan",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Tajon_Buchanan_Canada_v_Qatar_18_June_2026-094.jpg",
+    "date": "2026-06-18"
+   },
+   {
+    "joueur": "Pape Gueye",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Pape_Gueye_France_v_Senegal_16_June_2026-359_(cropped).jpg",
+    "date": "2026-06-16"
    }
   ],
   "sans_photo_libre": []
@@ -1484,53 +1500,64 @@
    }
   ],
   "sans_photo_libre": [
-   "Arnaut Danjuma"
+   "Arnaut Danjuma",
+   "Ryūnosuke Satō"
   ]
  },
  "263": {
   "club": "Alavés",
   "joueurs": [
    {
-    "joueur": "Denís Suárez",
+    "joueur": "Mariano Díaz",
     "fichier": "1.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Антон Зайцев",
+    "page": "https://commons.wikimedia.org/wiki/File:CSKA-RM18_(21)_Mariano_D%C3%ADaz_Mej%C3%ADa_2018-10-03.jpg",
+    "date": "2018-10-03"
+   },
+   {
+    "joueur": "Denís Suárez",
+    "fichier": "2.webp",
     "licence": "CC BY 2.0",
     "auteur": "Catherine Kõrtsmik from Tallinn, Estonia",
-    "page": "https://commons.wikimedia.org/wiki/File:Denis_Su%C3%A1rez_(3)_(cropped).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Denis_Su%C3%A1rez.jpg",
     "date": "2012-07-06"
    },
    {
-    "joueur": "Ander Guevara",
-    "fichier": "2.webp",
-    "licence": "CC BY-SA 2.0",
-    "auteur": "Giovanni Batista Rodriguez from San Sebastian-Donostia, España",
-    "page": "https://commons.wikimedia.org/wiki/File:DSC_2424_(51299094836)_(Guevara).jpg",
-    "date": "2021-07-08"
+    "joueur": "Lucas Boyé",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Savvasg21",
+    "page": "https://commons.wikimedia.org/wiki/File:Lucas_boye_celtic_aek.jpg",
+    "date": "2018-08-08"
    },
    {
-    "joueur": "Carlos Benavidez",
-    "fichier": "3.webp",
-    "licence": "CC BY-SA 2.0",
-    "auteur": "Agencia de Noticias ANDES",
-    "page": "https://commons.wikimedia.org/wiki/File:URUGUAY_vs_BRASIL_SUDAMERICANO_SUB_20_(Carlos_Benav%C3%ADde).jpg",
-    "date": "2017-02-02"
+    "joueur": "Jonathan Castro Otto",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Roi González Villa (Vivaelcelta)",
+    "page": "https://commons.wikimedia.org/wiki/File:Jonathan_Castro_Otto.JPG",
+    "date": "2015-05-10"
    }
   ],
   "sans_photo_libre": [
-   "Ángel Pérez",
+   "Ander Guevara",
    "Abde Rebbach",
-   "Aitor Mañas"
+   "Nicolás Valentini",
+   "Mikel Rodríguez",
+   "Selu Diallo"
   ]
  },
  "285": {
   "club": "Elche",
   "joueurs": [
    {
-    "joueur": "Thomas Lemar",
+    "joueur": "Ezequiel Ponce",
     "fichier": "1.webp",
-    "licence": "CC BY 4.0",
-    "auteur": "Russian Presidential Press and Information Office",
-    "page": "https://commons.wikimedia.org/wiki/File:France_champion_of_the_Football_World_Cup_Russia_2018_(Mabpp%C3%A9,_Griezmann,_Nabil_Fekir,_Olivier_Giroud)).jpg",
-    "date": "2018-07-15"
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Анна Нэсси",
+    "page": "https://commons.wikimedia.org/wiki/File:Ezequiel_Ponce_(SPA-KHI21).jpg",
+    "date": "2021-09-11"
    },
    {
     "joueur": "Federico Redondo",
@@ -1541,15 +1568,31 @@
     "date": "2025-07-09"
    },
    {
-    "joueur": "Ezequiel Ponce",
+    "joueur": "Grady Diangana",
     "fichier": "3.webp",
-    "licence": "CC BY-SA 3.0",
-    "auteur": "Анна Нэсси",
-    "page": "https://commons.wikimedia.org/wiki/File:Ezequiel_Ponce_(SPA-KHI21).jpg",
-    "date": "2021-09-11"
+    "licence": "CC BY-SA 4.0",
+    "auteur": "--Steindy (talk) 16:18, 29 August 2019 (UTC)",
+    "page": "https://commons.wikimedia.org/wiki/File:Hertha_BSC_vs._West_Ham_United_20190731_(194).jpg",
+    "date": "2019-07-31"
+   },
+   {
+    "joueur": "Lucas Cepeda",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Carlos Figueroa Rojas",
+    "page": "https://commons.wikimedia.org/wiki/File:Lucas_Cepeda_Copiap%C3%B3_v_Colo-Colo_20241110_11.jpg",
+    "date": "2024-11-10"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Thomas Lemar",
+   "Germán Valera",
+   "Fernando Niño",
+   "Yago Santiago",
+   "Ali Houary",
+   "Abiel Osorio",
+   "Tete Morente"
+  ]
  },
  "558": {
   "club": "Celta",

@@ -674,3 +674,9 @@
 23:07:33       Wikimedia 429, attente 27 s
 23:09:53       Wikimedia 429, attente 15 s
 23:10:22   Real Sociedad : 5 photos (203 s)
+23:11:00   Villarreal : 5 photos (36 s)
+23:11:28   Valencia : 3 photos (28 s)
+23:12:12   Alavés : 4 photos (44 s)
+23:12:35       Wikimedia 429, attente 25 s
+23:14:34       Wikimedia 429, attente 26 s
+23:15:16   Elche : 4 photos (184 s)
