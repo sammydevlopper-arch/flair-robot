@@ -1,0 +1,32 @@
+[
+  {
+    "match_id": 560702,
+    "ligue": "Premier League",
+    "date": "2026-12-26T12:30:00Z",
+    "home": "Aston Villa",
+    "away": "Leeds United",
+    "avis": "Leeds United ne perd pas",
+    "verif": "nonperd_away",
+    "video": "chocs_toutes_2026-12-26"
+  },
+  {
+    "match_id": 560709,
+    "ligue": "Premier League",
+    "date": "2026-12-26T15:00:00Z",
+    "home": "Tottenham",
+    "away": "Bournemouth",
+    "avis": "Tottenham marque au plus 2 buts",
+    "verif": "max2_home",
+    "video": "chocs_toutes_2026-12-26"
+  },
+  {
+    "match_id": 560707,
+    "ligue": "Premier League",
+    "date": "2026-12-26T20:00:00Z",
+    "home": "Newcastle",
+    "away": "Man City",
+    "avis": "Man City marque au moins un but",
+    "verif": "marque_away",
+    "video": "chocs_toutes_2026-12-26"
+  }
+]
