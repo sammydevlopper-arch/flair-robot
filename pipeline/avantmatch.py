@@ -363,7 +363,8 @@ def script(fmt: str, ligue: str, jour: dt.date | None, blocs: list[dict], mys: d
                     f"et {'on a deux avis' if b.get('avis2') else 'on a un avis'} pour toi à la fin !")
     if mys:
         vp = mys["vp"].replace("elle ", "", 1)
-        accroche = (f"{accroche} Et parmi les {2 * len(blocs)} équipes {j}, une seule {vp}. "
+        ou_ = f"les {2 * len(blocs)} équipes {j}" if JOURS[jour.weekday() if jour else 0] not in accroche.lower() else f"ces {2 * len(blocs)} équipes"
+        accroche = (f"{accroche} Et parmi {ou_}, une seule {vp}. "
                     f"⟨vif⟩À toi de la trouver avant la fin !")
     # « ⟨vif⟩ » au milieu ne sert à rien : la voix ne lit qu'un repère en tête ; on l'enlève
     accroche = accroche.replace("⟨vif⟩", "")
@@ -397,7 +398,8 @@ def script(fmt: str, ligue: str, jour: dt.date | None, blocs: list[dict], mys: d
             stats = [x.replace(nm, "l'équipe mystère" if not x.startswith(nm) else "L'équipe mystère", 1) for x in stats]
             relance = {"invaincu": "⟨vif⟩Pas une seule défaite." if mys["valeur"] == 0 else "⟨vif⟩Presque parfait.",
                        "marque": "⟨vif⟩À chaque match." if mys["valeur"] == 0 else "⟨vif⟩Ou presque."}.get(mys["cle"], "⟨vif⟩Rien que ça.")
-            revele = [f"Rappel : {mys['indice'][0].lower()}{mys['indice'][1:]}.", relance,
+            deja_dit = any(s.get("cle") == mys["cle"] and s.get("equipe") == nm for s in st)
+            revele = ([] if deja_dit else [f"Rappel : {mys['indice'][0].lower()}{mys['indice'][1:]}."]) + [relance,
                       f"⟨lent⟩Cette équipe, c'est {nm} ! Tu l'avais trouvée ?"]
         a = b["avis"]
         if a["type"] == "aucun":
