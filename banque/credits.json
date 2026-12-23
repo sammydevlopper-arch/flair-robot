@@ -371,23 +371,130 @@
  },
  "341": {
   "club": "Leeds United",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Daniel James",
+    "fichier": "1.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "Bex Walton from London, England",
+    "page": "https://commons.wikimedia.org/wiki/File:Daniel_James_Wolves_vs_Man_U_2020-01-04_(cropped).jpg",
+    "date": "2020-01-04"
+   },
+   {
+    "joueur": "Harry Wilson",
+    "fichier": "2.webp",
+    "licence": "CC BY 3.0",
+    "auteur": "AFC Bournemouth",
+    "page": "https://commons.wikimedia.org/wiki/File:Harry_Wilson_2020.jpg",
+    "date": "2020-03-27"
+   },
+   {
+    "joueur": "Ethan Ampadu",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Nickb1792",
+    "page": "https://commons.wikimedia.org/wiki/File:Ethan_Ampadu_With_Wales_2020_(cropped).jpg",
+    "date": "2021-01-11"
+   }
+  ],
+  "sans_photo_libre": [
+   "Dominic Calvert-Lewin",
+   "Ao Tanaka"
+  ]
  },
  "349": {
   "club": "Ipswich Town",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Exequiel Palacios",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Exequiel_Palacios_Argentina_v_Spain_19_July_2026-022.jpg",
+    "date": "2026-07-19"
+   },
+   {
+    "joueur": "Chuba Akpom",
+    "fichier": "2.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "Carlo Bruil Fotografie",
+    "page": "https://commons.wikimedia.org/wiki/File:ChubaAkpom2024.jpg",
+    "date": "2024-01-14"
+   },
+   {
+    "joueur": "Julio César Enciso",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Julio_Enciso_France_v_Paraguay_4_July_2026-039.jpg",
+    "date": "2026-07-04"
+   }
+  ],
+  "sans_photo_libre": [
+   "Daizen Maeda"
+  ]
  },
  "351": {
   "club": "Nottingham",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Chris Wood",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Sebalston",
+    "page": "https://commons.wikimedia.org/wiki/File:Chris_Wood_(cropped).jpg",
+    "date": "2025-07-19"
+   },
+   {
+    "joueur": "Callum Hudson-Odoi",
+    "fichier": "2.webp",
+    "licence": "CC BY 4.0",
+    "auteur": "Sebalston",
+    "page": "https://commons.wikimedia.org/wiki/File:Callum_Hudson-Odoi_for_Nottingham_Forest_vs_AS_Monaco_by_Sebastian_Alston_(cropped).jpg",
+    "date": "2025-07-19"
+   },
+   {
+    "joueur": "Dan Ndoye",
+    "fichier": "3.webp",
+    "licence": "CC0",
+    "auteur": "Supporterhéninois",
+    "page": "https://commons.wikimedia.org/wiki/File:Lens_-_Nice_(23-01-2021)_52.jpg",
+    "date": "2021-01-23"
+   }
+  ],
   "sans_photo_libre": []
  },
  "354": {
   "club": "Crystal Palace",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Ismaïla Sarr",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Ismaila_Sarr_France_v_Senegal_16_June_2026-425_(cropped).jpg",
+    "date": "2026-06-16"
+   },
+   {
+    "joueur": "Yéremy Pino",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Yeremy_Pino_Argentina_v_Spain_19_July_2026-019.jpg",
+    "date": "2026-07-19"
+   },
+   {
+    "joueur": "Eddie Nketiah",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Chensiyuan",
+    "page": "https://commons.wikimedia.org/wiki/File:1_Eddie_Nketiah_2018.jpg",
+    "date": "2018-07-28"
+   }
+  ],
+  "sans_photo_libre": [
+   "Daichi Kamada"
+  ]
  },
  "397": {
   "club": "Brighton Hove",
