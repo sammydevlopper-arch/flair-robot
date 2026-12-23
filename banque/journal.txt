@@ -595,3 +595,7 @@
 21:54:26   Monaco : 3 photos (30 s)
 21:54:53   Strasbourg : 3 photos (25 s)
 21:55:14   Paris FC : 2 photos (21 s)
+21:55:17   Dortmund : 3 photos (0 s)
+21:55:17   Bayern : 3 photos (0 s)
+21:55:17   Stuttgart : 3 photos (0 s)
+21:55:17   Arsenal : 3 photos (0 s)
