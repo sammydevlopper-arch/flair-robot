@@ -56,7 +56,7 @@ def wiki(url: str, params: dict) -> dict:
             time.sleep(5 * (k + 1))
             continue
         r.raise_for_status()
-        time.sleep(0.3)
+        time.sleep(0.6)
         return r.json()
     return {}
 
@@ -80,6 +80,34 @@ def logo(team: dict) -> str | None:
     LOGOS.mkdir(parents=True, exist_ok=True)
     im.save(out, optimize=True)
     return out.name
+
+
+def ids_wikidata(nom: str) -> list[str]:
+    s = wiki("https://www.wikidata.org/w/api.php", {"action": "wbsearchentities", "search": nom, "language": "en", "type": "item", "limit": 5})
+    return [x["id"] for x in s.get("search", []) if re.search(r"football|soccer|futbol|calcia|fußball", (x.get("description") or ""), re.I)][:3]
+
+
+def fiches_wikidata(noms: list[str]) -> dict[str, dict]:
+    """Pour chaque nom, le footballeur le plus connu (notoriété = nombre de Wikipédias) et son image P18."""
+    par_nom = {n: ids_wikidata(n) for n in noms}
+    tous = sorted({i for v in par_nom.values() for i in v})
+    ents: dict = {}
+    for k in range(0, len(tous), 40):
+        e = wiki("https://www.wikidata.org/w/api.php", {"action": "wbgetentities", "ids": "|".join(tous[k:k + 40]), "props": "claims|sitelinks"})
+        ents.update(e.get("entities") or {})
+    out = {}
+    for n, ids in par_nom.items():
+        best = None
+        for q in ids:
+            ent = ents.get(q) or {}
+            p18 = ent.get("claims", {}).get("P18") or []
+            fichier = p18[0]["mainsnak"].get("datavalue", {}).get("value") if p18 else None
+            sl = len(ent.get("sitelinks", {}))
+            if best is None or sl > best["notoriete"]:
+                best = {"qid": q, "fichier": fichier, "notoriete": sl}
+        if best:
+            out[n] = best
+    return out
 
 
 def fiche_wikidata(nom: str) -> dict | None:
@@ -107,9 +135,27 @@ def photos_recentes(qid: str, n: int = 12) -> list[str]:
 
 
 def image_libre(fichier: str) -> dict | None:
-    d = wiki("https://commons.wikimedia.org/w/api.php", {"action": "query", "titles": f"File:{fichier}", "prop": "imageinfo",
-                                                         "iiprop": "url|extmetadata", "iiurlwidth": 900})
+    r = images_libres([fichier])
+    return r[0] if r else None
+
+
+def images_libres(fichiers: list[str]) -> list[dict]:
+    """Les fichiers sous licence libre et en hauteur, dans l'ordre donné (un seul appel pour toute la liste)."""
+    if not fichiers:
+        return []
+    d = wiki("https://commons.wikimedia.org/w/api.php", {"action": "query", "titles": "|".join(f"File:{f}" for f in fichiers[:20]),
+                                                         "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": 900})
+    trouves = {}
     for page in (d.get("query", {}).get("pages") or {}).values():
+        x = _info_libre(page)
+        if x:
+            trouves[page.get("title", "").removeprefix("File:").replace("_", " ")] = x
+    return [trouves[f.replace("_", " ")] for f in fichiers if f.replace("_", " ") in trouves]
+
+
+def _info_libre(page: dict) -> dict | None:
+    fichier = page.get("title", "").removeprefix("File:")
+    if True:
         info = (page.get("imageinfo") or [{}])[0]
         meta = info.get("extmetadata", {})
         lic = (meta.get("LicenseShortName", {}).get("value") or "").strip()
@@ -121,7 +167,6 @@ def image_libre(fichier: str) -> dict | None:
         date = re.sub(r"<[^>]+>", "", meta.get("DateTimeOriginal", {}).get("value") or meta.get("DateTime", {}).get("value") or "")[:10]
         return {"url": info.get("thumburl") or info.get("url"), "licence": lic, "auteur": auteur[:120],
                 "page": info.get("descriptionurl"), "fichier": fichier, "date": date}
-    return None
 
 
 _rembg = None
@@ -159,13 +204,13 @@ def club(team: dict, credits: dict) -> None:
         if "midfield" in q:
             return 1
         return 2
+    choisis = [p for p in sorted(squad, key=lambda p: groupe(p.get("position"))) if groupe(p.get("position")) < 3][:12]
+    fiches = fiches_wikidata([p["name"] for p in choisis])
     cands = []
-    for p in sorted(squad, key=lambda p: groupe(p.get("position")))[:18]:
-        g = groupe(p.get("position"))
-        if g == 3:
-            continue
-        f = fiche_wikidata(p["name"])
+    for p in choisis:
+        f = fiches.get(p["name"])
         if f:
+            g = groupe(p.get("position"))
             cands.append((f["notoriete"] + (8 if g == 0 else 4 if g == 1 else 0), p["name"], f))
     cands.sort(key=lambda x: x[0], reverse=True)
     dossier.mkdir(parents=True, exist_ok=True)
@@ -173,11 +218,8 @@ def club(team: dict, credits: dict) -> None:
     for _, nom, f in cands[: PAR_CLUB + 4]:
         if len(gardes) >= PAR_CLUB:
             break
-        img = None
-        for fichier in photos_recentes(f["qid"]) + ([f["fichier"]] if f.get("fichier") else []):
-            img = image_libre(fichier)
-            if img:
-                break
+        libres = images_libres(photos_recentes(f["qid"]) + ([f["fichier"]] if f.get("fichier") else []))
+        img = libres[0] if libres else None
         if not img:
             manques.append(nom)
             continue

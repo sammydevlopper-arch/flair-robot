@@ -1,30 +1,16 @@
-"""Chronomètre les étapes de la banque d'images sur 2 joueurs (diagnostic de lenteur)."""
+"""Chronomètre la version groupée de la banque (diagnostic)."""
 import json, sys, time
 from pathlib import Path
 sys.path.insert(0, "banque")
 import construire_banque as cb
-rep = []
-def chrono(nom, f, *a):
+rep = {}
+t = time.time()
+f = cb.fiches_wikidata(["Bukayo Saka", "Declan Rice", "Martin Ødegaard", "Gabriel Martinelli", "Viktor Gyökeres", "Eberechi Eze"])
+rep["fiches_s"] = round(time.time() - t, 1); rep["fiches"] = f
+for n, x in list(f.items())[:3]:
     t = time.time()
-    try:
-        r = f(*a); ok = True
-    except Exception as e:
-        r, ok = str(e), False
-    rep.append({"etape": nom, "s": round(time.time() - t, 2), "ok": ok, "res": str(r)[:300]})
-    print(rep[-1], flush=True)
-    return r if ok else None
-for nom in ["Bukayo Saka", "Erling Haaland"]:
-    f = chrono(f"wikidata {nom}", cb.fiche_wikidata, nom)
-    if f:
-        fs = chrono("commons recherche", cb.photos_recentes, f["qid"]) or []
-        img = None
-        for x in fs[:6]:
-            img = chrono(f"imageinfo {x[:40]}", cb.image_libre, x)
-            if img: break
-        if img:
-            import requests
-            data = chrono("telechargement", lambda u: requests.get(u, headers=cb.UA, timeout=60).content, img["url"])
-            if data:
-                chrono("detourage", cb.detourer, data)
+    libres = cb.images_libres(cb.photos_recentes(x["qid"]) + ([x["fichier"]] if x.get("fichier") else []))
+    rep[n] = {"s": round(time.time() - t, 1), "premiere": libres[0] if libres else None, "nb": len(libres)}
+print(json.dumps(rep, ensure_ascii=False, indent=1))
 Path("sonde/sorties").mkdir(parents=True, exist_ok=True)
 Path("sonde/sorties/diag_banque.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1))
