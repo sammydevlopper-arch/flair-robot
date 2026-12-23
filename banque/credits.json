@@ -3,27 +3,43 @@
   "club": "Arsenal",
   "joueurs": [
    {
-    "joueur": "Viktor Gyökeres",
+    "joueur": "Bukayo Saka",
     "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Bukayo_Saka_England_v_Ghana_23_June_2026-057_(cropped).jpg",
+    "date": "2026-06-23"
+   },
+   {
+    "joueur": "Kai Havertz",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Kai_Havertz_Ecuador_v_Germany_25_June_2026-118.jpg",
+    "date": "2026-06-25"
+   },
+   {
+    "joueur": "Viktor Gyökeres",
+    "fichier": "3.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Viktor_Gyokeres_France_v_Sweden_6.30.26-123_(cropped).jpg",
     "date": "2026-06-30"
    },
    {
-    "joueur": "Christos Tzolis",
-    "fichier": "2.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Mikael Hervestad",
-    "page": "https://commons.wikimedia.org/wiki/File:Sweden_-_Greece22_(cropped).jpg",
-    "date": "2026-06-04"
-   },
-   {
-    "joueur": "Bukayo Saka",
-    "fichier": "3.webp",
+    "joueur": "Declan Rice",
+    "fichier": "4.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Bukayo_Saka_England_v_Panama_27_June_26-108_(cropped).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Declan_Rice_England_v_Ghana_23_June_2026-150_(cropped).jpg",
+    "date": "2026-06-23"
+   },
+   {
+    "joueur": "Noni Madueke",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Noni_Madueke_England_v_Panama_27_June_26-054.jpg",
     "date": "2026-06-27"
    }
   ],
@@ -41,20 +57,36 @@
     "date": "2022-08-07"
    },
    {
-    "joueur": "Nicolas Jackson",
+    "joueur": "Leon Goretzka",
     "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Leon_Goretzka_Ecuador_v_Germany_25_June_2026-159.jpg",
+    "date": "2026-06-25"
+   },
+   {
+    "joueur": "Nicolas Jackson",
+    "fichier": "3.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Nicolas_Jackson_France_v_Senegal_16_June_2026-369_(cropped).jpg",
     "date": "2026-06-16"
    },
    {
-    "joueur": "Leon Goretzka",
-    "fichier": "3.webp",
+    "joueur": "Ross Barkley",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 2.0",
+    "auteur": "https://www.flickr.com/photos/cfcunofficial/",
+    "page": "https://commons.wikimedia.org/wiki/File:Ross_Barkley_in_2019.jpg",
+    "date": "2019-08-21"
+   },
+   {
+    "joueur": "Tammy Abraham",
+    "fichier": "5.webp",
     "licence": "CC BY-SA 4.0",
-    "auteur": "Steffen Prößdorf",
-    "page": "https://commons.wikimedia.org/wiki/File:2019-06-11_Fu%C3%9Fball,_M%C3%A4nner,_L%C3%A4nderspiel,_Deutschland-Estland_StP_2279_LR10_by_Stepro_(cropped).jpg",
-    "date": "2019-06-11"
+    "auteur": "Werner100359",
+    "page": "https://commons.wikimedia.org/wiki/File:FC_Salzburg_gegen_AS_Roma_(UEFA_Euroleague_play-off,_2023-02-16)_39_(cropped2).jpg",
+    "date": "2023-02-16"
    }
   ],
   "sans_photo_libre": []
@@ -63,33 +95,49 @@
   "club": "Everton",
   "joueurs": [
    {
-    "joueur": "Kiernan Dewsbury Hall",
+    "joueur": "Jack Grealish",
     "fichier": "1.webp",
-    "licence": "Public domain",
-    "auteur": "The White House",
-    "page": "https://commons.wikimedia.org/wiki/File:Kiernan_Dewsbury-Hall_FIFA_Club_World_Cup_final_extraction.jpg",
-    "date": "2025-07-13"
-   },
-   {
-    "joueur": "Brennan Johnson",
-    "fichier": "2.webp",
     "licence": "CC BY-SA 4.0",
-    "auteur": "OhNoNotYouAgain",
-    "page": "https://commons.wikimedia.org/wiki/File:Brennan_Johnson_(cropped).jpg",
-    "date": "2021-11-16"
+    "auteur": "Hameltion",
+    "page": "https://commons.wikimedia.org/wiki/File:ManCity20240722-017_(cropped).jpg",
+    "date": "2024-07-22"
    },
    {
     "joueur": "James Garner",
+    "fichier": "2.webp",
+    "licence": "CC BY 3.0",
+    "auteur": "Toffee TV",
+    "page": "https://commons.wikimedia.org/wiki/File:James_Garner_2025.jpg",
+    "date": "2025-08-04"
+   },
+   {
+    "joueur": "Vitaliy Mykolenko",
     "fichier": "3.webp",
     "licence": "CC BY-SA 4.0",
-    "auteur": "Ardfern",
-    "page": "https://commons.wikimedia.org/wiki/File:Manchester_United_v_Brentford,_28_July_2021_(22).jpg",
-    "date": "2021-07-28"
+    "auteur": "Dynamomania.com",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D1%82%D0%B0%D0%BB%D0%B8%D0%B9_%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%BA%D0%BE_%E2%80%94_1182449_(cropped).jpg",
+    "date": "2021-01-11"
+   },
+   {
+    "joueur": "James Tarkowski",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Jon Harris/Press Association",
+    "page": "https://commons.wikimedia.org/wiki/File:James_Tarkowski_(Oct_2017).jpg",
+    "date": "2017-10-01"
+   },
+   {
+    "joueur": "Jarrad Branthwaite",
+    "fichier": "5.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "Pete from Liverpool, UK",
+    "page": "https://commons.wikimedia.org/wiki/File:Celebration!_(54493257432)_(Jarrad_Branthwaite).jpg",
+    "date": "2025-05-03"
    }
   ],
   "sans_photo_libre": [
-   "Thierno Barry",
-   "Tyler Dibling"
+   "Ainsley Maitland-Niles",
+   "Thierno Barry"
   ]
  },
  "65": {
@@ -158,26 +206,42 @@
    {
     "joueur": "Danny Welbeck",
     "fichier": "1.webp",
-    "licence": "CC BY 2.0",
-    "auteur": "Bex Walton",
-    "page": "https://commons.wikimedia.org/wiki/File:Danny_Welbeck_(cropped)_WWFC_vs_Brighton_%26_Hove_Albion_4.3.2022.jpg",
-    "date": "2022-04-30"
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Кирилл Венедиктов",
+    "page": "https://commons.wikimedia.org/wiki/File:Danny_Welbeck_2018-06-13_1.jpg",
+    "date": "2018-06-13"
    },
    {
-    "joueur": "Morgan Rogers",
+    "joueur": "Jordan Henderson",
     "fichier": "2.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Morgan_Rogers_England_v_Panama_27_June_26-144_(cropped).jpg",
-    "date": "2026-06-27"
+    "page": "https://commons.wikimedia.org/wiki/File:Jordan_Henderson_England_v_Ghana_23_June_2026-029_(cropped).jpg",
+    "date": "2026-06-23"
    },
    {
     "joueur": "Cole Palmer",
     "fichier": "3.webp",
     "licence": "Public domain",
     "auteur": "The White House",
-    "page": "https://commons.wikimedia.org/wiki/File:Marc_Cucurella_Chelsea_FIFA_Club_World_Cup_(cropped).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cole_Palmer_2025_FIFA_Club_World_Cup_Final.jpg",
     "date": "2025-07-13"
+   },
+   {
+    "joueur": "Pedro Neto",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Pedro_Neto_Croatia_v_Portugal_2_July_2026-113.jpg",
+    "date": "2026-07-02"
+   },
+   {
+    "joueur": "Morgan Rogers",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Morgan_Rogers_England_v_Panama_27_June_26-144_(cropped).jpg",
+    "date": "2026-06-27"
    }
   ],
   "sans_photo_libre": []
