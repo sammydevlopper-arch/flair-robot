@@ -10,6 +10,16 @@
     "video": "journee_PL_2026-12-26"
   },
   {
+    "match_id": 560705,
+    "ligue": "Premier League",
+    "date": "2026-12-26T15:00:00Z",
+    "home": "Everton",
+    "away": "Sunderland",
+    "avis": "Pas plus de 4 buts dans le match",
+    "verif": "moins5",
+    "video": "journee_PL_2026-12-26"
+  },
+  {
     "match_id": 560708,
     "ligue": "Premier League",
     "date": "2026-12-26T15:00:00Z",
@@ -37,6 +47,26 @@
     "away": "Brentford",
     "avis": "Brentford marque au moins un but",
     "verif": "marque_away",
+    "video": "journee_PL_2026-12-26"
+  },
+  {
+    "match_id": 560710,
+    "ligue": "Premier League",
+    "date": "2026-12-26T17:30:00Z",
+    "home": "Hull City",
+    "away": "Liverpool",
+    "avis": "Au moins 2 buts dans le match",
+    "verif": "plus2",
+    "video": "journee_PL_2026-12-26"
+  },
+  {
+    "match_id": 560706,
+    "ligue": "Premier League",
+    "date": "2026-12-27T14:00:00Z",
+    "home": "Coventry City",
+    "away": "Chelsea",
+    "avis": "Au moins 2 buts dans le match",
+    "verif": "plus2",
     "video": "journee_PL_2026-12-26"
   },
   {

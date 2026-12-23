@@ -2,12 +2,12 @@
   "format": "match",
   "jour": "2026-12-26",
   "matchs": 1,
-  "caracteres_voix": 671,
+  "caracteres_voix": 739,
   "voix": "edge",
   "texte": {
     "pastille": "SAMEDI",
     "ecran": "ON ANALYSE",
-    "accroche": "Newcastle contre Man City : on a sorti les chiffres, et on a deux avis pour toi à la fin !",
+    "accroche": "Il y a une chose qui n'est pas arrivée à Man City depuis 10 matchs : rester muet. Samedi, contre Newcastle, ça pourrait enfin arriver.",
     "blocs": [
       {
         "intro": "⟨lent⟩Coup d'envoi à 21 h, en Premier League : Newcastle reçoit Man City.",
@@ -25,9 +25,9 @@
         "avis2": "⟨posé⟩Et deuxième avis : Man City ne perd pas."
       }
     ],
-    "fin": "Tu es d'accord avec nos deux avis ? Dis-le en commentaire, et abonne-toi pour la suite."
+    "fin": "Tu crois que ça arrive ? Dis-le en commentaire. Tous nos chiffres sont sur notre site, le lien est dans la bio."
   },
   "notes": [
-    "Débit de la voix : 4.25 mots par seconde de parole (modèle : 3,9)."
+    "Débit de la voix : 3.99 mots par seconde de parole (modèle : 3,9)."
   ]
 }

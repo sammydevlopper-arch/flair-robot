@@ -2,7 +2,7 @@
   "format": "journee",
   "jour": "2026-12-26",
   "matchs": 10,
-  "caracteres_voix": 2318,
+  "caracteres_voix": 2498,
   "voix": "edge",
   "texte": {
     "pastille": "JOURNÉE PREMIER LEAGUE",
@@ -16,17 +16,17 @@
           "Leeds United n'a pas perdu dans 8 de ses 10 derniers matchs."
         ],
         "revele": [],
-        "avis": "⟨posé⟩Donc premier avis : Leeds United ne perd pas. Et celle-là, peu de monde l'attend.",
+        "avis": "⟨posé⟩Donc premier avis : Leeds United ne perd pas. Peu de monde voit Leeds United s'en sortir. Nous, si.",
         "avis2": ""
       },
       {
         "intro": "⟨lent⟩On file à 16 h : Everton contre Sunderland.",
         "derniers": [],
         "stats": [
-          "Everton a encaissé au moins un but dans 9 de ses 10 derniers matchs."
+          "Au plus quatre buts dans chacun des 10 derniers matchs de Everton."
         ],
         "revele": [],
-        "avis": "⟨posé⟩Donc sur ce match, pas d'avis : on préfère se méfier.",
+        "avis": "⟨posé⟩Donc deuxième avis : pas plus de 4 buts dans le match.",
         "avis2": ""
       },
       {
@@ -36,7 +36,7 @@
           "Moins de trois buts dans 7 des 10 derniers matchs de Fulham."
         ],
         "revele": [],
-        "avis": "⟨posé⟩Donc deuxième avis : moins de 3 buts dans le match. Retiens bien celle-là.",
+        "avis": "⟨posé⟩Donc troisième avis : moins de 3 buts dans le match. Retiens bien celle-là.",
         "avis2": ""
       },
       {
@@ -46,7 +46,7 @@
           "Tottenham a marqué au plus deux buts dans ses 5 derniers matchs."
         ],
         "revele": [],
-        "avis": "⟨posé⟩Donc troisième avis : Tottenham marque au plus 2 buts.",
+        "avis": "⟨posé⟩Donc quatrième avis : Tottenham marque au plus 2 buts.",
         "avis2": ""
       },
       {
@@ -56,27 +56,27 @@
           "Brentford a marqué dans 9 de ses 10 derniers matchs."
         ],
         "revele": [],
-        "avis": "⟨posé⟩Donc quatrième avis : Brentford marque au moins un but.",
+        "avis": "⟨posé⟩Donc cinquième avis : Brentford marque au moins un but.",
         "avis2": ""
       },
       {
         "intro": "⟨lent⟩Place à Hull City contre Liverpool, à 18 h 30.",
         "derniers": [],
         "stats": [
-          "Hull City a marqué dans 8 de ses 10 derniers matchs."
+          "Il y a eu au moins deux buts dans 8 des 10 derniers matchs de Hull City."
         ],
         "revele": [],
-        "avis": "⟨posé⟩Donc sur ce match, pas d'avis : on préfère se méfier.",
+        "avis": "⟨posé⟩Donc sixième avis : au moins 2 buts dans le match.",
         "avis2": ""
       },
       {
         "intro": "⟨lent⟩À 15 h, Coventry City reçoit Chelsea.",
         "derniers": [],
         "stats": [
-          "Coventry City a encaissé au moins un but dans 9 de ses 10 derniers matchs."
+          "Il y a eu au moins deux buts dans 9 des 10 derniers matchs de Coventry City."
         ],
         "revele": [],
-        "avis": "⟨posé⟩Donc sur ce match, pas d'avis : on préfère se méfier.",
+        "avis": "⟨posé⟩Donc septième avis : au moins 2 buts dans le match.",
         "avis2": ""
       },
       {
@@ -88,7 +88,7 @@
           "Avec Man United, les deux équipes ont marqué dans 8 de ses 10 derniers matchs."
         ],
         "revele": [],
-        "avis": "⟨posé⟩Donc cinquième avis : les deux équipes marquent.",
+        "avis": "⟨posé⟩Donc huitième avis : les deux équipes marquent.",
         "avis2": ""
       },
       {
@@ -100,7 +100,7 @@
           "Arsenal a marqué dans chacun de ses 10 derniers matchs."
         ],
         "revele": [],
-        "avis": "⟨posé⟩Donc sixième avis : Arsenal marque au moins un but.",
+        "avis": "⟨posé⟩Donc neuvième avis : Arsenal marque au moins un but.",
         "avis2": ""
       },
       {
@@ -114,13 +114,13 @@
           "⟨vif⟩À chaque match.",
           "⟨lent⟩Cette équipe, c'est Man City ! Tu l'avais trouvée ?"
         ],
-        "avis": "⟨posé⟩Donc septième avis : Man City marque au moins un but.",
+        "avis": "⟨posé⟩Donc dixième avis : Man City marque au moins un but.",
         "avis2": ""
       }
     ],
-    "fin": "Dis-nous en commentaire quel avis tu suis, et abonne-toi pour ne rien rater demain."
+    "fin": "Tous ces avis sortent de nos chiffres, le lien est dans la bio. Et toi, tu suis lequel ? Dis-le en commentaire."
   },
   "notes": [
-    "Débit de la voix : 3.84 mots par seconde de parole (modèle : 3,9)."
+    "Débit de la voix : 3.88 mots par seconde de parole (modèle : 3,9)."
   ]
 }
