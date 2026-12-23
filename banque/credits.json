@@ -484,8 +484,36 @@
  },
  "92": {
   "club": "Real Sociedad",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Mikel Oyarzabal",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Mikel_Oyarzabal_France_v_Spain_7.24.26-161_(cropped).jpg",
+    "date": "2026-07-14"
+   },
+   {
+    "joueur": "Luka Sučić",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Luka_Sucic_Croatia_v_Portugal_2_July_2026-167.jpg",
+    "date": "2026-07-02"
+   },
+   {
+    "joueur": "Arsen Zakharyan",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "ФК \"Динамо\" Москва",
+    "page": "https://commons.wikimedia.org/wiki/File:Arsen_Zakharyan_2020.jpg",
+    "date": "2020-09-13"
+   }
+  ],
+  "sans_photo_libre": [
+   "Carlos Soler",
+   "Orri Steinn Óskarsson"
+  ]
  },
  "94": {
   "club": "Villarreal",
