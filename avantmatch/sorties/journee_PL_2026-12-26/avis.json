@@ -1,0 +1,62 @@
+[
+  {
+    "match_id": 560702,
+    "ligue": "Premier League",
+    "date": "2026-12-26T12:30:00Z",
+    "home": "Aston Villa",
+    "away": "Leeds United",
+    "avis": "Leeds United ne perd pas",
+    "verif": "nonperd_away",
+    "video": "journee_PL_2026-12-26"
+  },
+  {
+    "match_id": 560708,
+    "ligue": "Premier League",
+    "date": "2026-12-26T15:00:00Z",
+    "home": "Fulham",
+    "away": "Brighton Hove",
+    "avis": "Moins de 3 buts dans le match",
+    "verif": "moins3",
+    "video": "journee_PL_2026-12-26"
+  },
+  {
+    "match_id": 560709,
+    "ligue": "Premier League",
+    "date": "2026-12-26T15:00:00Z",
+    "home": "Tottenham",
+    "away": "Bournemouth",
+    "avis": "Tottenham marque au plus 2 buts",
+    "verif": "max2_home",
+    "video": "journee_PL_2026-12-26"
+  },
+  {
+    "match_id": 560703,
+    "ligue": "Premier League",
+    "date": "2026-12-27T16:30:00Z",
+    "home": "Man United",
+    "away": "Nottingham",
+    "avis": "Les deux équipes marquent",
+    "verif": "les_deux_marquent",
+    "video": "journee_PL_2026-12-26"
+  },
+  {
+    "match_id": 560704,
+    "ligue": "Premier League",
+    "date": "2026-12-27T19:00:00Z",
+    "home": "Crystal Palace",
+    "away": "Arsenal",
+    "avis": "Arsenal ne perd pas",
+    "verif": "nonperd_away",
+    "video": "journee_PL_2026-12-26"
+  },
+  {
+    "match_id": 560707,
+    "ligue": "Premier League",
+    "date": "2026-12-26T20:00:00Z",
+    "home": "Newcastle",
+    "away": "Man City",
+    "avis": "Man City marque",
+    "verif": "marque_away",
+    "video": "journee_PL_2026-12-26"
+  }
+]
