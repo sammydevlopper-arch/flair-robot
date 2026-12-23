@@ -1,0 +1,86 @@
+{
+  "format": "journee",
+  "jour": "2026-12-26",
+  "matchs": 10,
+  "caracteres_voix": 1842,
+  "voix": "edge",
+  "texte": {
+    "pastille": "JOURNÉE PREMIER LEAGUE",
+    "ecran": "ON ANALYSE LES [10 MATCHS] DE LA JOURNÉE DE [PREMIER LEAGUE] !!",
+    "accroche": "On analyse les 10 matchs de la journée de Premier League ! Et regarde bien cette équipe, qui joue contre Newcastle : elle a marqué dans chacun de ses 10 derniers matchs. Qui est-ce ? Réponse à la fin.",
+    "blocs": [
+      {
+        "intro": "Premier match : Aston Villa contre Leeds United. Le match piège pour Aston Villa.",
+        "stats": [
+          "Leeds United n'a pas perdu dans 8 de ses 10 derniers matchs."
+        ],
+        "avis": "Notre avis : Leeds United ne perd pas."
+      },
+      {
+        "intro": "Ensuite : Everton contre Sunderland.",
+        "stats": [
+          "Everton a encaissé au moins un but dans 9 de ses 10 derniers matchs."
+        ],
+        "avis": "Pas d'avis sur ce match : les chiffres ne tranchent pas."
+      },
+      {
+        "intro": "Puis : Fulham contre Brighton Hove.",
+        "stats": [
+          "Moins de trois buts dans 7 des 10 derniers matchs de Fulham."
+        ],
+        "avis": "Notre avis : moins de 3 buts dans le match."
+      },
+      {
+        "intro": "On continue avec : Tottenham contre Bournemouth. Le match piège pour Tottenham.",
+        "stats": [
+          "Tottenham a marqué au plus deux buts dans ses 5 derniers matchs."
+        ],
+        "avis": "Notre avis : Tottenham marque au plus 2 buts."
+      },
+      {
+        "intro": "Match suivant : Ipswich Town contre Brentford.",
+        "stats": [
+          "Brentford a marqué dans 9 de ses 10 derniers matchs."
+        ],
+        "avis": "Notre avis : Brentford marque au moins un but."
+      },
+      {
+        "intro": "Ensuite : Hull City contre Liverpool.",
+        "stats": [
+          "Hull City a marqué dans 8 de ses 10 derniers matchs."
+        ],
+        "avis": "Pas d'avis sur ce match : les chiffres ne tranchent pas."
+      },
+      {
+        "intro": "Puis : Coventry City contre Chelsea.",
+        "stats": [
+          "Coventry City a encaissé au moins un but dans 9 de ses 10 derniers matchs."
+        ],
+        "avis": "Pas d'avis sur ce match : les chiffres ne tranchent pas."
+      },
+      {
+        "intro": "On enchaîne avec : Man United contre Nottingham.",
+        "stats": [
+          "Avec Man United, les deux équipes ont marqué dans 8 de ses 10 derniers matchs."
+        ],
+        "avis": "Notre avis : les deux équipes marquent."
+      },
+      {
+        "intro": "Match suivant : Crystal Palace contre Arsenal.",
+        "stats": [
+          "Arsenal a marqué dans chacun de ses 10 derniers matchs."
+        ],
+        "avis": "Notre avis : Arsenal marque au moins un but."
+      },
+      {
+        "intro": "Et enfin, l'équipe mystère, qui affronte Newcastle. C'était Man City ! Man City a marqué dans chacun de ses 10 derniers matchs.",
+        "stats": [
+          "Newcastle a encaissé au moins un but dans 7 de ses 10 derniers matchs."
+        ],
+        "avis": "Notre avis : Man City marque au moins un but."
+      }
+    ],
+    "fin": "Abonne-toi pour les analyses de chaque jour, et retrouve-nous avec le lien en bio."
+  },
+  "notes": []
+}
