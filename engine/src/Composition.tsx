@@ -80,3 +80,11 @@ export const QuizComp = () => (
     defaultProps={quizDemo as unknown as QuizProps}
     calculateMetadata={async ({ props }) => { await quizFonts; return { durationInFrames: Math.round(props.total * 30) }; }} />
 );
+
+import { Recap, RecapProps, recapFonts } from "./Recap";
+import recapDemo from "../props/recap_demo.json";
+export const RecapComp = () => (
+  <Composition id="Recap" component={Recap} durationInFrames={900} fps={30} width={1080} height={1920}
+    defaultProps={recapDemo as unknown as RecapProps}
+    calculateMetadata={async ({ props }) => { await recapFonts; return { durationInFrames: Math.round(((props.intro?.dur || 0) + props.tl.total + (props.outroClip?.dur || 0)) * 30) }; }} />
+);

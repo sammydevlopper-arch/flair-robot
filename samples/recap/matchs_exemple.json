@@ -1,0 +1,8 @@
+{"date": "2026-12-20", "matchs": [
+ {"ligue": "Liga", "rang": 2, "gros": 1, "score": {"home": 0, "away": 3},
+  "home": {"nom": "La Corogne", "nomLong": "Deportivo La Coruña", "abbr": "DEP", "c1": "#1B4FA0", "c2": "#FFFFFF"},
+  "away": {"nom": "Real Madrid", "nomLong": "Real Madrid", "abbr": "RMA", "c1": "#FFFFFF", "c2": "#1A2A6C"},
+  "faits": [{"kind": "penalty", "side": "away", "minute": "20'", "player": "Kylian Mbappé"},
+            {"kind": "but", "side": "away", "minute": "66'", "player": "Kylian Mbappé"},
+            {"kind": "but", "side": "away", "minute": "78'", "player": "Jude Bellingham"}]}
+]}

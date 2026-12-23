@@ -1,4 +1,4 @@
-import { MyComposition, Sting, PicksComp, RapidComp, DeepComp, DeepPublicComp, BilanComp, QuizComp } from "./Composition";
+import { MyComposition, Sting, PicksComp, RapidComp, DeepComp, DeepPublicComp, BilanComp, QuizComp, RecapComp } from "./Composition";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -11,6 +11,7 @@ export const RemotionRoot: React.FC = () => {
       <DeepPublicComp />
       <BilanComp />
       <QuizComp />
+      <RecapComp />
     </>
   );
 };

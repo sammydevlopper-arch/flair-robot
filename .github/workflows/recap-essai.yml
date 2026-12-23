@@ -1,0 +1,66 @@
+# Le Récap Foot (2e compte) : fabrique un récap de la nuit pour vérification. Ne publie rien.
+# Déclenchement : modifier recap/lancer.txt (1re ligne = options de run_recap.py, ex. « --date 2026-12-20 »,
+# ou « auto » pour les derniers matchs finis), ou bouton « Run workflow » une fois ce fichier présent sur main.
+name: Le Récap Foot - essai
+
+on:
+  push:
+    branches: [claude/project-thread-9295jb]
+    paths: [recap/lancer.txt]
+  workflow_dispatch:
+    inputs:
+      options:
+        description: "Options (vide = derniers matchs finis)"
+        required: false
+
+concurrency:
+  group: recap-essai
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  recap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Installer ffmpeg et les polices
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - name: Installer le moteur vidéo
+        working-directory: engine
+        run: npm ci --no-audit --no-fund
+      - name: Installer le robot
+        run: pip install -r requirements.txt
+      - name: Fabriquer le récap
+        env:
+          QUIZ_TTS: edge
+          QUIZ_VOIX_EDGE: fr-FR-HenriNeural
+        run: |
+          if [ -n "${{ github.event.inputs.options }}" ]; then O="${{ github.event.inputs.options }}"; else O="$(head -n1 recap/lancer.txt)"; fi
+          [ "$O" = "auto" ] && O=""
+          python run_recap.py $O
+      - name: Images de contrôle
+        run: |
+          for f in recap/sorties/*/recap_*.mp4; do
+            d=$(dirname "$f")
+            ffmpeg -v error -y -i "$f" -vf "fps=1/2,scale=270:-1,tile=6x4" -frames:v 1 "$d/planche.jpg" || true
+          done
+      - name: Enregistrer la vidéo sur la branche
+        run: |
+          git config user.name "robot-recap"
+          git config user.email "robot-recap@users.noreply.github.com"
+          git add recap/sorties
+          if git diff --cached --quiet; then echo "Rien à enregistrer"; exit 0; fi
+          git commit -m "Le Récap Foot : vidéo d'essai"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

@@ -1,0 +1,76 @@
+{
+ "titre": "LE RÉCAP DE LA NUIT",
+ "date": "samedi 20 décembre",
+ "handle": "@lerecapfoot",
+ "marque": "Le Récap Foot",
+ "liste": [
+  {
+   "ligue": "Liga",
+   "home": {
+    "nom": "La Corogne",
+    "abbr": "DEP",
+    "c1": "#1B4FA0",
+    "c2": "#FFFFFF"
+   },
+   "away": {
+    "nom": "Real Madrid",
+    "abbr": "RMA",
+    "c1": "#FFFFFF",
+    "c2": "#1A2A6C"
+   },
+   "sh": 0,
+   "sa": 3
+  }
+ ],
+ "mystere": {
+  "indice": "Elle a gagné 3 à 0 en Liga.",
+  "equipe": {
+   "nom": "Real Madrid",
+   "abbr": "RMA",
+   "c1": "#FFFFFF",
+   "c2": "#1A2A6C"
+  }
+ },
+ "blocs": [
+  {
+   "ligue": "Liga",
+   "home": {
+    "nom": "La Corogne",
+    "abbr": "DEP",
+    "c1": "#1B4FA0",
+    "c2": "#FFFFFF"
+   },
+   "away": {
+    "nom": "Real Madrid",
+    "abbr": "RMA",
+    "c1": "#FFFFFF",
+    "c2": "#1A2A6C"
+   },
+   "sh": 0,
+   "sa": 3,
+   "butsH": [],
+   "butsA": [
+    "Kylian Mbappé 20' (pen.), 66'",
+    "Jude Bellingham 78'"
+   ],
+   "verdict": "CORRECTION"
+  }
+ ],
+ "top": "Mbappé, doublé avec Real Madrid",
+ "flop": "La Corogne, battu 3 à 0",
+ "tl": {
+  "hook": 0,
+  "blocs": [
+   4
+  ],
+  "topflop": 10,
+  "mystere": 15,
+  "fin": 19,
+  "total": 23
+ },
+ "total": 23,
+ "voixOff": [],
+ "musique": "quiz/musique.wav",
+ "intro": null,
+ "outroClip": null
+}
