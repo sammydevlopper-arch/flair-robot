@@ -622,3 +622,7 @@
 21:59:03   Fenerbahçe : 3 photos (30 s)
 21:59:37       Wikimedia 429, attente 23 s
 22:01:24   PSV : 3 photos (141 s)
+22:01:44   Feyenoord : 2 photos (19 s)
+22:01:44   RB Leipzig : 3 photos (0 s)
+22:02:10   Club Brugge : 3 photos (26 s)
+22:02:55   Slavia Praha : 3 photos (45 s)
