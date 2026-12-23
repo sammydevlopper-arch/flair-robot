@@ -374,3 +374,11 @@
 19:46:08   Valencia : 0 photos (63 s)
 19:46:08   Alavés : 3 photos (0 s)
 19:46:08   Elche : 3 photos (0 s)
+19:46:12       Wikimedia 429, attente 48 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+19:47:11   Celta : 0 photos (62 s)
+19:47:11   Sevilla FC : 3 photos (0 s)
+19:47:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+19:48:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+19:49:04   Deportivo : 0 photos (112 s)
+19:49:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+19:50:07   Santander : 0 photos (63 s)
