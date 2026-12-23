@@ -718,3 +718,8 @@
 23:49:39       Wikimedia 429, attente 21 s
 23:50:08   Monza : 4 photos (171 s)
 23:50:51   Como 1907 : 5 photos (43 s)
+23:51:34   1. FC Köln : 3 photos (41 s)
+23:52:17   Hoffenheim : 5 photos (43 s)
+23:52:57   Leverkusen : 5 photos (40 s)
+23:53:31       Wikimedia 429, attente 29 s
+23:55:33   Dortmund : 5 photos (155 s)
