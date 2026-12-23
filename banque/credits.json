@@ -527,5 +527,69 @@
    }
   ],
   "sans_photo_libre": []
+ },
+ "558": {
+  "club": "Celta",
+  "joueurs": [
+   {
+    "joueur": "Iago Aspas",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Антон Зайцев",
+    "page": "https://commons.wikimedia.org/wiki/File:Iago_Aspas_2018_(cropped).jpg",
+    "date": "2018-07-01"
+   },
+   {
+    "joueur": "Borja Iglesias",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Borja_Iglesias_Argentina_v_Spain_19_July_2026-253_(face_crop).jpg",
+    "date": "2026-07-19"
+   }
+  ],
+  "sans_photo_libre": [
+   "Javi Galán"
+  ]
+ },
+ "559": {
+  "club": "Sevilla FC",
+  "joueurs": [
+   {
+    "joueur": "Jon Guridi",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 2.0",
+    "auteur": "Giovanni Batista Rodriguez from San Sebastian-Donostia, España",
+    "page": "https://commons.wikimedia.org/wiki/File:Andoni_Zubiaurre.jpg",
+    "date": "2018-12-31"
+   },
+   {
+    "joueur": "Youssouf Fofana",
+    "fichier": "2.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "Pedro  Semitiel",
+    "page": "https://commons.wikimedia.org/wiki/File:Youssouf_Fofana_(footballer,_born_1999).jpg",
+    "date": "2019-03-23"
+   },
+   {
+    "joueur": "Ruben Vargas",
+    "fichier": "3.webp",
+    "licence": "CC BY 3.0",
+    "auteur": "Schweizerischer Fussballverband (SFV / ASF)",
+    "page": "https://commons.wikimedia.org/wiki/File:Ruben_Vargas_SFV_2019.jpg",
+    "date": "2019-03-24"
+   }
+  ],
+  "sans_photo_libre": []
+ },
+ "560": {
+  "club": "Deportivo",
+  "joueurs": [],
+  "sans_photo_libre": []
+ },
+ "5335": {
+  "club": "Santander",
+  "joueurs": [],
+  "sans_photo_libre": []
  }
 }

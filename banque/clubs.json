@@ -214,5 +214,29 @@
   "tla": "ELC",
   "logo": "285.png",
   "couleurs": "White / Green"
+ },
+ "558": {
+  "nom": "Celta",
+  "tla": "CEL",
+  "logo": "558.png",
+  "couleurs": "Sky Blue / White"
+ },
+ "559": {
+  "nom": "Sevilla FC",
+  "tla": "SEV",
+  "logo": "559.png",
+  "couleurs": "White / Red"
+ },
+ "560": {
+  "nom": "Deportivo",
+  "tla": "DEP",
+  "logo": "560.png",
+  "couleurs": "Blue / White"
+ },
+ "5335": {
+  "nom": "Santander",
+  "tla": "SAN",
+  "logo": "5335.png",
+  "couleurs": "White / Black / Green"
  }
 }

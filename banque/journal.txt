@@ -93,3 +93,12 @@
 16:15:05   Alavés : 3 photos (235 s)
 16:15:21       Wikimedia 429, attente 39 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
 16:16:12   Elche : 3 photos (67 s)
+16:16:20       Wikimedia 429, attente 40 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+16:17:12   Celta : 2 photos (59 s)
+16:17:41       Wikimedia 429, attente 19 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+16:18:17       Wikimedia 429, attente 43 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+16:19:04   Sevilla FC : 3 photos (112 s)
+16:19:15       Wikimedia 429, attente 45 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+16:20:04   Deportivo : 0 photos (60 s)
+16:20:12       Wikimedia 429, attente 48 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+16:21:08   Santander : 0 photos (63 s)
