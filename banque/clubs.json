@@ -238,5 +238,29 @@
   "tla": "SAN",
   "logo": "5335.png",
   "couleurs": "White / Black / Green"
+ },
+ "98": {
+  "nom": "Milan",
+  "tla": "MIL",
+  "logo": "98.png",
+  "couleurs": "Red / Black"
+ },
+ "99": {
+  "nom": "Fiorentina",
+  "tla": "FIO",
+  "logo": "99.png",
+  "couleurs": "Purple / White"
+ },
+ "100": {
+  "nom": "Roma",
+  "tla": "ROM",
+  "logo": "100.png",
+  "couleurs": "Maroon / Orange / White"
+ },
+ "102": {
+  "nom": "Atalanta",
+  "tla": "ATA",
+  "logo": "102.png",
+  "couleurs": "Black / Blue"
  }
 }
