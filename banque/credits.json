@@ -416,7 +416,32 @@
  },
  "81": {
   "club": "Barça",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Lamine Yamal",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Lamine_Yamal_Argentina_v_Spain_19_July_2026-144_(cropped).jpg",
+    "date": "2026-07-19"
+   },
+   {
+    "joueur": "Karim Adeyemi",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Werner100359",
+    "page": "https://commons.wikimedia.org/wiki/File:SV_Ried_gegen_FC_Red_Bull_Salzburg_(30._Oktober_2021)_05.jpg",
+    "date": "2021-10-30"
+   },
+   {
+    "joueur": "Rodri",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Rodri_Argentina_v_Spain_19_July_2026-187_(cropped).jpg",
+    "date": "2026-07-19"
+   }
+  ],
   "sans_photo_libre": []
  },
  "82": {
@@ -431,7 +456,32 @@
  },
  "86": {
   "club": "Real Madrid",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Jude Bellingham",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Jude_Bellingham_England_v_Ghana_23_June_2026-061_(second_cropped).jpg",
+    "date": "2026-06-23"
+   },
+   {
+    "joueur": "Kylian Mbappé",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Kylian_Mbappe_France_v_Paraguay_4_July_2026-201_(cropped).jpg",
+    "date": "2026-07-04"
+   },
+   {
+    "joueur": "Vinícius Júnior",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Vin%C3%ADcius_J%C3%BAnior_Brazil_V_Morocco_13_June_2026-207_(cropped).jpg",
+    "date": "2026-06-13"
+   }
+  ],
   "sans_photo_libre": []
  },
  "87": {
@@ -446,7 +496,32 @@
  },
  "90": {
   "club": "Real Betis",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Troy Parrott",
+    "fichier": "1.webp",
+    "licence": "CC BY 3.0",
+    "auteur": "Irish Football Fan TV",
+    "page": "https://commons.wikimedia.org/wiki/File:Troy_Parrott_2025.png",
+    "date": "2025-10-07"
+   },
+   {
+    "joueur": "Abde Ezzalzouli",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "TheSoccerBoy",
+    "page": "https://commons.wikimedia.org/wiki/File:Barcelona_Training_Miami_2022_04_(cropped).jpg",
+    "date": "2023-03-14"
+   },
+   {
+    "joueur": "Isco",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Антон Зайцев",
+    "page": "https://commons.wikimedia.org/wiki/File:Liver-RM_(5)_(cropped).jpg",
+    "date": "2018-06-02"
+   }
+  ],
   "sans_photo_libre": []
  },
  "92": {

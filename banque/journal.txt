@@ -246,3 +246,12 @@
 17:45:12   Liverpool : 3 photos (0 s)
 17:45:12   Man City : 3 photos (0 s)
 17:45:12   Man United : 3 photos (0 s)
+17:45:13   Atleti : 3 photos (0 s)
+17:45:15       Wikimedia 429, attente 45 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+17:46:11       Wikimedia 429, attente 49 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+17:47:56       Wikimedia 429, attente 4 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+17:48:20   Barça : 3 photos (187 s)
+17:50:24   Real Madrid : 3 photos (124 s)
+17:50:24       Wikimedia 429, attente 36 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+17:51:31       Wikimedia 429, attente 29 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
+17:52:21   Real Betis : 3 photos (117 s)
