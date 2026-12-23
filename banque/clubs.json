@@ -334,5 +334,29 @@
   "tla": "SAS",
   "logo": "471.png",
   "couleurs": "Green / Black"
+ },
+ "586": {
+  "nom": "Torino",
+  "tla": "TOR",
+  "logo": "586.png",
+  "couleurs": "Brown / White"
+ },
+ "5890": {
+  "nom": "Lecce",
+  "tla": "USL",
+  "logo": "5890.png",
+  "couleurs": "Yellow / Red / Navy Blue"
+ },
+ "5911": {
+  "nom": "Monza",
+  "tla": "MON",
+  "logo": "5911.png",
+  "couleurs": "Red / White"
+ },
+ "7397": {
+  "nom": "Como 1907",
+  "tla": "COM",
+  "logo": "7397.png",
+  "couleurs": "Sky Blue / White"
  }
 }
