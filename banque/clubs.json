@@ -490,5 +490,29 @@
   "tla": "AJA",
   "logo": "519.png",
   "couleurs": "White / Blue"
+ },
+ "521": {
+  "nom": "Lille",
+  "tla": "LIL",
+  "logo": "521.png",
+  "couleurs": "White / Red"
+ },
+ "522": {
+  "nom": "Nice",
+  "tla": "NIC",
+  "logo": "522.png",
+  "couleurs": "Red / Black"
+ },
+ "523": {
+  "nom": "Olympique Lyon",
+  "tla": "LYO",
+  "logo": "523.png",
+  "couleurs": "White / Red / Blue"
+ },
+ "524": {
+  "nom": "PSG",
+  "tla": "PSG",
+  "logo": "524.png",
+  "couleurs": "Red / Blue / White"
  }
 }
