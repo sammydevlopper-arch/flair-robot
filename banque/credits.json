@@ -3276,8 +3276,30 @@
  },
  "5721": {
   "club": "Bodø/Glimt",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Jens Petter Hauge",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Jens_Petter_Hauge_France_v_Norway_26_June_26-016.jpg",
+    "date": "2026-06-26"
+   },
+   {
+    "joueur": "Fredrik André Bjørkan",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Fredrik_Andr%C3%A9_Bj%C3%B8rkan_Morocco_v_Norway_7_June_2026-40_(cropped).jpg",
+    "date": "2026-06-07"
+   }
+  ],
+  "sans_photo_libre": [
+   "Mikkel Bro Hansen",
+   "Ole Didrik Blomberg",
+   "Ulrik Saltnes",
+   "Villads Nielsen"
+  ]
  },
  "7509": {
   "club": "Sl. Bratislava",
@@ -3286,7 +3308,25 @@
  },
  "10233": {
   "club": "Sabah FK",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Joy Lance Mickels",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Aykhan Zayedzadeh",
+    "page": "https://commons.wikimedia.org/wiki/File:Joy-Lance_Mickels_in_October_2026_as_a_player_of_Sabah_01.jpg",
+    "date": "2026-10-21"
+   }
+  ],
+  "sans_photo_libre": [
+   "Kaheem Parris",
+   "Aleksei Isayev",
+   "Xayal Əliyev",
+   "Xander Severina",
+   "Veljko Simić",
+   "Carlos Eduardo",
+   "Rodrigo Fernandes",
+   "Younes Lachaab"
+  ]
  }
 }
