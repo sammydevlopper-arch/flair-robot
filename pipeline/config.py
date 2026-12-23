@@ -59,10 +59,12 @@ MIN_AVANT_MATCH = int(os.environ.get("FLAIR_MIN_AVANT_MATCH") or "30")
 # Nouveaux essais automatiques quand un réseau refuse une vidéo.
 ESSAIS_EN_PLUS = int(os.environ.get("FLAIR_ESSAIS") or "2")
 # Formats autorisés sur les réseaux. Picks et Deep complet restent pour WhatsApp / Telegram.
-FORMATS_PUBLICS = {"Match", "Rapid", "DeepPublic", "Bilan"}
+FORMATS_PUBLICS = {"Match", "Rapid", "DeepPublic", "Bilan", "Quiz"}
 # Vidéo Bilan le lendemain de chaque analyse publiée (validé / raté). Variable FLAIR_BILAN = non pour l'arrêter.
 BILAN = _oui("FLAIR_BILAN", "oui")
-ETAT = ROOT / "etat" / "publications"
+# Dossier des traces de publication. Le compte quiz a le sien (variable FLAIR_ETAT=etat/quiz/publications
+# dans son workflow) : ses vidéos ne se mélangent jamais à celles de Le Flair Foot.
+ETAT = ROOT / (os.environ.get("FLAIR_ETAT") or "etat/publications")
 
 # --- Modèles ---
 # Haiku 5.5 : le moins cher (choix du cahier des charges). Mettre claude-sonnet-5-5
