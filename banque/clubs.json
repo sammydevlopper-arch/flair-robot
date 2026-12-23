@@ -538,5 +538,29 @@
   "tla": "ANG",
   "logo": "532.png",
   "couleurs": "Black / White / Gold"
+ },
+ "533": {
+  "nom": "Le Havre",
+  "tla": "HAC",
+  "logo": "533.png",
+  "couleurs": "Sky Blue / Navy Blue"
+ },
+ "535": {
+  "nom": "Le Mans",
+  "tla": "LMF",
+  "logo": "535.png",
+  "couleurs": "Red / Yellow"
+ },
+ "546": {
+  "nom": "RC Lens",
+  "tla": "RCL",
+  "logo": "546.png",
+  "couleurs": "Red / Yellow"
+ },
+ "548": {
+  "nom": "Monaco",
+  "tla": "ASM",
+  "logo": "548.png",
+  "couleurs": "Red / White"
  }
 }
