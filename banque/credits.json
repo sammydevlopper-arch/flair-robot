@@ -934,16 +934,8 @@
   "club": "Athletic",
   "joueurs": [
    {
-    "joueur": "Aymeric Laporte",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Aymeric_Laporte_Argentina_v_Spain_19_July_2026-067_(cropped).jpg",
-    "date": "2026-07-19"
-   },
-   {
     "joueur": "Nico Williams",
-    "fichier": "2.webp",
+    "fichier": "1.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Nico_Williams_Argentina_v_Spain_19_July_2026-196_(cropped).jpg",
@@ -951,14 +943,41 @@
    },
    {
     "joueur": "Iñaki Williams",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Inaki_Williams_England_v_Ghana_23_June_2026-154.jpg",
+    "date": "2026-06-23"
+   },
+   {
+    "joueur": "Aymeric Laporte",
     "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Aymeric_Laporte_France_v_Spain_7.24.26-033_(cropped).jpg",
+    "date": "2026-07-14"
+   },
+   {
+    "joueur": "Oihan Sancet",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 2.0",
+    "auteur": "Maider Goikoetxea",
+    "page": "https://commons.wikimedia.org/wiki/File:ATHLETIC_-_OSASUNA_(2).jpg",
+    "date": "2023-04-04"
+   },
+   {
+    "joueur": "Yuri Berchiche",
+    "fichier": "5.webp",
     "licence": "CC BY-SA 3.0",
-    "auteur": "Дмитрий Садовников",
-    "page": "https://commons.wikimedia.org/wiki/File:Williams_(cropped).jpg",
-    "date": "2018-02-22"
+    "auteur": "Владислав Федченко",
+    "page": "https://commons.wikimedia.org/wiki/File:Krasnodar-Real_Sosiedad_(10).jpg",
+    "date": "2014-09-03"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Daniel Vivian",
+   "Gorka Guruzeta"
+  ]
  },
  "78": {
   "club": "Atleti",
@@ -968,24 +987,40 @@
     "fichier": "1.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Julian_Alvarez_Argentina_v_Spain_19_July_2026-173_(cropped).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Julian_Alvarez_Argentina_v_Spain_19_July_2026-052_(cropped).jpg",
     "date": "2026-07-19"
    },
    {
-    "joueur": "Robin Le Normand",
+    "joueur": "Ademola Lookman",
     "fichier": "2.webp",
-    "licence": "CC BY-SA 2.0",
-    "auteur": "Giovanni Batista Rodriguez from San Sebastian-Donostia, España",
-    "page": "https://commons.wikimedia.org/wiki/File:Le_Normand_(cropped).jpg",
-    "date": "2021-07-08"
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Steffen Prößdorf",
+    "page": "https://commons.wikimedia.org/wiki/File:2019-10-23_Fu%C3%9Fball,_M%C3%A4nner,_UEFA_Champions_League,_RB_Leipzig_-_FC_Zenit_St._Petersburg_1DX_2586_by_Stepro.jpg",
+    "date": "2019-10-23"
    },
    {
-    "joueur": "Jonathan David",
+    "joueur": "Alexander Sørloth",
     "fichier": "3.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Jonathan_David_Canada_v_Qatar_18_June_2026-242_(cropped).jpg",
-    "date": "2026-06-18"
+    "page": "https://commons.wikimedia.org/wiki/File:Alexander_Sorloth_France_v_Norway_26_June_26-048.jpg",
+    "date": "2026-06-26"
+   },
+   {
+    "joueur": "Koke",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Анна Нэсси",
+    "page": "https://commons.wikimedia.org/wiki/File:Koke_2019.jpg",
+    "date": "2019-10-01"
+   },
+   {
+    "joueur": "Álex Baena",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Alex_Baena_France_v_Spain_7.24.26-024.jpg",
+    "date": "2026-07-14"
    }
   ],
   "sans_photo_libre": []
@@ -1002,22 +1037,23 @@
     "date": "2026-07-02"
    },
    {
-    "joueur": "Raúl",
+    "joueur": "Asier Osambela",
     "fichier": "2.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Rolandhino1",
-    "page": "https://commons.wikimedia.org/wiki/File:UEFA_EURO_qualifiers_Sweden_vs_Spain_20191015_136_(cropped).jpg",
-    "date": "2019-10-15"
+    "licence": "CC0",
+    "auteur": "Daeri",
+    "page": "https://commons.wikimedia.org/wiki/File:Asier_Otsanbela.jpg",
+    "date": "2025-10-05"
    }
   ],
   "sans_photo_libre": [
    "Aimar Oroz",
-   "Romain Del Castillo",
    "Kike Barja",
-   "Jonathan Dubasin",
+   "Romain Del Castillo",
    "Jon Moncayola",
    "Lucas Torró",
-   "Moi Gómez"
+   "Iker Muñoz",
+   "Jorge Herrando",
+   "Aitor Fresán Oroz"
   ]
  },
  "80": {
@@ -1038,16 +1074,25 @@
     "auteur": "CAOsasuna",
     "page": "https://commons.wikimedia.org/wiki/File:Club_Atl%C3%A9tico_Osasuna_(temp_22-23)_Kike_Garc%C3%ADa,_foto_2.jpg",
     "date": "2022-08-04"
+   },
+   {
+    "joueur": "Urko González",
+    "fichier": "3.webp",
+    "licence": "CC0",
+    "auteur": "Daeri",
+    "page": "https://commons.wikimedia.org/wiki/File:Urko_Zarate_1.jpg",
+    "date": "2024-03-23"
    }
   ],
   "sans_photo_libre": [
    "Bryan Zaragoza",
-   "Javi Puado",
    "Alejandro Santiago",
    "Pere Milla",
    "Roberto Fernández",
+   "Edu Expósito",
+   "Pol Lozano",
    "Jofre Carreras Pagès",
-   "Urko González"
+   "Marcos Fernández"
   ]
  },
  "81": {
