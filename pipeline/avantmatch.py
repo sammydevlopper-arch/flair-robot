@@ -1,0 +1,359 @@
+"""Vidéos « avant-match » du 2e compte : plusieurs matchs, un chiffre caché puis révélé, « notre avis », équipe mystère.
+
+Données gratuites : football-data.org (12 compétitions, score final et score à la mi-temps des 10 derniers matchs
+de chaque équipe). Aucun logo, aucune photo : couleurs des clubs. Les avis sont des avis de foot, jamais des mots
+de pari (pas de cote, ticket ni mise).
+
+Formats :
+  journee : toute la prochaine journée d'une ligue (un chiffre + un avis par match) ;
+  soiree  : tous les matchs d'une ligue à une date (ex. la soirée de Ligue des champions) ;
+  gros    : les gros matchs du jour, toutes ligues (deux chiffres par match) ;
+  pieges  : les matchs où un gros risque de tomber.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import random
+
+from . import data_football
+from .recap import GROS, LIGUES_FD, _equipe_fd
+
+HEURE_BENIN = dt.timedelta(hours=1)
+NOMS_LIGUE = {"CL": "Ligue des champions", "PL": "Premier League", "PD": "Liga", "SA": "Serie A", "BL1": "Bundesliga",
+              "FL1": "Ligue 1", "ELC": "Championship", "DED": "Eredivisie", "PPL": "Liga Portugal", "BSA": "Brasileirão",
+              "EC": "Euro", "WC": "Coupe du monde"}
+PRIORITE = ["CL", "PL", "PD", "SA", "BL1", "FL1", "PPL", "DED", "BSA", "ELC", "EC", "WC"]
+
+
+# ------------------------------------------------------------------ données
+def _heure(utc: str) -> str:
+    t = dt.datetime.fromisoformat(utc.replace("Z", "+00:00")) + HEURE_BENIN
+    return f"{t.hour}h{t.minute:02d}" if t.minute else f"{t.hour}h"
+
+
+def _match(m: dict) -> dict:
+    code = m["competition"]["code"]
+    return {"id": m["id"], "code": code, "ligue": NOMS_LIGUE.get(code, m["competition"].get("name", code)),
+            "utc": m["utcDate"], "heure": _heure(m["utcDate"]), "journee": m.get("matchday"),
+            "home": _equipe_fd(m["homeTeam"]) | {"id": m["homeTeam"]["id"]},
+            "away": _equipe_fd(m["awayTeam"]) | {"id": m["awayTeam"]["id"]}}
+
+
+def matchs_journee(code: str, journee: int | None = None) -> list[dict]:
+    """Les matchs de la prochaine journée (ou de la journée donnée) d'une ligue."""
+    if journee is None:
+        prochains = data_football._get(f"/competitions/{code}/matches", {"status": "SCHEDULED,TIMED"}).get("matches", [])
+        if not prochains:
+            return []
+        journee = min(prochains, key=lambda m: m["utcDate"]).get("matchday")
+    ms = data_football._get(f"/competitions/{code}/matches", {"matchday": journee}).get("matches", [])
+    ms = [m for m in ms if m["status"] in ("SCHEDULED", "TIMED")]
+    return [_match(m) for m in sorted(ms, key=lambda m: m["utcDate"])]
+
+
+def matchs_date(jour: dt.date, codes: list[str] | None = None) -> list[dict]:
+    ms = data_football._get("/matches", {"date": jour.isoformat()}).get("matches", [])
+    ms = [m for m in ms if m["status"] in ("SCHEDULED", "TIMED") and (not codes or m["competition"]["code"] in codes)]
+    return [_match(m) for m in sorted(ms, key=lambda m: m["utcDate"])]
+
+
+def forme(team_id: int, n: int = 10) -> list[dict]:
+    """Les n derniers matchs finis d'une équipe, du plus récent au plus ancien, vus du côté de cette équipe."""
+    data = data_football._get(f"/teams/{team_id}/matches", {"status": "FINISHED", "limit": n})
+    out = []
+    for m in sorted(data.get("matches", []), key=lambda m: m["utcDate"], reverse=True):
+        ft, ht = m["score"].get("fullTime") or {}, m["score"].get("halfTime") or {}
+        if ft.get("home") is None:
+            continue
+        dom = m["homeTeam"]["id"] == team_id
+        gf, ga = (ft["home"], ft["away"]) if dom else (ft["away"], ft["home"])
+        hf, ha = ((ht.get("home"), ht.get("away")) if dom else (ht.get("away"), ht.get("home")))
+        out.append({"dom": dom, "gf": gf, "ga": ga, "hf": hf if hf is not None else 0, "ha": ha if ha is not None else 0,
+                    "mt": hf is not None})
+    return out[:n]
+
+
+# ------------------------------------------------------------------ chiffres
+TESTS = {
+    "btts": lambda r: r["gf"] > 0 and r["ga"] > 0,
+    "invaincu": lambda r: r["gf"] >= r["ga"],
+    "victoire": lambda r: r["gf"] > r["ga"],
+    "defaite": lambda r: r["gf"] < r["ga"],
+    "marque": lambda r: r["gf"] > 0,
+    "encaisse": lambda r: r["ga"] > 0,
+    "plus3": lambda r: r["gf"] + r["ga"] >= 3,
+    "moins3": lambda r: r["gf"] + r["ga"] < 3,
+    "mene_mt": lambda r: r["hf"] > r["ha"],
+    "but_2mt": lambda r: r["gf"] - r["hf"] > 0,
+    "max2": lambda r: r["gf"] <= 2,
+}
+LIBELLE = {"btts": "Les deux équipes marquent", "invaincu": "Sans défaite", "victoire": "Victoires", "defaite": "Défaites",
+           "marque": "A marqué", "encaisse": "A encaissé", "plus3": "3 buts ou plus", "moins3": "Moins de 3 buts",
+           "mene_mt": "Mène à la pause", "but_2mt": "But en 2e mi-temps", "max2": "Au plus 2 buts marqués"}
+TITRE = {"btts": "Les deux équipes", "invaincu": "sans défaite", "victoire": "victoires", "defaite": "défaites",
+         "marque": "a marqué", "encaisse": "a encaissé", "plus3": "3 buts ou plus", "moins3": "moins de 3 buts",
+         "mene_mt": "mène à la pause", "but_2mt": "but en 2e mi-temps", "max2": "au plus 2 buts"}
+
+
+def compter(f: list[dict], cle: str, dom: bool | None = None, n: int = 10) -> tuple[int, int]:
+    rs = [r for r in f if dom is None or r["dom"] == dom][:n]
+    if cle in ("mene_mt", "but_2mt"):
+        rs = [r for r in rs if r["mt"]]
+    return sum(1 for r in rs if TESTS[cle](r)), len(rs)
+
+
+def phrase(nom: str, cle: str, k: int, n: int, ou: str = "") -> str:
+    de = f"{k} de ses {n} derniers matchs{ou}" if k != n else f"ses {n} derniers matchs{ou}"
+    tous = k == n
+    p = {
+        "btts": f"Avec {nom}, les deux équipes ont marqué dans {'chacun de ' if tous else ''}{de}.",
+        "invaincu": (f"{nom} n'a perdu aucun de ses {n} derniers matchs{ou}." if tous else f"{nom} n'a pas perdu dans {de}."),
+        "victoire": (f"{nom} a gagné ses {n} derniers matchs{ou}." if tous else f"{nom} a gagné {k} de ses {n} derniers matchs{ou}."),
+        "defaite": (f"{nom} n'a gagné aucun de ses {n} derniers matchs{ou}." if k == n else f"{nom} a perdu {k} de ses {n} derniers matchs{ou}."),
+        "marque": (f"{nom} a marqué dans chacun de {de}." if tous else f"{nom} a marqué dans {de}."),
+        "encaisse": (f"{nom} a encaissé dans chacun de {de}." if tous else f"{nom} a encaissé au moins un but dans {de}."),
+        "plus3": f"Il y a eu au moins trois buts dans {k} des {n} derniers matchs de {nom}{ou}.",
+        "moins3": f"Moins de trois buts dans {k} des {n} derniers matchs de {nom}{ou}.",
+        "mene_mt": f"{nom} menait à la pause dans {k} de ses {n} derniers matchs{ou}.",
+        "but_2mt": (f"{nom} a marqué en deuxième mi-temps dans chacun de {de}." if tous else f"{nom} a marqué en deuxième mi-temps dans {de}."),
+        "max2": f"{nom} a marqué au plus deux buts dans {de}.",
+    }[cle]
+    return p.replace("ses 1 derniers matchs", "son dernier match")
+
+
+def _stat(eq: dict, f: list[dict], cle: str, dom: bool | None = None, n: int = 10) -> dict:
+    k, nn = compter(f, cle, dom, n)
+    ou = " à domicile" if dom is True else " à l'extérieur" if dom is False else ""
+    onglet = f"{eq['nom']} · {nn} derniers matchs" if dom is None else f"{eq['nom']} {'à domicile' if dom else 'à l’extérieur'}"
+    return {"cle": cle, "equipe": eq["nom"], "titre": f"{eq['nom']} · {TITRE[cle]}" if cle != "btts" else "Les deux équipes",
+            "onglet": onglet, "k": k, "n": nn, "voix": phrase(eq["nom"], cle, k, nn, ou), "taux": k / nn if nn else 0}
+
+
+# ------------------------------------------------------------------ avis
+def _cartes(m: dict, fh: list[dict], fa: list[dict]) -> list[dict]:
+    """Lignes de la carte de stats (comme l'appli de la vidéo modèle) : valeur des deux équipes sur 10."""
+    lignes = []
+    for cle in ("btts", "invaincu", "marque", "encaisse", "plus3"):
+        kh, nh = compter(fh, cle)
+        ka, na = compter(fa, cle)
+        lignes.append({"titre": LIBELLE[cle], "sous": f"Sur les {max(nh, na)} derniers matchs", "vh": kh, "va": ka, "n": max(nh, na, 1)})
+    return lignes
+
+
+def avis(m: dict, fh: list[dict], fa: list[dict], deja: dict[str, int]) -> dict:
+    H, A = m["home"], m["away"]
+    c = []  # (score, type, texte, [stats], verif)
+
+    def tx(cle, f, dom=None, n=10):
+        k, nn = compter(f, cle, dom, n)
+        return (k / nn if nn else 0), k, nn
+
+    bh, ba = tx("btts", fh)[0], tx("btts", fa)[0]
+    if min(bh, ba) >= 0.6:
+        c.append(((bh + ba) / 2, "btts", "Les deux équipes marquent",
+                  [_stat(H, fh, "btts"), _stat(A, fa, "encaisse")], "les_deux_marquent"))
+    for eq, f, opp, fo, cote, dom in ((H, fh, A, fa, "home", True), (A, fa, H, fh, "away", False)):
+        inv = tx("invaincu", f)[0]
+        vic_dom, k5, n5 = tx("victoire", f, dom, 5)
+        vic_opp = tx("victoire", fo)[0]
+        if inv >= 0.8 and vic_opp <= 0.5:
+            c.append((inv - 0.3 * vic_opp, f"nonperd_{cote}", f"{eq['nom']} ne perd pas",
+                      [_stat(eq, f, "invaincu"), _stat(opp, fo, "victoire")], f"nonperd_{cote}"))
+        if n5 >= 4 and vic_dom >= 0.8 and tx("defaite", fo)[0] >= 0.4:
+            c.append((vic_dom - 0.05, f"gagne_{cote}", f"{eq['nom']} gagne",
+                      [_stat(eq, f, "victoire", dom, 5), _stat(opp, fo, "defaite")], f"gagne_{cote}"))
+        mt = tx("mene_mt", f)[0]
+        if mt >= 0.6 and tx("victoire", fo)[0] <= 0.4:
+            c.append((mt + 0.1, f"mene_{cote}", f"{eq['nom']} mène à la pause",
+                      [_stat(eq, f, "mene_mt"), _stat(opp, fo, "victoire")], f"mene_{cote}"))
+        b2 = tx("but_2mt", f)[0]
+        if b2 >= 0.9:
+            c.append((b2 - 0.05, f"but2_{cote}", f"{eq['nom']} marque en 2e mi-temps",
+                      [_stat(eq, f, "but_2mt"), _stat(opp, fo, "encaisse")], f"but2_{cote}"))
+        m2, k2, n2 = tx("max2", f, None, 5)
+        if eq["nom"] in GROS_NOMS and n2 >= 5 and m2 >= 1.0 and tx("encaisse", fo)[0] <= 0.6:
+            c.append((0.66, f"max2_{cote}", f"{eq['nom']} marque au plus 2 buts",
+                      [_stat(eq, f, "max2", None, 5), _stat(opp, fo, "encaisse")], f"max2_{cote}"))
+    p3h, p3a = tx("plus3", fh)[0], tx("plus3", fa)[0]
+    if min(p3h, p3a) >= 0.6:
+        c.append(((p3h + p3a) / 2, "plus3", "Au moins 3 buts dans le match",
+                  [_stat(H, fh, "plus3"), _stat(A, fa, "plus3")], "plus3"))
+    m3h, m3a = tx("moins3", fh)[0], tx("moins3", fa)[0]
+    if min(m3h, m3a) >= 0.7:
+        c.append(((m3h + m3a) / 2, "moins3", "Moins de 3 buts dans le match",
+                  [_stat(H, fh, "moins3"), _stat(A, fa, "moins3")], "moins3"))
+
+    def note(x):
+        base = x[1].split("_")[0]
+        return x[0] - 0.08 * deja.get(base, 0)
+
+    c.sort(key=note, reverse=True)
+    if not c or note(c[0]) < 0.62:
+        st = [_stat(H, fh, "invaincu"), _stat(A, fa, "invaincu")]
+        return {"type": "aucun", "texte": "Pas d'avis", "stats": st, "verif": None,
+                "voix": "Pas d'avis sur ce match : les chiffres ne tranchent pas."}
+    best = c[0]
+    base = best[1].split("_")[0]
+    deja[base] = deja.get(base, 0) + 1
+    txt = best[2]
+    dit = txt if txt.startswith((H["nom"], A["nom"])) else txt[0].lower() + txt[1:]
+    return {"type": best[1], "texte": txt, "stats": best[3], "verif": best[4],
+            "preuve": f"{best[3][0]['k']}/{best[3][0]['n']} · {best[3][0]['titre']}", "voix": f"Notre avis : {dit}."}
+
+GROS_NOMS = {"Arsenal", "Chelsea", "Liverpool", "Man City", "Man United", "Tottenham", "Newcastle", "Aston Villa",
+             "Real Madrid", "Barça", "Barcelona", "Atleti", "Atlético", "Bayern", "Dortmund", "Leverkusen", "PSG", "Marseille",
+             "Monaco", "Lyon", "Inter", "Milan", "Juventus", "Napoli", "Roma", "Atalanta", "Benfica", "Porto", "Sporting",
+             "Ajax", "PSV", "Feyenoord"}
+
+
+def est_gros(eq: dict) -> bool:
+    n = eq["nom"].lower()
+    return eq["nom"] in GROS_NOMS or any(g in n or g in eq.get("nomLong", "").lower() for g in GROS)
+
+
+def piege(m: dict, fh: list[dict], fa: list[dict]) -> str | None:
+    """Un gros qui reçoit ou se déplace contre une équipe en forme, ou un gros qui ne gagne plus."""
+    for eq, f, opp, fo in ((m["home"], fh, m["away"], fa), (m["away"], fa, m["home"], fh)):
+        if not est_gros(eq) or est_gros(opp):
+            continue
+        vic, _, _ = (compter(f, "victoire")[0] / max(1, compter(f, "victoire")[1]), 0, 0)
+        inv_opp = compter(fo, "invaincu")[0] / max(1, compter(fo, "invaincu")[1])
+        if vic <= 0.4 or inv_opp >= 0.8:
+            return eq["nom"]
+    return None
+
+
+def mystere(ms: list[dict], formes: dict[int, list[dict]], graine: str) -> dict | None:
+    """L'équipe cachée : la plus belle série (aucune défaite, ou buts dans chaque match) ; son adversaire est montré."""
+    best = None
+    for i, m in enumerate(ms):
+        for cote, autre in (("home", "away"), ("away", "home")):
+            eq, f = m[cote], formes.get(m[cote]["id"], [])
+            for cle, poids in (("invaincu", 1.0), ("marque", 0.9), ("victoire", 1.1)):
+                k, n = compter(f, cle)
+                if n < 8:
+                    continue
+                s = (k / n) * poids + (0.05 if est_gros(eq) else 0)
+                if best is None or s > best[0]:
+                    best = (s, i, cote, autre, cle, k, n)
+    if not best:
+        return None
+    _, i, cote, autre, cle, k, n = best
+    m = ms[i]
+    eq = m[cote]
+    lib = {"invaincu": "DÉFAITES SUR 10 MATCHS", "marque": "MATCHS SANS MARQUER SUR 10", "victoire": "VICTOIRES SUR 10 MATCHS"}[cle]
+    val = {"invaincu": n - k, "marque": n - k, "victoire": k}[cle]
+    serie = [TESTS[cle](r) for r in formes.get(eq["id"], [])][:10]
+    vp = {"invaincu": f"elle n'a perdu {'aucun' if k == n else f'que {n - k}'} de ses {n} derniers matchs",
+          "marque": f"elle a marqué dans {'chacun' if k == n else k} de ses {n} derniers matchs",
+          "victoire": f"elle a gagné {k} de ses {n} derniers matchs"}[cle]
+    indice = {"invaincu": f"Cette équipe n'a perdu {'aucun' if k == n else f'que {n - k}'} de ses {n} derniers matchs",
+              "marque": f"Cette équipe a marqué dans {'chacun' if k == n else k} de ses {n} derniers matchs",
+              "victoire": f"Cette équipe a gagné {k} de ses {n} derniers matchs"}[cle]
+    return {"index": i, "cote": cote, "equipe": eq, "adversaire": m[autre], "cle": cle, "libelle": lib, "valeur": val,
+            "serie": serie, "indice": indice, "vp": vp, "heure": m["heure"]}
+
+
+# ------------------------------------------------------------------ texte de la voix
+JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+ORD = ["Premier match", "Ensuite", "Puis", "On continue avec", "Match suivant", "Ensuite", "Puis", "On enchaîne avec",
+       "Match suivant", "Et enfin"]
+
+
+def titre(fmt: str, ligue: str, n: int, jour: dt.date | None) -> tuple[str, str, str]:
+    """(pastille du jour, titre écran avec la partie en bleu entre crochets, phrase d'accroche)"""
+    j = JOURS[jour.weekday()] if jour else ""
+    jj = j.upper() if j else "CETTE JOURNÉE"
+    if fmt == "journee":
+        return (f"JOURNÉE {ligue.upper()}", f"ON ANALYSE LES [{n} MATCHS] DE LA JOURNÉE DE [{ligue.upper()}] !!",
+                f"On analyse les {n} matchs de la journée de {ligue} !")
+    if fmt == "gros":
+        return (jj, f"ON ANALYSE LES [{n} GROS MATCHS] DE [CE {jj}] !!", f"Ce {j}, on analyse les {n} gros matchs du jour !")
+    if fmt == "pieges":
+        return (jj, f"LES [{n} MATCHS PIÈGES] DE [CE {jj}] !!", f"Ce {j}, attention aux {n} matchs pièges !")
+    return (jj, f"ON ANALYSE LES [{n} MATCHS] DE [{ligue.upper()}] !!", f"Ce {j}, on analyse les {n} matchs de {ligue} !")
+
+
+def script(fmt: str, ligue: str, jour: dt.date | None, blocs: list[dict], mys: dict | None) -> dict:
+    pastille, ecran, accroche = titre(fmt, ligue, len(blocs), jour)
+    if mys:
+        accroche += f" Et regarde bien cette équipe, qui joue contre {mys['adversaire']['nom']} : {mys['vp']}. Qui est-ce ? Réponse à la fin."
+    out_blocs = []
+    for i, b in enumerate(blocs):
+        if b.get("mystere") and mys:
+            intro = (f"Et enfin, l'équipe mystère, qui affronte {mys['adversaire']['nom']}. C'était {mys['equipe']['nom']} ! "
+                     f"{mys['indice'].replace('Cette équipe', mys['equipe']['nom'])}.")
+        else:
+            intro = f"{ORD[min(i, len(ORD) - 1)] if i < len(blocs) - 1 else 'Et enfin'} : {b['home']['nom']} contre {b['away']['nom']}."
+            if b.get("piege"):
+                intro += f" Le match piège pour {b['piege']}."
+        out_blocs.append({"intro": intro, "stats": [s["voix"] for s in b["avis"]["stats"][: b["nb_stats"]]], "avis": b["avis"]["voix"]})
+    fin = "Abonne-toi pour les analyses de chaque jour, et retrouve-nous avec le lien en bio."
+    return {"pastille": pastille, "ecran": ecran, "accroche": accroche, "blocs": out_blocs, "fin": fin.strip()}
+
+
+def legende(fmt: str, ligue: str, blocs: list[dict], jour: dt.date | None) -> str:
+    _, _, phrase_titre = titre(fmt, ligue, len(blocs), jour)
+    lignes = [phrase_titre, ""]
+    for b in blocs:
+        a = b["avis"]
+        lignes.append(f"• {b['home']['nom']} – {b['away']['nom']} ({b['heure']}) : {a['texte']}")
+    tags = {"Premier League": "#premierleague", "Liga": "#laliga", "Serie A": "#seriea", "Bundesliga": "#bundesliga",
+            "Ligue 1": "#ligue1", "Ligue des champions": "#liguedeschampions"}
+    lignes += ["", "Analyse basée sur les 10 derniers matchs de chaque équipe. Contenu créé avec l'IA.",
+               f"#foot #football {tags.get(ligue, '')} #analysefoot".replace("  ", " ")]
+    return "\n".join(lignes)
+
+
+def preparer(fmt: str, ms: list[dict], max_matchs: int, graine: str) -> tuple[list[dict], dict | None, dict]:
+    """Charge la forme des équipes, choisit les matchs, les avis, l'équipe mystère."""
+    formes: dict[int, list[dict]] = {}
+
+    def F(eq):
+        if eq["id"] not in formes:
+            try:
+                formes[eq["id"]] = forme(eq["id"])
+            except Exception as e:  # une équipe illisible ne bloque pas la vidéo
+                print(f"  forme illisible pour {eq['nom']} ({e})", flush=True)
+                formes[eq["id"]] = []
+        return formes[eq["id"]]
+
+    if fmt in ("gros", "pieges"):
+        ms = sorted(ms, key=lambda m: (-(est_gros(m["home"]) + est_gros(m["away"])), PRIORITE.index(m["code"]) if m["code"] in PRIORITE else 99))
+        ms = [m for m in ms if est_gros(m["home"]) or est_gros(m["away"])][: max_matchs * (2 if fmt == "pieges" else 1)]
+    else:
+        ms = ms[:max_matchs]
+    blocs, deja = [], {}
+    for m in ms:
+        fh, fa = F(m["home"]), F(m["away"])
+        b = dict(m)
+        b["piege"] = piege(m, fh, fa)
+        b["avis"] = avis(m, fh, fa, deja)
+        b["cartes"] = _cartes(m, fh, fa)
+        b["nb_stats"] = 2 if fmt in ("gros", "pieges") else 1
+        blocs.append(b)
+    if fmt == "pieges":
+        blocs = [b for b in blocs if b["piege"]][:max_matchs]
+    elif fmt != "gros":
+        vus = 0
+        for b in blocs:
+            if b["piege"]:
+                vus += 1
+                if vus > 2:
+                    b["piege"] = None
+    mys = mystere(blocs, formes, graine)
+    if mys:  # comme la vidéo modèle : le match de l'équipe mystère passe en dernier, son nom est révélé à la fin
+        blocs.append(blocs.pop(mys["index"]))
+        mys["index"] = len(blocs) - 1
+        b = blocs[-1]
+        b["mystere"] = True
+        eq, opp = b[mys["cote"]], b["away" if mys["cote"] == "home" else "home"]
+        f, fo = formes.get(eq["id"], []), formes.get(opp["id"], [])
+        texte = {"invaincu": f"{eq['nom']} ne perd pas", "victoire": f"{eq['nom']} gagne", "marque": f"{eq['nom']} marque"}[mys["cle"]]
+        verif = {"invaincu": "nonperd", "victoire": "gagne", "marque": "marque"}[mys["cle"]] + "_" + mys["cote"]
+        st = [_stat(eq, f, mys["cle"]), _stat(opp, fo, "victoire" if mys["cle"] != "marque" else "encaisse")]
+        b["avis"] = {"type": verif, "texte": texte, "stats": st, "verif": verif,
+                     "preuve": f"{st[0]['k']}/{st[0]['n']} · {st[0]['titre']}", "voix": f"Notre avis : {texte}."}
+        b["piege"] = None
+    random.seed(graine)
+    return blocs, mys, formes
