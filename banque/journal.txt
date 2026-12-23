@@ -506,3 +506,9 @@
 20:57:40       Wikimedia 429, attente 20 s
 20:58:34       Wikimedia 429, attente 26 s
 21:00:23   Espanyol : 2 photos (176 s)
+21:00:25   Barça : 3 photos (0 s)
+21:00:52   Getafe : 3 photos (27 s)
+21:01:33       Wikimedia 429, attente 27 s
+21:02:37       Wikimedia 429, attente 23 s
+21:03:11   Málaga : 1 photos (139 s)
+21:03:11   Real Madrid : 3 photos (0 s)
