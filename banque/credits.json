@@ -1466,30 +1466,130 @@
  },
  "109": {
   "club": "Juventus",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Randal Kolo Muani",
+    "fichier": "1.webp",
+    "licence": "CC0",
+    "auteur": "Supporterhéninois",
+    "page": "https://commons.wikimedia.org/wiki/File:Randal_Kolo_Muani_2020.jpg",
+    "date": "2020-11-25"
+   },
+   {
+    "joueur": "Francisco Conceição",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Francisco_Concei%C3%A7%C3%A3o_USMNT_v_Portugal_Mar_31_2026-62_(cropped).jpg",
+    "date": "2026-03-31"
+   },
+   {
+    "joueur": "Nicolás González",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Nicolas_Gonzalez_Argentina_v_Egypt_7_July_2026-037.jpg",
+    "date": "2026-07-07"
+   }
+  ],
+  "sans_photo_libre": [
+   "Arkadiusz Milik",
+   "Kenan Yıldız"
+  ]
  },
  "110": {
   "club": "Lazio",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Tijjani Noslin",
+    "fichier": "1.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "Carlo Bruil Fotografie",
+    "page": "https://commons.wikimedia.org/wiki/File:Tijjani_Noslin.jpg",
+    "date": "2023-09-22"
+   },
+   {
+    "joueur": "Mattia Zaccagni",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Антон Зайцев",
+    "page": "https://commons.wikimedia.org/wiki/File:Mattia_Zaccagni_2021.jpg",
+    "date": "2021-11-25"
+   },
+   {
+    "joueur": "Albert Guðmundsson",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Светлана Бекетова",
+    "page": "https://commons.wikimedia.org/wiki/File:Albert_Gu%C3%B0mundsson_(cropped).jpg",
+    "date": "2018-06-26"
+   }
+  ],
   "sans_photo_libre": [
-   "Andrea Pinamonti",
-   "Mattia Zaccagni",
-   "Albert Guðmundsson",
    "Gustav Isaksen",
-   "Matteo Cancellieri",
-   "Tijjani Noslin",
-   "Federico Serra"
+   "Davide Frattesi",
+   "Kenneth Taylor",
+   "Fisayo Dele-Bashiru"
   ]
  },
  "112": {
   "club": "Parma",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Diego Carlos",
+    "fichier": "1.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "James Boyes from UK",
+    "page": "https://commons.wikimedia.org/wiki/File:Diego_Carlos_(Nantes)_(cropped).jpg",
+    "date": "2018-08-03"
+   },
+   {
+    "joueur": "Pontus Almqvist",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Анна Нэсси",
+    "page": "https://commons.wikimedia.org/wiki/File:Pontus_Almqvist_in_2021.jpg",
+    "date": "2021-10-30"
+   }
+  ],
+  "sans_photo_libre": [
+   "Mandela Keita",
+   "Ousmane Diallo",
+   "Simone Lontani",
+   "Nesta Elphege",
+   "El Bilal Touré",
+   "Thomas de Martis",
+   "Matija Frigan"
+  ]
  },
  "113": {
   "club": "Napoli",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Kevin De Bruyne",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Kevin_De_Bruyne_USMNT_v_Belgium_Mar_28_2026-64_(cropped).jpg",
+    "date": "2026-03-28"
+   },
+   {
+    "joueur": "Rasmus Højlund",
+    "fichier": "2.webp",
+    "licence": "CC0",
+    "auteur": "VietnamJ25",
+    "page": "https://commons.wikimedia.org/wiki/File:Rasmus_H%C3%B8jlund_with_a_fan.jpg",
+    "date": "2023-10-19"
+   },
+   {
+    "joueur": "Scott McTominay",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Scott_McTominay_Scotland_v_Bolivia_6_June_2026-41.jpg",
+    "date": "2026-06-06"
+   }
+  ],
   "sans_photo_libre": []
  },
  "115": {
