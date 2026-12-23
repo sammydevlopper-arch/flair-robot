@@ -21,12 +21,19 @@ TMP = Path("/tmp/voix")
 def telecharger(url: str, nom: str) -> Path | None:
     TMP.mkdir(parents=True, exist_ok=True)
     out = TMP / f"{nom}.%(ext)s"
-    r = subprocess.run(["yt-dlp", "-q", "-x", "--audio-format", "mp3", "-o", str(out), url], capture_output=True, text=True)
-    f = TMP / f"{nom}.mp3"
-    if r.returncode or not f.exists():
+    r = subprocess.run(["yt-dlp", "-q", "-f", "b[height<=720]/b", "--merge-output-format", "mp4", "-o", str(out), url],
+                       capture_output=True, text=True)
+    vids = [v for v in TMP.glob(f"{nom}.*") if v.suffix in (".mp4", ".webm", ".mkv")]
+    if r.returncode or not vids:
         print(f"  {nom} : téléchargement impossible ({r.stderr[-300:]})", flush=True)
         return None
-    return f
+    v = vids[0]
+    # planche d'images (une image toutes les 3 s) pour voir le montage, puis le son seul pour la transcription
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(v), "-vf", "fps=1/3,scale=180:-1,tile=12x5", "-frames:v", "1",
+                    str(SORTIES / f"{nom}_planche.jpg")])
+    f = TMP / f"{nom}.mp3"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(v), "-vn", "-b:a", "128k", str(f)])
+    return f if f.exists() else None
 
 
 def energie(wav: Path) -> tuple[np.ndarray, int]:
@@ -89,10 +96,13 @@ def main() -> None:
             print(f"  échec ({e})", flush=True)
             continue
         (SORTIES / f"{nom}.json").write_text(json.dumps(r, ensure_ascii=False, indent=1))
+        r["phrases"] = [p for p in r["phrases"] if "amara.org" not in p["texte"].lower()]  # phrase inventée par Whisper sur la musique
         (SORTIES / f"{nom}.txt").write_text("\n".join(f"[{p['debut']:6.1f}-{p['fin']:6.1f}] ({p['mots_par_s']} m/s, {p['db']} dB) {p['texte']}" for p in r["phrases"]))
         resume.append({k: r[k] for k in r if k not in ("phrases", "mots")})
         print(f"  {r['nb_mots']} mots, {r['mots_par_s_global']} mots/s, sans parole {r['part_sans_parole']}", flush=True)
-    (SORTIES / "resume.json").write_text(json.dumps(resume, ensure_ascii=False, indent=1))
+    ancien = json.loads((SORTIES / "resume.json").read_text()) if (SORTIES / "resume.json").exists() else []
+    noms = {x["nom"] for x in resume}
+    (SORTIES / "resume.json").write_text(json.dumps([x for x in ancien if x["nom"] not in noms] + resume, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":
