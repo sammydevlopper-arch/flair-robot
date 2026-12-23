@@ -2054,23 +2054,118 @@
  },
  "12": {
   "club": "Bremen",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Niclas Füllkrug",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Silesia711",
+    "page": "https://commons.wikimedia.org/wiki/File:NiclasF%C3%BCllkrug_(cropped).jpg",
+    "date": "2021-10-24"
+   },
+   {
+    "joueur": "Cedric Itten",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Pierre.berendes",
+    "page": "https://commons.wikimedia.org/wiki/File:YB_ist_zum_17._Mal_in_der_Klubgeschichte_Schweizer_Meister!_(Cedric_Itten).jpg",
+    "date": "2024-05-20"
+   },
+   {
+    "joueur": "Marco Friedl",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Steindy (talk) 10:36, 30 June 2017 (UTC)",
+    "page": "https://commons.wikimedia.org/wiki/File:Austria_national_under-21_football_team_-_Teamcamp_June_2017_(053).jpg",
+    "date": "between 5 "
+   }
+  ],
+  "sans_photo_libre": [
+   "Mitchell Weiser"
+  ]
  },
  "15": {
   "club": "Mainz",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Nadiem Amiri",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Nadiem_Amiri_Ecuador_v_Germany_25_June_2026-158.jpg",
+    "date": "2026-06-25"
+   },
+   {
+    "joueur": "Kaishū Sano",
+    "fichier": "2.webp",
+    "licence": "CC BY 4.0",
+    "auteur": "RuinDig/Yuki Uchida",
+    "page": "https://commons.wikimedia.org/wiki/File:Kaishu_Sano_2024_(cropped).jpg",
+    "date": "2024-01-01"
+   },
+   {
+    "joueur": "Lee Jae-sung",
+    "fichier": "3.webp",
+    "licence": "CC BY 3.0",
+    "auteur": "GOAL TV",
+    "page": "https://commons.wikimedia.org/wiki/File:%EC%9D%B4%EC%9E%AC%EC%84%B1_(%EC%B6%95%EA%B5%AC_%EC%84%A0%EC%88%98).jpg",
+    "date": "2020-02-05"
+   }
+  ],
   "sans_photo_libre": []
  },
  "16": {
   "club": "Augsburg",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Michael Gregoritsch",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Please report references to kulacgmx.at.",
+    "page": "https://commons.wikimedia.org/wiki/File:Michael_Gregoritsch_U21_Austria_vs._Albania_2014-03-05_01.jpg",
+    "date": "2014-03-05"
+   }
+  ],
+  "sans_photo_libre": [
+   "Fabian Rieder",
+   "Marius Wolf",
+   "Jeffrey Gouweleeuw",
+   "Mert Kömür",
+   "Yannik Keitel"
+  ]
  },
  "17": {
   "club": "Freiburg",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Matthias Ginter",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Steffen Prößdorf",
+    "page": "https://commons.wikimedia.org/wiki/File:Matthias_Ginter_2019.jpg",
+    "date": "2019-06-11"
+   },
+   {
+    "joueur": "Igor Matanović",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Igor_Matanovic_Croatia_v_Portugal_2_July_2026-016.jpg",
+    "date": "2026-07-02"
+   },
+   {
+    "joueur": "Maximilian Eggestein",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Northside",
+    "page": "https://commons.wikimedia.org/wiki/File:Eggestein,_Maximilian_Werder_17-18_WP.jpg",
+    "date": "2017-09-29"
+   }
+  ],
+  "sans_photo_libre": [
+   "Vincenzo Grifo",
+   "Keisuke Goto"
+  ]
  },
  "18": {
   "club": "M'gladbach",

@@ -557,3 +557,8 @@
 21:25:59   HSV : 3 photos (0 s)
 21:26:39       Wikimedia 429, attente 21 s
 21:28:24   Stuttgart : 3 photos (145 s)
+21:28:51   Bremen : 3 photos (25 s)
+21:28:54       SPARQL 429, attente 120 s : '<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>\n<title>Error 429 Too Many Requests - Please retry in 120 seconds.</title>\n</he'
+21:31:15   Mainz : 3 photos (144 s)
+21:31:32   Augsburg : 1 photos (16 s)
+21:32:05   Freiburg : 3 photos (33 s)
