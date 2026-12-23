@@ -26,7 +26,8 @@ from PIL import Image
 RACINE = Path(__file__).resolve().parent
 LOGOS, JOUEURS = RACINE / "logos", RACINE / "joueurs"
 FD = "https://api.football-data.org/v4"
-UA = {"User-Agent": "flair-robot-banque/1.0 (outil de montage video ; github actions)"}
+UA = {"User-Agent": "flair-robot-banque/1.1 (outil prive de montage video ; requetes lentes, 1 toutes les 3 s) python-requests"}
+PAUSE_WIKI = float(os.environ.get("BANQUE_PAUSE", "3"))  # Wikimedia limite fortement les adresses de GitHub : on va doucement
 LICENCES_OK = re.compile(r"^(cc0|public domain|pd|cc[ -]by(-sa)?[ -]?\d|cc by(-sa)? \d)", re.I)
 PAR_CLUB = int(os.environ.get("BANQUE_PAR_CLUB", "3"))
 TOKEN = os.environ.get("FOOTBALL_DATA_TOKEN", "")
@@ -58,18 +59,22 @@ def noter(msg: str) -> None:
         f.write(time.strftime("%H:%M:%S ") + msg + "\n")
 
 
+class Freine(RuntimeError):
+    """Wikimedia refuse encore après de longues attentes : on n'enregistre pas un club à 0 photo pour autant."""
+
+
 def wiki(url: str, params: dict) -> dict:
-    for k in range(6):
+    for k in range(9):
+        time.sleep(PAUSE_WIKI)
         r = SESSION.get(url, params=params | {"format": "json", "maxlag": 5}, timeout=30)
         if r.status_code in (429, 503):
-            att = int(r.headers.get("Retry-After", "0") or 0) or min(90, 6 * 2 ** k)
-            noter(f"      Wikimedia {r.status_code}, attente {att} s : {r.text[:160]!r}")
+            att = max(int(r.headers.get("Retry-After", "0") or 0), min(240, 15 * 2 ** k))
+            noter(f"      Wikimedia {r.status_code}, attente {att} s")
             time.sleep(att)
             continue
         r.raise_for_status()
-        time.sleep(1.0)
         return r.json()
-    return {}
+    raise Freine("Wikimedia refuse toujours")
 
 
 def logo(team: dict) -> str | None:
@@ -250,6 +255,24 @@ def images_libres(fichiers: list[str]) -> list[dict]:
     return [x for x in ordre[:1] if x.get("url")] + ordre[1:3]
 
 
+def infos_groupees(fichiers: list[str]) -> dict[str, dict]:
+    """Licence, taille et adresse de vignette de toutes ces images en un seul appel."""
+    if not fichiers:
+        return {}
+    d = wiki("https://commons.wikimedia.org/w/api.php", {"action": "query", "titles": "|".join(f"File:{f}" for f in fichiers[:20]),
+                                                         "prop": "imageinfo", "iiprop": "size|url|extmetadata", "iiurlwidth": 900,
+                                                         "iiextmetadatafilter": "LicenseShortName|Artist|DateTimeOriginal|DateTime"})
+    out = {}
+    for page in (d.get("query", {}).get("pages") or {}).values():
+        x = _info_libre(page)
+        if x:
+            info = (page.get("imageinfo") or [{}])[0]
+            x["url"] = info.get("thumburl") or info.get("url")
+            x["page"] = info.get("descriptionurl")
+            out[x["fichier"].replace("_", " ")] = x
+    return out
+
+
 def _info_libre(page: dict) -> dict | None:
     fichier = page.get("title", "").removeprefix("File:")
     if True:
@@ -319,7 +342,7 @@ def club(team: dict, credits: dict) -> None:
         g = postes[cle] if cle else 1
         if g == 3:
             continue
-        j["notoriete"] = (vues_recentes(j["titre_en"]) if j["titre_en"] else 0) or j["sl"] * 900  # vues indisponibles : estimation
+        j["notoriete"] = j["sl"] * 900  # nombre de Wikipédia qui ont une page sur lui (sans appel de plus)
         cands.append((j["notoriete"] * (1.5 if g == 0 else 1.2 if g == 1 else 1.0), j["nom"], j))
     if len(cands) < PAR_CLUB:  # secours : recherche nom par nom
         choisis = choisis[:12]
@@ -337,10 +360,14 @@ def club(team: dict, credits: dict) -> None:
     cands = uniques
     dossier.mkdir(parents=True, exist_ok=True)
     gardes, manques = [], []
-    for _, nom, f in cands[: PAR_CLUB + 4]:
+    tete = cands[: PAR_CLUB + 6]
+    fiches_p18 = infos_groupees([c[2]["fichier"] for c in tete if c[2].get("fichier")])
+    for _, nom, f in tete:
         if len(gardes) >= PAR_CLUB:
             break
-        libres = images_libres(photos_recentes(f["qid"]) + ([f["fichier"]] if f.get("fichier") else []))
+        libres = [fiches_p18[f["fichier"].replace("_", " ")]] if f.get("fichier") and f["fichier"].replace("_", " ") in fiches_p18 else []
+        if not libres and os.environ.get("BANQUE_RECHERCHE") == "1":  # recherche « dépeint » : coûteuse, désactivée par défaut
+            libres = images_libres(photos_recentes(f["qid"]))
         img, im = None, None
         for k, cand in enumerate(libres):
             if not cand.get("url"):
@@ -349,6 +376,7 @@ def club(team: dict, credits: dict) -> None:
             if not cand.get("url"):
                 continue
             try:
+                time.sleep(2)
                 r = requests.get(cand["url"], headers=UA, timeout=60)
                 r.raise_for_status()
                 im, img = detourer(r.content), cand
@@ -402,6 +430,9 @@ def main() -> None:
                                    "couleurs": t.get("clubColors")}
             try:
                 club(t, credits)
+            except Freine:
+                noter(f"  {t.get('shortName')} : Wikimedia refuse encore, club laissé pour le prochain passage")
+                time.sleep(300)
             except Exception as e:
                 print(f"    joueurs ignorés ({e})", flush=True)
             credits_f.write_text(json.dumps(credits, ensure_ascii=False, indent=1))
