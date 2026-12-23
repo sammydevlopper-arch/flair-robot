@@ -121,5 +121,125 @@
    "Thierno Barry",
    "Tyler Dibling"
   ]
+ },
+ "63": {
+  "club": "Fulham",
+  "joueurs": [
+   {
+    "joueur": "Calvin Bassey",
+    "fichier": "1.webp",
+    "licence": "CC0",
+    "auteur": "Timmy96",
+    "page": "https://commons.wikimedia.org/wiki/File:Calvin_Bassey.jpg",
+    "date": "2024-09-14"
+   },
+   {
+    "joueur": "Calvin Bassey",
+    "fichier": "2.webp",
+    "licence": "CC0",
+    "auteur": "Timmy96",
+    "page": "https://commons.wikimedia.org/wiki/File:Calvin_Bassey.jpg",
+    "date": "2024-09-14"
+   },
+   {
+    "joueur": "Calvin Bassey",
+    "fichier": "3.webp",
+    "licence": "CC0",
+    "auteur": "Timmy96",
+    "page": "https://commons.wikimedia.org/wiki/File:Calvin_Bassey.jpg",
+    "date": "2024-09-14"
+   }
+  ],
+  "sans_photo_libre": []
+ },
+ "64": {
+  "club": "Liverpool",
+  "joueurs": [
+   {
+    "joueur": "Rio Ngumoha",
+    "fichier": "1.webp",
+    "licence": "CC0",
+    "auteur": "Timmy96",
+    "page": "https://commons.wikimedia.org/wiki/File:Rio_Ngumoha_04012026_(6).jpg",
+    "date": "2026-01-04"
+   },
+   {
+    "joueur": "Rio Ngumoha",
+    "fichier": "2.webp",
+    "licence": "CC0",
+    "auteur": "Timmy96",
+    "page": "https://commons.wikimedia.org/wiki/File:Rio_Ngumoha_04012026_(6).jpg",
+    "date": "2026-01-04"
+   },
+   {
+    "joueur": "Rio Ngumoha",
+    "fichier": "3.webp",
+    "licence": "CC0",
+    "auteur": "Timmy96",
+    "page": "https://commons.wikimedia.org/wiki/File:Rio_Ngumoha_04012026_(6).jpg",
+    "date": "2026-01-04"
+   }
+  ],
+  "sans_photo_libre": []
+ },
+ "65": {
+  "club": "Man City",
+  "joueurs": [
+   {
+    "joueur": "Erling Haaland",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Erling_Haaland_France_v_Norway_26_June_26-008_(cropped).jpg",
+    "date": "2026-06-26"
+   },
+   {
+    "joueur": "Rayan Cherki",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Rayan_Cherki_France_v_Norway_26_June_26-114.jpg",
+    "date": "2026-06-26"
+   },
+   {
+    "joueur": "Enzo Fernández",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Enzo_Fernandez_Argentina_v_Spain_19_July_2026-050_(cropped).jpg",
+    "date": "2026-07-19"
+   }
+  ],
+  "sans_photo_libre": []
+ },
+ "66": {
+  "club": "Man United",
+  "joueurs": [
+   {
+    "joueur": "Marcus Rashford",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Ardfern",
+    "page": "https://commons.wikimedia.org/wiki/File:Manchester_United_v_Southampton,_12_February_2022_(23)_(Tino_Livramento_cropped).jpg",
+    "date": "2022-02-12"
+   },
+   {
+    "joueur": "Bruno Fernandes",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Bruno_Fernandes_USMNT_v_Portugal_Mar_31_2026-27_(cropped).jpg",
+    "date": "2026-03-31"
+   },
+   {
+    "joueur": "Joshua Zirkzee",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Sven Mandel",
+    "page": "https://commons.wikimedia.org/wiki/File:Joshua_Zirkzee_2019.jpg",
+    "date": "2019-05-27"
+   }
+  ],
+  "sans_photo_libre": []
  }
 }

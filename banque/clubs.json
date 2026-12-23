@@ -22,5 +22,29 @@
   "tla": "EVE",
   "logo": "62.png",
   "couleurs": "Blue / White"
+ },
+ "63": {
+  "nom": "Fulham",
+  "tla": "FUL",
+  "logo": "63.png",
+  "couleurs": "White / Black"
+ },
+ "64": {
+  "nom": "Liverpool",
+  "tla": "LIV",
+  "logo": "64.png",
+  "couleurs": "Red / White"
+ },
+ "65": {
+  "nom": "Man City",
+  "tla": "MCI",
+  "logo": "65.png",
+  "couleurs": "Sky Blue / White"
+ },
+ "66": {
+  "nom": "Man United",
+  "tla": "MUN",
+  "logo": "66.png",
+  "couleurs": "Red / White"
  }
 }
