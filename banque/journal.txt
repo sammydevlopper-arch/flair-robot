@@ -309,3 +309,7 @@
 18:21:08   Sl. Bratislava : 0 photos (3 s)
 18:21:13       Wikimedia 429, attente 47 s : 'You are making too many requests to the API.\nPlease follow the best practices at https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits.\nIf you are unsure ho'
 18:22:11   Sabah FK : 0 photos (62 s)
+19:16:50   Arsenal : 3 photos (0 s)
+19:16:50   Aston Villa : 3 photos (0 s)
+19:16:50   Chelsea : 3 photos (0 s)
+19:16:50   Everton : 3 photos (0 s)
