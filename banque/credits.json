@@ -1594,22 +1594,112 @@
  },
  "115": {
   "club": "Udinese",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "David Alaba",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Granada",
+    "page": "https://commons.wikimedia.org/wiki/File:20180610_FIFA_Friendly_Match_Austria_vs._Brazil_David_Alaba_850_1632.jpg",
+    "date": "2018-06-10"
+   },
+   {
+    "joueur": "Jurgen Ekkelenkamp",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Metroit1984",
+    "page": "https://commons.wikimedia.org/wiki/File:Ekkelenkamp2022.jpg",
+    "date": "2022-08-03"
+   },
+   {
+    "joueur": "Jakub Piotrowski",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Biser Todorov",
+    "page": "https://commons.wikimedia.org/wiki/File:Jakub_Piotrowski.jpg",
+    "date": "2022-09-01"
+   }
+  ],
+  "sans_photo_libre": [
+   "Christian Kabasele"
+  ]
  },
  "454": {
   "club": "Venezia FC",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Alfred Duncan",
+    "fichier": "1.webp",
+    "licence": "CC0",
+    "auteur": "Pitroipa10",
+    "page": "https://commons.wikimedia.org/wiki/File:Alfred_Duncan.jpg",
+    "date": "2024-04-04"
+   }
+  ],
+  "sans_photo_libre": [
+   "Juan Jesus",
+   "Akor Adams",
+   "Rufai Mohammed"
+  ]
  },
  "470": {
   "club": "Frosinone",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Romano Schmid",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Werner100359",
+    "page": "https://commons.wikimedia.org/wiki/File:UEFA_Euro_2023_Qualifiers_Austria_vs._Finland_(2022-06-03)_30.jpg",
+    "date": "2022-06-03"
+   },
+   {
+    "joueur": "Alessio Zerbin",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Antonio Fraioli",
+    "page": "https://commons.wikimedia.org/wiki/File:Frosinone_Calcio_-_Alessio_Zerbin_FRO_1282_AF.jpg",
+    "date": "2022-02-05"
+   }
+  ],
+  "sans_photo_libre": [
+   "Florian Grillitsch",
+   "Daniel Bîrligea",
+   "Tomáš Bobček",
+   "Giacomo Calò",
+   "Francesco Gelli",
+   "Patrizio Masini",
+   "Gabriele Calvani"
+  ]
  },
  "471": {
   "club": "Sassuolo",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Nemanja Matić",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Екатерина Лаут",
+    "page": "https://commons.wikimedia.org/wiki/File:Nemanja_Mati%C4%87_2018_(cropped).jpg",
+    "date": "2018-06-27"
+   },
+   {
+    "joueur": "Duje Ćaleta-Car",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Duje_Caleta-Car_Croatia_v_Portugal_2_July_2026-019.jpg",
+    "date": "2026-07-02"
+   },
+   {
+    "joueur": "Cristian Volpato",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Cristian_Volpato_Australia_v_USA_19_June_2026-89.jpg",
+    "date": "2026-06-19"
+   }
+  ],
   "sans_photo_libre": []
  },
  "586": {
