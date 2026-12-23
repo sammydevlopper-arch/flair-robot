@@ -574,5 +574,17 @@
   "tla": "PFC",
   "logo": "1045.png",
   "couleurs": "Navy Blue / Sky Blue"
+ },
+ "498": {
+  "nom": "Sporting CP",
+  "tla": "SPO",
+  "logo": "498.png",
+  "couleurs": "Green / White"
+ },
+ "503": {
+  "nom": "Porto",
+  "tla": "FCP",
+  "logo": "503.png",
+  "couleurs": "Blue / White"
  }
 }

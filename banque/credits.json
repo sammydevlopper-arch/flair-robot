@@ -949,16 +949,7 @@
  },
  "524": {
   "club": "PSG",
-  "joueurs": [
-   {
-    "joueur": "Senny Mayulu",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "SonoGrazy",
-    "page": "https://commons.wikimedia.org/wiki/File:Match_Football_Paris_SG_x_AS_Saint_%C3%89tienne_Stade_Parc_Princes_-_Paris_XVI_(FR75)_-_2025-01-12_-_65.jpg",
-    "date": "2025-01-12"
-   }
-  ],
+  "joueurs": [],
   "sans_photo_libre": []
  },
  "525": {
@@ -1087,6 +1078,16 @@
  },
  "1045": {
   "club": "Paris FC",
+  "joueurs": [],
+  "sans_photo_libre": []
+ },
+ "498": {
+  "club": "Sporting CP",
+  "joueurs": [],
+  "sans_photo_libre": []
+ },
+ "503": {
+  "club": "Porto",
   "joueurs": [],
   "sans_photo_libre": []
  }
