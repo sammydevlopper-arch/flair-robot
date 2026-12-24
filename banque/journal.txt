@@ -898,3 +898,7 @@
 14:45:52   RC Lens : 5 photos (32 s)
 14:45:55       Wikimedia 429, attente 15 s
 14:46:48   Monaco : 5 photos (56 s)
+14:47:24   Strasbourg : 4 photos (33 s)
+14:47:54       Wikimedia 429, attente 15 s
+14:49:36       Wikimedia 429, attente 24 s
+14:50:22   Paris FC : 5 photos (178 s)
