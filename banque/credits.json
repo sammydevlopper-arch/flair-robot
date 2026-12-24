@@ -2175,49 +2175,8 @@
  },
  "10": {
   "club": "Stuttgart",
-  "joueurs": [
-   {
-    "joueur": "Deniz Undav",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Deniz_Undav_Ecuador_v_Germany_25_June_2026-203.jpg",
-    "date": "2026-06-25"
-   },
-   {
-    "joueur": "Angelo Stiller",
-    "fichier": "2.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Angelo_Stiller_Ecuador_v_Germany_25_June_2026-233_(cropped).jpg",
-    "date": "2026-06-25"
-   },
-   {
-    "joueur": "Jamie Leweling",
-    "fichier": "3.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Jamie_Leweling_Ecuador_v_Germany_25_June_2026-162.jpg",
-    "date": "2026-06-25"
-   },
-   {
-    "joueur": "Nikolas Nartey",
-    "fichier": "4.webp",
-    "licence": "CC BY 2.0",
-    "auteur": "dronepicr",
-    "page": "https://commons.wikimedia.org/wiki/File:Nikolas_Nartey_2018_1._FC_K%C3%B6ln_(cropped).jpg",
-    "date": "2018-07-29"
-   }
-  ],
-  "sans_photo_libre": [
-   "Ermedin Demirovic",
-   "Dzenan Pejcinovic",
-   "Chris Führich",
-   "Leo Sauer",
-   "Tiago Tomás",
-   "Justin Diehl",
-   "Grischa Prömel"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "12": {
   "club": "Bremen",
