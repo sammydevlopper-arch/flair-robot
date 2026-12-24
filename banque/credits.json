@@ -1889,37 +1889,8 @@
  },
  "1": {
   "club": "1. FC Köln",
-  "joueurs": [
-   {
-    "joueur": "Ellyes Skhiri",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Sandro Halank, Wikimedia Commons",
-    "page": "https://commons.wikimedia.org/wiki/File:2021-08-08_FC_Carl_Zeiss_Jena_gegen_1._FC_K%C3%B6ln_(DFB-Pokal)_by_Sandro_Halank%E2%80%93182_(cropped2).jpg",
-    "date": "2021-08-08"
-   },
-   {
-    "joueur": "Ragnar Ache",
-    "fichier": "2.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "MattesKoeln",
-    "page": "https://commons.wikimedia.org/wiki/File:2024-03-30-AcheRagnar.jpg",
-    "date": "2024-03-30"
-   },
-   {
-    "joueur": "Jan Thielmann",
-    "fichier": "3.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Sandro Halank, Wikimedia Commons",
-    "page": "https://commons.wikimedia.org/wiki/File:2021-08-08_FC_Carl_Zeiss_Jena_gegen_1._FC_K%C3%B6ln_(DFB-Pokal)_by_Sandro_Halank%E2%80%93178.jpg",
-    "date": "2021-08-08"
-   }
-  ],
-  "sans_photo_libre": [
-   "Borna Sosa",
-   "Saïd El Mala",
-   "Imad Rondić"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "2": {
   "club": "Hoffenheim",
