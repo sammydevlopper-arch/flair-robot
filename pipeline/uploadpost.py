@@ -129,7 +129,7 @@ def send(video: Path, caps: dict, rid: str) -> dict:
                           data=fields(caps, nets, profile, rid),
                           files={"video": (video.name, fh, "video/mp4")}, timeout=900)
     j = _check(r)
-    posts = [{"platform": n, "name": (usable[n].get("handle") or usable[n].get("display_name")),
+    posts = [{"platform": n, "name": (usable[n].get("handle") or n),
               "state": "QUEUE", "tries": 1, "error": None, "url": None} for n in nets]
     # Réponse immédiate (envoi rapide) : les résultats y sont déjà.
     for net, res in (j.get("results") or {}).items():
