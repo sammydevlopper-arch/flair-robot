@@ -3167,9 +3167,21 @@
     "auteur": "Northside",
     "page": "https://commons.wikimedia.org/wiki/File:Kleindienst,_Tim_Heidenheim_16-17_(3)_WP.jpg",
     "date": "2017-04-27"
+   },
+   {
+    "joueur": "Joe Scally",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Joe_Scally_Australia_v_USA_19_June_2026-68_(cropped).jpg",
+    "date": "2026-06-19"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Zento Uno",
+   "Hugo Bolin",
+   "Lukas Ullrich"
+  ]
  },
  "19": {
   "club": "Frankfurt",
@@ -3183,22 +3195,38 @@
     "date": "2011-06-03"
    },
    {
-    "joueur": "Raphael Onyedika",
+    "joueur": "Ritsu Doan",
     "fichier": "2.webp",
+    "licence": "CC BY 4.0",
+    "auteur": "El Loko Foto",
+    "page": "https://commons.wikimedia.org/wiki/File:Ritsu_Doan_20191301_(cropped).jpg",
+    "date": "2019-01"
+   },
+   {
+    "joueur": "Raphael Onyedika",
+    "fichier": "3.webp",
     "licence": "Public domain",
     "auteur": "Fédération Guinéenne Football",
     "page": "https://commons.wikimedia.org/wiki/File:0K8A7853_(53451306071)_(cropped).jpg",
     "date": "2024-01-08"
+   },
+   {
+    "joueur": "Jessic Ngankam",
+    "fichier": "4.webp",
+    "licence": "CC BY 4.0",
+    "auteur": "Biso",
+    "page": "https://commons.wikimedia.org/wiki/File:Jessic_Ngankam.jpg",
+    "date": "2023-08-24"
    }
   ],
   "sans_photo_libre": [
+   "Younes Ebnoutalib",
    "Jonathan Burkardt",
-   "Ritsu Doan",
-   "Ansgar Knauff",
    "Malik Pimpong",
    "Can Uzun",
    "Fares Chaïbi",
-   "Ayoube Amaimouni-Echghouyab"
+   "Ayoube Amaimouni-Echghouyab",
+   "Noel Aseko Nkili"
   ]
  },
  "28": {
@@ -3213,8 +3241,16 @@
     "date": "2016-08-07"
    },
    {
-    "joueur": "Christopher Trimmel",
+    "joueur": "András Schäfer",
     "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Steffen Prößdorf",
+    "page": "https://commons.wikimedia.org/wiki/File:2022-04-20_Fu%C3%9Fball,_M%C3%A4nner,_DFB-Pokal,_RB_Leipzig_-_1._FC_Union_Berlin_1DX_8289_by_Stepro.jpg",
+    "date": "2022-04-20"
+   },
+   {
+    "joueur": "Christopher Trimmel",
+    "fichier": "3.webp",
     "licence": "CC BY 2.0",
     "auteur": "Textilvergehen from Berlin, Deutschland (DE)",
     "page": "https://commons.wikimedia.org/wiki/File:Christopher_Trimmel_(33832632510)_(cropped).jpg",
@@ -3222,16 +3258,23 @@
    },
    {
     "joueur": "Marin Ljubičić",
-    "fichier": "3.webp",
+    "fichier": "4.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Werner100359",
     "page": "https://commons.wikimedia.org/wiki/File:FC_Red_Bull_Salzburg_gegen_Linzer_ASK_(2022-10-01)_29_(cropped).jpg",
     "date": "2022-10-01"
+   },
+   {
+    "joueur": "Aljoscha Kemlein",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Artur Kraus",
+    "page": "https://commons.wikimedia.org/wiki/File:Aljoscha_Kemlein_(2022).jpg",
+    "date": "2022-02-27"
    }
   ],
   "sans_photo_libre": [
-   "Michel Aebischer",
-   "András Schäfer"
+   "Michel Aebischer"
   ]
  },
  "29": {
@@ -3260,12 +3303,24 @@
     "auteur": "Supporterhéninois",
     "page": "https://commons.wikimedia.org/wiki/File:Lens_-_Dijon_(15-08-2020)_17.jpg",
     "date": "2020-08-15"
+   },
+   {
+    "joueur": "Sven Michel",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "crop by Er surgi",
+    "page": "https://commons.wikimedia.org/wiki/File:2022-04-20_Fu%C3%9Fball,_M%C3%A4nner,_DFB-Pokal,_RB_Leipzig_-_1._FC_Union_Berlin_1DX_8312_by_Stepro_(cropped).jpg",
+    "date": "2022-04-20"
    }
   ],
   "sans_photo_libre": [
    "Santiago Castañeda",
    "Stefano Marino",
-   "Gabriel Vidovic"
+   "Gabriel Vidovic",
+   "Deniz Zeitler",
+   "Tom Baack",
+   "Albert Millgramm",
+   "Sebastian Klaas"
   ]
  },
  "719": {
