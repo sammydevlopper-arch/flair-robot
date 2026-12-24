@@ -909,3 +909,7 @@
 14:52:48       Wikimedia 429, attente 15 s
 14:53:10   Stuttgart : 4 photos (165 s)
 14:53:10   Arsenal : 5 photos (0 s)
+14:53:11   Aston Villa : 5 photos (0 s)
+14:53:11   Liverpool : 5 photos (0 s)
+14:53:11   Man City : 5 photos (0 s)
+14:53:11   Man United : 5 photos (0 s)
