@@ -930,3 +930,11 @@
 14:56:34       Wikimedia 429, attente 26 s
 14:57:35       Wikimedia 429, attente 25 s
 14:58:09   PSG : 0 photos (98 s)
+14:58:11   RC Lens : 5 photos (0 s)
+14:58:36       Wikimedia 429, attente 24 s
+14:59:18   Galatasaray : 0 photos (68 s)
+14:59:34       Wikimedia 429, attente 26 s
+15:00:28   Fenerbahçe : 0 photos (70 s)
+15:00:34       Wikimedia 429, attente 26 s
+15:01:35       Wikimedia 429, attente 25 s
+15:02:06   PSV : 0 photos (98 s)
