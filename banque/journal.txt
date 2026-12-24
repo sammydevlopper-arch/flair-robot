@@ -857,3 +857,8 @@
 14:20:10   Union Berlin : 5 photos (0 s)
 14:20:35       Wikimedia 429, attente 25 s
 14:21:19   SC Paderborn : 0 photos (69 s)
+14:21:36       Wikimedia 429, attente 24 s
+14:22:28   Elversberg : 0 photos (68 s)
+14:22:34       Wikimedia 429, attente 26 s
+14:23:35       Wikimedia 429, attente 25 s
+14:24:06   RB Leipzig : 0 photos (98 s)
