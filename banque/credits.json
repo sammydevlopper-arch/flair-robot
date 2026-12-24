@@ -1673,43 +1673,8 @@
  },
  "115": {
   "club": "Udinese",
-  "joueurs": [
-   {
-    "joueur": "David Alaba",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Granada",
-    "page": "https://commons.wikimedia.org/wiki/File:20180610_FIFA_Friendly_Match_Austria_vs._Brazil_David_Alaba_850_1632.jpg",
-    "date": "2018-06-10"
-   },
-   {
-    "joueur": "Jurgen Ekkelenkamp",
-    "fichier": "2.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Metroit1984",
-    "page": "https://commons.wikimedia.org/wiki/File:Ekkelenkamp2022.jpg",
-    "date": "2022-08-03"
-   },
-   {
-    "joueur": "Jakub Piotrowski",
-    "fichier": "3.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Biser Todorov",
-    "page": "https://commons.wikimedia.org/wiki/File:Jakub_Piotrowski.jpg",
-    "date": "2022-09-01"
-   },
-   {
-    "joueur": "Mërgim Vojvoda",
-    "fichier": "4.webp",
-    "licence": "CC0",
-    "auteur": "Supporterhéninois",
-    "page": "https://commons.wikimedia.org/wiki/File:Lens_-_Torino_FC_(02-08-2023)_25.jpg",
-    "date": "2023-08-02"
-   }
-  ],
-  "sans_photo_libre": [
-   "Christian Kabasele"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "454": {
   "club": "Venezia FC",
@@ -1762,33 +1727,8 @@
  },
  "470": {
   "club": "Frosinone",
-  "joueurs": [
-   {
-    "joueur": "Romano Schmid",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Werner100359",
-    "page": "https://commons.wikimedia.org/wiki/File:UEFA_Euro_2023_Qualifiers_Austria_vs._Finland_(2022-06-03)_30.jpg",
-    "date": "2022-06-03"
-   },
-   {
-    "joueur": "Alessio Zerbin",
-    "fichier": "2.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Antonio Fraioli",
-    "page": "https://commons.wikimedia.org/wiki/File:Frosinone_Calcio_-_Alessio_Zerbin_FRO_1282_AF.jpg",
-    "date": "2022-02-05"
-   }
-  ],
-  "sans_photo_libre": [
-   "Florian Grillitsch",
-   "Daniel Bîrligea",
-   "Tomáš Bobček",
-   "Giacomo Calò",
-   "Francesco Gelli",
-   "Patrizio Masini",
-   "Gabriele Calvani"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "471": {
   "club": "Sassuolo",
