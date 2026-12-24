@@ -1410,80 +1410,13 @@
  },
  "103": {
   "club": "Bologna",
-  "joueurs": [
-   {
-    "joueur": "Federico Bernardeschi",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 3.0",
-    "auteur": "Kirill Venediktov",
-    "page": "https://commons.wikimedia.org/wiki/File:FC_Zenit_Saint_Petersburg_vs._Juventus,_20_October_2021_17_(Federico_Bernardeschi).jpg",
-    "date": "2021-10-20"
-   },
-   {
-    "joueur": "Artem Dovbyk",
-    "fichier": "2.webp",
-    "licence": "CC BY-SA 3.0",
-    "auteur": "СТАНИСЛАВ ВЕДМИДЬ",
-    "page": "https://commons.wikimedia.org/wiki/File:Artem_Dovbyk.jpg",
-    "date": "2016-08-27"
-   },
-   {
-    "joueur": "Riccardo Orsolini",
-    "fichier": "3.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Pietro Luca Cassarino",
-    "page": "https://commons.wikimedia.org/wiki/File:Riccardo_Orsolini.jpg",
-    "date": "2025-05-25"
-   },
-   {
-    "joueur": "Arthur Theate",
-    "fichier": "4.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Arthur_Theate_USMNT_v_Belgium_Mar_28_2026-22_(cropped).jpg",
-    "date": "2026-03-28"
-   }
-  ],
-  "sans_photo_libre": [
-   "Matteo Darmian",
-   "Oussama El Azzouzi",
-   "Samuel Mbangula",
-   "Martin Vitík"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "104": {
   "club": "Cagliari",
-  "joueurs": [
-   {
-    "joueur": "Yerry Mina",
-    "fichier": "1.webp",
-    "licence": "Public domain",
-    "auteur": "Fotografía oficial de la Presidencia de Colombia",
-    "page": "https://commons.wikimedia.org/wiki/File:Yerry_Mina,_Colombia_NT_presidential_send-off,_Jun_2026.jpg",
-    "date": "2026-06-04"
-   },
-   {
-    "joueur": "Yukinari Sugawara",
-    "fichier": "2.webp",
-    "licence": "CC0",
-    "auteur": "Timmy96",
-    "page": "https://commons.wikimedia.org/wiki/File:Yukinari_Sugawara_2212024_(5).jpg",
-    "date": "2024-12-22"
-   },
-   {
-    "joueur": "Adam Obert",
-    "fichier": "3.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Antonio Fraioli",
-    "page": "https://commons.wikimedia.org/wiki/File:Adam_Obert,_Frosinone_-_Cagliari_27-11-2022_(cropped).jpg",
-    "date": "2022-11-27"
-   }
-  ],
-  "sans_photo_libre": [
-   "Harry Winks",
-   "Alessandro Deiola",
-   "Michel Adopo"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "107": {
   "club": "Genoa",
