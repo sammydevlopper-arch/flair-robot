@@ -1620,42 +1620,8 @@
  },
  "112": {
   "club": "Parma",
-  "joueurs": [
-   {
-    "joueur": "Diego Carlos",
-    "fichier": "1.webp",
-    "licence": "CC BY 2.0",
-    "auteur": "James Boyes from UK",
-    "page": "https://commons.wikimedia.org/wiki/File:Diego_Carlos_(Nantes)_(cropped).jpg",
-    "date": "2018-08-03"
-   },
-   {
-    "joueur": "Adrián Bernabé",
-    "fichier": "2.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Like tears in rain",
-    "page": "https://commons.wikimedia.org/wiki/File:Uzbekistan_vs._Spain,_2024_Summer_Olympic_men%27s_association_football,_2024-07-24_(449)_-_Adri%C3%A1n_Bernab%C3%A9.jpg",
-    "date": "2024-07-24"
-   },
-   {
-    "joueur": "Pontus Almqvist",
-    "fichier": "3.webp",
-    "licence": "CC BY-SA 3.0",
-    "auteur": "Анна Нэсси",
-    "page": "https://commons.wikimedia.org/wiki/File:Pontus_Almqvist_in_2021.jpg",
-    "date": "2021-10-30"
-   }
-  ],
-  "sans_photo_libre": [
-   "Mandela Keita",
-   "Ousmane Diallo",
-   "Nesta Elphege",
-   "El Bilal Touré",
-   "Thomas de Martis",
-   "Hans Nicolussi Caviglia",
-   "Matija Frigan",
-   "Vincent Sierro"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "113": {
   "club": "Napoli",
