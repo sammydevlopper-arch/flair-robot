@@ -976,66 +976,13 @@
  },
  "82": {
   "club": "Getafe",
-  "joueurs": [
-   {
-    "joueur": "Dani Carvajal",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Rolandhino1",
-    "page": "https://commons.wikimedia.org/wiki/File:UEFA_EURO_qualifiers_Sweden_vs_Spain_20191015_Dani_Carvajal_10_(cropped).jpg",
-    "date": "2019-10-15"
-   },
-   {
-    "joueur": "Borja Mayoral",
-    "fichier": "2.webp",
-    "licence": "CC BY 3.0",
-    "auteur": "Real Madrid",
-    "page": "https://commons.wikimedia.org/wiki/File:Borja_Mayoral_2016.png",
-    "date": "2016-03-03"
-   },
-   {
-    "joueur": "Enes Ünal",
-    "fichier": "3.webp",
-    "licence": "CC BY 3.0",
-    "auteur": "AFC Bournemouth",
-    "page": "https://commons.wikimedia.org/wiki/File:Enes_%C3%9Cnal_2024.png",
-    "date": "2024-02-08"
-   },
-   {
-    "joueur": "Johan Mojica",
-    "fichier": "4.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Oleg Bkhambri (Voltmetro)",
-    "page": "https://commons.wikimedia.org/wiki/File:FWC_2018_-_Round_of_16_-_COL_v_ENG_-_Photo_102_(cropped)_2.jpg",
-    "date": "2018-07-03"
-   }
-  ],
-  "sans_photo_libre": [
-   "Nemanja Gudelj"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "84": {
   "club": "Málaga",
-  "joueurs": [
-   {
-    "joueur": "Einar Galilea",
-    "fichier": "1.webp",
-    "licence": "CC0",
-    "auteur": "Supporterhéninois",
-    "page": "https://commons.wikimedia.org/wiki/File:Lens_-_Sochaux_(15-09-2018)_78.jpg",
-    "date": "2018-09-15"
-   }
-  ],
-  "sans_photo_libre": [
-   "Julen Lobete",
-   "Adrián Niño",
-   "Jens Cajuste",
-   "Chupete",
-   "David Larrubia",
-   "Haitam Abaida",
-   "Eneko Jauregi Escobar",
-   "Dani Lorenzo"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "86": {
   "club": "Real Madrid",
