@@ -1,1 +1,2 @@
 --format journee --ligue PL --theme terrain
+--format match --ligue PL --theme terrain
