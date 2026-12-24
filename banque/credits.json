@@ -2383,130 +2383,22 @@
  },
  "521": {
   "club": "Lille",
-  "joueurs": [
-   {
-    "joueur": "Ayase Ueda",
-    "fichier": "1.webp",
-    "licence": "CC BY 2.0",
-    "auteur": "Carlo Bruil Fotografie",
-    "page": "https://commons.wikimedia.org/wiki/File:Go_Ahead_Eagles_-_Feyenoord_-_53679351240_(Ayase_Ueda).jpg",
-    "date": "2024-04-25"
-   },
-   {
-    "joueur": "Mohamed Bayo",
-    "fichier": "2.webp",
-    "licence": "Public domain",
-    "auteur": "Fédération Guinéenne Football",
-    "page": "https://commons.wikimedia.org/wiki/File:Mohamed_Bayo3.jpg",
-    "date": "2023-11-21"
-   },
-   {
-    "joueur": "Nathan Ngoy",
-    "fichier": "3.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Nathan_Ngoy_USMNT_v_Belgium_Mar_28_2026-190_(cropped).jpg",
-    "date": "2026-03-28"
-   }
-  ],
-  "sans_photo_libre": [
-   "Olivier Giroud",
-   "Nabil Bentaleb"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "522": {
   "club": "Nice",
-  "joueurs": [
-   {
-    "joueur": "Axel Witsel",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Axel_Witsel_USMNT_v_Belgium_Mar_28_2026-34_(cropped).jpg",
-    "date": "2026-03-28"
-   },
-   {
-    "joueur": "Morgan Sanson",
-    "fichier": "2.webp",
-    "licence": "CC BY-SA 3.0",
-    "auteur": "Steindy (talk) 22:57, 13 June 2013 (UTC)",
-    "page": "https://commons.wikimedia.org/wiki/File:U-19_EC-Qualifikation_Austria_vs._France_2013-06-10_(132).jpg",
-    "date": "2013-06-10"
-   },
-   {
-    "joueur": "Moïse Bombito",
-    "fichier": "3.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Moise_Bombito_Canada_v_Qatar_18_June_2026-156_(cropped).jpg",
-    "date": "2026-06-18"
-   }
-  ],
-  "sans_photo_libre": [
-   "Mohamed Amoura",
-   "Jonathan Clauss"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "523": {
   "club": "Olympique Lyon",
-  "joueurs": [
-   {
-    "joueur": "Loïs Openda",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Lo%C3%AFs_Openda_USMNT_v_Belgium_Mar_28_2026-19_(cropped).jpg",
-    "date": "2026-03-28"
-   },
-   {
-    "joueur": "Nicolás Tagliafico",
-    "fichier": "2.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Nicolas_Tagliafico_Argentina_v_Spain_19_July_2026-165.jpg",
-    "date": "2026-07-19"
-   },
-   {
-    "joueur": "Pavel Sulc",
-    "fichier": "3.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Patourek",
-    "page": "https://commons.wikimedia.org/wiki/File:Pavel_%C5%A0ulc_(cropped).jpg",
-    "date": "2019-05-12"
-   }
-  ],
-  "sans_photo_libre": [
-   "Corentin Tolisso"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "524": {
   "club": "PSG",
-  "joueurs": [
-   {
-    "joueur": "Ousmane Dembélé",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Ousmane_Dembele_France_v_Senegal_16_June_2026-341_(cropped).jpg",
-    "date": "2026-06-16"
-   },
-   {
-    "joueur": "Ferran Torres",
-    "fichier": "2.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Ferran_Torres_France_v_Spain_7.24.26-237_(cropped).jpg",
-    "date": "2026-07-14"
-   },
-   {
-    "joueur": "Khvicha Kvaratskhelia",
-    "fichier": "3.webp",
-    "licence": "CC0",
-    "auteur": "Paté kroute",
-    "page": "https://commons.wikimedia.org/wiki/File:Kvaratskhelia_asse_psg_2425.png",
-    "date": "2025-03-30"
-   }
-  ],
+  "joueurs": [],
   "sans_photo_libre": []
  },
  "525": {

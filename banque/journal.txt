@@ -871,3 +871,12 @@
 14:28:03   Marseille : 0 photos (98 s)
 14:28:34       Wikimedia 429, attente 26 s
 14:29:13   Auxerre : 0 photos (70 s)
+14:29:36       Wikimedia 429, attente 24 s
+14:30:22   Lille : 0 photos (68 s)
+14:30:35       Wikimedia 429, attente 26 s
+14:31:32   Nice : 0 photos (70 s)
+14:31:35       Wikimedia 429, attente 25 s
+14:32:34       Wikimedia 429, attente 26 s
+14:33:10   Olympique Lyon : 0 photos (98 s)
+14:33:35       Wikimedia 429, attente 25 s
+14:34:19   PSG : 0 photos (69 s)
