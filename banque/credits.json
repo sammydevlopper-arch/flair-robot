@@ -2433,56 +2433,41 @@
     "date": "2019-09-17"
    },
    {
-    "joueur": "Ayumu Seko 67",
-    "fichier": "2.webp",
-    "licence": "CC BY 4.0",
-    "auteur": "Keiteay",
-    "page": "https://commons.wikimedia.org/wiki/File:Ayumu_Seko_Japan_2025_(cropped).jpg",
-    "date": "2025-09-09"
-   },
-   {
     "joueur": "Amir Richardson",
-    "fichier": "3.webp",
+    "fichier": "2.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Nawfel Ajari",
     "page": "https://commons.wikimedia.org/wiki/File:AmirRichardson.jpg",
     "date": "2023-09-12"
-   }
-  ],
-  "sans_photo_libre": []
- },
- "535": {
-  "club": "Le Mans",
-  "joueurs": [
-   {
-    "joueur": "Habib Diallo",
-    "fichier": "1.webp",
-    "licence": "CC0",
-    "auteur": "Supporterhéninois",
-    "page": "https://commons.wikimedia.org/wiki/File:RC_Lens_-_FC_Metz_(09-02-2019)_38.jpg",
-    "date": "2019-02-09"
    },
    {
-    "joueur": "Bilal Brahimi",
-    "fichier": "2.webp",
-    "licence": "CC0",
-    "auteur": "Supporterhéninois",
-    "page": "https://commons.wikimedia.org/wiki/File:RC_Lens_-_OGC_Nice_(10-04-2022)_7.jpg",
-    "date": "2022-04-10"
-   },
-   {
-    "joueur": "Antoine Rabillard",
+    "joueur": "Junior Mwanga",
     "fichier": "3.webp",
     "licence": "CC0",
-    "auteur": "Supporterhéninois",
-    "page": "https://commons.wikimedia.org/wiki/File:RC_Lens_-_AS_B%C3%A9ziers_(04-01-2019)_59.jpg",
-    "date": "2019-02-04"
+    "auteur": "Paté kroute",
+    "page": "https://commons.wikimedia.org/wiki/File:Mwanga_asse_rcsa_2425.jpg",
+    "date": "2024-11-02"
    }
   ],
   "sans_photo_libre": [
-   "Louis Mafouta",
+   "Rayan Fofana",
+   "Kaito Mizuta",
+   "Sota Nakamura",
+   "Felix Mambimbi",
+   "Joan Tincres",
+   "Simon Ebonog"
+  ]
+ },
+ "535": {
+  "club": "Le Mans",
+  "joueurs": [],
+  "sans_photo_libre": [
+   "Jean Vercruysse",
    "Enzo Vagner",
-   "William Harhouz"
+   "William Harhouz",
+   "Edwin Quarshie",
+   "Milan Robin",
+   "Alexandre Lauray"
   ]
  },
  "546": {
@@ -2505,24 +2490,46 @@
     "date": "2023-08-12"
    },
    {
-    "joueur": "Jean-Clair Todibo",
+    "joueur": "Michał Skóraś",
     "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Klapi",
+    "page": "https://commons.wikimedia.org/wiki/File:Lech_Pozna%C5%84_football_team_2022-07-21_Micha%C5%82_Sk%C3%B3ra%C5%9B.jpg",
+    "date": "2022-08-20"
+   },
+   {
+    "joueur": "Jean-Clair Todibo",
+    "fichier": "4.webp",
     "licence": "CC0",
     "auteur": "Timmy96",
     "page": "https://commons.wikimedia.org/wiki/File:Jean-Clair_Todibo.jpg",
     "date": "2024-09-14"
+   },
+   {
+    "joueur": "Michaël Cuisance",
+    "fichier": "5.webp",
+    "licence": "CC0",
+    "auteur": "Metroit1984",
+    "page": "https://commons.wikimedia.org/wiki/File:Cuisance_20250416.jpg",
+    "date": "2025-04-16"
    }
   ],
-  "sans_photo_libre": [
-   "Michał Skóraś"
-  ]
+  "sans_photo_libre": []
  },
  "548": {
   "club": "Monaco",
   "joueurs": [
    {
-    "joueur": "Ansu Fati",
+    "joueur": "Takumi Minamino",
     "fichier": "1.webp",
+    "licence": "CC0",
+    "auteur": "Paté kroute",
+    "page": "https://commons.wikimedia.org/wiki/File:Minamino_asse_asm_2425.png",
+    "date": "2025-05-03"
+   },
+   {
+    "joueur": "Ansu Fati",
+    "fichier": "2.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Olga Shcherbytska",
     "page": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%82%D1%87_%C2%AB%D0%94%D0%B8%D0%BD%D0%B0%D0%BC%D0%BE%C2%BB_-_%C2%AB%D0%91%D0%B0%D1%80%D1%81%D0%B5%D0%BB%D0%BE%D0%BD%D0%B0%C2%BB_0-1._2_%D0%BB%D0%B8%D1%81%D1%82%D0%BE%D0%BF%D0%B0%D0%B4%D0%B0_2021_%D1%80%D0%BE%D0%BA%D1%83_%E2%80%94_1289339_(cropped).jpg",
@@ -2530,7 +2537,7 @@
    },
    {
     "joueur": "Folarin Balogun",
-    "fichier": "2.webp",
+    "fichier": "3.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Folarin_Balogun_Australia_v_USA_19_June_2026-64.jpg",
@@ -2538,16 +2545,22 @@
    },
    {
     "joueur": "Denis Zakaria",
-    "fichier": "3.webp",
+    "fichier": "4.webp",
     "licence": "CC0",
     "auteur": "Paté kroute",
     "page": "https://commons.wikimedia.org/wiki/File:Zakaria_asse_asm_2425.png",
     "date": "2025-05-03"
+   },
+   {
+    "joueur": "Aleksandr Golovin",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Кирилл Венедиктов",
+    "page": "https://commons.wikimedia.org/wiki/File:Aleksandr_Golovin.jpg",
+    "date": "2017-06-17"
    }
   ],
-  "sans_photo_libre": [
-   "Takumi Minamino"
-  ]
+  "sans_photo_libre": []
  },
  "576": {
   "club": "Strasbourg",
