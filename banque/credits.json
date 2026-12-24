@@ -2713,92 +2713,18 @@
  },
  "675": {
   "club": "Feyenoord",
-  "joueurs": [
-   {
-    "joueur": "Reiss Nelson",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Silesia711",
-    "page": "https://commons.wikimedia.org/wiki/File:ReissNelson_(cropped)_(2).jpg",
-    "date": "2019-05-11"
-   },
-   {
-    "joueur": "Jordan Bos",
-    "fichier": "2.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Jordan_Bos_Australia_v_USA_19_June_2026-188.jpg",
-    "date": "2026-06-19"
-   }
-  ],
-  "sans_photo_libre": [
-   "Tsuyoshi Watanabe",
-   "Bart Nieuwkoop",
-   "Javi López"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "851": {
   "club": "Club Brugge",
-  "joueurs": [
-   {
-    "joueur": "Hans Vanaken",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Hans_Vanaken_Belgium_v_USA_6_July_2026-035.jpg",
-    "date": "2026-07-06"
-   },
-   {
-    "joueur": "Brandon Mechele",
-    "fichier": "2.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Brandon_Mechele_Belgium_v_USA_6_July_2026-003.jpg",
-    "date": "2026-07-06"
-   },
-   {
-    "joueur": "Joaquin Seys",
-    "fichier": "3.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Joaquin_Seys_Belgium_v_USA_6_July_2026-033.jpg",
-    "date": "2026-07-06"
-   }
-  ],
+  "joueurs": [],
   "sans_photo_libre": []
  },
  "930": {
   "club": "Slavia Praha",
-  "joueurs": [
-   {
-    "joueur": "Tomáš Chorý",
-    "fichier": "1.webp",
-    "licence": "CC BY 4.0",
-    "auteur": "@el_loko74",
-    "page": "https://commons.wikimedia.org/wiki/File:Tom%C3%A1%C5%A1_Chor%C3%BD_(cropped).jpg",
-    "date": "2017-10"
-   },
-   {
-    "joueur": "Tomáš Holeš",
-    "fichier": "2.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "User:Zafer",
-    "page": "https://commons.wikimedia.org/wiki/File:Tom%C3%A1%C5%A1_Hole%C5%A1_SK_Slavia_Praha_20261019_(29)_(cropped).JPG",
-    "date": "2026-10-19"
-   },
-   {
-    "joueur": "David Zima",
-    "fichier": "3.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "User:Zafer",
-    "page": "https://commons.wikimedia.org/wiki/File:David_Zima_(2026).jpg",
-    "date": "2026-10-19"
-   }
-  ],
-  "sans_photo_libre": [
-   "Ivan Schranz",
-   "Lukáš Provod"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "1887": {
   "club": "Shaktar",

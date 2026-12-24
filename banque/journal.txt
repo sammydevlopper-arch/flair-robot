@@ -938,3 +938,12 @@
 15:00:34       Wikimedia 429, attente 26 s
 15:01:35       Wikimedia 429, attente 25 s
 15:02:06   PSV : 0 photos (98 s)
+15:02:36       Wikimedia 429, attente 24 s
+15:03:16   Feyenoord : 0 photos (68 s)
+15:03:34       Wikimedia 429, attente 26 s
+15:04:25   RB Leipzig : 0 photos (70 s)
+15:04:35       Wikimedia 429, attente 25 s
+15:05:34       Wikimedia 429, attente 26 s
+15:06:03   Club Brugge : 0 photos (98 s)
+15:06:34       Wikimedia 429, attente 26 s
+15:07:13   Slavia Praha : 0 photos (70 s)
