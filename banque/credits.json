@@ -3006,6 +3006,22 @@
     "auteur": "Steindy (talk) 10:36, 30 June 2017 (UTC)",
     "page": "https://commons.wikimedia.org/wiki/File:Austria_national_under-21_football_team_-_Teamcamp_June_2017_(053).jpg",
     "date": "between 5 "
+   },
+   {
+    "joueur": "Niklas Stark",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "--Steindy (talk) 15:35, 29 August 2019 (UTC)",
+    "page": "https://commons.wikimedia.org/wiki/File:Hertha_BSC_vs._West_Ham_United_20190731_(029).jpg",
+    "date": "2019-07-31"
+   },
+   {
+    "joueur": "Felix Agu",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Silesia711",
+    "page": "https://commons.wikimedia.org/wiki/File:FelixAgu.jpg",
+    "date": "2021-10-24"
    }
   ],
   "sans_photo_libre": [
@@ -3038,9 +3054,20 @@
     "auteur": "GOAL TV",
     "page": "https://commons.wikimedia.org/wiki/File:%EC%9D%B4%EC%9E%AC%EC%84%B1_(%EC%B6%95%EA%B5%AC_%EC%84%A0%EC%88%98).jpg",
     "date": "2020-02-05"
+   },
+   {
+    "joueur": "Phillip Tietz",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Silesia711",
+    "page": "https://commons.wikimedia.org/wiki/File:PhillipTietz.jpg",
+    "date": "2023-02-12"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Silvan Widmer",
+   "Anthony Caci"
+  ]
  },
  "16": {
   "club": "Augsburg",
@@ -3058,8 +3085,8 @@
    "Fabian Rieder",
    "Marius Wolf",
    "Jeffrey Gouweleeuw",
-   "Mert Kömür",
-   "Yannik Keitel"
+   "Yannik Keitel",
+   "Mert Kömür"
   ]
  },
  "17": {
@@ -3088,11 +3115,30 @@
     "auteur": "Northside",
     "page": "https://commons.wikimedia.org/wiki/File:Eggestein,_Maximilian_Werder_17-18_WP.jpg",
     "date": "2017-09-29"
+   },
+   {
+    "joueur": "Philipp Lienhart",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Steindy (talk) 10:36, 30 June 2017 (UTC)",
+    "page": "https://commons.wikimedia.org/wiki/File:Austria_national_under-21_football_team_-_Teamcamp_June_2017_(057).jpg",
+    "date": "between 5 "
+   },
+   {
+    "joueur": "Jordy Makengo",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "ANCHE LEAGUE",
+    "page": "https://commons.wikimedia.org/wiki/File:MakengoFreiburg2023.jpg",
+    "date": "2023-09-16"
    }
   ],
   "sans_photo_libre": [
    "Vincenzo Grifo",
-   "Keisuke Goto"
+   "Keisuke Goto",
+   "Christian Günter",
+   "Jan-Niklas Beste",
+   "Lukas Kübler"
   ]
  },
  "18": {

@@ -731,3 +731,7 @@
 00:01:44   HSV : 5 photos (186 s)
 00:02:32       Wikimedia 429, attente 28 s
 00:04:49   Stuttgart : 4 photos (185 s)
+00:05:25   Bremen : 5 photos (34 s)
+00:06:05   Mainz : 4 photos (40 s)
+00:06:35   Augsburg : 1 photos (30 s)
+00:07:25   Freiburg : 5 photos (50 s)
