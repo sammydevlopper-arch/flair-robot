@@ -2785,23 +2785,39 @@
   "club": "Sabah FK",
   "joueurs": [
    {
-    "joueur": "Joy Lance Mickels",
+    "joueur": "Aleksei Isayev",
     "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Aykhan Zayedzadeh",
+    "page": "https://commons.wikimedia.org/wiki/File:Aleksei_Isayev_in_October_2026,_as_a_player_of_Sabah_02.jpg",
+    "date": "2026-10-21"
+   },
+   {
+    "joueur": "Joy Lance Mickels",
+    "fichier": "2.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Aykhan Zayedzadeh",
     "page": "https://commons.wikimedia.org/wiki/File:Joy-Lance_Mickels_in_October_2026_as_a_player_of_Sabah_01.jpg",
     "date": "2026-10-21"
+   },
+   {
+    "joueur": "Ivan Lepinjica",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Aykhan Zayedzadeh",
+    "page": "https://commons.wikimedia.org/wiki/File:Ivan_Lepinjica_in_October_2026,_as_a_player_of_Sabah_02.jpg",
+    "date": "2026-10-20"
    }
   ],
   "sans_photo_libre": [
    "Kaheem Parris",
-   "Aleksei Isayev",
+   "Christian Nwachukwu",
    "Xayal Əliyev",
    "Xander Severina",
    "Veljko Simić",
    "Carlos Eduardo",
-   "Rodrigo Fernandes",
-   "Younes Lachaab"
+   "Younes Lachaab",
+   "Zinédine Ould Khaled"
   ]
  }
 }

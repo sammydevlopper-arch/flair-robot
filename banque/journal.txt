@@ -957,3 +957,10 @@
 15:11:35       Wikimedia 429, attente 25 s
 15:12:29       Wikimedia 429, attente 31 s
 15:13:04   Viking : 0 photos (114 s)
+15:13:34   Bodø/Glimt : 2 photos (29 s)
+15:13:34   Como 1907 : 5 photos (0 s)
+15:13:42   Sl. Bratislava : 0 photos (8 s)
+15:13:52       Wikimedia 429, attente 15 s
+15:14:42       Wikimedia 429, attente 18 s
+15:16:43       Wikimedia 429, attente 17 s
+15:17:08   Sabah FK : 3 photos (206 s)
