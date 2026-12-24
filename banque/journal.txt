@@ -743,3 +743,7 @@
 00:12:34   Union Berlin : 5 photos (66 s)
 00:14:23       Wikimedia 429, attente 37 s
 00:15:37   SC Paderborn : 4 photos (183 s)
+13:42:38   Arsenal : 5 photos (0 s)
+13:42:38   Aston Villa : 5 photos (0 s)
+13:42:38   Chelsea : 5 photos (0 s)
+13:42:39   Everton : 5 photos (0 s)
