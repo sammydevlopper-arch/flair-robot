@@ -1248,87 +1248,18 @@
  },
  "559": {
   "club": "Sevilla FC",
-  "joueurs": [
-   {
-    "joueur": "Youssouf Fofana",
-    "fichier": "1.webp",
-    "licence": "CC BY 2.0",
-    "auteur": "Pedro  Semitiel",
-    "page": "https://commons.wikimedia.org/wiki/File:Youssouf_Fofana_(footballer,_born_1999)_(cropped).jpg",
-    "date": "2019-03-23"
-   }
-  ],
-  "sans_photo_libre": [
-   "Ruben Vargas",
-   "Giorgi Kochorashvili",
-   "Marcão",
-   "Jon Guridi"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "560": {
   "club": "Deportivo",
-  "joueurs": [
-   {
-    "joueur": "Pierre-Emerick Aubameyang",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Chensiyuan",
-    "page": "https://commons.wikimedia.org/wiki/File:1_Pierre-Emerick_Aubameyang_(cropped).jpg",
-    "date": "2018-07-28"
-   },
-   {
-    "joueur": "Adama Traoré",
-    "fichier": "2.webp",
-    "licence": "CC0",
-    "auteur": "Timmy96",
-    "page": "https://commons.wikimedia.org/wiki/File:Adama_Traor%C3%A9_14092024.jpg",
-    "date": "2024-09-14"
-   },
-   {
-    "joueur": "Angeliño",
-    "fichier": "3.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Steffen Prößdorf",
-    "page": "https://commons.wikimedia.org/wiki/File:2020-03-10_Fu%C3%9Fball,_M%C3%A4nner,_UEFA_Champions_League_Achtelfinale,_RB_Leipzig_-_Tottenham_Hotspur_1DX_3678_by_Stepro.jpg",
-    "date": "2020-03-10"
-   }
-  ],
-  "sans_photo_libre": [
-   "José María Giménez",
-   "Marc Casadó"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "5335": {
   "club": "Santander",
-  "joueurs": [
-   {
-    "joueur": "Yassir Zabiri",
-    "fichier": "1.webp",
-    "licence": "CC BY 4.0",
-    "auteur": "Abdelali Bentarki",
-    "page": "https://commons.wikimedia.org/wiki/File:Yassir_Zabiri_(cropped).jpg",
-    "date": "2026-03-31"
-   },
-   {
-    "joueur": "Matteo Prati",
-    "fichier": "2.webp",
-    "licence": "CC BY-SA 2.0",
-    "auteur": "Jimmy Baikovicius from Montevideo, Uruguay",
-    "page": "https://commons.wikimedia.org/wiki/File:Matteo_Prati.jpg",
-    "date": "2023-06-11"
-   }
-  ],
-  "sans_photo_libre": [
-   "Asier Villalibre",
-   "Aarón Martín",
-   "Iñigo Vicente",
-   "Pablo García",
-   "Iker Luque",
-   "Íñigo Sainz Maza",
-   "André Almeida",
-   "Iván Martín",
-   "Giorgi Guliashvili"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "98": {
   "club": "Milan",

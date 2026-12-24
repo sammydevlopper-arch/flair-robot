@@ -794,3 +794,11 @@
 13:56:34       Wikimedia 429, attente 26 s
 13:57:35       Wikimedia 429, attente 25 s
 13:58:06   Elche : 0 photos (98 s)
+13:58:08   Celta : 5 photos (0 s)
+13:58:36       Wikimedia 429, attente 24 s
+13:59:15   Sevilla FC : 0 photos (68 s)
+13:59:34       Wikimedia 429, attente 26 s
+14:00:25   Deportivo : 0 photos (70 s)
+14:00:35       Wikimedia 429, attente 25 s
+14:01:34       Wikimedia 429, attente 26 s
+14:02:03   Santander : 0 photos (98 s)
