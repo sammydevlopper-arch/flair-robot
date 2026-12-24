@@ -269,13 +269,13 @@ const SceneIntro: React.FC<{ p: AvantMatchProps; m: Match; t0: number; t1: numbe
       <div style={{ position: "absolute", top: 700, transform: `translateY(${(1 - a) * 700}px) perspective(1600px) rotateX(${(1 - a) * 25}deg)` }}>
         <CarteStats m={m} t={t} at={t0} flou={4} teteSombre cache={cache} />
       </div>
-      <div style={{ position: "absolute", top: 150, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 20, alignItems: "flex-end" }}>
+      <div style={{ position: "absolute", top: 205, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 20, alignItems: "flex-end" }}>
         {eqs.map((e, i) => {
           const ph = ressort(t, t0 + 0.2 + 0.1 * i, 30, 110);
           return e && e.joueur ? (
-            <Img key={i} src={staticFile(e.joueur)} style={{ height: 380, width: 340, objectFit: "contain", objectPosition: "bottom",
+            <Img key={i} src={staticFile(e.joueur)} style={{ height: 325, width: 340, objectFit: "contain", objectPosition: "bottom",
               transform: `translateY(${(1 - ph) * 260}px) scale(${0.9 + 0.1 * ph})`, opacity: ph, filter: "drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 20px 30px rgba(20,27,45,0.35))" }} />
-          ) : <div key={i} style={{ width: 340, height: 380 }} />;
+          ) : <div key={i} style={{ width: 340, height: 325 }} />;
         })}
       </div>
       <div style={{ position: "absolute", top: 380, display: "flex", gap: 40, alignItems: "center" }}>
