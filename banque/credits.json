@@ -1833,94 +1833,13 @@
  },
  "5890": {
   "club": "Lecce",
-  "joueurs": [
-   {
-    "joueur": "Antonino Gallo",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "SonoGrazy",
-    "page": "https://commons.wikimedia.org/wiki/File:Antonino_Gallo_-_2023.jpg",
-    "date": "2023-04-23"
-   },
-   {
-    "joueur": "Willem Geubbels",
-    "fichier": "2.webp",
-    "licence": "CC BY 2.0",
-    "auteur": "Laura Jonin",
-    "page": "https://commons.wikimedia.org/wiki/File:Willem_Geubbels_(2017).jpg",
-    "date": "2017-11-25"
-   },
-   {
-    "joueur": "Lassana Coulibaly",
-    "fichier": "3.webp",
-    "licence": "CC0",
-    "auteur": "Supporterhéninois",
-    "page": "https://commons.wikimedia.org/wiki/File:Lens_-_Angers_(29-11-2020)_25.jpg",
-    "date": "2020-11-29"
-   },
-   {
-    "joueur": "Ivan Ilić",
-    "fichier": "4.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Vux33",
-    "page": "https://commons.wikimedia.org/wiki/File:Dolazak_igra%C4%8Da_Srbije_na_utakmicu_protiv_CG_2_(cropped).jpg",
-    "date": "2023-03-27"
-   }
-  ],
-  "sans_photo_libre": [
-   "Omri Gandelman",
-   "Medon Berisha",
-   "Konan N'Dri",
-   "Nikola Štulić",
-   "Sadik Fofana",
-   "Youssef Maleh",
-   "Santiago Pierotti"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "5911": {
   "club": "Monza",
-  "joueurs": [
-   {
-    "joueur": "Keita Balde",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 3.0",
-    "auteur": "Антон Зайцев",
-    "page": "https://commons.wikimedia.org/wiki/File:Keita_Bald%C3%A9_2022.jpg",
-    "date": "2022-08-30"
-   },
-   {
-    "joueur": "Andrea Colpani",
-    "fichier": "2.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Nehme1499",
-    "page": "https://commons.wikimedia.org/wiki/File:AC_Monza_2022_Serie_A_celebration_24_(Colpani).jpg",
-    "date": "2022-05-31"
-   },
-   {
-    "joueur": "Jay Robinson",
-    "fichier": "3.webp",
-    "licence": "CC0",
-    "auteur": "Timmy96",
-    "page": "https://commons.wikimedia.org/wiki/File:Jay_Robinson_22112025_(1)_(cropped).jpg",
-    "date": "2025-11-22"
-   },
-   {
-    "joueur": "Patrick Ciurria",
-    "fichier": "4.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Nehme1499",
-    "page": "https://commons.wikimedia.org/wiki/File:AC_Monza_vs._UC_Sampdoria,_20_September_2025_03_(Patrick_Ciurria).jpg",
-    "date": "2025-09-20"
-   }
-  ],
-  "sans_photo_libre": [
-   "Matteo Pessina",
-   "Patrick Cutrone",
-   "Exequiel Zeballos",
-   "Dany Mota Carvalho",
-   "Kevin Martins",
-   "Cyril Ngonge"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "7397": {
   "club": "Como 1907",

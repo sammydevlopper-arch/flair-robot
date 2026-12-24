@@ -825,3 +825,10 @@
 14:08:35       Wikimedia 429, attente 25 s
 14:09:28   Frosinone : 0 photos (69 s)
 14:09:28   Sassuolo : 5 photos (0 s)
+14:09:30   Torino : 5 photos (0 s)
+14:09:36       Wikimedia 429, attente 24 s
+14:10:34       Wikimedia 429, attente 26 s
+14:11:06   Lecce : 0 photos (97 s)
+14:11:34       Wikimedia 429, attente 26 s
+14:12:16   Monza : 0 photos (70 s)
+14:12:16   Como 1907 : 5 photos (0 s)
