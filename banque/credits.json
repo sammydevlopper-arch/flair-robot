@@ -2363,127 +2363,23 @@
  },
  "511": {
   "club": "Toulouse",
-  "joueurs": [
-   {
-    "joueur": "Mark McKenzie",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Mark_McKenzie_USMNT_v_Belgium_Mar_28_2026-53_(cropped).jpg",
-    "date": "2026-03-28"
-   },
-   {
-    "joueur": "Jacen Russell-Rowe",
-    "fichier": "2.webp",
-    "licence": "CC0",
-    "auteur": "Stbann",
-    "page": "https://commons.wikimedia.org/wiki/File:Jacen_Russell-Rowe.png",
-    "date": "2026-02-26"
-   },
-   {
-    "joueur": "Santiago Hidalgo",
-    "fichier": "3.webp",
-    "licence": "CC0",
-    "auteur": "Stbann",
-    "page": "https://commons.wikimedia.org/wiki/File:Santiago_Hidalgo.png",
-    "date": "2026-02-25"
-   }
-  ],
-  "sans_photo_libre": [
-   "Casper Tengstedt",
-   "Sion Oppong",
-   "Cristian Cásseres Jr.",
-   "Aron Dönnum",
-   "Thomas Jørgensen"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "512": {
   "club": "Brest",
-  "joueurs": [
-   {
-    "joueur": "Kenny Lala",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Liondartois",
-    "page": "https://commons.wikimedia.org/wiki/File:Kenny_Lala.JPG",
-    "date": "2015-08-08"
-   },
-   {
-    "joueur": "Brendan Chardonnet",
-    "fichier": "2.webp",
-    "licence": "CC0",
-    "auteur": "Supporterhéninois",
-    "page": "https://commons.wikimedia.org/wiki/File:RC_Lens_-_Stade_brestois_(04-12-2018)_87.jpg",
-    "date": "2018-12-04"
-   },
-   {
-    "joueur": "Lucas Tousart",
-    "fichier": "3.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Steffen Prößdorf",
-    "page": "https://commons.wikimedia.org/wiki/File:20191002_Fu%C3%9Fball,_M%C3%A4nner,_UEFA_Champions_League,_RB_Leipzig_-_Olympique_Lyonnais_by_Stepro_StP_0300.jpg",
-    "date": "2019-10-02"
-   }
-  ],
-  "sans_photo_libre": [
-   "Ludovic Ajorque",
-   "Pathé Mboup",
-   "Kamory Doumbia",
-   "Noah Edjouma"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "516": {
   "club": "Marseille",
-  "joueurs": [
-   {
-    "joueur": "Amine Gouiri",
-    "fichier": "1.webp",
-    "licence": "CC0",
-    "auteur": "Supporterhéninois",
-    "page": "https://commons.wikimedia.org/wiki/File:RC_Lens_-_OGC_Nice_(10-04-2022)_25_Amine_Gouiri.jpg",
-    "date": "2022-04-10"
-   },
-   {
-    "joueur": "Pierre-Emile Højbjerg",
-    "fichier": "2.webp",
-    "licence": "CC0",
-    "auteur": "Paté kroute",
-    "page": "https://commons.wikimedia.org/wiki/File:H%C3%B8jbjerg_asse_om_2425.png",
-    "date": "2024-12-08"
-   },
-   {
-    "joueur": "Amine Harit",
-    "fichier": "3.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Nawfel Ajari",
-    "page": "https://commons.wikimedia.org/wiki/File:Harit.jpg",
-    "date": "2023-09-12"
-   }
-  ],
+  "joueurs": [],
   "sans_photo_libre": []
  },
  "519": {
   "club": "Auxerre",
-  "joueurs": [
-   {
-    "joueur": "Cameron Archer",
-    "fichier": "1.webp",
-    "licence": "CC0",
-    "auteur": "Timmy96",
-    "page": "https://commons.wikimedia.org/wiki/File:Cameron_Archer_221202024.jpg",
-    "date": "2024-12-22"
-   }
-  ],
-  "sans_photo_libre": [
-   "Axel Tuanzebe",
-   "Daniel Namaso",
-   "Xiangxin Wei",
-   "Romain Faivre",
-   "Josué Casimir",
-   "Rémy Labeau Lascary",
-   "Eros Maddy",
-   "Lasso Coulibaly"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "521": {
   "club": "Lille",
