@@ -2820,6 +2820,22 @@
     "auteur": "Werner100359",
     "page": "https://commons.wikimedia.org/wiki/File:FC_RB_Salzburg_gegen_FC_Bayern_M%C3%BCnchen_(2026-01-06_Testspiel)_40_(Luiz_D%C3%ADaz).jpg",
     "date": "2026-01-06"
+   },
+   {
+    "joueur": "Joshua Kimmich",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Joshua_Kimmich_Ecuador_v_Germany_25_June_2026-149.jpg",
+    "date": "2026-06-25"
+   },
+   {
+    "joueur": "Jamal Musiala",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Jamal_Musiala_Ecuador_v_Germany_25_June_2026-174_(cropped).jpg",
+    "date": "2026-06-25"
    }
   ],
   "sans_photo_libre": []
@@ -2836,7 +2852,7 @@
     "date": "2015-03-31"
    },
    {
-    "joueur": "Hwang Hee-chan",
+    "joueur": "Hwang Heechan",
     "fichier": "2.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Explicit",
@@ -2844,30 +2860,64 @@
     "date": "Taken on 2"
    },
    {
-    "joueur": "Robin Gosens",
+    "joueur": "Chikwubuike Adamu",
     "fichier": "3.webp",
     "licence": "CC BY-SA 4.0",
-    "auteur": "Ago76",
-    "page": "https://commons.wikimedia.org/wiki/File:Robin_Gosens_01_(cropped).jpg",
-    "date": "2018-04-22"
+    "auteur": "Werner100359",
+    "page": "https://commons.wikimedia.org/wiki/File:FC_Liefering_gegen_Austria_Lustenau_(5._April_2019)_50.jpg",
+    "date": "2019-04-05"
+   },
+   {
+    "joueur": "Moussa Sylla",
+    "fichier": "4.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "Pedro  Semitiel",
+    "page": "https://commons.wikimedia.org/wiki/File:Francia-usa-60.jpg",
+    "date": "2019-03-23"
+   },
+   {
+    "joueur": "Dejan Ljubicic",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Steindy (talk) 09:35, 19 May 2018 (UTC)",
+    "page": "https://commons.wikimedia.org/wiki/File:Dejan_Ljubicic_-_SC_Wiener_Neustadt_(01).jpg",
+    "date": "2017-07-28"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Emil Højlund"
+  ]
  },
  "7": {
   "club": "HSV",
   "joueurs": [
    {
-    "joueur": "Fabio Vieira",
+    "joueur": "Patson Daka",
     "fichier": "1.webp",
-    "licence": "CC0",
-    "auteur": "Supporterhéninois",
-    "page": "https://commons.wikimedia.org/wiki/File:RC_Lens_-_Arsenal_FC_(03-10-2023)_18_(cropped).jpg",
-    "date": "2023-10-03"
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Werner100359",
+    "page": "https://commons.wikimedia.org/wiki/File:FC_RB_Salzburg_versus_CSKA_Sofia_(Testspiel_3._Juli_2019)_18.jpg",
+    "date": "2019-07-03"
+   },
+   {
+    "joueur": "Yussuf Poulsen",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Christian Bier",
+    "page": "https://commons.wikimedia.org/wiki/File:Yussuf_Poulsen_(cropped).JPG",
+    "date": "2016-05-16"
+   },
+   {
+    "joueur": "Fabio Vieira",
+    "fichier": "3.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "David",
+    "page": "https://commons.wikimedia.org/wiki/File:2023_MLS_All_Star_Game_2023-07-19_Fabio_Vieira_John_Tolkin.jpg",
+    "date": "2023-07-19"
    },
    {
     "joueur": "Alexander Røssing-Lelesiit",
-    "fichier": "2.webp",
+    "fichier": "4.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Lanthan2003",
     "page": "https://commons.wikimedia.org/wiki/File:2025-03-10_Alexander_R%C3%B8ssing-Lelesiit_HSV_1.jpg",
@@ -2875,7 +2925,7 @@
    },
    {
     "joueur": "Albert Sambi Lokonga",
-    "fichier": "3.webp",
+    "fichier": "5.webp",
     "licence": "CC BY 2.0",
     "auteur": "Maryland GovPics",
     "page": "https://commons.wikimedia.org/wiki/File:Albert_Sambi_Lokonga_Arsenal_v_Everton_-_52222904853_(cropped).jpg",
@@ -2910,10 +2960,24 @@
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Jamie_Leweling_Ecuador_v_Germany_25_June_2026-162.jpg",
     "date": "2026-06-25"
+   },
+   {
+    "joueur": "Nikolas Nartey",
+    "fichier": "4.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "dronepicr",
+    "page": "https://commons.wikimedia.org/wiki/File:Nikolas_Nartey_2018_1._FC_K%C3%B6ln_(cropped).jpg",
+    "date": "2018-07-29"
    }
   ],
   "sans_photo_libre": [
-   "Ermedin Demirovic"
+   "Ermedin Demirovic",
+   "Dzenan Pejcinovic",
+   "Chris Führich",
+   "Leo Sauer",
+   "Tiago Tomás",
+   "Justin Diehl",
+   "Grischa Prömel"
   ]
  },
  "12": {
