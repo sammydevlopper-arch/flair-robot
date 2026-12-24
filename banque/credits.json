@@ -1032,81 +1032,13 @@
  },
  "87": {
   "club": "Rayo Vallecano",
-  "joueurs": [
-   {
-    "joueur": "Raúl de Tomás",
-    "fichier": "1.webp",
-    "licence": "CC BY 3.0",
-    "auteur": "Sport Lisboa e Benfica",
-    "page": "https://commons.wikimedia.org/wiki/File:Raul_de_Tomas_2019.png",
-    "date": "2019-07-03"
-   },
-   {
-    "joueur": "Isi Palazón",
-    "fichier": "2.webp",
-    "licence": "CC0",
-    "auteur": "MaestroDash",
-    "page": "https://commons.wikimedia.org/wiki/File:IsiPalazonShkedinja.png",
-    "date": "2025-10-02"
-   },
-   {
-    "joueur": "Pathé Ciss",
-    "fichier": "3.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Path%C3%A9_Ciss_France_v_Senegal_16_June_2026-484_(cropped).jpg",
-    "date": "2026-06-16"
-   },
-   {
-    "joueur": "Unai López",
-    "fichier": "4.webp",
-    "licence": "CC0",
-    "auteur": "MaestroDash",
-    "page": "https://commons.wikimedia.org/wiki/File:Unai_Lopez_en_2026.jpg",
-    "date": "2026-10-24"
-   }
-  ],
-  "sans_photo_libre": [
-   "Sergio Camello",
-   "Jorge de Frutos",
-   "Alexandre Alemão",
-   "Georgiy Tsitaishvili",
-   "Fran Perez",
-   "Óscar Valentín"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "88": {
   "club": "Levante",
-  "joueurs": [
-   {
-    "joueur": "Aïssa Mandi",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 3.0",
-    "auteur": "Clément Bucco-Lechat",
-    "page": "https://commons.wikimedia.org/wiki/File:Alg%C3%A9rie_-_Arm%C3%A9nie_-_20140531_-_Aissa_Mandi.jpg",
-    "date": "2014-05-31"
-   },
-   {
-    "joueur": "Petar Ratkov",
-    "fichier": "2.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Werner100359",
-    "page": "https://commons.wikimedia.org/wiki/File:FC_Salzburg_gegen_Club_Br%C3%BCgge_(2025-08-06_Championsleague_Qualifikation_Dritte_Runde)_99.jpg",
-    "date": "2025-08-06"
-   },
-   {
-    "joueur": "Jeremy Toljan",
-    "fichier": "3.webp",
-    "licence": "CC BY-SA 3.0 at",
-    "auteur": "Ailura",
-    "page": "https://commons.wikimedia.org/wiki/File:20161011_U21_AUT_GER_9302.jpg",
-    "date": "2016-10-11"
-   }
-  ],
-  "sans_photo_libre": [
-   "Jon Ander Olasagasti",
-   "Axel Tape"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "90": {
   "club": "Real Betis",
