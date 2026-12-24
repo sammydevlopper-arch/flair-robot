@@ -921,3 +921,12 @@
 14:53:15   Roma : 5 photos (0 s)
 14:53:15   Inter : 5 photos (0 s)
 14:53:15   Napoli : 5 photos (0 s)
+14:53:47       Wikimedia 429, attente 15 s
+14:54:15   Sporting CP : 0 photos (59 s)
+14:54:37       Wikimedia 429, attente 23 s
+14:55:22   Porto : 0 photos (67 s)
+14:55:34       Wikimedia 429, attente 26 s
+14:56:31   Lille : 0 photos (70 s)
+14:56:34       Wikimedia 429, attente 26 s
+14:57:35       Wikimedia 429, attente 25 s
+14:58:09   PSG : 0 photos (98 s)

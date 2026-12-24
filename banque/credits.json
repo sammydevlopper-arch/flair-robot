@@ -2688,67 +2688,13 @@
  },
  "498": {
   "club": "Sporting CP",
-  "joueurs": [
-   {
-    "joueur": "Luis Suárez",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Luis_Su%C3%A1rez_NE_Revolution_Inter_Miami_7.9.25-053_(cropped).jpg",
-    "date": "2025-07-09"
-   },
-   {
-    "joueur": "Nestor Irankunda",
-    "fichier": "2.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Nestory_Irankunda_Australia_v_USA_19_June_2026-241_(cropped).jpg",
-    "date": "2026-06-19"
-   },
-   {
-    "joueur": "Luis Guilherme",
-    "fichier": "3.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "NullReason",
-    "page": "https://commons.wikimedia.org/wiki/File:Luis-Guilherme-Palmeiras-Liverpool-abr24-2.jpg",
-    "date": "2024-04-11"
-   }
-  ],
-  "sans_photo_libre": [
-   "Jesse Derry"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "503": {
   "club": "Porto",
-  "joueurs": [
-   {
-    "joueur": "André Silva",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Steffen Prößdorf",
-    "page": "https://commons.wikimedia.org/wiki/File:Andr%C3%A9_Silva_2021.jpg",
-    "date": "2021-12-07"
-   },
-   {
-    "joueur": "Santiago Giménez",
-    "fichier": "2.webp",
-    "licence": "CC BY 3.0",
-    "auteur": "Selección Nacional de México",
-    "page": "https://commons.wikimedia.org/wiki/File:Santiago_Gim%C3%A9nez.png",
-    "date": "2025-03-17"
-   },
-   {
-    "joueur": "Samu Aghehowa",
-    "fichier": "3.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Like tears in rain",
-    "page": "https://commons.wikimedia.org/wiki/File:Uzbekistan_vs._Spain,_2024_Summer_Olympic_men%27s_association_football,_2024-07-24_(471)_-_Samu.jpg",
-    "date": "2024-07-24"
-   }
-  ],
-  "sans_photo_libre": [
-   "Chris Smalling"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "610": {
   "club": "Galatasaray",
