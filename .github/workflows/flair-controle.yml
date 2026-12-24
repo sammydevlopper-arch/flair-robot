@@ -1,0 +1,57 @@
+# Contrôle quotidien des crédits et abonnements (OpenRouter, ElevenLabs, Upload-Post, football-data.org)
+# et de la santé des workflows GitHub. Alerte Telegram AVANT que quelque chose n'arrête le robot.
+# Rien n'est envoyé quand tout va bien, sauf un court récap le dimanche. Ne publie et ne paie rien.
+name: Le Flair Foot - contrôle des crédits
+
+on:
+  schedule:
+    - cron: "30 6 * * *"        # 6h30 UTC = 7h30 à Cotonou, avant le passage de 9h
+    - cron: "30 18 * * *"       # 18h30 UTC = 19h30 à Cotonou, avant les bilans du soir
+  push:                         # TEMPORAIRE : vérification sur la branche, retiré avant la fusion
+    branches: [claude/project-thread-dbo1u9]
+    paths: [controle.py, .github/workflows/flair-controle.yml]
+  workflow_dispatch:
+    inputs:
+      essai:
+        description: "Envoyer l'état complet sur Telegram (essai)"
+        type: choice
+        options: ["oui", "non"]
+        default: "oui"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Lire les soldes et prévenir si besoin
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_CLE_GESTION: ${{ secrets.OPENROUTER_CLE_GESTION }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          UPLOADPOST_API_KEY: ${{ secrets.UPLOADPOST_API_KEY }}
+          UPLOADPOST_API_URL: ${{ vars.UPLOADPOST_API_URL }}
+          UPLOADPOST_JOUR_RENOUVELLEMENT: ${{ vars.UPLOADPOST_JOUR_RENOUVELLEMENT }}
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SEUIL_OR_DOLLARS: ${{ vars.SEUIL_OR_DOLLARS }}
+          SEUIL_OR_JOURS: ${{ vars.SEUIL_OR_JOURS }}
+          SEUIL_EL_POURCENT: ${{ vars.SEUIL_EL_POURCENT }}
+          SEUIL_UP_POURCENT: ${{ vars.SEUIL_UP_POURCENT }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          pip install -q requests
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.essai }}" = "oui" ]; then
+            python controle.py --essai
+          else
+            python controle.py
+          fi

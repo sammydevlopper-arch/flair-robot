@@ -1,0 +1,25 @@
+# À lancer une seule fois pour relier Telegram : envoie ton TELEGRAM_CHAT_ID dans ton bot Telegram.
+# Avant : secret TELEGRAM_BOT_TOKEN rempli, et /start envoyé à ton bot. Le numéro n'apparaît jamais ici.
+name: Telegram - mon chat id
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  chat-id:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Envoyer mon chat id dans Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          pip install -q requests
+          python telegram_chat_id.py

@@ -25,8 +25,10 @@ def _api(method: str, **kw) -> dict:
     return j
 
 
-def send_text(text: str, reply_markup: str | None = None, reply_to: int | None = None) -> int | None:
-    print("[telegram]", text[:500])
+def send_text(text: str, reply_markup: str | None = None, reply_to: int | None = None,
+              journal: bool = True) -> int | None:
+    """journal=False : le texte n'est pas recopié dans le journal GitHub (public), ex. soldes et montants."""
+    print("[telegram]", text[:500] if journal else "(message envoyé, contenu non recopié ici)")
     if not _ok():
         return None
     data = {"chat_id": config.TELEGRAM_CHAT_ID, "text": text[:4000]}
