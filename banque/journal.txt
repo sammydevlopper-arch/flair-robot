@@ -947,3 +947,13 @@
 15:06:03   Club Brugge : 0 photos (98 s)
 15:06:34       Wikimedia 429, attente 26 s
 15:07:13   Slavia Praha : 0 photos (70 s)
+15:07:36       Wikimedia 429, attente 24 s
+15:08:22   Shaktar : 0 photos (68 s)
+15:08:34       Wikimedia 429, attente 26 s
+15:09:32   PAE AEK : 0 photos (70 s)
+15:09:35       Wikimedia 429, attente 25 s
+15:10:34       Wikimedia 429, attente 26 s
+15:11:10   LASK : 0 photos (98 s)
+15:11:35       Wikimedia 429, attente 25 s
+15:12:29       Wikimedia 429, attente 31 s
+15:13:04   Viking : 0 photos (114 s)

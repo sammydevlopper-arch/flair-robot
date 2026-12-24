@@ -2728,124 +2728,25 @@
  },
  "1887": {
   "club": "Shaktar",
-  "joueurs": [
-   {
-    "joueur": "Alan Matturro",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 2.0",
-    "auteur": "Jimmy Baikovicius from Montevideo, Uruguay",
-    "page": "https://commons.wikimedia.org/wiki/File:Uruguay_1_Italia_0_a_Italia_-_Uruguay_campe%C3%B3n_Mundial_Sub_20_2023_230611-4427-jikatu_(52989760354)_(cropped).jpg",
-    "date": "2023-06-11"
-   }
-  ],
-  "sans_photo_libre": [
-   "Valeriy Bondar",
-   "Oleh Ocheretko",
-   "Dmytro Kryskiv",
-   "Yehor Nazaryna"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "1899": {
   "club": "PAE AEK",
-  "joueurs": [
-   {
-    "joueur": "Luka Jović",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 3.0",
-    "auteur": "Oleg Bkhambri (Voltmetro)",
-    "page": "https://commons.wikimedia.org/wiki/File:FWC_2018_-_Group_E_-_SRB_v_BRA_-_Photo_113_(cropped).jpg",
-    "date": "2018-06-27"
-   },
-   {
-    "joueur": "João Mário",
-    "fichier": "2.webp",
-    "licence": "CC BY 3.0",
-    "auteur": "Sport Lisboa e Benfica",
-    "page": "https://commons.wikimedia.org/wiki/File:Joao_Mario_2021.jpg",
-    "date": "2021-07-13"
-   },
-   {
-    "joueur": "Lovro Majer",
-    "fichier": "3.webp",
-    "licence": "CC BY 3.0",
-    "auteur": "PIXSELL",
-    "page": "https://commons.wikimedia.org/wiki/File:Lovro-Majer.png",
-    "date": "2022-11-16"
-   }
-  ],
-  "sans_photo_libre": [
-   "Domagoj Vida"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "2016": {
   "club": "LASK",
-  "joueurs": [
-   {
-    "joueur": "Alessandro Schöpf",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 3.0 at",
-    "auteur": "Ailura",
-    "page": "https://commons.wikimedia.org/wiki/File:20140905_U21_AUT_BIH_AT08_1103.jpg",
-    "date": "2014-09-05"
-   },
-   {
-    "joueur": "Sascha Horvath",
-    "fichier": "2.webp",
-    "licence": "CC BY-SA 3.0",
-    "auteur": "Steindy (talk) 14:07, 12 November 2015 (UTC)",
-    "page": "https://commons.wikimedia.org/wiki/File:Austria_national_under-21_football_team_-_Teamcamp_November_2015_(114).jpg",
-    "date": "2015-11"
-   },
-   {
-    "joueur": "Krystof Daněk",
-    "fichier": "3.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "SonoGrazy",
-    "page": "https://commons.wikimedia.org/wiki/File:Kry%C5%A1tof_Dan%C4%9Bk.jpg",
-    "date": "2023-08-30"
-   }
-  ],
-  "sans_photo_libre": [
-   "Samuel Adeniran",
-   "Saša Kalajdžić",
-   "Melayro Bogarde",
-   "Moses Usor",
-   "Ramiz Harakaté"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "5720": {
   "club": "Viking",
-  "joueurs": [
-   {
-    "joueur": "Peter Christiansen",
-    "fichier": "1.webp",
-    "licence": "CC BY 4.0",
-    "auteur": "Zafer",
-    "page": "https://commons.wikimedia.org/wiki/File:Peter_Christiansen_20_Viking_FK_UECL_20250813_(3).jpg",
-    "date": "13 August "
-   },
-   {
-    "joueur": "Edvin Austbø",
-    "fichier": "2.webp",
-    "licence": "CC BY 4.0",
-    "auteur": "Zafer",
-    "page": "https://commons.wikimedia.org/wiki/File:Edvin_Austb%C3%B8_17_Viking_FK_UECL_20250813_(4).jpg",
-    "date": "13 August "
-   },
-   {
-    "joueur": "Simen Kvia-Egeskog",
-    "fichier": "3.webp",
-    "licence": "CC BY 4.0",
-    "auteur": "Zafer",
-    "page": "https://commons.wikimedia.org/wiki/File:Simen_Kvia-Egeskog_26_Viking_FK_UECL_20250813_(5).jpg",
-    "date": "13 August "
-   }
-  ],
+  "joueurs": [],
   "sans_photo_libre": [
-   "Gianni Stensness",
-   "Kristoffer Haugen",
-   "Niklas Fuglestad",
-   "Tobias Moi"
+   "Amin Cosic",
+   "Henrik Bjørdal"
   ]
  },
  "5721": {
