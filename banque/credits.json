@@ -1405,32 +1405,7 @@
  },
  "102": {
   "club": "Atalanta",
-  "joueurs": [
-   {
-    "joueur": "Franck Kessié",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Franck_Kessie_Cote_D%27Ivoire_v_Ecuador_14_June_2026-15_(cropped).jpg",
-    "date": "2026-06-14"
-   },
-   {
-    "joueur": "Mario Pašalić",
-    "fichier": "2.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Mario_Pasalic_Croatia_v_Portugal_2_July_2026-023.jpg",
-    "date": "2026-07-02"
-   },
-   {
-    "joueur": "Charles De Ketelaere",
-    "fichier": "3.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Charles_De_Ketelaere_Belgium_v_USA_6_July_2026-197.jpg",
-    "date": "2026-07-06"
-   }
-  ],
+  "joueurs": [],
   "sans_photo_libre": []
  },
  "103": {

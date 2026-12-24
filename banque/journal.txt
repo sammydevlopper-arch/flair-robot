@@ -802,3 +802,8 @@
 14:00:35       Wikimedia 429, attente 25 s
 14:01:34       Wikimedia 429, attente 26 s
 14:02:03   Santander : 0 photos (98 s)
+14:02:09   Milan : 5 photos (0 s)
+14:02:09   Fiorentina : 5 photos (0 s)
+14:02:09   Roma : 5 photos (0 s)
+14:02:41       Wikimedia 429, attente 19 s
+14:03:12   Atalanta : 0 photos (63 s)
