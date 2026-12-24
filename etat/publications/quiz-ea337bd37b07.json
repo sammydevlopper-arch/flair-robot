@@ -1,0 +1,72 @@
+{
+ "id": "quiz-ea337bd37b07",
+ "key": "Quiz:quiz-deux_clubs-fc5e1fa1a9",
+ "service": "uploadpost",
+ "request_id": "quiz-ea337bd37b07",
+ "label": "Quiz deux clubs : Jürgen Klinsmann, Willy Sagnol, Alexander Nübel",
+ "format": "Quiz",
+ "created": "2026-12-24T15:41:56+00:00",
+ "media": null,
+ "captions": {
+  "tiktok": "Seul un vrai vétéran du foot en citera un en dix secondes. ⚽\nCite un joueur passé par Bayern Munich et Monaco ? Tu as 10 secondes !\nTa réponse en commentaire 👇 (la réponse est à la fin)\n#football #foot #quizfoot #footquiz #leflairfoot",
+  "youtube_title": "Bayern Munich, Monaco : seul un vrai vétéran du foot en citera un en dix secondes ⚽ #shorts",
+  "youtube_description": "Seul un vrai vétéran du foot en citera un en dix secondes. ⚽\nCite un joueur passé par Bayern Munich et Monaco ? Tu as 10 secondes !\nÉcris ta réponse en commentaire avant la fin !\n\nLe Flair Foot : analyses foot et quiz chaque jour. Analyses complètes : lien en bio.\n\n#football #foot #quizfoot #footquiz #leflairfoot #shorts",
+  "instagram": "Seul un vrai vétéran du foot en citera un en dix secondes. ⚽\nCite un joueur passé par Bayern Munich et Monaco ? Tu as 10 secondes !\n\nTa réponse en commentaire 👇\nAnalyses complètes : lien en bio.\n\n#football #foot #quizfoot #footquiz #leflairfoot",
+  "facebook": "⚽ Seul un vrai vétéran du foot en citera un en dix secondes. ⚽\nCite un joueur passé par Bayern Munich et Monaco ? Tu as 10 secondes !\nÉcris ta réponse en commentaire, la réponse est à la fin !\n#football #foot #quizfoot #footquiz #leflairfoot"
+ },
+ "matches": [
+  {
+   "id": "quiz-deux_clubs-fc5e1fa1a9",
+   "utc": "2026-12-24T15:40:37+00:00"
+  }
+ ],
+ "corrections": [],
+ "ignored": [],
+ "posts": [
+  {
+   "platform": "tiktok",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.tiktok.com/@leflairfoot/video/7722896307148377358"
+  },
+  {
+   "platform": "youtube",
+   "name": "@leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.youtube.com/watch?v=Vd4ySGbZ-VI"
+  },
+  {
+   "platform": "instagram",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.instagram.com/reel/DhVjLIUPnYB/"
+  },
+  {
+   "platform": "facebook",
+   "name": "Josaphat Elegbede",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.facebook.com/reel/1712925877513011"
+  }
+ ],
+ "status": "termine",
+ "passes": 2,
+ "quiz": {
+  "type": "deux_clubs",
+  "reponse": "Jürgen Klinsmann, Willy Sagnol, Alexander Nübel",
+  "sources": [
+   "wikidata:Q15789",
+   "wikidata:Q180305",
+   "wikidata:Q57079",
+   "wikidata:Q44513",
+   "wikidata:Q20435178"
+  ]
+ }
+}

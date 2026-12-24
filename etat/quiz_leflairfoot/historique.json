@@ -24,6 +24,18 @@
    "reponse": "Gianluigi Buffon",
    "accroche": "Les anciens le connaissent par cœur. Et toi ?",
    "video": "faite"
+  },
+  {
+   "id": "quiz-deux_clubs-fc5e1fa1a9",
+   "date": "2026-12-24",
+   "quand": "2026-12-24T15:40:37+00:00",
+   "type": "deux_clubs",
+   "cles": [
+    "paire:Q15789-Q180305"
+   ],
+   "reponse": "Jürgen Klinsmann, Willy Sagnol, Alexander Nübel",
+   "accroche": "Seul un vrai vétéran du foot en citera un en dix secondes.",
+   "video": "faite"
   }
  ]
 }
