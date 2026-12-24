@@ -902,3 +902,10 @@
 14:47:54       Wikimedia 429, attente 15 s
 14:49:36       Wikimedia 429, attente 24 s
 14:50:22   Paris FC : 5 photos (178 s)
+14:50:25   Dortmund : 5 photos (0 s)
+14:50:25   Bayern : 5 photos (0 s)
+14:50:49       Wikimedia 429, attente 15 s
+14:51:38       Wikimedia 429, attente 22 s
+14:52:48       Wikimedia 429, attente 15 s
+14:53:10   Stuttgart : 4 photos (165 s)
+14:53:10   Arsenal : 5 photos (0 s)

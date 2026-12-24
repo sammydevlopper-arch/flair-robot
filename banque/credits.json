@@ -2175,8 +2175,43 @@
  },
  "10": {
   "club": "Stuttgart",
-  "joueurs": [],
-  "sans_photo_libre": []
+  "joueurs": [
+   {
+    "joueur": "Chris Führich",
+    "fichier": "1.webp",
+    "licence": "CC BY 3.0",
+    "auteur": "Jeollo von VfB-exklusiv.de",
+    "page": "https://commons.wikimedia.org/wiki/File:Chris_fuehrich.jpg",
+    "date": "2022"
+   },
+   {
+    "joueur": "Deniz Undav",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Deniz_Undav_Ecuador_v_Germany_25_June_2026-203_(cropped).jpg",
+    "date": "2026-06-25"
+   },
+   {
+    "joueur": "Jamie Leweling",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Jamie_Leweling_Ecuador_v_Germany_25_June_2026-162.jpg",
+    "date": "2026-06-25"
+   },
+   {
+    "joueur": "Tiago Tomás",
+    "fichier": "4.webp",
+    "licence": "CC BY 3.0",
+    "auteur": "Jeollo von VfB-exklusiv.de",
+    "page": "https://commons.wikimedia.org/wiki/File:Tiago_tomas.jpg",
+    "date": "2022"
+   }
+  ],
+  "sans_photo_libre": [
+   "Ermedin Demirovic"
+  ]
  },
  "12": {
   "club": "Bremen",
