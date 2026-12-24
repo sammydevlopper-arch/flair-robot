@@ -618,47 +618,8 @@
  },
  "349": {
   "club": "Ipswich Town",
-  "joueurs": [
-   {
-    "joueur": "Exequiel Palacios",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Exequiel_Palacios_Argentina_v_Spain_19_July_2026-022.jpg",
-    "date": "2026-07-19"
-   },
-   {
-    "joueur": "Chuba Akpom",
-    "fichier": "2.webp",
-    "licence": "CC BY 2.0",
-    "auteur": "Carlo Bruil Fotografie",
-    "page": "https://commons.wikimedia.org/wiki/File:ChubaAkpom2024.jpg",
-    "date": "2024-01-14"
-   },
-   {
-    "joueur": "Julio César Enciso",
-    "fichier": "3.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Julio_Enciso_France_v_Paraguay_4_July_2026-039.jpg",
-    "date": "2026-07-04"
-   },
-   {
-    "joueur": "Saša Lukić",
-    "fichier": "4.webp",
-    "licence": "CC0",
-    "auteur": "Timmy96",
-    "page": "https://commons.wikimedia.org/wiki/File:Sa%C5%A1a_Luki%C4%87_with_a_fan_110502024_(cropped).jpg",
-    "date": "2024-05-11"
-   }
-  ],
-  "sans_photo_libre": [
-   "Daizen Maeda",
-   "Leif Davis",
-   "Marcelino Núñez",
-   "Sindre Walle Egeli",
-   "Anis Mehmeti"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "351": {
   "club": "Nottingham",
