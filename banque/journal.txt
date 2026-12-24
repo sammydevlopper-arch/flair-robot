@@ -759,3 +759,10 @@
 13:43:25   Ipswich Town : 0 photos (41 s)
 13:43:25   Nottingham : 5 photos (0 s)
 13:43:25   Crystal Palace : 5 photos (0 s)
+13:43:26   Brighton Hove : 5 photos (0 s)
+13:43:32       Wikimedia 429, attente 28 s
+13:44:35       Wikimedia 429, attente 25 s
+13:45:06   Brentford : 0 photos (100 s)
+13:45:34       Wikimedia 429, attente 26 s
+13:46:16   Bournemouth : 0 photos (70 s)
+13:46:16   Coventry City : 5 photos (0 s)
