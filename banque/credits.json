@@ -1185,126 +1185,18 @@
  },
  "95": {
   "club": "Valencia",
-  "joueurs": [
-   {
-    "joueur": "Harvey Elliott",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Steffen Prößdorf",
-    "page": "https://commons.wikimedia.org/wiki/File:2022-07-21_Fu%C3%9Fball,_M%C3%A4nner,Freundschaftsspiel,_RB_Leipzig_-_FC_Liverpool_1DX_2224_by_Stepro.jpg",
-    "date": "2022-07-21"
-   },
-   {
-    "joueur": "Guido Rodríguez",
-    "fichier": "2.webp",
-    "licence": "CC BY 3.0",
-    "auteur": "Los Doble 7",
-    "page": "https://commons.wikimedia.org/wiki/File:Guido_Rodr%C3%ADguez.png",
-    "date": "2018-09-24"
-   },
-   {
-    "joueur": "Sergi Canós",
-    "fichier": "3.webp",
-    "licence": "CC BY 2.0",
-    "auteur": "Castroquini-FCB",
-    "page": "https://commons.wikimedia.org/wiki/File:2012_2013_-_Sergi_Can%C3%B3s_-_Flickr_-_Castroquini-FCB.jpg",
-    "date": "2012-10-06"
-   }
-  ],
-  "sans_photo_libre": [
-   "Arnaut Danjuma",
-   "Ryūnosuke Satō"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "263": {
   "club": "Alavés",
-  "joueurs": [
-   {
-    "joueur": "Mariano Díaz",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 3.0",
-    "auteur": "Антон Зайцев",
-    "page": "https://commons.wikimedia.org/wiki/File:CSKA-RM18_(21)_Mariano_D%C3%ADaz_Mej%C3%ADa_2018-10-03.jpg",
-    "date": "2018-10-03"
-   },
-   {
-    "joueur": "Denís Suárez",
-    "fichier": "2.webp",
-    "licence": "CC BY 2.0",
-    "auteur": "Catherine Kõrtsmik from Tallinn, Estonia",
-    "page": "https://commons.wikimedia.org/wiki/File:Denis_Su%C3%A1rez.jpg",
-    "date": "2012-07-06"
-   },
-   {
-    "joueur": "Lucas Boyé",
-    "fichier": "3.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Savvasg21",
-    "page": "https://commons.wikimedia.org/wiki/File:Lucas_boye_celtic_aek.jpg",
-    "date": "2018-08-08"
-   },
-   {
-    "joueur": "Jonathan Castro Otto",
-    "fichier": "4.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Roi González Villa (Vivaelcelta)",
-    "page": "https://commons.wikimedia.org/wiki/File:Jonathan_Castro_Otto.JPG",
-    "date": "2015-05-10"
-   }
-  ],
-  "sans_photo_libre": [
-   "Ander Guevara",
-   "Abde Rebbach",
-   "Nicolás Valentini",
-   "Mikel Rodríguez",
-   "Selu Diallo"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "285": {
   "club": "Elche",
-  "joueurs": [
-   {
-    "joueur": "Ezequiel Ponce",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 3.0",
-    "auteur": "Анна Нэсси",
-    "page": "https://commons.wikimedia.org/wiki/File:Ezequiel_Ponce_(SPA-KHI21).jpg",
-    "date": "2021-09-11"
-   },
-   {
-    "joueur": "Federico Redondo",
-    "fichier": "2.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Federico_Redondo_NE_Revolution_Inter_Miami_7.9.25-049_(cropped).jpg",
-    "date": "2025-07-09"
-   },
-   {
-    "joueur": "Grady Diangana",
-    "fichier": "3.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "--Steindy (talk) 16:18, 29 August 2019 (UTC)",
-    "page": "https://commons.wikimedia.org/wiki/File:Hertha_BSC_vs._West_Ham_United_20190731_(194).jpg",
-    "date": "2019-07-31"
-   },
-   {
-    "joueur": "Lucas Cepeda",
-    "fichier": "4.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Carlos Figueroa Rojas",
-    "page": "https://commons.wikimedia.org/wiki/File:Lucas_Cepeda_Copiap%C3%B3_v_Colo-Colo_20241110_11.jpg",
-    "date": "2024-11-10"
-   }
-  ],
-  "sans_photo_libre": [
-   "Thomas Lemar",
-   "Germán Valera",
-   "Fernando Niño",
-   "Yago Santiago",
-   "Ali Houary",
-   "Abiel Osorio",
-   "Tete Morente"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "558": {
   "club": "Celta",
