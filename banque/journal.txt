@@ -766,3 +766,10 @@
 13:45:34       Wikimedia 429, attente 26 s
 13:46:16   Bournemouth : 0 photos (70 s)
 13:46:16   Coventry City : 5 photos (0 s)
+13:46:19   Athletic : 5 photos (0 s)
+13:46:19   Atleti : 5 photos (0 s)
+13:46:37       Wikimedia 429, attente 23 s
+13:47:25   Osasuna : 0 photos (67 s)
+13:47:35       Wikimedia 429, attente 25 s
+13:48:34       Wikimedia 429, attente 26 s
+13:49:03   Espanyol : 0 photos (98 s)

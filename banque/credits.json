@@ -920,73 +920,13 @@
  },
  "79": {
   "club": "Osasuna",
-  "joueurs": [
-   {
-    "joueur": "Ante Budimir",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Ante_Budimir_Croatia_v_Portugal_2_July_2026-034.jpg",
-    "date": "2026-07-02"
-   },
-   {
-    "joueur": "Asier Osambela",
-    "fichier": "2.webp",
-    "licence": "CC0",
-    "auteur": "Daeri",
-    "page": "https://commons.wikimedia.org/wiki/File:Asier_Otsanbela.jpg",
-    "date": "2025-10-05"
-   }
-  ],
-  "sans_photo_libre": [
-   "Aimar Oroz",
-   "Kike Barja",
-   "Romain Del Castillo",
-   "Jon Moncayola",
-   "Lucas Torró",
-   "Iker Muñoz",
-   "Jorge Herrando",
-   "Aitor Fresán Oroz"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "80": {
   "club": "Espanyol",
-  "joueurs": [
-   {
-    "joueur": "Tyrhys Dolan",
-    "fichier": "1.webp",
-    "licence": "CC BY 2.0",
-    "auteur": "Kane Brooker",
-    "page": "https://commons.wikimedia.org/wiki/File:Tyrhys_Dolan_October_2017_(cropped).jpg",
-    "date": "2017-10-14"
-   },
-   {
-    "joueur": "Kike García",
-    "fichier": "2.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "CAOsasuna",
-    "page": "https://commons.wikimedia.org/wiki/File:Club_Atl%C3%A9tico_Osasuna_(temp_22-23)_Kike_Garc%C3%ADa,_foto_2.jpg",
-    "date": "2022-08-04"
-   },
-   {
-    "joueur": "Urko González",
-    "fichier": "3.webp",
-    "licence": "CC0",
-    "auteur": "Daeri",
-    "page": "https://commons.wikimedia.org/wiki/File:Urko_Zarate_1.jpg",
-    "date": "2024-03-23"
-   }
-  ],
-  "sans_photo_libre": [
-   "Bryan Zaragoza",
-   "Alejandro Santiago",
-   "Pere Milla",
-   "Roberto Fernández",
-   "Edu Expósito",
-   "Pol Lozano",
-   "Jofre Carreras Pagès",
-   "Marcos Fernández"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "81": {
   "club": "Barça",
