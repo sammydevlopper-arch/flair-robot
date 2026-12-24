@@ -2228,64 +2228,13 @@
  },
  "15": {
   "club": "Mainz",
-  "joueurs": [
-   {
-    "joueur": "Nadiem Amiri",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Bryan Berlin",
-    "page": "https://commons.wikimedia.org/wiki/File:Nadiem_Amiri_Ecuador_v_Germany_25_June_2026-158.jpg",
-    "date": "2026-06-25"
-   },
-   {
-    "joueur": "Kaishū Sano",
-    "fichier": "2.webp",
-    "licence": "CC BY 4.0",
-    "auteur": "RuinDig/Yuki Uchida",
-    "page": "https://commons.wikimedia.org/wiki/File:Kaishu_Sano_2024_(cropped).jpg",
-    "date": "2024-01-01"
-   },
-   {
-    "joueur": "Lee Jae-sung",
-    "fichier": "3.webp",
-    "licence": "CC BY 3.0",
-    "auteur": "GOAL TV",
-    "page": "https://commons.wikimedia.org/wiki/File:%EC%9D%B4%EC%9E%AC%EC%84%B1_(%EC%B6%95%EA%B5%AC_%EC%84%A0%EC%88%98).jpg",
-    "date": "2020-02-05"
-   },
-   {
-    "joueur": "Phillip Tietz",
-    "fichier": "4.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Silesia711",
-    "page": "https://commons.wikimedia.org/wiki/File:PhillipTietz.jpg",
-    "date": "2023-02-12"
-   }
-  ],
-  "sans_photo_libre": [
-   "Silvan Widmer",
-   "Anthony Caci"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "16": {
   "club": "Augsburg",
-  "joueurs": [
-   {
-    "joueur": "Michael Gregoritsch",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 3.0",
-    "auteur": "Please report references to kulacgmx.at.",
-    "page": "https://commons.wikimedia.org/wiki/File:Michael_Gregoritsch_U21_Austria_vs._Albania_2014-03-05_01.jpg",
-    "date": "2014-03-05"
-   }
-  ],
-  "sans_photo_libre": [
-   "Fabian Rieder",
-   "Marius Wolf",
-   "Jeffrey Gouweleeuw",
-   "Yannik Keitel",
-   "Mert Kömür"
-  ]
+  "joueurs": [],
+  "sans_photo_libre": []
  },
  "17": {
   "club": "Freiburg",
