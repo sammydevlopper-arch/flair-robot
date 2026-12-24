@@ -211,9 +211,12 @@ const CarteStats: React.FC<{ m: Match; t: number; at: number; flou: number; surl
         <div style={{ position: "absolute", top: -78, left: 0, background: BLEU, color: SUR_P, borderRadius: "20px 20px 0 0", padding: "16px 28px",
           fontFamily: FONT, fontWeight: 900, fontSize: 36, boxShadow: `0 -6px 20px ${alpha(BLEU, 0.25)}` }}>{onglet}</div>
       ) : null}
-      <div style={{ background: "#fff", borderRadius: onglet ? "0 24px 24px 24px" : 24, overflow: "hidden", boxShadow: "0 24px 60px rgba(20,27,45,0.16)" }}>
-        <div style={{ height: 14, background: NUIT, display: "flex", gap: 6, padding: "0 12px", alignItems: "center" }}>
-          {["#FF5F57", "#FEBC2E", "#28C840"].map((c) => <div key={c} style={{ width: 7, height: 7, borderRadius: 7, background: c }} />)}
+      <div style={{ background: "#0B0F14", padding: 14, borderRadius: onglet ? "0 54px 54px 54px" : 54, boxShadow: "0 30px 70px rgba(0,0,0,0.35)" }}>
+      <div style={{ background: "#fff", borderRadius: onglet ? "0 42px 42px 42px" : 42, overflow: "hidden" }}>
+        <div style={{ height: 46, background: NUIT, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 34px", position: "relative" }}>
+          <span style={{ color: "#fff", fontFamily: FONT, fontWeight: 800, fontSize: 22 }}>{m.heure.replace("h", ":")}</span>
+          <div style={{ position: "absolute", left: "50%", top: 8, transform: "translateX(-50%)", width: 150, height: 30, borderRadius: 20, background: "#0B0F14" }} />
+          <div style={{ display: "flex", gap: 6, alignItems: "center" }}>{[10, 14, 18].map((h) => <div key={h} style={{ width: 5, height: h, borderRadius: 2, background: "#fff" }} />)}<div style={{ marginLeft: 6, width: 34, height: 16, borderRadius: 4, border: "2px solid #fff", padding: 2 }}><div style={{ width: "70%", height: "100%", background: "#fff", borderRadius: 2 }} /></div></div>
         </div>
         {teteSombre ? (
           <div style={{ background: `linear-gradient(180deg, ${NUIT}, ${NUIT2})`, padding: "26px 40px 22px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -247,6 +250,7 @@ const CarteStats: React.FC<{ m: Match; t: number; at: number; flou: number; surl
           );
         })}
       </div>
+      </div>
     </div>
   );
 };
@@ -270,7 +274,7 @@ const SceneIntro: React.FC<{ p: AvantMatchProps; m: Match; t0: number; t1: numbe
           const ph = ressort(t, t0 + 0.2 + 0.1 * i, 30, 110);
           return e && e.joueur ? (
             <Img key={i} src={staticFile(e.joueur)} style={{ height: 380, width: 340, objectFit: "contain", objectPosition: "bottom",
-              transform: `translateY(${(1 - ph) * 260}px) scale(${0.9 + 0.1 * ph})`, opacity: ph, filter: "drop-shadow(0 20px 30px rgba(20,27,45,0.35))" }} />
+              transform: `translateY(${(1 - ph) * 260}px) scale(${0.9 + 0.1 * ph})`, opacity: ph, filter: "drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 20px 30px rgba(20,27,45,0.35))" }} />
           ) : <div key={i} style={{ width: 340, height: 380 }} />;
         })}
       </div>
@@ -424,7 +428,7 @@ const AccrocheMatch: React.FC<{ p: AvantMatchProps }> = ({ p }) => {
       <div style={{ position: "absolute", top: 330, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 10 }}>
         {[m.home, m.away].map((e, i) => e.joueur ? (
           <Img key={i} src={staticFile(e.joueur)} style={{ width: 430, height: 540, objectFit: "contain", objectPosition: "bottom",
-            transform: `translateX(${(1 - a) * (i ? 300 : -300)}px)`, opacity: a, filter: "drop-shadow(0 24px 30px rgba(20,27,45,0.35))" }} />
+            transform: `translateX(${(1 - a) * (i ? 300 : -300)}px)`, opacity: a, filter: "drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 24px 30px rgba(20,27,45,0.35))" }} />
         ) : (
           <div key={i} style={{ width: 430, height: 540, display: "flex", alignItems: "flex-end", justifyContent: "center", paddingBottom: 60 }}>
             <div style={{ transform: `scale(${a})` }}><Pastille e={e} size={300} /></div>

@@ -11,6 +11,7 @@ La place du présentateur IA est prévue : --intro et --fin (vidéos dans engine
 from __future__ import annotations
 
 import argparse
+import os
 import datetime as dt
 import json
 import subprocess
@@ -54,8 +55,8 @@ def main() -> None:
     ap.add_argument("--sans-voix", action="store_true")
     ap.add_argument("--intro")
     ap.add_argument("--fin")
-    ap.add_argument("--marque", default="Le Récap Foot")
-    ap.add_argument("--handle", default="@lerecapfoot")
+    ap.add_argument("--marque", default=os.environ.get("MARQUE_2E") or "Stat Terrain")
+    ap.add_argument("--handle", default=os.environ.get("HANDLE_2E") or "@statterrain")
     a = ap.parse_args()
 
     if a.exemple:

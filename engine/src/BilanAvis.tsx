@@ -7,7 +7,8 @@ type Ligne = { home: Eq; away: Eq; sh: number; sa: number; avis: string; ok: boo
 export type BilanAvisProps = { titre: string; bons: number; total_avis: number; handle: string; marque: string; lignes: Ligne[];
   tl: { lignes: number[]; fin: number; total: number }; voixOff?: { src: string; at: number }[]; musique?: string };
 
-const BLEU = "#2F5BFF", VERT = "#14A35A", ROUGE = "#E5364B", FOND = "#F1F2F6", GRIS = "#8A90A2", TXT = "#121826", FONT = "Montserrat";
+// palette « vert terrain » du 2e compte (Stat Terrain) ; TF/GF = texte posé sur le fond vert, TXT = texte sur les cartes blanches
+const BLEU = "#B8F22B", SUR_P = "#0B2A1F", VERT = "#14A35A", ROUGE = "#E5364B", TXT = "#121826", TF = "#FFFFFF", GF = "#9FD3B8", FONT = "Montserrat";
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ramp = (t: number, a: number, d = 0.35) => interpolate(t, [a, a + d], [0, 1], { ...cl, easing: Easing.bezier(0.16, 1, 0.3, 1) });
 const ressort = (t: number, at: number) => spring({ frame: Math.max(0, (t - at) * 30), fps: 30, config: { damping: 13, stiffness: 180, mass: 0.6 } });
@@ -29,15 +30,15 @@ export const BilanAvis: React.FC<BilanAvisProps> = (p) => {
   const bonsVus = faits.filter((l) => l.ok).length;
   const enFin = t >= p.tl.fin;
   return (
-    <AbsoluteFill style={{ background: `radial-gradient(120% 80% at 50% 35%, #FFFFFF 0%, ${FOND} 55%, #E4E7EF 100%)` }}>
+    <AbsoluteFill style={{ background: `radial-gradient(120% 80% at 50% 35%, #1C6B4A 0%, #0F4A33 55%, #082A1D 100%)` }}>
       <AbsoluteFill style={{ alignItems: "center", opacity: 1 - ramp(t, p.tl.fin - 0.3, 0.3) }}>
-        <div style={{ marginTop: 120, fontFamily: FONT, fontWeight: 900, fontSize: 58, color: TXT, textAlign: "center", width: 960,
+        <div style={{ marginTop: 120, fontFamily: FONT, fontWeight: 900, fontSize: 58, color: TF, textAlign: "center", width: 960,
           opacity: ramp(t, 0.05), transform: `translateY(${(1 - ramp(t, 0.05)) * -30}px)` }}>
           {p.titre.split(" DE ")[0]} <span style={{ color: BLEU }}>DE {p.titre.split(" DE ").slice(1).join(" DE ")}</span>
         </div>
         <div style={{ marginTop: 18, display: "flex", alignItems: "baseline", gap: 14, transform: `scale(${0.7 + 0.3 * ressort(t, 0.4)})` }}>
-          <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 150, color: VERT }}>{t < (p.tl.lignes[0] ?? 3) ? p.bons : bonsVus}</span>
-          <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 70, color: TXT }}>sur {p.total_avis}</span>
+          <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 150, color: BLEU }}>{t < (p.tl.lignes[0] ?? 3) ? "?" : bonsVus}</span>
+          <span style={{ fontFamily: FONT, fontWeight: 900, fontSize: 70, color: TF }}>sur {p.total_avis}</span>
         </div>
         <div style={{ marginTop: 20, display: "flex", flexDirection: "column", gap: 12, width: 960 }}>
           {p.lignes.map((l, i) => {
@@ -46,7 +47,7 @@ export const BilanAvis: React.FC<BilanAvisProps> = (p) => {
             const tampon = ressort(t, p.tl.lignes[i] + 0.4);
             return (
               <div key={i} style={{ height: rowH, borderRadius: 18, background: "#fff", display: "flex", alignItems: "center", gap: 14, padding: "0 18px",
-                boxShadow: actif ? "0 10px 30px rgba(47,91,255,0.25)" : "0 4px 14px rgba(20,27,45,0.08)", border: actif ? `3px solid ${BLEU}` : "3px solid transparent",
+                boxShadow: actif ? "0 10px 30px rgba(184,242,43,0.35)" : "0 4px 14px rgba(20,27,45,0.08)", border: actif ? `3px solid ${BLEU}` : "3px solid transparent",
                 opacity: a, transform: `translateX(${(1 - a) * 140}px) scale(${actif ? 1.03 : 1})` }}>
                 <Logo e={l.home} size={rowH * 0.5} />
                 <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: rowH * 0.3, color: TXT, minWidth: rowH * 1.1, textAlign: "center" }}>{l.sh}-{l.sa}</div>
@@ -62,13 +63,13 @@ export const BilanAvis: React.FC<BilanAvisProps> = (p) => {
       </AbsoluteFill>
       {enFin ? (
         <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", gap: 36 }}>
-          <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 96, color: TXT, transform: `scale(${0.7 + 0.3 * ressort(t, p.tl.fin)})` }}>ABONNE-TOI</div>
-          <div style={{ background: BLEU, color: "#fff", borderRadius: 22, padding: "24px 44px", fontFamily: FONT, fontWeight: 900, fontSize: 52,
+          <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 96, color: TF, transform: `scale(${0.7 + 0.3 * ressort(t, p.tl.fin)})` }}>ABONNE-TOI</div>
+          <div style={{ background: BLEU, color: SUR_P, borderRadius: 22, padding: "24px 44px", fontFamily: FONT, fontWeight: 900, fontSize: 52,
             transform: `translateY(${(1 - ressort(t, p.tl.fin + 0.4)) * 200}px)` }}>LIEN EN BIO 👆</div>
-          <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 34, color: GRIS }}>{p.handle}</div>
+          <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 34, color: GF }}>{p.handle}</div>
         </AbsoluteFill>
       ) : null}
-      <div style={{ position: "absolute", bottom: 46, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 24, color: GRIS }}>
+      <div style={{ position: "absolute", bottom: 46, left: 0, right: 0, textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 24, color: GF }}>
         {p.marque} · contenu créé avec l'IA</div>
       {p.musique ? <Audio src={staticFile(p.musique)} volume={0.08} loop /> : null}
       {(p.voixOff || []).map((v, i) => <Sequence key={i} from={Math.round(v.at * fps)}><Audio src={staticFile(v.src)} /></Sequence>)}
