@@ -7,9 +7,6 @@ on:
   schedule:
     - cron: "30 6 * * *"        # 6h30 UTC = 7h30 à Cotonou, avant le passage de 9h
     - cron: "30 18 * * *"       # 18h30 UTC = 19h30 à Cotonou, avant les bilans du soir
-  push:                         # TEMPORAIRE : vérification sur la branche, retiré avant la fusion
-    branches: [claude/project-thread-dbo1u9]
-    paths: [controle.py, .github/workflows/flair-controle.yml]
   workflow_dispatch:
     inputs:
       essai:
