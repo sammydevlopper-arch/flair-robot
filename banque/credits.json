@@ -1902,9 +1902,28 @@
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Charles_De_Ketelaere_Belgium_v_USA_6_July_2026-197.jpg",
     "date": "2026-07-06"
+   },
+   {
+    "joueur": "Sead Kolašinac",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Chensiyuan",
+    "page": "https://commons.wikimedia.org/wiki/File:1_Sead_Kola%C5%A1inac_2018_(cropped2).jpg",
+    "date": "2018-07-28"
+   },
+   {
+    "joueur": "Davide Zappacosta",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Ago76",
+    "page": "https://commons.wikimedia.org/wiki/File:Davide_Zappacosta.JPG",
+    "date": "2014-08-31"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Gianluca Scamacca",
+   "Eljif Elmas"
+  ]
  },
  "103": {
   "club": "Bologna",
