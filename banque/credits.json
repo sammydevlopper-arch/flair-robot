@@ -2672,8 +2672,16 @@
     "date": "2021-08-08"
    },
    {
-    "joueur": "Ragnar Ache",
+    "joueur": "Borna Sosa",
     "fichier": "2.webp",
+    "licence": "CC BY 3.0",
+    "auteur": "Jeollo von VfB-exklusiv.de",
+    "page": "https://commons.wikimedia.org/wiki/File:Borna_sosa.jpg",
+    "date": "2018-07-07"
+   },
+   {
+    "joueur": "Ragnar Ache",
+    "fichier": "3.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "MattesKoeln",
     "page": "https://commons.wikimedia.org/wiki/File:2024-03-30-AcheRagnar.jpg",
@@ -2681,14 +2689,17 @@
    },
    {
     "joueur": "Jan Thielmann",
-    "fichier": "3.webp",
+    "fichier": "4.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Sandro Halank, Wikimedia Commons",
     "page": "https://commons.wikimedia.org/wiki/File:2021-08-08_FC_Carl_Zeiss_Jena_gegen_1._FC_K%C3%B6ln_(DFB-Pokal)_by_Sandro_Halank%E2%80%93178.jpg",
     "date": "2021-08-08"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Saïd El Mala",
+   "Imad Rondić"
+  ]
  },
  "2": {
   "club": "Hoffenheim",
