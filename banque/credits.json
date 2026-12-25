@@ -3860,26 +3860,34 @@
     "fichier": "3.webp",
     "licence": "Public domain",
     "auteur": "Fédération Guinéenne Football",
-    "page": "https://commons.wikimedia.org/wiki/File:0K8A7470.jpg",
-    "date": "2025-09-05"
+    "page": "https://commons.wikimedia.org/wiki/File:Dembosylla1.jpg",
+    "date": "2023-11-21"
+   },
+   {
+    "joueur": "Jean-Victor Makengo",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "S. Plaine",
+    "page": "https://commons.wikimedia.org/wiki/File:SM_Caen_vs_UNFP,_July_30th_2016_-_Jean-Victor_Makengo_1.jpg",
+    "date": "2016-07-30"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Arthur Ebong",
+   "Noah Mbamba",
+   "Souleymane Faye",
+   "Aiyegun Tosin",
+   "Mohamed Bamba",
+   "Noah Cadiou",
+   "Panos Katseris"
+  ]
  },
  "529": {
   "club": "Stade Rennais",
   "joueurs": [
    {
-    "joueur": "Esteban Lepaul",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Ludi Locolo",
-    "page": "https://commons.wikimedia.org/wiki/File:Est%C3%A9ban_Lepaul_%C3%A0_l%27entrainement.jpg",
-    "date": "2026-02-25"
-   },
-   {
     "joueur": "Boulaye Dia",
-    "fichier": "2.webp",
+    "fichier": "1.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Bigmatbasket",
     "page": "https://commons.wikimedia.org/wiki/File:Boulaye_Dia_Reims.jpg",
@@ -3887,29 +3895,49 @@
    },
    {
     "joueur": "Musa Al Taamari",
-    "fichier": "3.webp",
+    "fichier": "2.webp",
     "licence": "CC0",
     "auteur": "Paté kroute",
     "page": "https://commons.wikimedia.org/wiki/File:Al_taamari_asse_mhsc_2425.png",
     "date": "2024-11-23"
+   },
+   {
+    "joueur": "Sebastian Szymański",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Антон Зайцев",
+    "page": "https://commons.wikimedia.org/wiki/File:Sebastian_Szyma%C5%84ski_2019.jpg",
+    "date": "2019-07-12"
+   },
+   {
+    "joueur": "Adrien Thomasson",
+    "fichier": "4.webp",
+    "licence": "CC0",
+    "auteur": "Paté kroute",
+    "page": "https://commons.wikimedia.org/wiki/File:Adrien_Thomasson_ASSE_RCL_2425.jpg",
+    "date": "2024-10-19"
+   },
+   {
+    "joueur": "Arnaud Nordin",
+    "fichier": "5.webp",
+    "licence": "CC0",
+    "auteur": "Supporterhéninois",
+    "page": "https://commons.wikimedia.org/wiki/File:Lens_-_Saint-Etienne_(03-10-2020)_29.jpg",
+    "date": "2020-10-03"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Eliezer Mayenda",
+   "Ludovic Blas",
+   "Elias Legendre Quiñonez"
+  ]
  },
  "531": {
   "club": "Troyes",
   "joueurs": [
    {
-    "joueur": "Ibrahim Traoré",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 3.0",
-    "auteur": "Кирилл Венедиктов",
-    "page": "https://commons.wikimedia.org/wiki/File:Zenit-Slavia_Pr_(1).jpg",
-    "date": "2018-10-05"
-   },
-   {
     "joueur": "Kandet Diawara",
-    "fichier": "2.webp",
+    "fichier": "1.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Hypotypose1",
     "page": "https://commons.wikimedia.org/wiki/File:Kandet_Diawara.jpg",
@@ -3917,14 +3945,30 @@
    },
    {
     "joueur": "Jérémy Le Douaron",
-    "fichier": "3.webp",
+    "fichier": "2.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "SonoGrazy",
-    "page": "https://commons.wikimedia.org/wiki/File:Palermo_FC_v_AS_Cittadella,_3_November_2024_-_03.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Palermo_FC_v_AS_Cittadella,_3_November_2024_-_02.jpg",
     "date": "2024-11-03"
+   },
+   {
+    "joueur": "Alexandre Phliponeau",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Hypotypose1",
+    "page": "https://commons.wikimedia.org/wiki/File:Alexandre_Phliponeau.jpg",
+    "date": "2024-05-10"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Renaud Ripart",
+   "Ibrahim Traoré",
+   "Karim Dermane",
+   "Merwan Ifnaoui",
+   "Antoine Mille",
+   "Iron Gomis",
+   "Amadou Diakite"
+  ]
  },
  "532": {
   "club": "Angers SCO",
@@ -3944,9 +3988,33 @@
     "auteur": "Gaillac",
     "page": "https://commons.wikimedia.org/wiki/File:VanDenBommen_(2020-09-14)_(cropped).jpg",
     "date": "2020-09-14"
+   },
+   {
+    "joueur": "Jim Allevinah",
+    "fichier": "3.webp",
+    "licence": "CC0",
+    "auteur": "Paté kroute",
+    "page": "https://commons.wikimedia.org/wiki/File:Allevinah_asse_sco_2425.png",
+    "date": "2025-02-22"
+   },
+   {
+    "joueur": "Louis Mouton",
+    "fichier": "4.webp",
+    "licence": "CC0",
+    "auteur": "Paté kroute",
+    "page": "https://commons.wikimedia.org/wiki/File:Mouton_ASSE_losc_2425.jpg",
+    "date": "2024-09-14"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Amine El Ouazzani",
+   "Prosper Peter",
+   "Haris Belkebla",
+   "Mamadou Usman Simbakoli",
+   "Harouna Djibirin",
+   "Anthony Bermont",
+   "Yassin Belkhdim"
+  ]
  },
  "533": {
   "club": "Le Havre",
