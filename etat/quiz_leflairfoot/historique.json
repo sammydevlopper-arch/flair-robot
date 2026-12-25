@@ -48,6 +48,20 @@
    "reponse": "Zlatan Ibrahimović",
    "accroche": "Interdit aux nouveaux fans. Qui suis-je ?",
    "video": "faite"
+  },
+  {
+   "id": "quiz-histoire-350f91d86a",
+   "date": "2026-12-25",
+   "quand": "2026-12-25T15:36:40+00:00",
+   "type": "histoire",
+   "cles": [
+    "Q48432",
+    "Q196681",
+    "Q166177-1967"
+   ],
+   "reponse": "Uruguay / Liverpool / Flórián Albert",
+   "accroche": "Interdit aux nouveaux fans. Quiz histoire du foot, trois questions.",
+   "video": "faite"
   }
  ]
 }

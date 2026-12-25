@@ -1,0 +1,72 @@
+{
+ "id": "quiz-b41a4813d316",
+ "key": "Quiz:quiz-histoire-350f91d86a",
+ "service": "uploadpost",
+ "request_id": "quiz-b41a4813d316",
+ "label": "Quiz histoire : Uruguay / Liverpool / Flórián Albert",
+ "format": "Quiz",
+ "created": "2026-12-25T15:39:13+00:00",
+ "media": null,
+ "captions": {
+  "tiktok": "Interdit aux nouveaux fans. Quiz histoire du foot, trois questions. ⚽\n3 questions d'histoire du foot, 5 secondes chacune. Combien tu en as ?\nTa réponse en commentaire 👇 (la réponse est à la fin)\n#football #foot #quizfoot #footquiz #leflairfoot",
+  "youtube_title": "Interdit aux nouveaux fans. Quiz histoire du foot, trois questions ⚽ #shorts",
+  "youtube_description": "Interdit aux nouveaux fans. Quiz histoire du foot, trois questions. ⚽\n3 questions d'histoire du foot, 5 secondes chacune. Combien tu en as ?\nÉcris ta réponse en commentaire avant la fin !\n\nLe Flair Foot : analyses foot et quiz chaque jour. Analyses complètes : lien en bio.\n\n#football #foot #quizfoot #footquiz #leflairfoot #shorts",
+  "instagram": "Interdit aux nouveaux fans. Quiz histoire du foot, trois questions. ⚽\n3 questions d'histoire du foot, 5 secondes chacune. Combien tu en as ?\n\nTa réponse en commentaire 👇\nAnalyses complètes : lien en bio.\n\n#football #foot #quizfoot #footquiz #leflairfoot",
+  "facebook": "⚽ Interdit aux nouveaux fans. Quiz histoire du foot, trois questions. ⚽\n3 questions d'histoire du foot, 5 secondes chacune. Combien tu en as ?\nÉcris ta réponse en commentaire, la réponse est à la fin !\n#football #foot #quizfoot #footquiz #leflairfoot"
+ },
+ "matches": [
+  {
+   "id": "quiz-histoire-350f91d86a",
+   "utc": "2026-12-25T15:36:40+00:00"
+  }
+ ],
+ "corrections": [],
+ "ignored": [],
+ "posts": [
+  {
+   "platform": "tiktok",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.tiktok.com/@leflairfoot/video/7723266609934060813"
+  },
+  {
+   "platform": "youtube",
+   "name": "@leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.youtube.com/watch?v=Xy_KxkT4y3k"
+  },
+  {
+   "platform": "instagram",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.instagram.com/reel/DhYHqWpiAvi/"
+  },
+  {
+   "platform": "facebook",
+   "name": "Josaphat Elegbede",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.facebook.com/reel/1529354012382533"
+  }
+ ],
+ "status": "termine",
+ "passes": 2,
+ "quiz": {
+  "type": "histoire",
+  "reponse": "Uruguay / Liverpool / Flórián Albert",
+  "sources": [
+   "wikidata:Q48432",
+   "wikidata:Q196681",
+   "wikidata:Q134916",
+   "wikidata:Q1130849",
+   "wikidata:Q201534"
+  ]
+ }
+}
