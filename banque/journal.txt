@@ -1032,3 +1032,11 @@
 02:19:54   Venezia FC : 5 photos (0 s)
 02:20:28   Frosinone : 2 photos (34 s)
 02:20:28   Sassuolo : 5 photos (0 s)
+02:20:29   Torino : 5 photos (0 s)
+02:20:49       Wikimedia 429, attente 15 s
+02:22:07       Wikimedia 429, attente 53 s
+02:23:38   Lecce : 4 photos (189 s)
+02:23:52       Wikimedia 429, attente 15 s
+02:24:41       Wikimedia 429, attente 19 s
+02:26:44   Monza : 4 photos (185 s)
+02:26:44   Como 1907 : 5 photos (0 s)

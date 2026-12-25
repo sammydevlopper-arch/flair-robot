@@ -2558,7 +2558,15 @@
     "date": "2023-03-27"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Omri Gandelman",
+   "Medon Berisha",
+   "Konan N'Dri",
+   "Joel Monteiro",
+   "Nikola Štulić",
+   "Sadik Fofana",
+   "Youssef Maleh"
+  ]
  },
  "5911": {
   "club": "Monza",
@@ -2588,15 +2596,23 @@
     "date": "2025-11-22"
    },
    {
-    "joueur": "Patrick Ciurria",
+    "joueur": "Gustavo Varela",
     "fichier": "4.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Nehme1499",
-    "page": "https://commons.wikimedia.org/wiki/File:AC_Monza_vs._UC_Sampdoria,_20_September_2025_03_(Patrick_Ciurria).jpg",
-    "date": "2025-09-20"
+    "licence": "CC BY-SA 3.0",
+    "auteur": "inconnu",
+    "page": "https://commons.wikimedia.org/wiki/File:Schalke_Varela03.jpg",
+    "date": "2005-06-05"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Matteo Pessina",
+   "Patrick Cutrone",
+   "Omari Forson",
+   "Exequiel Zeballos",
+   "Dany Mota Carvalho",
+   "Kevin Martins",
+   "Cyril Ngonge"
+  ]
  },
  "7397": {
   "club": "Como 1907",
