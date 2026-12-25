@@ -10,6 +10,7 @@ Appelé par publisher.py une fois que tous les contrôles automatiques sont pass
 """
 from __future__ import annotations
 
+import datetime as dt
 import re
 from pathlib import Path
 
@@ -22,6 +23,30 @@ RESEAUX = ("tiktok", "youtube", "instagram", "facebook")
 SANS_NOUVEL_ESSAI = ("spam_risk", "content_rejected", "account_restricted", "banned", "privacy_unavailable",
                      "reauth", "profile_platform", "not_configured", "invalid_parameter", "free plan",
                      "commercial_disclosure")
+
+
+# Limite quotidienne d'envois YouTube partagée par tous les clients d'Upload-Post (mail du 22 déc. 2026) :
+# réessayer avant sa remise à zéro (minuit heure du Pacifique) ne sert à rien.
+LIMITE_JOUR = ("daily upload limit", "uploadlimitexceeded", "quota exceeded", "quotaexceeded")
+MARGE_REMISE = dt.timedelta(minutes=10)
+
+
+def daily_limit(error: str) -> bool:
+    e = (error or "").lower()
+    return any(k in e for k in LIMITE_JOUR)
+
+
+def limit_reset(error: str, now: dt.datetime) -> dt.datetime:
+    """Heure (UTC) où un nouvel essai a des chances de passer : l'heure donnée dans le message
+    d'Upload-Post (« resets at ... (2026-12-23 08:00 UTC) »), sinon le prochain 8h00 UTC, plus une marge."""
+    m = re.search(r"(\d{4}-\d{2}-\d{2})[ T](\d{2}):(\d{2}) ?UTC", error or "")
+    if m:
+        t = dt.datetime.fromisoformat(f"{m[1]}T{m[2]}:{m[3]}:00+00:00")
+    else:
+        t = now.astimezone(dt.timezone.utc).replace(hour=8, minute=0, second=0, microsecond=0)
+        if t <= now:
+            t += dt.timedelta(days=1)
+    return t + MARGE_REMISE
 
 
 class UploadPostError(RuntimeError):
