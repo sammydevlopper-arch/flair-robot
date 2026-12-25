@@ -53,6 +53,9 @@ def elevenlabs(text: str, out_mp3: Path) -> list[Word]:
         timeout=120,
     )
     if r.status_code >= 400:
+        if "quota_exceeded" in r.text:
+            raise RuntimeError("ElevenLabs : plus de caractères sur ton abonnement, la voix ne peut pas être "
+                               "faite. Recharge ou attends la remise à zéro sur elevenlabs.io.")
         raise RuntimeError(f"ElevenLabs HTTP {r.status_code}: {r.text[:300]}")
     data = r.json()
     out_mp3.write_bytes(base64.b64decode(data["audio_base64"]))

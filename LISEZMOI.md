@@ -178,6 +178,35 @@ Vérification des publications : le passage de 8h vérifie 4 fois, le workflow �
 toutes les heures de 9h40 à 14h40 UTC, puis « Le Flair Foot - soir » vérifie toutes les 30 min. En mode test privé (`FLAIR_TEST_PRIVE` = `oui`),
 les analyses de test n'ont pas de bilan.
 
+### 6. Alertes Telegram avant que le robot s'arrête (workflow « Le Flair Foot - contrôle des crédits »)
+
+Deux fois par jour (7h30 et 19h30 à Cotonou), le robot lit, sans rien payer ni publier :
+- OpenRouter : solde restant et jours d'usage au rythme actuel (alerte sous 3 $ ou sous 7 jours) ;
+- ElevenLabs : caractères restants (alerte sous 20 %), paiement raté, prochain paiement à J-3, J-1 et le jour même ;
+- Upload-Post : offre toujours payante, envois restants (alerte sous 15 %), rappel de renouvellement à J-3, J-1
+  et le jour même. L'API d'Upload-Post ne donne pas la date : elle est estimée d'après le jour du mois de ton
+  paiement (variable `UPLOADPOST_JOUR_RENOUVELLEMENT`, 22 par défaut) ;
+- football-data.org : la clé marche encore ;
+- GitHub : workflow désactivé, passage qui n'a pas tourné, pannes des dernières 24 h.
+
+Rien n'arrive quand tout va bien, sauf un court point le dimanche matin. Le soir, seulement l'urgent.
+Les montants partent sur Telegram, jamais dans le journal GitHub (le dépôt est public).
+En plus, si OpenRouter ou ElevenLabs refuse un texte ou une voix faute de crédit, le compte rendu du passage le dit clairement.
+
+Relier Telegram (une fois) :
+1. Dans Telegram, ouvre @BotFather, envoie `/newbot`, choisis un nom et un identifiant finissant par `bot`.
+   Il te donne un jeton : ne le colle nulle part ailleurs que dans GitHub.
+2. GitHub > dépôt flair-robot > Settings > Secrets and variables > Actions > New repository secret :
+   nom `TELEGRAM_BOT_TOKEN`, valeur = le jeton.
+3. Ouvre ton nouveau bot dans Telegram et appuie sur Démarrer (`/start`).
+4. Onglet Actions > « Telegram - mon chat id » > Run workflow. Ton bot t'envoie un nombre.
+5. Nouveau secret `TELEGRAM_CHAT_ID` = ce nombre.
+6. Onglet Actions > « Le Flair Foot - contrôle des crédits » > Run workflow (essai = oui) : tu reçois l'état complet.
+
+Facultatif, pour suivre le vrai solde OpenRouter : sur openrouter.ai > Settings > Management keys, crée une clé
+et mets-la dans le secret `OPENROUTER_CLE_GESTION`. Sans elle, le solde n'est lisible que si ta clé a une limite.
+Pour ElevenLabs, la clé du robot doit avoir le droit « User : Read » pour lire les caractères.
+
 ## Ce que ça consomme
 - **football-data.org** : gratuit (une vingtaine de requêtes par jour, limite 10 par minute).
 - **API Claude** (Haiku 5.5) : quelques centimes par jour, recherche web comprise.

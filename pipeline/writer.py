@@ -181,6 +181,9 @@ def _openrouter(messages: list, max_tokens: int, schema: dict | None = None, web
     r = requests.post("https://openrouter.ai/api/v1/chat/completions", json=body, timeout=180,
                       headers={"Authorization": f"Bearer {config.OPENROUTER_API_KEY}",
                                "X-Title": "flair-robot"})
+    if r.status_code == 402:
+        raise RuntimeError("OpenRouter 402 : plus de crédit OpenRouter, recharge sur openrouter.ai "
+                           "pour que les textes s'écrivent de nouveau.")
     if r.status_code >= 400:
         raise RuntimeError(f"OpenRouter {r.status_code} : {r.text[:300]}")
     data = r.json()
