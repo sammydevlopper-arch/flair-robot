@@ -1261,16 +1261,8 @@
   "club": "Rayo Vallecano",
   "joueurs": [
    {
-    "joueur": "Raúl de Tomás",
-    "fichier": "1.webp",
-    "licence": "CC BY 3.0",
-    "auteur": "Sport Lisboa e Benfica",
-    "page": "https://commons.wikimedia.org/wiki/File:Raul_de_Tomas_2019.png",
-    "date": "2019-07-03"
-   },
-   {
     "joueur": "Isi Palazón",
-    "fichier": "2.webp",
+    "fichier": "1.webp",
     "licence": "CC0",
     "auteur": "MaestroDash",
     "page": "https://commons.wikimedia.org/wiki/File:IsiPalazonShkedinja.png",
@@ -1278,7 +1270,7 @@
    },
    {
     "joueur": "Pathé Ciss",
-    "fichier": "3.webp",
+    "fichier": "2.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Path%C3%A9_Ciss_France_v_Senegal_16_June_2026-484_(cropped).jpg",
@@ -1286,14 +1278,22 @@
    },
    {
     "joueur": "Unai López",
-    "fichier": "4.webp",
+    "fichier": "3.webp",
     "licence": "CC0",
     "auteur": "MaestroDash",
     "page": "https://commons.wikimedia.org/wiki/File:Unai_Lopez_en_2026.jpg",
     "date": "2026-10-24"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Sergio Camello",
+   "Jorge de Frutos",
+   "Alexandre Alemão",
+   "Georgiy Tsitaishvili",
+   "Óscar Valentín",
+   "Fran Perez",
+   "Raúl de Tomás"
+  ]
  },
  "88": {
   "club": "Levante",
@@ -1323,7 +1323,11 @@
     "date": "2016-10-11"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Jeremy Toljan",
+   "Jon Ander Olasagasti",
+   "Axel Tape"
+  ]
  },
  "90": {
   "club": "Real Betis",
