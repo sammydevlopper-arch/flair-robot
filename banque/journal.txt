@@ -1104,3 +1104,6 @@
 03:13:46   Le Mans : 3 photos (186 s)
 03:13:46   RC Lens : 5 photos (0 s)
 03:13:46   Monaco : 5 photos (0 s)
+03:13:50       Wikimedia 429, attente 15 s
+03:14:37   Strasbourg : 4 photos (50 s)
+03:14:37   Paris FC : 5 photos (0 s)
