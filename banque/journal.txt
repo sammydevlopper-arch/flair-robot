@@ -984,3 +984,9 @@
 01:55:22   Brentford : 3 photos (35 s)
 01:55:25   Bournemouth : 4 photos (3 s)
 01:55:25   Coventry City : 5 photos (0 s)
+01:55:28   Athletic : 5 photos (0 s)
+01:55:28   Atleti : 5 photos (0 s)
+01:56:04   Osasuna : 3 photos (37 s)
+01:56:35       Wikimedia 429, attente 25 s
+01:58:31       Wikimedia 429, attente 29 s
+01:59:17   Espanyol : 3 photos (193 s)

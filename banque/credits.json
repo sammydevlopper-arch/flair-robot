@@ -1034,15 +1034,31 @@
     "date": "2026-07-02"
    },
    {
-    "joueur": "Asier Osambela",
+    "joueur": "Kike Barja",
     "fichier": "2.webp",
+    "licence": "CC BY-SA 2.0",
+    "auteur": "Giovanni Batista Rodriguez from San Sebastian-Donostia, España",
+    "page": "https://commons.wikimedia.org/wiki/File:CSC_0149_(29636216028)_Kike_(cropped).jpg",
+    "date": "2018-07-18"
+   },
+   {
+    "joueur": "Asier Osambela",
+    "fichier": "3.webp",
     "licence": "CC0",
     "auteur": "Daeri",
     "page": "https://commons.wikimedia.org/wiki/File:Asier_Otsanbela.jpg",
     "date": "2025-10-05"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Aimar Oroz",
+   "Romain Del Castillo",
+   "Jon Moncayola",
+   "Lucas Torró",
+   "Iker Muñoz",
+   "Jorge Herrando",
+   "Aitor Fresán Oroz"
+  ]
  },
  "80": {
   "club": "Espanyol",
@@ -1072,7 +1088,17 @@
     "date": "2024-03-23"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Javi Puado",
+   "Alejandro Santiago",
+   "Pere Milla",
+   "Roberto Fernández",
+   "Edu Expósito",
+   "Pol Lozano",
+   "Jofre Carreras Pagès",
+   "Urko González",
+   "Marcos Fernández"
+  ]
  },
  "81": {
   "club": "Barça",
