@@ -1022,3 +1022,9 @@
 02:15:41   Cagliari : 4 photos (32 s)
 02:15:41   Genoa : 5 photos (0 s)
 02:15:41   Inter : 5 photos (0 s)
+02:15:42   Juventus : 5 photos (0 s)
+02:15:42   Lazio : 5 photos (0 s)
+02:16:13       Wikimedia 429, attente 47 s
+02:18:39       Wikimedia 429, attente 21 s
+02:19:12   Parma : 3 photos (210 s)
+02:19:12   Napoli : 5 photos (0 s)
