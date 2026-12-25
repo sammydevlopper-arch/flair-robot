@@ -1484,38 +1484,26 @@
     "date": "2022-07-21"
    },
    {
-    "joueur": "Guido Rodríguez",
-    "fichier": "2.webp",
-    "licence": "CC BY 3.0",
-    "auteur": "Los Doble 7",
-    "page": "https://commons.wikimedia.org/wiki/File:Guido_Rodr%C3%ADguez.png",
-    "date": "2018-09-24"
-   },
-   {
     "joueur": "Sergi Canós",
-    "fichier": "3.webp",
+    "fichier": "2.webp",
     "licence": "CC BY 2.0",
     "auteur": "Castroquini-FCB",
     "page": "https://commons.wikimedia.org/wiki/File:2012_2013_-_Sergi_Can%C3%B3s_-_Flickr_-_Castroquini-FCB.jpg",
     "date": "2012-10-06"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Arnaut Danjuma",
+   "Guido Rodríguez",
+   "Ryūnosuke Satō"
+  ]
  },
  "263": {
   "club": "Alavés",
   "joueurs": [
    {
-    "joueur": "Mariano Díaz",
-    "fichier": "1.webp",
-    "licence": "CC BY-SA 3.0",
-    "auteur": "Антон Зайцев",
-    "page": "https://commons.wikimedia.org/wiki/File:CSKA-RM18_(21)_Mariano_D%C3%ADaz_Mej%C3%ADa_2018-10-03.jpg",
-    "date": "2018-10-03"
-   },
-   {
     "joueur": "Denís Suárez",
-    "fichier": "2.webp",
+    "fichier": "1.webp",
     "licence": "CC BY 2.0",
     "auteur": "Catherine Kõrtsmik from Tallinn, Estonia",
     "page": "https://commons.wikimedia.org/wiki/File:Denis_Su%C3%A1rez.jpg",
@@ -1523,7 +1511,7 @@
    },
    {
     "joueur": "Lucas Boyé",
-    "fichier": "3.webp",
+    "fichier": "2.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Savvasg21",
     "page": "https://commons.wikimedia.org/wiki/File:Lucas_boye_celtic_aek.jpg",
@@ -1531,25 +1519,32 @@
    },
    {
     "joueur": "Jonathan Castro Otto",
-    "fichier": "4.webp",
+    "fichier": "3.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Roi González Villa (Vivaelcelta)",
     "page": "https://commons.wikimedia.org/wiki/File:Jonathan_Castro_Otto.JPG",
     "date": "2015-05-10"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Mariano Díaz",
+   "Ander Guevara",
+   "Abde Rebbach",
+   "Nicolás Valentini",
+   "Mikel Rodríguez",
+   "Selu Diallo"
+  ]
  },
  "285": {
   "club": "Elche",
   "joueurs": [
    {
-    "joueur": "Ezequiel Ponce",
+    "joueur": "Thomas Lemar",
     "fichier": "1.webp",
     "licence": "CC BY-SA 3.0",
-    "auteur": "Анна Нэсси",
-    "page": "https://commons.wikimedia.org/wiki/File:Ezequiel_Ponce_(SPA-KHI21).jpg",
-    "date": "2021-09-11"
+    "auteur": "Кирилл Венедиктов",
+    "page": "https://commons.wikimedia.org/wiki/File:Thomas_Lemar.jpg",
+    "date": "2018-03-27"
    },
    {
     "joueur": "Federico Redondo",
@@ -1576,7 +1571,15 @@
     "date": "2024-11-10"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Ezequiel Ponce",
+   "Germán Valera",
+   "Yago Santiago",
+   "Tete Morente",
+   "Ali Houary",
+   "Abiel Osorio",
+   "Fernando Niño"
+  ]
  },
  "558": {
   "club": "Celta",
