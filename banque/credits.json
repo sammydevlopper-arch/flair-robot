@@ -618,7 +618,40 @@
  },
  "349": {
   "club": "Ipswich Town",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Exequiel Palacios",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Exequiel_Palacios_Argentina_v_Spain_19_July_2026-022.jpg",
+    "date": "2026-07-19"
+   },
+   {
+    "joueur": "Chuba Akpom",
+    "fichier": "2.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "Carlo Bruil Fotografie",
+    "page": "https://commons.wikimedia.org/wiki/File:ChubaAkpom2024.jpg",
+    "date": "2024-01-14"
+   },
+   {
+    "joueur": "Julio César Enciso",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Julio_Enciso_France_v_Paraguay_4_July_2026-039.jpg",
+    "date": "2026-07-04"
+   },
+   {
+    "joueur": "Saša Lukić",
+    "fichier": "4.webp",
+    "licence": "CC0",
+    "auteur": "Timmy96",
+    "page": "https://commons.wikimedia.org/wiki/File:Sa%C5%A1a_Luki%C4%87_with_a_fan_110502024_(cropped).jpg",
+    "date": "2024-05-11"
+   }
+  ],
   "sans_photo_libre": []
  },
  "351": {
@@ -766,12 +799,70 @@
  },
  "402": {
   "club": "Brentford",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Mathias Jensen",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Harpagornis",
+    "page": "https://commons.wikimedia.org/wiki/File:Mathias_Jensen_XXIII_Memorial_Quinocho_(RC_Celta_vs_Mainz_05)_(cropped).jpg",
+    "date": "2018-08-11"
+   },
+   {
+    "joueur": "El Hadji Malick Diouf",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:El_Hadji_Malick_Diouf_France_v_Senegal_16_June_2026-384_(cropped).jpg",
+    "date": "2026-06-16"
+   },
+   {
+    "joueur": "Keane Lewis-Potter",
+    "fichier": "3.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "dom fellowes",
+    "page": "https://commons.wikimedia.org/wiki/File:Keane_Lewis-Potter_2022_(2)_(cropped).jpg",
+    "date": "2022-02-26"
+   }
+  ],
   "sans_photo_libre": []
  },
  "1044": {
   "club": "Bournemouth",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Tyler Adams",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Tyler_Adams_Belgium_v_USA_6_July_2026-202.jpg",
+    "date": "2026-07-06"
+   },
+   {
+    "joueur": "Lewis Cook",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Thechampionshipguru",
+    "page": "https://commons.wikimedia.org/wiki/File:Lewis_Cook_Leeds.jpg",
+    "date": "2015-11-16"
+   },
+   {
+    "joueur": "Álvaro Rodríguez",
+    "fichier": "3.webp",
+    "licence": "CC BY 3.0",
+    "auteur": "AFC Bournemouth",
+    "page": "https://commons.wikimedia.org/wiki/File:Alvaro_Rodriguez_2026.jpg",
+    "date": "2026-07-14"
+   },
+   {
+    "joueur": "Adrien Truffert",
+    "fichier": "4.webp",
+    "licence": "CC0",
+    "auteur": "Supporterhéninois",
+    "page": "https://commons.wikimedia.org/wiki/File:Lens_-_Stade_Rennais_(20-08-2023)_14.jpg",
+    "date": "2023-08-20"
+   }
+  ],
   "sans_photo_libre": []
  },
  "1076": {
@@ -920,12 +1011,54 @@
  },
  "79": {
   "club": "Osasuna",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Ante Budimir",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Ante_Budimir_Croatia_v_Portugal_2_July_2026-034.jpg",
+    "date": "2026-07-02"
+   },
+   {
+    "joueur": "Asier Osambela",
+    "fichier": "2.webp",
+    "licence": "CC0",
+    "auteur": "Daeri",
+    "page": "https://commons.wikimedia.org/wiki/File:Asier_Otsanbela.jpg",
+    "date": "2025-10-05"
+   }
+  ],
   "sans_photo_libre": []
  },
  "80": {
   "club": "Espanyol",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Tyrhys Dolan",
+    "fichier": "1.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "Kane Brooker",
+    "page": "https://commons.wikimedia.org/wiki/File:Tyrhys_Dolan_October_2017_(cropped).jpg",
+    "date": "2017-10-14"
+   },
+   {
+    "joueur": "Kike García",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "CAOsasuna",
+    "page": "https://commons.wikimedia.org/wiki/File:Club_Atl%C3%A9tico_Osasuna_(temp_22-23)_Kike_Garc%C3%ADa,_foto_2.jpg",
+    "date": "2022-08-04"
+   },
+   {
+    "joueur": "Urko González",
+    "fichier": "3.webp",
+    "licence": "CC0",
+    "auteur": "Daeri",
+    "page": "https://commons.wikimedia.org/wiki/File:Urko_Zarate_1.jpg",
+    "date": "2024-03-23"
+   }
+  ],
   "sans_photo_libre": []
  },
  "81": {
@@ -976,12 +1109,54 @@
  },
  "82": {
   "club": "Getafe",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Dani Carvajal",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Rolandhino1",
+    "page": "https://commons.wikimedia.org/wiki/File:UEFA_EURO_qualifiers_Sweden_vs_Spain_20191015_Dani_Carvajal_10_(cropped).jpg",
+    "date": "2019-10-15"
+   },
+   {
+    "joueur": "Borja Mayoral",
+    "fichier": "2.webp",
+    "licence": "CC BY 3.0",
+    "auteur": "Real Madrid",
+    "page": "https://commons.wikimedia.org/wiki/File:Borja_Mayoral_2016.png",
+    "date": "2016-03-03"
+   },
+   {
+    "joueur": "Enes Ünal",
+    "fichier": "3.webp",
+    "licence": "CC BY 3.0",
+    "auteur": "AFC Bournemouth",
+    "page": "https://commons.wikimedia.org/wiki/File:Enes_%C3%9Cnal_2024.png",
+    "date": "2024-02-08"
+   },
+   {
+    "joueur": "Johan Mojica",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Oleg Bkhambri (Voltmetro)",
+    "page": "https://commons.wikimedia.org/wiki/File:FWC_2018_-_Round_of_16_-_COL_v_ENG_-_Photo_102_(cropped)_2.jpg",
+    "date": "2018-07-03"
+   }
+  ],
   "sans_photo_libre": []
  },
  "84": {
   "club": "Málaga",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Einar Galilea",
+    "fichier": "1.webp",
+    "licence": "CC0",
+    "auteur": "Supporterhéninois",
+    "page": "https://commons.wikimedia.org/wiki/File:Lens_-_Sochaux_(15-09-2018)_78.jpg",
+    "date": "2018-09-15"
+   }
+  ],
   "sans_photo_libre": []
  },
  "86": {
@@ -1032,12 +1207,70 @@
  },
  "87": {
   "club": "Rayo Vallecano",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Raúl de Tomás",
+    "fichier": "1.webp",
+    "licence": "CC BY 3.0",
+    "auteur": "Sport Lisboa e Benfica",
+    "page": "https://commons.wikimedia.org/wiki/File:Raul_de_Tomas_2019.png",
+    "date": "2019-07-03"
+   },
+   {
+    "joueur": "Isi Palazón",
+    "fichier": "2.webp",
+    "licence": "CC0",
+    "auteur": "MaestroDash",
+    "page": "https://commons.wikimedia.org/wiki/File:IsiPalazonShkedinja.png",
+    "date": "2025-10-02"
+   },
+   {
+    "joueur": "Pathé Ciss",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Path%C3%A9_Ciss_France_v_Senegal_16_June_2026-484_(cropped).jpg",
+    "date": "2026-06-16"
+   },
+   {
+    "joueur": "Unai López",
+    "fichier": "4.webp",
+    "licence": "CC0",
+    "auteur": "MaestroDash",
+    "page": "https://commons.wikimedia.org/wiki/File:Unai_Lopez_en_2026.jpg",
+    "date": "2026-10-24"
+   }
+  ],
   "sans_photo_libre": []
  },
  "88": {
   "club": "Levante",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Aïssa Mandi",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Clément Bucco-Lechat",
+    "page": "https://commons.wikimedia.org/wiki/File:Alg%C3%A9rie_-_Arm%C3%A9nie_-_20140531_-_Aissa_Mandi.jpg",
+    "date": "2014-05-31"
+   },
+   {
+    "joueur": "Petar Ratkov",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Werner100359",
+    "page": "https://commons.wikimedia.org/wiki/File:FC_Salzburg_gegen_Club_Br%C3%BCgge_(2025-08-06_Championsleague_Qualifikation_Dritte_Runde)_99.jpg",
+    "date": "2025-08-06"
+   },
+   {
+    "joueur": "Jeremy Toljan",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 3.0 at",
+    "auteur": "Ailura",
+    "page": "https://commons.wikimedia.org/wiki/File:20161011_U21_AUT_GER_9302.jpg",
+    "date": "2016-10-11"
+   }
+  ],
   "sans_photo_libre": []
  },
  "90": {
@@ -1185,17 +1418,108 @@
  },
  "95": {
   "club": "Valencia",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Harvey Elliott",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Steffen Prößdorf",
+    "page": "https://commons.wikimedia.org/wiki/File:2022-07-21_Fu%C3%9Fball,_M%C3%A4nner,Freundschaftsspiel,_RB_Leipzig_-_FC_Liverpool_1DX_2224_by_Stepro.jpg",
+    "date": "2022-07-21"
+   },
+   {
+    "joueur": "Guido Rodríguez",
+    "fichier": "2.webp",
+    "licence": "CC BY 3.0",
+    "auteur": "Los Doble 7",
+    "page": "https://commons.wikimedia.org/wiki/File:Guido_Rodr%C3%ADguez.png",
+    "date": "2018-09-24"
+   },
+   {
+    "joueur": "Sergi Canós",
+    "fichier": "3.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "Castroquini-FCB",
+    "page": "https://commons.wikimedia.org/wiki/File:2012_2013_-_Sergi_Can%C3%B3s_-_Flickr_-_Castroquini-FCB.jpg",
+    "date": "2012-10-06"
+   }
+  ],
   "sans_photo_libre": []
  },
  "263": {
   "club": "Alavés",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Mariano Díaz",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Антон Зайцев",
+    "page": "https://commons.wikimedia.org/wiki/File:CSKA-RM18_(21)_Mariano_D%C3%ADaz_Mej%C3%ADa_2018-10-03.jpg",
+    "date": "2018-10-03"
+   },
+   {
+    "joueur": "Denís Suárez",
+    "fichier": "2.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "Catherine Kõrtsmik from Tallinn, Estonia",
+    "page": "https://commons.wikimedia.org/wiki/File:Denis_Su%C3%A1rez.jpg",
+    "date": "2012-07-06"
+   },
+   {
+    "joueur": "Lucas Boyé",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Savvasg21",
+    "page": "https://commons.wikimedia.org/wiki/File:Lucas_boye_celtic_aek.jpg",
+    "date": "2018-08-08"
+   },
+   {
+    "joueur": "Jonathan Castro Otto",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Roi González Villa (Vivaelcelta)",
+    "page": "https://commons.wikimedia.org/wiki/File:Jonathan_Castro_Otto.JPG",
+    "date": "2015-05-10"
+   }
+  ],
   "sans_photo_libre": []
  },
  "285": {
   "club": "Elche",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Ezequiel Ponce",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Анна Нэсси",
+    "page": "https://commons.wikimedia.org/wiki/File:Ezequiel_Ponce_(SPA-KHI21).jpg",
+    "date": "2021-09-11"
+   },
+   {
+    "joueur": "Federico Redondo",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Federico_Redondo_NE_Revolution_Inter_Miami_7.9.25-049_(cropped).jpg",
+    "date": "2025-07-09"
+   },
+   {
+    "joueur": "Grady Diangana",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "--Steindy (talk) 16:18, 29 August 2019 (UTC)",
+    "page": "https://commons.wikimedia.org/wiki/File:Hertha_BSC_vs._West_Ham_United_20190731_(194).jpg",
+    "date": "2019-07-31"
+   },
+   {
+    "joueur": "Lucas Cepeda",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Carlos Figueroa Rojas",
+    "page": "https://commons.wikimedia.org/wiki/File:Lucas_Cepeda_Copiap%C3%B3_v_Colo-Colo_20241110_11.jpg",
+    "date": "2024-11-10"
+   }
+  ],
   "sans_photo_libre": []
  },
  "558": {
@@ -1248,17 +1572,68 @@
  },
  "559": {
   "club": "Sevilla FC",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Youssouf Fofana",
+    "fichier": "1.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "Pedro  Semitiel",
+    "page": "https://commons.wikimedia.org/wiki/File:Youssouf_Fofana_(footballer,_born_1999)_(cropped).jpg",
+    "date": "2019-03-23"
+   }
+  ],
   "sans_photo_libre": []
  },
  "560": {
   "club": "Deportivo",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Pierre-Emerick Aubameyang",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Chensiyuan",
+    "page": "https://commons.wikimedia.org/wiki/File:1_Pierre-Emerick_Aubameyang_(cropped).jpg",
+    "date": "2018-07-28"
+   },
+   {
+    "joueur": "Adama Traoré",
+    "fichier": "2.webp",
+    "licence": "CC0",
+    "auteur": "Timmy96",
+    "page": "https://commons.wikimedia.org/wiki/File:Adama_Traor%C3%A9_14092024.jpg",
+    "date": "2024-09-14"
+   },
+   {
+    "joueur": "Angeliño",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Steffen Prößdorf",
+    "page": "https://commons.wikimedia.org/wiki/File:2020-03-10_Fu%C3%9Fball,_M%C3%A4nner,_UEFA_Champions_League_Achtelfinale,_RB_Leipzig_-_Tottenham_Hotspur_1DX_3678_by_Stepro.jpg",
+    "date": "2020-03-10"
+   }
+  ],
   "sans_photo_libre": []
  },
  "5335": {
   "club": "Santander",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Yassir Zabiri",
+    "fichier": "1.webp",
+    "licence": "CC BY 4.0",
+    "auteur": "Abdelali Bentarki",
+    "page": "https://commons.wikimedia.org/wiki/File:Yassir_Zabiri_(cropped).jpg",
+    "date": "2026-03-31"
+   },
+   {
+    "joueur": "Matteo Prati",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 2.0",
+    "auteur": "Jimmy Baikovicius from Montevideo, Uruguay",
+    "page": "https://commons.wikimedia.org/wiki/File:Matteo_Prati.jpg",
+    "date": "2023-06-11"
+   }
+  ],
   "sans_photo_libre": []
  },
  "98": {
@@ -1405,17 +1780,100 @@
  },
  "102": {
   "club": "Atalanta",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Franck Kessié",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Franck_Kessie_Cote_D%27Ivoire_v_Ecuador_14_June_2026-15_(cropped).jpg",
+    "date": "2026-06-14"
+   },
+   {
+    "joueur": "Mario Pašalić",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Mario_Pasalic_Croatia_v_Portugal_2_July_2026-023.jpg",
+    "date": "2026-07-02"
+   },
+   {
+    "joueur": "Charles De Ketelaere",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Charles_De_Ketelaere_Belgium_v_USA_6_July_2026-197.jpg",
+    "date": "2026-07-06"
+   }
+  ],
   "sans_photo_libre": []
  },
  "103": {
   "club": "Bologna",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Federico Bernardeschi",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Kirill Venediktov",
+    "page": "https://commons.wikimedia.org/wiki/File:FC_Zenit_Saint_Petersburg_vs._Juventus,_20_October_2021_17_(Federico_Bernardeschi).jpg",
+    "date": "2021-10-20"
+   },
+   {
+    "joueur": "Artem Dovbyk",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "СТАНИСЛАВ ВЕДМИДЬ",
+    "page": "https://commons.wikimedia.org/wiki/File:Artem_Dovbyk.jpg",
+    "date": "2016-08-27"
+   },
+   {
+    "joueur": "Riccardo Orsolini",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Pietro Luca Cassarino",
+    "page": "https://commons.wikimedia.org/wiki/File:Riccardo_Orsolini.jpg",
+    "date": "2025-05-25"
+   },
+   {
+    "joueur": "Arthur Theate",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Arthur_Theate_USMNT_v_Belgium_Mar_28_2026-22_(cropped).jpg",
+    "date": "2026-03-28"
+   }
+  ],
   "sans_photo_libre": []
  },
  "104": {
   "club": "Cagliari",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Yerry Mina",
+    "fichier": "1.webp",
+    "licence": "Public domain",
+    "auteur": "Fotografía oficial de la Presidencia de Colombia",
+    "page": "https://commons.wikimedia.org/wiki/File:Yerry_Mina,_Colombia_NT_presidential_send-off,_Jun_2026.jpg",
+    "date": "2026-06-04"
+   },
+   {
+    "joueur": "Yukinari Sugawara",
+    "fichier": "2.webp",
+    "licence": "CC0",
+    "auteur": "Timmy96",
+    "page": "https://commons.wikimedia.org/wiki/File:Yukinari_Sugawara_2212024_(5).jpg",
+    "date": "2024-12-22"
+   },
+   {
+    "joueur": "Adam Obert",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Antonio Fraioli",
+    "page": "https://commons.wikimedia.org/wiki/File:Adam_Obert,_Frosinone_-_Cagliari_27-11-2022_(cropped).jpg",
+    "date": "2022-11-27"
+   }
+  ],
   "sans_photo_libre": []
  },
  "107": {
@@ -1620,7 +2078,32 @@
  },
  "112": {
   "club": "Parma",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Diego Carlos",
+    "fichier": "1.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "James Boyes from UK",
+    "page": "https://commons.wikimedia.org/wiki/File:Diego_Carlos_(Nantes)_(cropped).jpg",
+    "date": "2018-08-03"
+   },
+   {
+    "joueur": "Adrián Bernabé",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Like tears in rain",
+    "page": "https://commons.wikimedia.org/wiki/File:Uzbekistan_vs._Spain,_2024_Summer_Olympic_men%27s_association_football,_2024-07-24_(449)_-_Adri%C3%A1n_Bernab%C3%A9.jpg",
+    "date": "2024-07-24"
+   },
+   {
+    "joueur": "Pontus Almqvist",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Анна Нэсси",
+    "page": "https://commons.wikimedia.org/wiki/File:Pontus_Almqvist_in_2021.jpg",
+    "date": "2021-10-30"
+   }
+  ],
   "sans_photo_libre": []
  },
  "113": {
@@ -1673,7 +2156,40 @@
  },
  "115": {
   "club": "Udinese",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "David Alaba",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Granada",
+    "page": "https://commons.wikimedia.org/wiki/File:20180610_FIFA_Friendly_Match_Austria_vs._Brazil_David_Alaba_850_1632.jpg",
+    "date": "2018-06-10"
+   },
+   {
+    "joueur": "Jurgen Ekkelenkamp",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Metroit1984",
+    "page": "https://commons.wikimedia.org/wiki/File:Ekkelenkamp2022.jpg",
+    "date": "2022-08-03"
+   },
+   {
+    "joueur": "Jakub Piotrowski",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Biser Todorov",
+    "page": "https://commons.wikimedia.org/wiki/File:Jakub_Piotrowski.jpg",
+    "date": "2022-09-01"
+   },
+   {
+    "joueur": "Mërgim Vojvoda",
+    "fichier": "4.webp",
+    "licence": "CC0",
+    "auteur": "Supporterhéninois",
+    "page": "https://commons.wikimedia.org/wiki/File:Lens_-_Torino_FC_(02-08-2023)_25.jpg",
+    "date": "2023-08-02"
+   }
+  ],
   "sans_photo_libre": []
  },
  "454": {
@@ -1727,7 +2243,24 @@
  },
  "470": {
   "club": "Frosinone",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Romano Schmid",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Werner100359",
+    "page": "https://commons.wikimedia.org/wiki/File:UEFA_Euro_2023_Qualifiers_Austria_vs._Finland_(2022-06-03)_30.jpg",
+    "date": "2022-06-03"
+   },
+   {
+    "joueur": "Alessio Zerbin",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Antonio Fraioli",
+    "page": "https://commons.wikimedia.org/wiki/File:Frosinone_Calcio_-_Alessio_Zerbin_FRO_1282_AF.jpg",
+    "date": "2022-02-05"
+   }
+  ],
   "sans_photo_libre": []
  },
  "471": {
@@ -1833,12 +2366,78 @@
  },
  "5890": {
   "club": "Lecce",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Antonino Gallo",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "SonoGrazy",
+    "page": "https://commons.wikimedia.org/wiki/File:Antonino_Gallo_-_2023.jpg",
+    "date": "2023-04-23"
+   },
+   {
+    "joueur": "Willem Geubbels",
+    "fichier": "2.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "Laura Jonin",
+    "page": "https://commons.wikimedia.org/wiki/File:Willem_Geubbels_(2017).jpg",
+    "date": "2017-11-25"
+   },
+   {
+    "joueur": "Lassana Coulibaly",
+    "fichier": "3.webp",
+    "licence": "CC0",
+    "auteur": "Supporterhéninois",
+    "page": "https://commons.wikimedia.org/wiki/File:Lens_-_Angers_(29-11-2020)_25.jpg",
+    "date": "2020-11-29"
+   },
+   {
+    "joueur": "Ivan Ilić",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Vux33",
+    "page": "https://commons.wikimedia.org/wiki/File:Dolazak_igra%C4%8Da_Srbije_na_utakmicu_protiv_CG_2_(cropped).jpg",
+    "date": "2023-03-27"
+   }
+  ],
   "sans_photo_libre": []
  },
  "5911": {
   "club": "Monza",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Keita Balde",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Антон Зайцев",
+    "page": "https://commons.wikimedia.org/wiki/File:Keita_Bald%C3%A9_2022.jpg",
+    "date": "2022-08-30"
+   },
+   {
+    "joueur": "Andrea Colpani",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Nehme1499",
+    "page": "https://commons.wikimedia.org/wiki/File:AC_Monza_2022_Serie_A_celebration_24_(Colpani).jpg",
+    "date": "2022-05-31"
+   },
+   {
+    "joueur": "Jay Robinson",
+    "fichier": "3.webp",
+    "licence": "CC0",
+    "auteur": "Timmy96",
+    "page": "https://commons.wikimedia.org/wiki/File:Jay_Robinson_22112025_(1)_(cropped).jpg",
+    "date": "2025-11-22"
+   },
+   {
+    "joueur": "Patrick Ciurria",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Nehme1499",
+    "page": "https://commons.wikimedia.org/wiki/File:AC_Monza_vs._UC_Sampdoria,_20_September_2025_03_(Patrick_Ciurria).jpg",
+    "date": "2025-09-20"
+   }
+  ],
   "sans_photo_libre": []
  },
  "7397": {
@@ -1889,7 +2488,32 @@
  },
  "1": {
   "club": "1. FC Köln",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Ellyes Skhiri",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Sandro Halank, Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:2021-08-08_FC_Carl_Zeiss_Jena_gegen_1._FC_K%C3%B6ln_(DFB-Pokal)_by_Sandro_Halank%E2%80%93182_(cropped2).jpg",
+    "date": "2021-08-08"
+   },
+   {
+    "joueur": "Ragnar Ache",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "MattesKoeln",
+    "page": "https://commons.wikimedia.org/wiki/File:2024-03-30-AcheRagnar.jpg",
+    "date": "2024-03-30"
+   },
+   {
+    "joueur": "Jan Thielmann",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Sandro Halank, Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:2021-08-08_FC_Carl_Zeiss_Jena_gegen_1._FC_K%C3%B6ln_(DFB-Pokal)_by_Sandro_Halank%E2%80%93178.jpg",
+    "date": "2021-08-08"
+   }
+  ],
   "sans_photo_libre": []
  },
  "2": {
@@ -2263,12 +2887,54 @@
  },
  "15": {
   "club": "Mainz",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Nadiem Amiri",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Nadiem_Amiri_Ecuador_v_Germany_25_June_2026-158.jpg",
+    "date": "2026-06-25"
+   },
+   {
+    "joueur": "Kaishū Sano",
+    "fichier": "2.webp",
+    "licence": "CC BY 4.0",
+    "auteur": "RuinDig/Yuki Uchida",
+    "page": "https://commons.wikimedia.org/wiki/File:Kaishu_Sano_2024_(cropped).jpg",
+    "date": "2024-01-01"
+   },
+   {
+    "joueur": "Lee Jae-sung",
+    "fichier": "3.webp",
+    "licence": "CC BY 3.0",
+    "auteur": "GOAL TV",
+    "page": "https://commons.wikimedia.org/wiki/File:%EC%9D%B4%EC%9E%AC%EC%84%B1_(%EC%B6%95%EA%B5%AC_%EC%84%A0%EC%88%98).jpg",
+    "date": "2020-02-05"
+   },
+   {
+    "joueur": "Phillip Tietz",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Silesia711",
+    "page": "https://commons.wikimedia.org/wiki/File:PhillipTietz.jpg",
+    "date": "2023-02-12"
+   }
+  ],
   "sans_photo_libre": []
  },
  "16": {
   "club": "Augsburg",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Michael Gregoritsch",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Please report references to kulacgmx.at.",
+    "page": "https://commons.wikimedia.org/wiki/File:Michael_Gregoritsch_U21_Austria_vs._Albania_2014-03-05_01.jpg",
+    "date": "2014-03-05"
+   }
+  ],
   "sans_photo_libre": []
  },
  "17": {
@@ -2325,12 +2991,78 @@
  },
  "18": {
   "club": "M'gladbach",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Kō Itakura",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "McRonaldo9",
+    "page": "https://commons.wikimedia.org/wiki/File:K%C5%8D_Itakura_-_%E6%9D%BF%E5%80%89%E5%A0%B0.jpg",
+    "date": "2021-05-01"
+   },
+   {
+    "joueur": "Florian Neuhaus",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Sven Mandel",
+    "page": "https://commons.wikimedia.org/wiki/File:Florian_Neuhaus_Champions_for_Charity_2022_(cropped).jpg",
+    "date": "2022-08-24"
+   },
+   {
+    "joueur": "Tim Kleindienst",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Northside",
+    "page": "https://commons.wikimedia.org/wiki/File:Kleindienst,_Tim_Heidenheim_16-17_(3)_WP.jpg",
+    "date": "2017-04-27"
+   },
+   {
+    "joueur": "Joe Scally",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Joe_Scally_Australia_v_USA_19_June_2026-68_(cropped).jpg",
+    "date": "2026-06-19"
+   }
+  ],
   "sans_photo_libre": []
  },
  "19": {
   "club": "Frankfurt",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Mario Götze",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Steindy (talk) 19:34, 27 June 2011 (UTC)",
+    "page": "https://commons.wikimedia.org/wiki/File:Mario_G%C3%B6tze,_Germany_national_football_team_(07).jpg",
+    "date": "2011-06-03"
+   },
+   {
+    "joueur": "Ritsu Doan",
+    "fichier": "2.webp",
+    "licence": "CC BY 4.0",
+    "auteur": "El Loko Foto",
+    "page": "https://commons.wikimedia.org/wiki/File:Ritsu_Doan_20191301_(cropped).jpg",
+    "date": "2019-01"
+   },
+   {
+    "joueur": "Raphael Onyedika",
+    "fichier": "3.webp",
+    "licence": "Public domain",
+    "auteur": "Fédération Guinéenne Football",
+    "page": "https://commons.wikimedia.org/wiki/File:0K8A7853_(53451306071)_(cropped).jpg",
+    "date": "2024-01-08"
+   },
+   {
+    "joueur": "Jessic Ngankam",
+    "fichier": "4.webp",
+    "licence": "CC BY 4.0",
+    "auteur": "Biso",
+    "page": "https://commons.wikimedia.org/wiki/File:Jessic_Ngankam.jpg",
+    "date": "2023-08-24"
+   }
+  ],
   "sans_photo_libre": []
  },
  "28": {
@@ -2383,77 +3115,436 @@
  },
  "29": {
   "club": "SC Paderborn",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Steffen Tigges",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Northside",
+    "page": "https://commons.wikimedia.org/wiki/File:Tigges,_Steffen_Osnabr%C3%BCck_15-16_WP_(cropped).jpg",
+    "date": "2017-01-10"
+   },
+   {
+    "joueur": "Oliver Batista-Meier",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Sven Mandel",
+    "page": "https://commons.wikimedia.org/wiki/File:Oliver_Batista-Meier_2019.jpg",
+    "date": "2019-05-27"
+   },
+   {
+    "joueur": "Rayan Philippe",
+    "fichier": "3.webp",
+    "licence": "CC0",
+    "auteur": "Supporterhéninois",
+    "page": "https://commons.wikimedia.org/wiki/File:Lens_-_Dijon_(15-08-2020)_17.jpg",
+    "date": "2020-08-15"
+   },
+   {
+    "joueur": "Sven Michel",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "crop by Er surgi",
+    "page": "https://commons.wikimedia.org/wiki/File:2022-04-20_Fu%C3%9Fball,_M%C3%A4nner,_DFB-Pokal,_RB_Leipzig_-_1._FC_Union_Berlin_1DX_8312_by_Stepro_(cropped).jpg",
+    "date": "2022-04-20"
+   }
+  ],
   "sans_photo_libre": []
  },
  "719": {
   "club": "Elversberg",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Lukas Pinckert",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Sandro Halank, Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:2022-05-21_VSG_Altglienicke_gegen_FC_Viktoria_1889_Berlin_(Finale_AOK-Landespokal_Berlin_2021-22)_by_Sandro_Halank%E2%80%93211.jpg",
+    "date": "2022-05-21"
+   },
+   {
+    "joueur": "Luca Sirch",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Sandro Halank, Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:2021-05-29_1._FC_Lokomotive_Leipzig_gegen_Chemnitzer_FC_(Finale_Wernesgr%C3%BCner_Sachsenpokal_2020-21)_by_Sandro_Halank%E2%80%93040_(cropped).jpg",
+    "date": "2021-05-29"
+   },
+   {
+    "joueur": "Lukas Petkov",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Biso",
+    "page": "https://commons.wikimedia.org/wiki/File:Lukas_Petkov.jpg",
+    "date": "2025-09-04"
+   }
+  ],
   "sans_photo_libre": []
  },
  "721": {
   "club": "RB Leipzig",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Christopher Nkunku",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Steffen Prößdorf",
+    "page": "https://commons.wikimedia.org/wiki/File:2022-07-30_Fu%C3%9Fball,_M%C3%A4nner,_DFL-Supercup,_RB_Leipzig_-_FC_Bayern_M%C3%BCnchen_1DX_3321_by_Stepro_(cropped).jpg",
+    "date": "2022-07-30"
+   },
+   {
+    "joueur": "Antonio Nusa",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Antonio_Nusa_Morocco_v_Norway_7_June_2026-110_(cropped).jpg",
+    "date": "2026-06-07"
+   },
+   {
+    "joueur": "Christoph Baumgartner",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "--Steindy (talk) 18:47, 13 October 2019 (UTC)",
+    "page": "https://commons.wikimedia.org/wiki/File:Austria_national_under-21_football_team_-_Teamcamp_October_2019_(60).jpg",
+    "date": "2019-10-09"
+   }
+  ],
   "sans_photo_libre": []
  },
  "511": {
   "club": "Toulouse",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Mark McKenzie",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Mark_McKenzie_USMNT_v_Belgium_Mar_28_2026-53_(cropped).jpg",
+    "date": "2026-03-28"
+   },
+   {
+    "joueur": "Jacen Russell-Rowe",
+    "fichier": "2.webp",
+    "licence": "CC0",
+    "auteur": "Stbann",
+    "page": "https://commons.wikimedia.org/wiki/File:Jacen_Russell-Rowe.png",
+    "date": "2026-02-26"
+   },
+   {
+    "joueur": "Santiago Hidalgo",
+    "fichier": "3.webp",
+    "licence": "CC0",
+    "auteur": "Stbann",
+    "page": "https://commons.wikimedia.org/wiki/File:Santiago_Hidalgo.png",
+    "date": "2026-02-25"
+   }
+  ],
   "sans_photo_libre": []
  },
  "512": {
   "club": "Brest",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Kenny Lala",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Liondartois",
+    "page": "https://commons.wikimedia.org/wiki/File:Kenny_Lala.JPG",
+    "date": "2015-08-08"
+   },
+   {
+    "joueur": "Brendan Chardonnet",
+    "fichier": "2.webp",
+    "licence": "CC0",
+    "auteur": "Supporterhéninois",
+    "page": "https://commons.wikimedia.org/wiki/File:RC_Lens_-_Stade_brestois_(04-12-2018)_87.jpg",
+    "date": "2018-12-04"
+   },
+   {
+    "joueur": "Lucas Tousart",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Steffen Prößdorf",
+    "page": "https://commons.wikimedia.org/wiki/File:20191002_Fu%C3%9Fball,_M%C3%A4nner,_UEFA_Champions_League,_RB_Leipzig_-_Olympique_Lyonnais_by_Stepro_StP_0300.jpg",
+    "date": "2019-10-02"
+   }
+  ],
   "sans_photo_libre": []
  },
  "516": {
   "club": "Marseille",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Amine Gouiri",
+    "fichier": "1.webp",
+    "licence": "CC0",
+    "auteur": "Supporterhéninois",
+    "page": "https://commons.wikimedia.org/wiki/File:RC_Lens_-_OGC_Nice_(10-04-2022)_25_Amine_Gouiri.jpg",
+    "date": "2022-04-10"
+   },
+   {
+    "joueur": "Pierre-Emile Højbjerg",
+    "fichier": "2.webp",
+    "licence": "CC0",
+    "auteur": "Paté kroute",
+    "page": "https://commons.wikimedia.org/wiki/File:H%C3%B8jbjerg_asse_om_2425.png",
+    "date": "2024-12-08"
+   },
+   {
+    "joueur": "Amine Harit",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Nawfel Ajari",
+    "page": "https://commons.wikimedia.org/wiki/File:Harit.jpg",
+    "date": "2023-09-12"
+   }
+  ],
   "sans_photo_libre": []
  },
  "519": {
   "club": "Auxerre",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Cameron Archer",
+    "fichier": "1.webp",
+    "licence": "CC0",
+    "auteur": "Timmy96",
+    "page": "https://commons.wikimedia.org/wiki/File:Cameron_Archer_221202024.jpg",
+    "date": "2024-12-22"
+   }
+  ],
   "sans_photo_libre": []
  },
  "521": {
   "club": "Lille",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Ayase Ueda",
+    "fichier": "1.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "Carlo Bruil Fotografie",
+    "page": "https://commons.wikimedia.org/wiki/File:Go_Ahead_Eagles_-_Feyenoord_-_53679351240_(Ayase_Ueda).jpg",
+    "date": "2024-04-25"
+   },
+   {
+    "joueur": "Mohamed Bayo",
+    "fichier": "2.webp",
+    "licence": "Public domain",
+    "auteur": "Fédération Guinéenne Football",
+    "page": "https://commons.wikimedia.org/wiki/File:Mohamed_Bayo3.jpg",
+    "date": "2023-11-21"
+   },
+   {
+    "joueur": "Nathan Ngoy",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Nathan_Ngoy_USMNT_v_Belgium_Mar_28_2026-190_(cropped).jpg",
+    "date": "2026-03-28"
+   }
+  ],
   "sans_photo_libre": []
  },
  "522": {
   "club": "Nice",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Axel Witsel",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Axel_Witsel_USMNT_v_Belgium_Mar_28_2026-34_(cropped).jpg",
+    "date": "2026-03-28"
+   },
+   {
+    "joueur": "Morgan Sanson",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Steindy (talk) 22:57, 13 June 2013 (UTC)",
+    "page": "https://commons.wikimedia.org/wiki/File:U-19_EC-Qualifikation_Austria_vs._France_2013-06-10_(132).jpg",
+    "date": "2013-06-10"
+   },
+   {
+    "joueur": "Moïse Bombito",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Moise_Bombito_Canada_v_Qatar_18_June_2026-156_(cropped).jpg",
+    "date": "2026-06-18"
+   }
+  ],
   "sans_photo_libre": []
  },
  "523": {
   "club": "Olympique Lyon",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Loïs Openda",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Lo%C3%AFs_Openda_USMNT_v_Belgium_Mar_28_2026-19_(cropped).jpg",
+    "date": "2026-03-28"
+   },
+   {
+    "joueur": "Nicolás Tagliafico",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Nicolas_Tagliafico_Argentina_v_Spain_19_July_2026-165.jpg",
+    "date": "2026-07-19"
+   },
+   {
+    "joueur": "Pavel Sulc",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Patourek",
+    "page": "https://commons.wikimedia.org/wiki/File:Pavel_%C5%A0ulc_(cropped).jpg",
+    "date": "2019-05-12"
+   }
+  ],
   "sans_photo_libre": []
  },
  "524": {
   "club": "PSG",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Ousmane Dembélé",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Ousmane_Dembele_France_v_Senegal_16_June_2026-341_(cropped).jpg",
+    "date": "2026-06-16"
+   },
+   {
+    "joueur": "Ferran Torres",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Ferran_Torres_France_v_Spain_7.24.26-237_(cropped).jpg",
+    "date": "2026-07-14"
+   },
+   {
+    "joueur": "Khvicha Kvaratskhelia",
+    "fichier": "3.webp",
+    "licence": "CC0",
+    "auteur": "Paté kroute",
+    "page": "https://commons.wikimedia.org/wiki/File:Kvaratskhelia_asse_psg_2425.png",
+    "date": "2025-03-30"
+   }
+  ],
   "sans_photo_libre": []
  },
  "525": {
   "club": "Lorient",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Montassar Talbi",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Антон Зайцев",
+    "page": "https://commons.wikimedia.org/wiki/File:Montassar_Talbi_2022.jpg",
+    "date": "2022-04-16"
+   },
+   {
+    "joueur": "Théo Le Bris",
+    "fichier": "2.webp",
+    "licence": "CC0",
+    "auteur": "Yoslo30",
+    "page": "https://commons.wikimedia.org/wiki/File:Th%C3%A9o_Le_Bris.jpg",
+    "date": "2025-05-17"
+   },
+   {
+    "joueur": "Dembo Sylla",
+    "fichier": "3.webp",
+    "licence": "Public domain",
+    "auteur": "Fédération Guinéenne Football",
+    "page": "https://commons.wikimedia.org/wiki/File:0K8A7470.jpg",
+    "date": "2025-09-05"
+   }
+  ],
   "sans_photo_libre": []
  },
  "529": {
   "club": "Stade Rennais",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Esteban Lepaul",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Ludi Locolo",
+    "page": "https://commons.wikimedia.org/wiki/File:Est%C3%A9ban_Lepaul_%C3%A0_l%27entrainement.jpg",
+    "date": "2026-02-25"
+   },
+   {
+    "joueur": "Boulaye Dia",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bigmatbasket",
+    "page": "https://commons.wikimedia.org/wiki/File:Boulaye_Dia_Reims.jpg",
+    "date": "2019-08-10"
+   },
+   {
+    "joueur": "Musa Al Taamari",
+    "fichier": "3.webp",
+    "licence": "CC0",
+    "auteur": "Paté kroute",
+    "page": "https://commons.wikimedia.org/wiki/File:Al_taamari_asse_mhsc_2425.png",
+    "date": "2024-11-23"
+   }
+  ],
   "sans_photo_libre": []
  },
  "531": {
   "club": "Troyes",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Ibrahim Traoré",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Кирилл Венедиктов",
+    "page": "https://commons.wikimedia.org/wiki/File:Zenit-Slavia_Pr_(1).jpg",
+    "date": "2018-10-05"
+   },
+   {
+    "joueur": "Kandet Diawara",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Hypotypose1",
+    "page": "https://commons.wikimedia.org/wiki/File:Kandet_Diawara.jpg",
+    "date": "2024-05-10"
+   },
+   {
+    "joueur": "Jérémy Le Douaron",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "SonoGrazy",
+    "page": "https://commons.wikimedia.org/wiki/File:Palermo_FC_v_AS_Cittadella,_3_November_2024_-_03.jpg",
+    "date": "2024-11-03"
+   }
+  ],
   "sans_photo_libre": []
  },
  "532": {
   "club": "Angers SCO",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Amine Sbaï",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Amine_Sbai_Brazil_V_Morocco_13_June_2026-64.jpg",
+    "date": "2026-06-13"
+   },
+   {
+    "joueur": "Branco van den Boomen",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Gaillac",
+    "page": "https://commons.wikimedia.org/wiki/File:VanDenBommen_(2020-09-14)_(cropped).jpg",
+    "date": "2020-09-14"
+   }
+  ],
   "sans_photo_libre": []
  },
  "533": {
@@ -2495,7 +3586,32 @@
  },
  "535": {
   "club": "Le Mans",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Habib Diallo",
+    "fichier": "1.webp",
+    "licence": "CC0",
+    "auteur": "Supporterhéninois",
+    "page": "https://commons.wikimedia.org/wiki/File:RC_Lens_-_FC_Metz_(09-02-2019)_38.jpg",
+    "date": "2019-02-09"
+   },
+   {
+    "joueur": "Bilal Brahimi",
+    "fichier": "2.webp",
+    "licence": "CC0",
+    "auteur": "Supporterhéninois",
+    "page": "https://commons.wikimedia.org/wiki/File:RC_Lens_-_OGC_Nice_(10-04-2022)_7.jpg",
+    "date": "2022-04-10"
+   },
+   {
+    "joueur": "Antoine Rabillard",
+    "fichier": "3.webp",
+    "licence": "CC0",
+    "auteur": "Supporterhéninois",
+    "page": "https://commons.wikimedia.org/wiki/File:RC_Lens_-_AS_B%C3%A9ziers_(04-01-2019)_59.jpg",
+    "date": "2019-02-04"
+   }
+  ],
   "sans_photo_libre": [
    "Jean Vercruysse",
    "Enzo Vagner",
@@ -2688,62 +3804,338 @@
  },
  "498": {
   "club": "Sporting CP",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Luis Suárez",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Luis_Su%C3%A1rez_NE_Revolution_Inter_Miami_7.9.25-053_(cropped).jpg",
+    "date": "2025-07-09"
+   },
+   {
+    "joueur": "Nestor Irankunda",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Nestory_Irankunda_Australia_v_USA_19_June_2026-241_(cropped).jpg",
+    "date": "2026-06-19"
+   },
+   {
+    "joueur": "Luis Guilherme",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "NullReason",
+    "page": "https://commons.wikimedia.org/wiki/File:Luis-Guilherme-Palmeiras-Liverpool-abr24-2.jpg",
+    "date": "2024-04-11"
+   }
+  ],
   "sans_photo_libre": []
  },
  "503": {
   "club": "Porto",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "André Silva",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Steffen Prößdorf",
+    "page": "https://commons.wikimedia.org/wiki/File:Andr%C3%A9_Silva_2021.jpg",
+    "date": "2021-12-07"
+   },
+   {
+    "joueur": "Santiago Giménez",
+    "fichier": "2.webp",
+    "licence": "CC BY 3.0",
+    "auteur": "Selección Nacional de México",
+    "page": "https://commons.wikimedia.org/wiki/File:Santiago_Gim%C3%A9nez.png",
+    "date": "2025-03-17"
+   },
+   {
+    "joueur": "Samu Aghehowa",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Like tears in rain",
+    "page": "https://commons.wikimedia.org/wiki/File:Uzbekistan_vs._Spain,_2024_Summer_Olympic_men%27s_association_football,_2024-07-24_(471)_-_Samu.jpg",
+    "date": "2024-07-24"
+   }
+  ],
   "sans_photo_libre": []
  },
  "610": {
   "club": "Galatasaray",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Leroy Sané",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "User:Zafer",
+    "page": "https://commons.wikimedia.org/wiki/File:Leroy_San%C3%A9_Galatasaray_20261123_(3)_(cropped).JPG",
+    "date": "2026-11-23"
+   },
+   {
+    "joueur": "Rafael Leão",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Rafael_Leao_Croatia_v_Portugal_2_July_2026-187_(cropped).jpg",
+    "date": "2026-07-02"
+   },
+   {
+    "joueur": "Victor Osimhen",
+    "fichier": "3.webp",
+    "licence": "Public domain",
+    "auteur": "Fédération Guinéenne Football",
+    "page": "https://commons.wikimedia.org/wiki/File:Victor-osimhen-nigeria-2024-3-4.jpg",
+    "date": "2024-01-08"
+   }
+  ],
   "sans_photo_libre": []
  },
  "613": {
   "club": "Fenerbahçe",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Romelu Lukaku",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "User:Zafer",
+    "page": "https://commons.wikimedia.org/wiki/File:Romelu_Lukaku_Fenerbah%C3%A7e_20261103_(1).JPG",
+    "date": "2026-11-03"
+   },
+   {
+    "joueur": "N'Golo Kanté",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "User:Zafer",
+    "page": "https://commons.wikimedia.org/wiki/File:N%27Golo_Kant%C3%A9_91_Fenerbah%C3%A7e_20260805_(2)_(cropped).JPG",
+    "date": "2026-08-05"
+   },
+   {
+    "joueur": "Mason Greenwood",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "User:Zafer",
+    "page": "https://commons.wikimedia.org/wiki/File:Mason_Greenwood_11_Fenerbah%C3%A7e_20260805_(4)_(cropped)_(cropped).JPG",
+    "date": "2026-08-05"
+   }
+  ],
   "sans_photo_libre": []
  },
  "674": {
   "club": "PSV",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Ivan Perišić",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Ivan_Perisic_Croatia_v_Portugal_2_July_2026-033.jpg",
+    "date": "2026-07-02"
+   },
+   {
+    "joueur": "Ruben van Bommel",
+    "fichier": "2.webp",
+    "licence": "CC BY 2.0",
+    "auteur": "Carlo Bruil Fotografie",
+    "page": "https://commons.wikimedia.org/wiki/File:Ruben_van_Bommel_-_Go_Ahead_Eagles_-_AZ_-_53716563287_(2024).jpg",
+    "date": "2024-05-12"
+   },
+   {
+    "joueur": "Ricardo Pepi",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Ricardo_Pepi_Australia_v_USA_19_June_2026-51_(cropped).jpg",
+    "date": "2026-06-19"
+   }
+  ],
   "sans_photo_libre": []
  },
  "675": {
   "club": "Feyenoord",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Reiss Nelson",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Silesia711",
+    "page": "https://commons.wikimedia.org/wiki/File:ReissNelson_(cropped)_(2).jpg",
+    "date": "2019-05-11"
+   },
+   {
+    "joueur": "Jordan Bos",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Jordan_Bos_Australia_v_USA_19_June_2026-188.jpg",
+    "date": "2026-06-19"
+   }
+  ],
   "sans_photo_libre": []
  },
  "851": {
   "club": "Club Brugge",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Hans Vanaken",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Hans_Vanaken_Belgium_v_USA_6_July_2026-035.jpg",
+    "date": "2026-07-06"
+   },
+   {
+    "joueur": "Brandon Mechele",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Brandon_Mechele_Belgium_v_USA_6_July_2026-003.jpg",
+    "date": "2026-07-06"
+   },
+   {
+    "joueur": "Joaquin Seys",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Joaquin_Seys_Belgium_v_USA_6_July_2026-033.jpg",
+    "date": "2026-07-06"
+   }
+  ],
   "sans_photo_libre": []
  },
  "930": {
   "club": "Slavia Praha",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Tomáš Chorý",
+    "fichier": "1.webp",
+    "licence": "CC BY 4.0",
+    "auteur": "@el_loko74",
+    "page": "https://commons.wikimedia.org/wiki/File:Tom%C3%A1%C5%A1_Chor%C3%BD_(cropped).jpg",
+    "date": "2017-10"
+   },
+   {
+    "joueur": "Tomáš Holeš",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "User:Zafer",
+    "page": "https://commons.wikimedia.org/wiki/File:Tom%C3%A1%C5%A1_Hole%C5%A1_SK_Slavia_Praha_20261019_(29)_(cropped).JPG",
+    "date": "2026-10-19"
+   },
+   {
+    "joueur": "David Zima",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "User:Zafer",
+    "page": "https://commons.wikimedia.org/wiki/File:David_Zima_(2026).jpg",
+    "date": "2026-10-19"
+   }
+  ],
   "sans_photo_libre": []
  },
  "1887": {
   "club": "Shaktar",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Alan Matturro",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 2.0",
+    "auteur": "Jimmy Baikovicius from Montevideo, Uruguay",
+    "page": "https://commons.wikimedia.org/wiki/File:Uruguay_1_Italia_0_a_Italia_-_Uruguay_campe%C3%B3n_Mundial_Sub_20_2023_230611-4427-jikatu_(52989760354)_(cropped).jpg",
+    "date": "2023-06-11"
+   }
+  ],
   "sans_photo_libre": []
  },
  "1899": {
   "club": "PAE AEK",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Luka Jović",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Oleg Bkhambri (Voltmetro)",
+    "page": "https://commons.wikimedia.org/wiki/File:FWC_2018_-_Group_E_-_SRB_v_BRA_-_Photo_113_(cropped).jpg",
+    "date": "2018-06-27"
+   },
+   {
+    "joueur": "João Mário",
+    "fichier": "2.webp",
+    "licence": "CC BY 3.0",
+    "auteur": "Sport Lisboa e Benfica",
+    "page": "https://commons.wikimedia.org/wiki/File:Joao_Mario_2021.jpg",
+    "date": "2021-07-13"
+   },
+   {
+    "joueur": "Lovro Majer",
+    "fichier": "3.webp",
+    "licence": "CC BY 3.0",
+    "auteur": "PIXSELL",
+    "page": "https://commons.wikimedia.org/wiki/File:Lovro-Majer.png",
+    "date": "2022-11-16"
+   }
+  ],
   "sans_photo_libre": []
  },
  "2016": {
   "club": "LASK",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Alessandro Schöpf",
+    "fichier": "1.webp",
+    "licence": "CC BY-SA 3.0 at",
+    "auteur": "Ailura",
+    "page": "https://commons.wikimedia.org/wiki/File:20140905_U21_AUT_BIH_AT08_1103.jpg",
+    "date": "2014-09-05"
+   },
+   {
+    "joueur": "Sascha Horvath",
+    "fichier": "2.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Steindy (talk) 14:07, 12 November 2015 (UTC)",
+    "page": "https://commons.wikimedia.org/wiki/File:Austria_national_under-21_football_team_-_Teamcamp_November_2015_(114).jpg",
+    "date": "2015-11"
+   },
+   {
+    "joueur": "Krystof Daněk",
+    "fichier": "3.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "SonoGrazy",
+    "page": "https://commons.wikimedia.org/wiki/File:Kry%C5%A1tof_Dan%C4%9Bk.jpg",
+    "date": "2023-08-30"
+   }
+  ],
   "sans_photo_libre": []
  },
  "5720": {
   "club": "Viking",
-  "joueurs": [],
+  "joueurs": [
+   {
+    "joueur": "Peter Christiansen",
+    "fichier": "1.webp",
+    "licence": "CC BY 4.0",
+    "auteur": "Zafer",
+    "page": "https://commons.wikimedia.org/wiki/File:Peter_Christiansen_20_Viking_FK_UECL_20250813_(3).jpg",
+    "date": "13 August "
+   },
+   {
+    "joueur": "Edvin Austbø",
+    "fichier": "2.webp",
+    "licence": "CC BY 4.0",
+    "auteur": "Zafer",
+    "page": "https://commons.wikimedia.org/wiki/File:Edvin_Austb%C3%B8_17_Viking_FK_UECL_20250813_(4).jpg",
+    "date": "13 August "
+   },
+   {
+    "joueur": "Simen Kvia-Egeskog",
+    "fichier": "3.webp",
+    "licence": "CC BY 4.0",
+    "auteur": "Zafer",
+    "page": "https://commons.wikimedia.org/wiki/File:Simen_Kvia-Egeskog_26_Viking_FK_UECL_20250813_(5).jpg",
+    "date": "13 August "
+   }
+  ],
   "sans_photo_libre": [
    "Amin Cosic",
    "Henrik Bjørdal"

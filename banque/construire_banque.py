@@ -390,6 +390,11 @@ def club(team: dict, credits: dict) -> None:
         im.save(dossier / fichier, "WEBP", quality=82, method=6)
         gardes.append({"joueur": nom, "fichier": fichier, **{k: img[k] for k in ("licence", "auteur", "page", "date")}})
         print(f"    {nom} ({img['licence']}, {img['date']})", flush=True)
+    # Ne jamais perdre de photos : si Wikimedia freine (429) et qu'on en trouve moins qu'avant, on garde les anciennes
+    # dont le fichier n'a pas été remplacé (seuls 1.webp … N.webp sont réécrits).
+    avant = (credits.get(tid) or {}).get("joueurs") or []
+    noms = {g["joueur"] for g in gardes}
+    gardes += [j for j in avant[len(gardes):] if j["joueur"] not in noms and (dossier / j["fichier"]).exists()]
     credits[tid] = {"club": team.get("shortName") or team.get("name"), "joueurs": gardes, "sans_photo_libre": manques}
 
 
@@ -410,7 +415,12 @@ def pousser(message: str) -> None:
 
 
 def main() -> None:
-    codes = sys.argv[1:] or ["PL"]
+    codes = []
+    for x in sys.argv[1:]:  # « # » commence un commentaire dans banque/lancer.txt
+        if x.startswith("#"):
+            break
+        codes.append(x)
+    codes = codes or ["PL"]
     credits_f = RACINE / "credits.json"
     credits = json.loads(credits_f.read_text()) if credits_f.exists() else {}
     index_f = RACINE / "clubs.json"
