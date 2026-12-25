@@ -1044,3 +1044,9 @@
 02:27:24   Hoffenheim : 5 photos (0 s)
 02:27:24   Leverkusen : 5 photos (0 s)
 02:27:24   Dortmund : 5 photos (0 s)
+02:27:25   Bayern : 5 photos (0 s)
+02:27:25   Schalke : 5 photos (0 s)
+02:27:25   HSV : 5 photos (0 s)
+02:27:51       Wikimedia 429, attente 15 s
+02:29:26       Wikimedia 429, attente 34 s
+02:30:21   Stuttgart : 5 photos (176 s)
