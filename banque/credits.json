@@ -2308,8 +2308,16 @@
     "date": "2018-06-10"
    },
    {
-    "joueur": "Jurgen Ekkelenkamp",
+    "joueur": "Christian Kabasele",
     "fichier": "2.webp",
+    "licence": "CC BY 3.0",
+    "auteur": "Biser Todorov",
+    "page": "https://commons.wikimedia.org/wiki/File:Kristian_kabasele.jpg",
+    "date": "2012-03-24"
+   },
+   {
+    "joueur": "Jurgen Ekkelenkamp",
+    "fichier": "3.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Metroit1984",
     "page": "https://commons.wikimedia.org/wiki/File:Ekkelenkamp2022.jpg",
@@ -2317,7 +2325,7 @@
    },
    {
     "joueur": "Jakub Piotrowski",
-    "fichier": "3.webp",
+    "fichier": "4.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Biser Todorov",
     "page": "https://commons.wikimedia.org/wiki/File:Jakub_Piotrowski.jpg",
@@ -2325,7 +2333,7 @@
    },
    {
     "joueur": "Mërgim Vojvoda",
-    "fichier": "4.webp",
+    "fichier": "5.webp",
     "licence": "CC0",
     "auteur": "Supporterhéninois",
     "page": "https://commons.wikimedia.org/wiki/File:Lens_-_Torino_FC_(02-08-2023)_25.jpg",
@@ -2403,7 +2411,15 @@
     "date": "2022-02-05"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Florian Grillitsch",
+   "Daniel Bîrligea",
+   "Tomáš Bobček",
+   "Giacomo Calò",
+   "Francesco Gelli",
+   "Patrizio Masini",
+   "Gabriele Calvani"
+  ]
  },
  "471": {
   "club": "Sassuolo",

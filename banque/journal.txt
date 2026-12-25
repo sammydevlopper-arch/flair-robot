@@ -1028,3 +1028,7 @@
 02:18:39       Wikimedia 429, attente 21 s
 02:19:12   Parma : 3 photos (210 s)
 02:19:12   Napoli : 5 photos (0 s)
+02:19:54   Udinese : 5 photos (41 s)
+02:19:54   Venezia FC : 5 photos (0 s)
+02:20:28   Frosinone : 2 photos (34 s)
+02:20:28   Sassuolo : 5 photos (0 s)
