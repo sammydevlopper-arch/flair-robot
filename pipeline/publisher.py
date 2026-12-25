@@ -185,10 +185,56 @@ def _finish(rec: dict) -> list[str]:
     return ["\n".join(lines)]
 
 
+RELANCE_MAX = dt.timedelta(hours=36)  # au-delà, un Bilan ou un quiz est trop vieux pour sortir sur YouTube
+SANS_MATCH_A_VENIR = ("Bilan", "Quiz")  # vidéos qui ne dépendent pas d'un match à venir
+
+
+def _cotonou(t: dt.datetime) -> str:
+    return (t + dt.timedelta(hours=1)).strftime("%d/%m à %Hh%M")
+
+
+def _relance_utile(rec: dict, when: dt.datetime) -> bool:
+    """Un nouvel essai à l'heure `when` a-t-il encore un sens ?
+    Bilan, quiz : oui s'ils restent récents. Analyse : seulement si le match n'a pas encore commencé."""
+    if rec.get("format") in SANS_MATCH_A_VENIR:
+        return when - dt.datetime.fromisoformat(rec["created"]) <= RELANCE_MAX
+    debuts = [dt.datetime.fromisoformat(m["utc"]) for m in rec.get("matches") or [] if m.get("utc")]
+    return bool(debuts) and when + dt.timedelta(minutes=config.MIN_AVANT_MATCH) <= min(debuts)
+
+
+def _relance_reportee(rec: dict, now: dt.datetime) -> list[str] | None:
+    """Réseaux bloqués par la limite quotidienne de YouTube : rien avant la remise à zéro,
+    puis un seul nouvel essai. Renvoie None s'il n'y a rien en attente de ce genre."""
+    waiting = [p for p in rec["posts"] if p["state"] == "REPORTE"]
+    if not waiting or not rec.get("relance_apres"):
+        return None
+    if now < dt.datetime.fromisoformat(rec["relance_apres"]):
+        save(rec)
+        return []
+    nets = ", ".join(p["platform"] for p in waiting)
+    try:
+        rec["request_id"] = uploadpost.retry(rec["request_id"])
+    except Exception as e:
+        for p in waiting:
+            p["state"] = "ERROR_FINAL"
+        msgs = [f"nouvel essai impossible après la remise à zéro de la limite ({e}) pour {nets}."] + _finish(rec)
+        save(rec)
+        return msgs
+    rec["sent"], rec["relance_faite"] = _iso(now), True
+    rec.pop("relance_apres", None)
+    for p in waiting:
+        p.update(state="QUEUE", tries=p["tries"] + 1)
+    save(rec)
+    return [f"limite YouTube remise à zéro : nouvel essai lancé pour {nets}."]
+
+
 def verify_uploadpost(rec: dict) -> list[str]:
     """Un passage de contrôle d'une publication Upload-Post."""
     msgs, now = [], _now()
     rec["passes"] = rec.get("passes", 0) + 1
+    reported = _relance_reportee(rec, now)
+    if reported is not None:
+        return reported
     age = now - dt.datetime.fromisoformat(rec.get("sent") or rec["created"])
     st = uploadpost.status(rec["request_id"])
     top = (st.get("status") or "").lower()
@@ -212,8 +258,29 @@ def verify_uploadpost(rec: dict) -> list[str]:
     still_running = [p for p in rec["posts"] if p["state"] not in FINAL and p["state"] != "ERROR"]
     if failed and not still_running:
         hopeless = [p for p in failed if not uploadpost.retryable(p["error"])]
+        quota = [p for p in failed if uploadpost.daily_limit(p["error"])]
         tries = max(p["tries"] for p in failed)
-        if hopeless or tries > config.ESSAIS_EN_PLUS:
+        if quota and not hopeless:
+            # Limite quotidienne de YouTube (partagée par tous les clients d'Upload-Post) : réessayer
+            # tout de suite échouerait encore. Un seul essai, après la remise à zéro, s'il a encore un sens.
+            when = max(uploadpost.limit_reset(p["error"], now) for p in quota)
+            nets = ", ".join(p["platform"] for p in failed)
+            if rec.get("relance_faite"):
+                for p in failed:
+                    p["state"] = "ERROR_FINAL"
+                msgs.append(f"{nets} : limite YouTube encore atteinte après la remise à zéro, pas d'autre essai.")
+            elif not _relance_utile(rec, when):
+                for p in failed:
+                    p["state"] = "ERROR_FINAL"
+                msgs.append(f"{nets} : limite quotidienne YouTube atteinte ; elle se remet à zéro le "
+                            f"{_cotonou(when)} (heure de Cotonou), trop tard pour cette vidéo.")
+            else:
+                for p in failed:
+                    p["state"] = "REPORTE"
+                rec["relance_apres"] = _iso(when)
+                msgs.append(f"{nets} : limite quotidienne YouTube atteinte. Un seul nouvel essai automatique "
+                            f"après le {_cotonou(when)} (heure de Cotonou), au premier contrôle qui suit.")
+        elif hopeless or tries > config.ESSAIS_EN_PLUS:
             # Pas de nouvel essai : refus définitif (ex. spam_risk de TikTok) ou essais épuisés.
             # La relance d'Upload-Post renvoie TOUS les réseaux en échec, donc aucun si l'un ne doit pas l'être.
             for p in failed:
