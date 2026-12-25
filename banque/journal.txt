@@ -1050,3 +1050,9 @@
 02:27:51       Wikimedia 429, attente 15 s
 02:29:26       Wikimedia 429, attente 34 s
 02:30:21   Stuttgart : 5 photos (176 s)
+02:30:22   Bremen : 5 photos (0 s)
+02:30:53       Wikimedia 429, attente 15 s
+02:32:30   Mainz : 5 photos (128 s)
+02:32:54       Wikimedia 429, attente 15 s
+02:33:15   Augsburg : 1 photos (45 s)
+02:33:15   Freiburg : 5 photos (0 s)

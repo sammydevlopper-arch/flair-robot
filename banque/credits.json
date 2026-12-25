@@ -3086,39 +3086,49 @@
   "club": "Mainz",
   "joueurs": [
    {
-    "joueur": "Nadiem Amiri",
+    "joueur": "Phillip Tietz",
     "fichier": "1.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Silesia711",
+    "page": "https://commons.wikimedia.org/wiki/File:PhillipTietz.jpg",
+    "date": "2023-02-12"
+   },
+   {
+    "joueur": "Nadiem Amiri",
+    "fichier": "2.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Nadiem_Amiri_Ecuador_v_Germany_25_June_2026-158.jpg",
     "date": "2026-06-25"
    },
    {
-    "joueur": "Kaishū Sano",
-    "fichier": "2.webp",
+    "joueur": "Kaishu Sano",
+    "fichier": "3.webp",
     "licence": "CC BY 4.0",
     "auteur": "RuinDig/Yuki Uchida",
     "page": "https://commons.wikimedia.org/wiki/File:Kaishu_Sano_2024_(cropped).jpg",
     "date": "2024-01-01"
    },
    {
-    "joueur": "Lee Jae-sung",
-    "fichier": "3.webp",
+    "joueur": "Lee Jaesung",
+    "fichier": "4.webp",
     "licence": "CC BY 3.0",
     "auteur": "GOAL TV",
     "page": "https://commons.wikimedia.org/wiki/File:%EC%9D%B4%EC%9E%AC%EC%84%B1_(%EC%B6%95%EA%B5%AC_%EC%84%A0%EC%88%98).jpg",
     "date": "2020-02-05"
    },
    {
-    "joueur": "Phillip Tietz",
-    "fichier": "4.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Silesia711",
-    "page": "https://commons.wikimedia.org/wiki/File:PhillipTietz.jpg",
-    "date": "2023-02-12"
+    "joueur": "Sheraldo Becker",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Richard Mulder",
+    "page": "https://commons.wikimedia.org/wiki/File:Sheraldo_Becker_(2018).jpg",
+    "date": "2018-07-05"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Silas Wamangituka"
+  ]
  },
  "16": {
   "club": "Augsburg",
@@ -3132,7 +3142,13 @@
     "date": "2014-03-05"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Fabian Rieder",
+   "Marius Wolf",
+   "Jeffrey Gouweleeuw",
+   "Yannik Keitel",
+   "Mert Kömür"
+  ]
  },
  "17": {
   "club": "Freiburg",
