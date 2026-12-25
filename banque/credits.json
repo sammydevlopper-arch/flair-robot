@@ -3403,9 +3403,31 @@
     "auteur": "Biso",
     "page": "https://commons.wikimedia.org/wiki/File:Lukas_Petkov.jpg",
     "date": "2025-09-04"
+   },
+   {
+    "joueur": "Łukasz Poręba",
+    "fichier": "4.webp",
+    "licence": "CC0",
+    "auteur": "Supporterhéninois",
+    "page": "https://commons.wikimedia.org/wiki/File:%C5%81ukasz_Por%C4%99ba,_RC_Lens_2023_(cropped).jpg",
+    "date": "2023-07-03"
+   },
+   {
+    "joueur": "Amara Condé",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Steffen Prößdorf",
+    "page": "https://commons.wikimedia.org/wiki/File:2022-04-24_Fu%C3%9Fball,_M%C3%A4nner,_3._Liga,_1._FC_Magdeburg_-_FSV_Zwickau_1DX_8484_by_Stepro.jpg",
+    "date": "2022-04-24"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Cole Campbell",
+   "Maurice Krattenmacher",
+   "David Mokwa Ntusu",
+   "Raif Adam",
+   "Luca Pfeiffer"
+  ]
  },
  "721": {
   "club": "RB Leipzig",
@@ -3433,9 +3455,27 @@
     "auteur": "--Steindy (talk) 18:47, 13 October 2019 (UTC)",
     "page": "https://commons.wikimedia.org/wiki/File:Austria_national_under-21_football_team_-_Teamcamp_October_2019_(60).jpg",
     "date": "2019-10-09"
+   },
+   {
+    "joueur": "Nicolas Seiwald",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Werner100359",
+    "page": "https://commons.wikimedia.org/wiki/File:FC_Liefering_versus_WSG_Wattens_(24._Mai_2019)_04.jpg",
+    "date": "2019-05-24"
+   },
+   {
+    "joueur": "Lukas Klostermann",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Steffen Prößdorf",
+    "page": "https://commons.wikimedia.org/wiki/File:2019-06-11_Fu%C3%9Fball,_M%C3%A4nner,_L%C3%A4nderspiel,_Deutschland-Estland_StP_2110_LR10_by_Stepro.jpg",
+    "date": "2019-06-11"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Benjamin Henrichs"
+  ]
  },
  "511": {
   "club": "Toulouse",
