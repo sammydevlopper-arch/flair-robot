@@ -1,0 +1,68 @@
+{
+ "id": "quiz-4874eb4f02d5",
+ "key": "Quiz:quiz-qui_suis_je-11b5525f48",
+ "service": "uploadpost",
+ "request_id": "quiz-4874eb4f02d5",
+ "label": "Quiz qui suis je : Zlatan Ibrahimović",
+ "format": "Quiz",
+ "created": "2026-12-25T08:43:36+00:00",
+ "media": null,
+ "captions": {
+  "tiktok": "Interdit aux nouveaux fans. Qui suis-je ? ⚽\nQui suis-je ? 3 indices ? Arrête-toi dès que tu sais.\nTa réponse en commentaire 👇 (la réponse est à la fin)\n#football #foot #quizfoot #footquiz #leflairfoot\nPhoto : Colleen Sturtevant, CC BY-SA 4.0, Wikimedia Commons",
+  "youtube_title": "Interdit aux nouveaux fans. Qui suis-je ? ⚽ #shorts",
+  "youtube_description": "Interdit aux nouveaux fans. Qui suis-je ? ⚽\nQui suis-je ? 3 indices ? Arrête-toi dès que tu sais.\nÉcris ta réponse en commentaire avant la fin !\n\nLe Flair Foot : analyses foot et quiz chaque jour. Analyses complètes : lien en bio.\n\n#football #foot #quizfoot #footquiz #leflairfoot #shorts\nPhoto : Colleen Sturtevant, CC BY-SA 4.0, Wikimedia Commons",
+  "instagram": "Interdit aux nouveaux fans. Qui suis-je ? ⚽\nQui suis-je ? 3 indices ? Arrête-toi dès que tu sais.\n\nTa réponse en commentaire 👇\nAnalyses complètes : lien en bio.\n\n#football #foot #quizfoot #footquiz #leflairfoot\nPhoto : Colleen Sturtevant, CC BY-SA 4.0, Wikimedia Commons",
+  "facebook": "⚽ Interdit aux nouveaux fans. Qui suis-je ? ⚽\nQui suis-je ? 3 indices ? Arrête-toi dès que tu sais.\nÉcris ta réponse en commentaire, la réponse est à la fin !\n#football #foot #quizfoot #footquiz #leflairfoot\nPhoto : Colleen Sturtevant, CC BY-SA 4.0, Wikimedia Commons"
+ },
+ "matches": [
+  {
+   "id": "quiz-qui_suis_je-11b5525f48",
+   "utc": "2026-12-25T08:41:37+00:00"
+  }
+ ],
+ "corrections": [],
+ "ignored": [],
+ "posts": [
+  {
+   "platform": "tiktok",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.tiktok.com/@leflairfoot/video/7723159445647232270"
+  },
+  {
+   "platform": "youtube",
+   "name": "@leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.youtube.com/watch?v=bJjXA6hEpQc"
+  },
+  {
+   "platform": "instagram",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.instagram.com/reel/DhXYGYqz6nG/"
+  },
+  {
+   "platform": "facebook",
+   "name": "Josaphat Elegbede",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.facebook.com/reel/1584556317054737"
+  }
+ ],
+ "status": "termine",
+ "passes": 2,
+ "quiz": {
+  "type": "qui_suis_je",
+  "reponse": "Zlatan Ibrahimović",
+  "sources": [
+   "wikidata:Q46896"
+  ]
+ }
+}

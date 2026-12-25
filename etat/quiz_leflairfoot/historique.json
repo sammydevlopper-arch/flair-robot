@@ -36,6 +36,18 @@
    "reponse": "Jürgen Klinsmann, Willy Sagnol, Alexander Nübel",
    "accroche": "Seul un vrai vétéran du foot en citera un en dix secondes.",
    "video": "faite"
+  },
+  {
+   "id": "quiz-qui_suis_je-11b5525f48",
+   "date": "2026-12-25",
+   "quand": "2026-12-25T08:41:37+00:00",
+   "type": "qui_suis_je",
+   "cles": [
+    "Q46896"
+   ],
+   "reponse": "Zlatan Ibrahimović",
+   "accroche": "Interdit aux nouveaux fans. Qui suis-je ?",
+   "video": "faite"
   }
  ]
 }
