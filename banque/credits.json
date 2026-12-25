@@ -3662,8 +3662,16 @@
     "date": "2024-04-25"
    },
    {
-    "joueur": "Mohamed Bayo",
+    "joueur": "Nabil Bentaleb",
     "fichier": "2.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "Елена Рыбакова",
+    "page": "https://commons.wikimedia.org/wiki/File:Nabil_Bentaleb.jpg",
+    "date": "2018-10-01"
+   },
+   {
+    "joueur": "Mohamed Bayo",
+    "fichier": "3.webp",
     "licence": "Public domain",
     "auteur": "Fédération Guinéenne Football",
     "page": "https://commons.wikimedia.org/wiki/File:Mohamed_Bayo3.jpg",
@@ -3671,14 +3679,24 @@
    },
    {
     "joueur": "Nathan Ngoy",
-    "fichier": "3.webp",
+    "fichier": "4.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Nathan_Ngoy_USMNT_v_Belgium_Mar_28_2026-190_(cropped).jpg",
     "date": "2026-03-28"
+   },
+   {
+    "joueur": "Benjamin André",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 3.0",
+    "auteur": "S. Plaine",
+    "page": "https://commons.wikimedia.org/wiki/File:Rennes_-_Orl%C3%A9ans_20140706_-_Benjamin_Andr%C3%A9_bis.JPG",
+    "date": "2014-07-05"
    }
   ],
-  "sans_photo_libre": []
+  "sans_photo_libre": [
+   "Olivier Giroud"
+  ]
  },
  "522": {
   "club": "Nice",
@@ -3692,16 +3710,32 @@
     "date": "2026-03-28"
    },
    {
-    "joueur": "Morgan Sanson",
+    "joueur": "Mohamed Amoura",
     "fichier": "2.webp",
+    "licence": "CC BY 4.0",
+    "auteur": "SAMFOOTX",
+    "page": "https://commons.wikimedia.org/wiki/File:Mohammed_Amoura_training_against_Mozambique.png",
+    "date": "3/25/2025"
+   },
+   {
+    "joueur": "Morgan Sanson",
+    "fichier": "3.webp",
     "licence": "CC BY-SA 3.0",
     "auteur": "Steindy (talk) 22:57, 13 June 2013 (UTC)",
     "page": "https://commons.wikimedia.org/wiki/File:U-19_EC-Qualifikation_Austria_vs._France_2013-06-10_(132).jpg",
     "date": "2013-06-10"
    },
    {
+    "joueur": "Jonathan Clauss",
+    "fichier": "4.webp",
+    "licence": "CC0",
+    "auteur": "Paté kroute",
+    "page": "https://commons.wikimedia.org/wiki/File:Clauss_asse_ogcn_2425.png",
+    "date": "2025-03-01"
+   },
+   {
     "joueur": "Moïse Bombito",
-    "fichier": "3.webp",
+    "fichier": "5.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Moise_Bombito_Canada_v_Qatar_18_June_2026-156_(cropped).jpg",
@@ -3714,8 +3748,16 @@
   "club": "Olympique Lyon",
   "joueurs": [
    {
-    "joueur": "Loïs Openda",
+    "joueur": "Corentin Tolisso",
     "fichier": "1.webp",
+    "licence": "CC0",
+    "auteur": "Paté kroute",
+    "page": "https://commons.wikimedia.org/wiki/File:Tolisso_asse_ol_2425.png",
+    "date": "2025-04-20"
+   },
+   {
+    "joueur": "Loïs Openda",
+    "fichier": "2.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Lo%C3%AFs_Openda_USMNT_v_Belgium_Mar_28_2026-19_(cropped).jpg",
@@ -3723,7 +3765,7 @@
    },
    {
     "joueur": "Nicolás Tagliafico",
-    "fichier": "2.webp",
+    "fichier": "3.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Bryan Berlin",
     "page": "https://commons.wikimedia.org/wiki/File:Nicolas_Tagliafico_Argentina_v_Spain_19_July_2026-165.jpg",
@@ -3731,11 +3773,19 @@
    },
    {
     "joueur": "Pavel Sulc",
-    "fichier": "3.webp",
+    "fichier": "4.webp",
     "licence": "CC BY-SA 4.0",
     "auteur": "Patourek",
     "page": "https://commons.wikimedia.org/wiki/File:Pavel_%C5%A0ulc_(cropped).jpg",
     "date": "2019-05-12"
+   },
+   {
+    "joueur": "Moussa Niakhaté",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Moussa_Niakhate_France_v_Senegal_16_June_2026-343.jpg",
+    "date": "2026-06-16"
    }
   ],
   "sans_photo_libre": []
@@ -3766,6 +3816,22 @@
     "auteur": "Paté kroute",
     "page": "https://commons.wikimedia.org/wiki/File:Kvaratskhelia_asse_psg_2425.png",
     "date": "2025-03-30"
+   },
+   {
+    "joueur": "Désiré Doué",
+    "fichier": "4.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Desire_Doue_France_v_Norway_26_June_26-032.jpg",
+    "date": "2026-06-26"
+   },
+   {
+    "joueur": "Achraf Hakimi",
+    "fichier": "5.webp",
+    "licence": "CC BY-SA 4.0",
+    "auteur": "Bryan Berlin",
+    "page": "https://commons.wikimedia.org/wiki/File:Achraf_Hakimi_Morocco_v_Norway_7_June_2026-16.jpg",
+    "date": "2026-06-07"
    }
   ],
   "sans_photo_libre": []
