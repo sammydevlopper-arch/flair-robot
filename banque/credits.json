@@ -4020,12 +4020,12 @@
   "club": "Le Havre",
   "joueurs": [
    {
-    "joueur": "Mbwana Samatta",
+    "joueur": "Ayumu Seko 67",
     "fichier": "1.webp",
-    "licence": "CC BY-SA 4.0",
-    "auteur": "Werner100359",
-    "page": "https://commons.wikimedia.org/wiki/File:FC_Salzburg_gegen_KRC_Genk_(UEFA_Championsleague_17._September_2019)_11_(cropped).jpg",
-    "date": "2019-09-17"
+    "licence": "CC BY 4.0",
+    "auteur": "Keiteay",
+    "page": "https://commons.wikimedia.org/wiki/File:Ayumu_Seko_Japan_2025_(cropped).jpg",
+    "date": "2025-09-09"
    },
    {
     "joueur": "Amir Richardson",
@@ -4036,8 +4036,16 @@
     "date": "2023-09-12"
    },
    {
-    "joueur": "Junior Mwanga",
+    "joueur": "Josh Maja",
     "fichier": "3.webp",
+    "licence": "CC0",
+    "auteur": "Timmy96",
+    "page": "https://commons.wikimedia.org/wiki/File:Josh_Maja_04102025_(1).jpg",
+    "date": "2025-10-04"
+   },
+   {
+    "joueur": "Junior Mwanga",
+    "fichier": "4.webp",
     "licence": "CC0",
     "auteur": "Paté kroute",
     "page": "https://commons.wikimedia.org/wiki/File:Mwanga_asse_rcsa_2425.jpg",
@@ -4045,6 +4053,7 @@
    }
   ],
   "sans_photo_libre": [
+   "Mbwana Samatta",
    "Rayan Fofana",
    "Kaito Mizuta",
    "Sota Nakamura",
@@ -4082,10 +4091,12 @@
    }
   ],
   "sans_photo_libre": [
-   "Jean Vercruysse",
+   "Louis Mafouta",
    "Enzo Vagner",
    "William Harhouz",
    "Edwin Quarshie",
+   "Dame Guèye",
+   "Erwan Colas",
    "Milan Robin",
    "Alexandre Lauray"
   ]

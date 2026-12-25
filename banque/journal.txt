@@ -1095,3 +1095,12 @@
 03:04:50       Wikimedia 429, attente 15 s
 03:05:39       Wikimedia 429, attente 21 s
 03:07:39   Angers SCO : 4 photos (180 s)
+03:07:55       Wikimedia 429, attente 15 s
+03:08:44       Wikimedia 429, attente 16 s
+03:09:33       Wikimedia 429, attente 27 s
+03:10:40   Le Havre : 4 photos (179 s)
+03:10:52       Wikimedia 429, attente 15 s
+03:11:41       Wikimedia 429, attente 19 s
+03:13:46   Le Mans : 3 photos (186 s)
+03:13:46   RC Lens : 5 photos (0 s)
+03:13:46   Monaco : 5 photos (0 s)
