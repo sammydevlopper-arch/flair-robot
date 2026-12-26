@@ -30,12 +30,19 @@ RACINE = Path(__file__).resolve().parent
 # Réglages propres au 2e compte, posés AVANT de charger le robot (config lit l'environnement au chargement).
 os.environ["FLAIR_ETAT"] = "etat/statterrain/publications"
 os.environ["FLAIR_HANDLE"] = os.environ.get("HANDLE_2E") or "@statterrain"
-os.environ["UPLOADPOST_PROFIL"] = os.environ.get("STAT_UPLOADPOST_PROFIL") or "statterrain"
-os.environ["UPLOADPOST_PAGE_FB"] = os.environ.get("STAT_UPLOADPOST_PAGE_FB") or ""
+# Les comptes Stat Terrain sont reliés au profil Upload-Post « default » (vérifié le 26 déc. : TikTok, YouTube et
+# la page Facebook Stat Terrain, aucune autre page visible). Les variables GitHub peuvent changer ces valeurs.
+os.environ["UPLOADPOST_PROFIL"] = os.environ.get("STAT_UPLOADPOST_PROFIL") or "default"
+os.environ["UPLOADPOST_PAGE_FB"] = os.environ.get("STAT_UPLOADPOST_PAGE_FB") or "1585626201296776"
 # Choix de Jos (26 déc.) : TikTok, YouTube et Facebook d'abord. Pour ajouter Instagram plus tard, régler la variable
 # GitHub STAT_UPLOADPOST_RESEAUX à « tiktok,youtube,facebook,instagram ».
 os.environ["UPLOADPOST_RESEAUX"] = os.environ.get("STAT_UPLOADPOST_RESEAUX") or "tiktok,youtube,facebook"
-os.environ["FLAIR_TEST_PRIVE"] = os.environ.get("STAT_TEST_PRIVE") or "non"
+# --essai-prive : envoi d'essai PRIVÉ seulement (TikTok visible par Jos seul, YouTube en privé, rien sur Facebook).
+ESSAI_PRIVE = "--essai-prive" in sys.argv
+if ESSAI_PRIVE:
+    sys.argv.remove("--essai-prive")
+    os.environ["STAT_PUBLICATION"] = "oui"
+os.environ["FLAIR_TEST_PRIVE"] = "oui" if ESSAI_PRIVE else (os.environ.get("STAT_TEST_PRIVE") or "non")
 os.environ["FLAIR_PUBLIEUR"] = "uploadpost"
 
 sys.path.insert(0, str(RACINE))
