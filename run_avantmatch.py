@@ -158,6 +158,8 @@ def solde_elevenlabs() -> dict | None:
 
 
 def choisir_voix(nb_car: int, notes: list[str]) -> str:
+    # Choix de Jos (26 déc. 2026) : Stat Terrain garde la voix gratuite Henri (Edge fr-FR-HenriNeural).
+    # ElevenLabs seulement si la variable AVANT_VOIX vaut « elevenlabs » (rien ne la règle aujourd'hui).
     voulu = (os.environ.get("AVANT_VOIX") or "henri").strip().lower()
     v2 = (os.environ.get("ELEVENLABS_VOICE_ID_2") or "").strip()
     if voulu != "elevenlabs":
