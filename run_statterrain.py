@@ -142,7 +142,12 @@ def main() -> None:
     print(f"Programme du {jour} :", " | ".join(f"{i + 1}. {CRENEAUX[i]} UTC {f}{' ' + l if l else ''}" for i, (f, l) in enumerate(prog)) or "rien (aucun match)", flush=True)
     if a.creneau == "programme":
         return
-    i = creneau_actuel() if a.creneau == "auto" else int(a.creneau) - 1
+    if a.creneau == "auto":
+        i = creneau_actuel()
+    elif a.creneau.isdigit():
+        i = int(a.creneau) - 1
+    else:  # un format (ex. « match ») : le créneau de ce format dans le programme du jour
+        i = next((k for k, (f, _) in enumerate(prog) if f == a.creneau), -1)
     if not 0 <= i < len(prog):
         print("Pas de vidéo à ce créneau.")
         return
