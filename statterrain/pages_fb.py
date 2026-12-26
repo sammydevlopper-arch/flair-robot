@@ -8,7 +8,9 @@ import requests
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from pipeline import config, uploadpost  # noqa: E402
 
-PROFIL = os.environ.get("STAT_UPLOADPOST_PROFIL") or "statterrain"
+_txt = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "comptes.txt")).read()
+PROFIL = (_txt.split("profil=")[1].split()[0] if "profil=" in _txt else None) or os.environ.get("STAT_UPLOADPOST_PROFIL") or "statterrain"
+print("Profil lu :", PROFIL)
 prof = next((p for p in uploadpost.profiles() if p.get("username") == PROFIL), None)
 if not prof:
     noms = [p.get("username") or "" for p in uploadpost.profiles()]
