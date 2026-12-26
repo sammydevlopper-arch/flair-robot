@@ -11,7 +11,9 @@ from pipeline import config, uploadpost  # noqa: E402
 PROFIL = os.environ.get("STAT_UPLOADPOST_PROFIL") or "statterrain"
 prof = next((p for p in uploadpost.profiles() if p.get("username") == PROFIL), None)
 if not prof:
-    sys.exit(f"Profil {PROFIL} introuvable chez Upload-Post.")
+    noms = [p.get("username") or "" for p in uploadpost.profiles()]
+    proches = [n for n in noms if "stat" in n.lower() or "terrain" in n.lower()]
+    sys.exit(f"Profil {PROFIL} introuvable chez Upload-Post. Profils proches : {proches or 'aucun'} ; {len(noms)} profil(s) en tout.")
 soc = prof.get("social_accounts") or {}
 for net in ("tiktok", "youtube", "facebook", "instagram"):
     acc = soc.get(net)
