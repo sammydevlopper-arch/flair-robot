@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from pipeline import checks, config, postiz, publisher
+from pipeline import checks, config, postiz, publisher, uploadpost
 
 CAPS = {"tiktok": "Arsenal favori ?\nMon verdict : Arsenal gagne.\n#football", "youtube_title":
         "Arsenal – Man United : 3 raisons et mon verdict ⚽ #shorts", "youtube_description":
@@ -374,6 +374,96 @@ class UploadPostTest(Base):
             r = self.publish()
         self.assertFalse(r["ok"])
         self.assertIn("introuvable", r["message"])
+
+    # ---- limite quotidienne YouTube d'Upload-Post (mail du 22 déc. 2026)
+    LIMITE = ("YouTube's daily upload limit for Upload-Post's Google Cloud project has been reached. "
+              "It resets at midnight Pacific Time ({reset} 08:00 UTC).")
+
+    def _quota(self, rec, rid=None, reset="2099-01-01"):
+        ok = [res(n, True, "completed", post_url="u") for n in ("tiktok", "instagram", "facebook")]
+        self.up.status[rid or rec["request_id"]] = {"status": "completed", "results": ok + [
+            res("youtube", False, "failed", error=self.LIMITE.format(reset=reset))]}
+
+    def _at(self, t):
+        return mock.patch("pipeline.publisher._now", lambda: t)
+
+    def test_limit_reset_parsed_from_message(self):
+        now = dt.datetime(2026, 12, 22, 23, 16, tzinfo=dt.timezone.utc)
+        t = uploadpost.limit_reset(self.LIMITE.format(reset="2026-12-23"), now)
+        self.assertEqual(t, dt.datetime(2026, 12, 23, 8, 10, tzinfo=dt.timezone.utc))
+        self.assertEqual(uploadpost.limit_reset("quota exceeded", now),
+                         dt.datetime(2026, 12, 23, 8, 10, tzinfo=dt.timezone.utc))
+        self.assertTrue(uploadpost.daily_limit(self.LIMITE))
+        self.assertFalse(uploadpost.daily_limit("Upload timed out"))
+
+    def test_bilan_waits_for_reset_then_one_retry(self):
+        t0 = dt.datetime.now(dt.timezone.utc)
+        reset = (t0 + dt.timedelta(hours=9)).replace(minute=0, second=0, microsecond=0)
+        msg_reset = reset.strftime("%Y-%m-%d")
+        rec = self.publish(fmt="Bilan")["record"]
+        self.up.status[rec["request_id"]] = {"status": "completed", "results": [
+            res(n, True, "completed", post_url="u") for n in ("tiktok", "instagram", "facebook")] + [
+            res("youtube", False, "failed", error=f"daily upload limit reached ({msg_reset} {reset:%H:%M} UTC)")]}
+        publisher.verify_all()
+        self.assertEqual(self.up.retries, [])                      # pas d'essai inutile la nuit
+        self.assertTrue(any("Un seul nouvel essai" in t for t in self.sent))
+        for _ in range(3):                                         # contrôles de la nuit : rien ne bouge
+            with self._at(reset - dt.timedelta(minutes=30)):
+                publisher.verify_all()
+        self.assertEqual(self.up.retries, [])
+        with self._at(reset + dt.timedelta(minutes=15)):           # après la remise à zéro : 1 essai
+            publisher.verify_all()
+        self.assertEqual(self.up.retries, [{"request_id": rec["request_id"]}])
+        self.up.status["retry1"] = {"status": "completed", "results": [res("youtube", True, "completed", post_url="y")]}
+        with self._at(reset + dt.timedelta(minutes=20)):
+            stats = publisher.verify_all()
+        self.assertEqual(stats["termines"], 1)
+        self.assertIn("4/4", self.sent[-1])
+
+    def test_limit_again_after_reset_stops(self):
+        rec = self.publish(fmt="Bilan")["record"]
+        reset = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=2)).replace(second=0, microsecond=0)
+        err = f"daily upload limit ({reset:%Y-%m-%d %H:%M} UTC)"
+        self.up.status[rec["request_id"]] = {"status": "completed", "results": [
+            res(n, True, "completed", post_url="u") for n in ("tiktok", "instagram", "facebook")] + [
+            res("youtube", False, "failed", error=err)]}
+        publisher.verify_all()
+        later = reset + dt.timedelta(minutes=15)
+        with self._at(later):
+            publisher.verify_all()
+        self.up.status["retry1"] = {"status": "completed", "results": [res("youtube", False, "failed", error=err)]}
+        with self._at(later + dt.timedelta(minutes=5)):
+            publisher.verify_all()
+        self.assertEqual(len(self.up.retries), 1)                  # un seul essai, jamais plus
+        self.assertTrue(any("encore atteinte" in t for t in self.sent))
+        self.assertIn("3/4", self.sent[-1])
+
+    def test_analysis_not_retried_after_kickoff(self):
+        rec = self.publish(m=match(hours=5))["record"]             # le match commence avant la remise à zéro
+        self._quota(rec, reset="2099-01-01")
+        publisher.verify_all()
+        self.assertEqual(self.up.retries, [])
+        self.assertTrue(any("trop tard" in t for t in self.sent))
+        self.assertIn("3/4", self.sent[-1])
+
+    def test_quiz_waits_for_reset(self):
+        rec = self.publish(fmt="Quiz", m={**match(), "utc": dt.datetime.now(dt.timezone.utc).isoformat()})["record"]
+        reset = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=10)).replace(second=0, microsecond=0)
+        self.up.status[rec["request_id"]] = {"status": "completed", "results": [
+            res(n, True, "completed", post_url="u") for n in ("tiktok", "instagram", "facebook")] + [
+            res("youtube", False, "failed", error=f"daily upload limit ({reset:%Y-%m-%d %H:%M} UTC)")]}
+        publisher.verify_all()
+        self.assertEqual(self.up.retries, [])
+        with self._at(reset + dt.timedelta(minutes=15)):
+            publisher.verify_all()
+        self.assertEqual(len(self.up.retries), 1)
+
+    def test_old_bilan_not_retried(self):
+        rec = self.publish(fmt="Bilan")["record"]
+        self._quota(rec, reset="2099-01-01")                       # remise à zéro trop lointaine
+        publisher.verify_all()
+        self.assertEqual(self.up.retries, [])
+        self.assertTrue(any("trop tard" in t for t in self.sent))
 
 
 class ScriptChecksTest(unittest.TestCase):

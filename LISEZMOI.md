@@ -99,7 +99,7 @@ Onglet **Variables** (pas secrètes) :
 | `UPLOADPOST_PAGE_FB` | facultatif | identifiant de la Page Facebook, si plusieurs Pages sont reliées |
 | `FLAIR_LABEL_IA` | `oui` (par défaut) ou `non` | mention « créé avec l'IA » (voix de synthèse) sur TikTok, YouTube, Instagram, Facebook |
 | `FLAIR_MIN_AVANT_MATCH` | `30` (par défaut) | plus de publication si le match commence dans moins de 30 minutes |
-| `FLAIR_ESSAIS` | `2` (par défaut) | nouveaux essais quand un réseau échoue (jamais après un refus pour spam de TikTok) |
+| `FLAIR_ESSAIS` | `2` (par défaut) | nouveaux essais quand un réseau échoue (jamais après un refus pour spam de TikTok) ; si YouTube refuse pour sa limite quotidienne (partagée par tous les clients d'Upload-Post), un seul essai après la remise à zéro (vers 9h10 à Cotonou), seulement pour un Bilan ou un quiz de moins de 36 h, ou une analyse dont le match n'a pas commencé |
 | `FLAIR_PUBLIEUR` | `uploadpost` (par défaut) ou `postiz` | passer sur Postiz en secours (il faut alors `POSTIZ_API_KEY` et `POSTIZ_CANAUX`) |
 
 Pour vérifier le profil et les comptes : onglet **Actions → Upload-Post - mes comptes → Run workflow**.
