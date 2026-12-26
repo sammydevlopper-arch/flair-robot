@@ -32,7 +32,9 @@ os.environ["FLAIR_ETAT"] = "etat/statterrain/publications"
 os.environ["FLAIR_HANDLE"] = os.environ.get("HANDLE_2E") or "@statterrain"
 os.environ["UPLOADPOST_PROFIL"] = os.environ.get("STAT_UPLOADPOST_PROFIL") or "statterrain"
 os.environ["UPLOADPOST_PAGE_FB"] = os.environ.get("STAT_UPLOADPOST_PAGE_FB") or ""
-os.environ["UPLOADPOST_RESEAUX"] = os.environ.get("STAT_UPLOADPOST_RESEAUX") or ""
+# Choix de Jos (26 déc.) : TikTok, YouTube et Facebook d'abord. Pour ajouter Instagram plus tard, régler la variable
+# GitHub STAT_UPLOADPOST_RESEAUX à « tiktok,youtube,facebook,instagram ».
+os.environ["UPLOADPOST_RESEAUX"] = os.environ.get("STAT_UPLOADPOST_RESEAUX") or "tiktok,youtube,facebook"
 os.environ["FLAIR_TEST_PRIVE"] = os.environ.get("STAT_TEST_PRIVE") or "non"
 os.environ["FLAIR_PUBLIEUR"] = "uploadpost"
 
