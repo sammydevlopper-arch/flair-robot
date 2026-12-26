@@ -90,7 +90,7 @@ jobs:
           git config user.name "robot-statterrain"
           git config user.email "robot-statterrain@users.noreply.github.com"
           mkdir -p statterrain/apercus && cp out/statterrain/*_planche.jpg statterrain/apercus/ 2>/dev/null || true
-          git add etat/statterrain statterrain/apercus 2>/dev/null || true
+          for d in etat/statterrain statterrain/apercus; do [ -e "$d" ] && git add "$d"; done
           if git diff --cached --quiet; then echo "Rien à enregistrer"; exit 0; fi
           git commit -m "Stat Terrain : traces du créneau [skip ci]"
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
