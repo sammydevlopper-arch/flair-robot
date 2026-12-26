@@ -29,6 +29,7 @@ def main() -> None:
     ap.add_argument("--jours", type=int, default=7, help="nombre de jours couverts (7 = bilan de la semaine, 1 = la veille)")
     ap.add_argument("--handle", default=os.environ.get("HANDLE_2E") or "@statterrain")
     ap.add_argument("--marque", default=os.environ.get("MARQUE_2E") or "Stat Terrain")
+    ap.add_argument("--avis-dossier", help="dossier des avis publiés (*.json) ; défaut : avis de toutes les vidéos avant-match")
     ap.add_argument("--essai", help="code ligue : essai du montage sur la dernière journée jouée, avis fictifs (jamais publié)")
     a = ap.parse_args()
     jour = dt.date.fromisoformat(a.date) if a.date else dt.date.today() - dt.timedelta(days=1)
@@ -45,7 +46,7 @@ def main() -> None:
             h, aw = m["homeTeam"].get("shortName"), m["awayTeam"].get("shortName")
             txt = textes.get(v) or {"nonperd_home": f"{h} ne perd pas", "gagne_away": f"{aw} gagne", "marque_home": f"{h} marque au moins un but"}[v]
             avis.append({"match_id": m["id"], "date": m["utcDate"], "avis": txt, "verif": v})
-    for f in ([] if a.essai else sorted((config.ROOT / "avantmatch" / "sorties").glob("*/avis.json"))):
+    for f in ([] if a.essai else (sorted((config.ROOT / a.avis_dossier).glob("*.json")) if a.avis_dossier else sorted((config.ROOT / "avantmatch" / "sorties").glob("*/avis.json")))):
         for x in json.loads(f.read_text(encoding="utf-8")):
             dj = dt.date.fromisoformat(x["date"][:10])
             if jour - dt.timedelta(days=a.jours - 1) <= dj <= jour and (x["match_id"], x["avis"]) not in vus:

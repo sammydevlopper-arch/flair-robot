@@ -192,6 +192,7 @@ def main() -> None:
     ap.add_argument("--marque", default=os.environ.get("MARQUE_2E") or "Stat Terrain")
     ap.add_argument("--handle", default=os.environ.get("HANDLE_2E") or "@statterrain")
     ap.add_argument("--theme", default=os.environ.get("AVANT_THEME") or "terrain", help="palette : terrain, braise, violet (modele = l'ancienne)")
+    ap.add_argument("--apres-minutes", type=int, help="ne garder que les matchs qui commencent dans plus de N minutes")
     ap.add_argument("--apercu", help="liste de palettes séparées par des virgules : images clés seulement, pas de vidéo")
     a = ap.parse_args()
 
@@ -202,6 +203,9 @@ def main() -> None:
     else:
         jour = jour or dt.date.today()
         ms = am.matchs_date(jour, [a.ligue] if a.format == "soiree" else None)
+    if a.apres_minutes is not None:  # publication du jour : pas de match déjà commencé ou trop proche
+        limite = dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=a.apres_minutes)
+        ms = [m for m in ms if dt.datetime.fromisoformat(m["utc"].replace("Z", "+00:00")) > limite]
     if not ms:
         raise SystemExit("Aucun match à venir trouvé pour cette demande.")
     ligue = am.NOMS_LIGUE.get(a.ligue, a.ligue) if a.format in ("journee", "soiree") else ""

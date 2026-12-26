@@ -1,0 +1,96 @@
+# Stat Terrain (2e compte) : une vidéo par créneau, 5 créneaux par jour au plus.
+# Programme du jour : run_statterrain.py (soirée de la 1re grande ligue, chocs, 2e ligue, pièges, le match du jour ;
+# le lundi, bilan de la semaine en premier). Voix : Henri (gratuite).
+# Envoi au profil Upload-Post « statterrain » SEULEMENT si la variable STAT_PUBLICATION vaut « oui ».
+# STAT_TEST_PRIVE = oui : envoi privé pour vérifier (TikTok moi seul, YouTube privé).
+# Les horaires automatiques ne marchent que depuis la branche principale (main).
+name: Stat Terrain - vidéos du jour
+
+on:
+  schedule:
+    - cron: "30 7,9,11,13,15 * * *"   # 8h30, 10h30, 12h30, 14h30 et 16h30 à Cotonou
+  workflow_dispatch:
+    inputs:
+      creneau:
+        description: "Créneau 1 à 5 (vide = celui de l'heure), ou « programme » pour voir le programme"
+        required: false
+      date:
+        description: "Date AAAA-MM-JJ (vide = aujourd'hui)"
+        required: false
+  push:                                 # essai sans envoi, depuis la branche de travail
+    branches: [claude/project-thread-9295jb]
+    paths: [statterrain/lancer.txt]
+
+concurrency:
+  group: statterrain
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Installer ffmpeg et les polices
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - name: Installer le moteur vidéo
+        working-directory: engine
+        run: npm ci --no-audit --no-fund
+      - name: Installer le robot
+        run: pip install -r requirements.txt
+      - name: Fabriquer et envoyer la vidéo du créneau
+        env:
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          UPLOADPOST_API_KEY: ${{ secrets.UPLOADPOST_API_KEY }}
+          UPLOADPOST_API_URL: ${{ vars.UPLOADPOST_API_URL }}
+          STAT_UPLOADPOST_PROFIL: ${{ vars.STAT_UPLOADPOST_PROFIL }}
+          STAT_UPLOADPOST_PAGE_FB: ${{ vars.STAT_UPLOADPOST_PAGE_FB }}
+          STAT_UPLOADPOST_RESEAUX: ${{ vars.STAT_UPLOADPOST_RESEAUX }}
+          STAT_PUBLICATION: ${{ github.event_name == 'push' && 'non' || vars.STAT_PUBLICATION }}
+          STAT_TEST_PRIVE: ${{ vars.STAT_TEST_PRIVE }}
+          FLAIR_LABEL_IA: "oui"
+          QUIZ_TTS: edge
+          QUIZ_VOIX_EDGE: fr-FR-HenriNeural
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            # essai : chaque ligne de statterrain/lancer.txt = des options de run_statterrain.py ; rien n'est envoyé
+            grep -v '^\s*\(#\|$\)' statterrain/lancer.txt | while read -r O; do python run_statterrain.py $O < /dev/null || echo "échec : $O"; done
+          else
+            ARGS=""
+            [ -n "${{ github.event.inputs.creneau }}" ] && ARGS="$ARGS --creneau ${{ github.event.inputs.creneau }}"
+            [ -n "${{ github.event.inputs.date }}" ] && ARGS="$ARGS --date ${{ github.event.inputs.date }}"
+            python run_statterrain.py $ARGS
+          fi
+      - name: Images de contrôle
+        run: |
+          for f in out/statterrain/*.mp4; do [ -f "$f" ] && ffmpeg -v error -y -i "$f" -vf "fps=1,scale=270:-1,tile=8x5" -frames:v 1 "${f%.mp4}_planche.jpg" || true; done
+      - name: Garder la vidéo 7 jours (onglet Actions)
+        uses: actions/upload-artifact@v4
+        with:
+          name: statterrain-${{ github.run_id }}
+          path: out/statterrain/
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Enregistrer les traces (envois et avis publiés, sans les vidéos)
+        run: |
+          git config user.name "robot-statterrain"
+          git config user.email "robot-statterrain@users.noreply.github.com"
+          mkdir -p statterrain/apercus && cp out/statterrain/*_planche.jpg statterrain/apercus/ 2>/dev/null || true
+          git add etat/statterrain statterrain/apercus 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Rien à enregistrer"; exit 0; fi
+          git commit -m "Stat Terrain : traces du créneau [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
