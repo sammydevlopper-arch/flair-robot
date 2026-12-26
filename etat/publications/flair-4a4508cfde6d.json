@@ -1,0 +1,77 @@
+{
+ "id": "flair-4a4508cfde6d",
+ "key": "Rapid:560702,560705,560707,560709,560710",
+ "service": "uploadpost",
+ "request_id": "flair-4a4508cfde6d",
+ "label": "Rapid (matchs du jour)",
+ "format": "Rapid",
+ "created": "2026-12-26T08:38:23+00:00",
+ "media": null,
+ "captions": {
+  "tiktok": "Les matchs du jour, mon avis en 30 secondes ⏱️\n• Newcastle – Man City : Newcastle ne perd pas\n• Tottenham – Bournemouth : Match nul\n• Hull City – Liverpool : Hull ne perd pas\n• Aston Villa – Leeds United : Villa ne perd pas\n• Everton – Sunderland : Match nul\nD'accord ou pas ? 👇\n#football #foot #analysefoot #matchsdujour",
+  "youtube_title": "Les gros matchs du jour : mon avis en 30 secondes ⚽ #shorts",
+  "youtube_description": "• Newcastle – Man City : Newcastle ne perd pas\n• Tottenham – Bournemouth : Match nul\n• Hull City – Liverpool : Hull ne perd pas\n• Aston Villa – Leeds United : Villa ne perd pas\n• Everton – Sunderland : Match nul\n\nTon avis en commentaire !\n\n#football #foot #analysefoot #matchsdujour #shorts",
+  "instagram": "Les matchs du jour en 30 secondes ⏱️\n• Newcastle – Man City : Newcastle ne perd pas\n• Tottenham – Bournemouth : Match nul\n• Hull City – Liverpool : Hull ne perd pas\n• Aston Villa – Leeds United : Villa ne perd pas\n• Everton – Sunderland : Match nul\n\nTon avis en commentaire 👇\n\n#football #foot #analysefoot #matchsdujour",
+  "facebook": "⚽ Les matchs du jour, mon avis :\n• Newcastle – Man City : Newcastle ne perd pas\n• Tottenham – Bournemouth : Match nul\n• Hull City – Liverpool : Hull ne perd pas\n• Aston Villa – Leeds United : Villa ne perd pas\n• Everton – Sunderland : Match nul\nEt toi ?\n#football #foot #analysefoot #matchsdujour"
+ },
+ "matches": [
+  {
+   "id": 560707,
+   "utc": "2026-12-26T20:00:00+00:00"
+  },
+  {
+   "id": 560709,
+   "utc": "2026-12-26T15:00:00+00:00"
+  },
+  {
+   "id": 560710,
+   "utc": "2026-12-26T17:30:00+00:00"
+  },
+  {
+   "id": 560702,
+   "utc": "2026-12-26T12:30:00+00:00"
+  },
+  {
+   "id": 560705,
+   "utc": "2026-12-26T15:00:00+00:00"
+  }
+ ],
+ "corrections": [],
+ "ignored": [],
+ "posts": [
+  {
+   "platform": "tiktok",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.tiktok.com/@leflairfoot/video/7723529238824979726"
+  },
+  {
+   "platform": "youtube",
+   "name": "@leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.youtube.com/watch?v=rBHrBK7O4wA"
+  },
+  {
+   "platform": "instagram",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.instagram.com/reel/DhZ8YNSg67r/"
+  },
+  {
+   "platform": "facebook",
+   "name": "Josaphat Elegbede",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.facebook.com/reel/1963790624980891"
+  }
+ ],
+ "status": "termine",
+ "passes": 2
+}

@@ -1,0 +1,112 @@
+{
+ "id": "flair-02c7fff827e6",
+ "key": "Match:560707",
+ "service": "uploadpost",
+ "request_id": "flair-02c7fff827e6",
+ "label": "Newcastle – Man City (Match)",
+ "format": "Match",
+ "created": "2026-12-26T08:37:23+00:00",
+ "media": null,
+ "captions": {
+  "tiktok": "City n'a gagné que 2 de ses 9 derniers matchs de championnat : Newcastle va tenir.\nMon verdict : Newcastle ne perd pas. Et toi ? Ton score en commentaire 👇\n#football #foot #analysefoot #premierleague #newcastle #mancity",
+  "youtube_title": "Newcastle – Man City : 3 raisons et mon verdict ⚽ #shorts",
+  "youtube_description": "City n'a gagné que 2 de ses 9 derniers matchs de championnat : Newcastle va tenir.\n\nLe Flair Foot analyse les gros matchs en moins d'une minute : forme, absents, points forts, verdict.\nTon score en commentaire !\n\n#football #foot #analysefoot #premierleague #newcastle #mancity #shorts",
+  "instagram": "City n'a gagné que 2 de ses 9 derniers matchs de championnat : Newcastle va tenir.\n\nMon verdict : Newcastle ne perd pas.\nTon score en commentaire 👇\nToutes les analyses : lien en bio.\n\n#football #foot #analysefoot #premierleague #newcastle #mancity",
+  "facebook": "⚽ Newcastle – Man City\nCity n'a gagné que 2 de ses 9 derniers matchs de championnat : Newcastle va tenir.\nMon verdict : Newcastle ne perd pas. Et toi, tu vois quel score ?\n#football #foot #analysefoot #premierleague #newcastle #mancity"
+ },
+ "matches": [
+  {
+   "id": 560707,
+   "utc": "2026-12-26T20:00:00+00:00"
+  }
+ ],
+ "corrections": [],
+ "ignored": [],
+ "posts": [
+  {
+   "platform": "tiktok",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.tiktok.com/@leflairfoot/video/7723529039322959118"
+  },
+  {
+   "platform": "youtube",
+   "name": "@leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.youtube.com/watch?v=QsD8GYwUW-8"
+  },
+  {
+   "platform": "instagram",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.instagram.com/reel/DhZ8OlyN3OH/"
+  },
+  {
+   "platform": "facebook",
+   "name": "Josaphat Elegbede",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.facebook.com/reel/1182787034730811"
+  }
+ ],
+ "status": "termine",
+ "passes": 2,
+ "match_info": {
+  "home": {
+   "id": 67,
+   "name": "Newcastle United FC",
+   "short": "Newcastle",
+   "tla": "NEW",
+   "position": 8,
+   "points": 25,
+   "played": 16,
+   "form": "VVDVV"
+  },
+  "away": {
+   "id": 65,
+   "name": "Manchester City FC",
+   "short": "Man City",
+   "tla": "MCI",
+   "position": 2,
+   "points": 31,
+   "played": 16,
+   "form": "VNDNV"
+  },
+  "competition": "PL"
+ },
+ "prediction": {
+  "outcome": "home_or_draw",
+  "lines": [
+   "NEWCASTLE",
+   "NE PERD PAS",
+   "HAALAND À SURVEILLER"
+  ],
+  "home": {
+   "id": 67,
+   "name": "Newcastle United FC",
+   "short": "Newcastle",
+   "tla": "NEW",
+   "position": 8,
+   "points": 25,
+   "played": 16,
+   "form": "VVDVV"
+  },
+  "away": {
+   "id": 65,
+   "name": "Manchester City FC",
+   "short": "Man City",
+   "tla": "MCI",
+   "position": 2,
+   "points": 31,
+   "played": 16,
+   "form": "VNDNV"
+  }
+ }
+}
