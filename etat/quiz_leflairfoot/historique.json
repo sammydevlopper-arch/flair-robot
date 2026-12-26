@@ -62,6 +62,21 @@
    "reponse": "Uruguay / Liverpool / Flórián Albert",
    "accroche": "Interdit aux nouveaux fans. Quiz histoire du foot, trois questions.",
    "video": "faite"
+  },
+  {
+   "id": "quiz-trois_clubs-2e40f9c420",
+   "date": "2026-12-26",
+   "quand": "2026-12-26T15:26:40+00:00",
+   "type": "trois_clubs",
+   "cles": [
+    "trio:Q8682-Q7156-Q631",
+    "Q529207",
+    "Q1255625",
+    "Q483145"
+   ],
+   "reponse": "Ronaldo, Samuel Eto'o, Luís Figo",
+   "accroche": "Les anciens le connaissent. Trois clubs, un joueur. Et toi ?",
+   "video": "faite"
   }
  ]
 }
