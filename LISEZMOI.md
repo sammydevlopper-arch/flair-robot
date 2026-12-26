@@ -184,8 +184,8 @@ Deux fois par jour (7h30 et 19h30 à Cotonou), le robot lit, sans rien payer ni 
 - OpenRouter : solde restant et jours d'usage au rythme actuel (alerte sous 3 $ ou sous 7 jours) ;
 - ElevenLabs : caractères restants (alerte sous 20 %), paiement raté, prochain paiement à J-3, J-1 et le jour même ;
 - Upload-Post : offre toujours payante, envois restants (alerte sous 15 %), rappel de renouvellement à J-3, J-1
-  et le jour même. L'API d'Upload-Post ne donne pas la date : elle est estimée d'après le jour du mois de ton
-  paiement (variable `UPLOADPOST_JOUR_RENOUVELLEMENT`, 22 par défaut) ;
+  et le jour même. L'API d'Upload-Post ne donne pas la date : le robot prend le 21 de chaque mois, la date de
+  renouvellement annoncée par Link (variable `UPLOADPOST_JOUR_RENOUVELLEMENT`, 21 par défaut) ;
 - football-data.org : la clé marche encore ;
 - GitHub : workflow désactivé, passage qui n'a pas tourné, pannes des dernières 24 h.
 

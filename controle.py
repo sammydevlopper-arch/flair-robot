@@ -10,7 +10,7 @@ Ce qui est lu chaque matin (lectures seules, rien n'est payé ni publié) :
   - Upload-Post (publication) : offre en cours et envois restants.
       GET https://api.upload-post.com/api/uploadposts/me
       L'API ne donne PAS la date de renouvellement : rappel par date (variable
-      UPLOADPOST_JOUR_RENOUVELLEMENT, jour du mois, 22 par défaut = jour du paiement du 22 déc. 2026).
+      UPLOADPOST_JOUR_RENOUVELLEMENT, jour du mois, 21 par défaut : Link annonce le renouvellement le 21 janv.).
   - football-data.org : la clé marche encore.
   - GitHub : workflows désactivés, passages qui n'ont pas tourné, pannes des dernières 24 h.
 
@@ -246,12 +246,12 @@ def uploadpost(etat: Etat, maintenant: dt.datetime):
         print("[controle] Upload-Post : lu")
 
     try:
-        jour = int(os.environ.get("UPLOADPOST_JOUR_RENOUVELLEMENT") or "22")
+        jour = int(os.environ.get("UPLOADPOST_JOUR_RENOUVELLEMENT") or "21")
     except ValueError:
-        jour = 22
+        jour = 21
     if 1 <= jour <= 31:
         _rappel(etat, "Upload-Post", _prochain_jour_du_mois(jour, maintenant.date()), maintenant.date(),
-                "Vérifie que ta carte a assez d'argent pour l'abonnement (24 $).", True)
+                "Le paiement de l'abonnement (19 € par Link) se fait seul : vérifie que ta carte a assez d'argent.", False)
 
 
 # ---------------------------------------------------------------- football-data.org

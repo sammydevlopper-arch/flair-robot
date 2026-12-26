@@ -107,7 +107,13 @@ class TestControle(unittest.TestCase):
         self.assertEqual(len(e.alertes), 2)
         self.assertIn("n'est plus active", e.alertes[0])
         self.assertIn("demain", e.alertes[1])
-        self.assertIn("estimée", e.alertes[1])
+
+    def test_uploadpost_rappel_par_defaut_le_21(self):
+        t = {"https://api.upload-post.com": rep({"plan": "Basic", "api_usage": {"unlimited": True}})}
+        e = self.lancer(controle.uploadpost, t, quand=dt.datetime(2027, 1, 18, 7, 30, tzinfo=TZ))
+        self.assertEqual(len(e.alertes), 1)
+        self.assertIn("21 janv.", e.alertes[0])
+        self.assertIn("dans 3 jours", e.alertes[0])
 
     def test_uploadpost_tout_va_bien(self):
         t = {"https://api.upload-post.com": rep({"plan": "Basic", "api_usage": {"limit": 100, "remaining": 80}})}
