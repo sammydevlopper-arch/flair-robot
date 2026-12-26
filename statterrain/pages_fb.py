@@ -13,6 +13,11 @@ prof = next((p for p in uploadpost.profiles() if p.get("username") == PROFIL), N
 if not prof:
     noms = [p.get("username") or "" for p in uploadpost.profiles()]
     proches = [n for n in noms if "stat" in n.lower() or "terrain" in n.lower()]
+    for p in uploadpost.profiles():
+        soc = p.get("social_accounts") or {}
+        hits = [net for net, acc in soc.items() if isinstance(acc, dict) and "stat" in str(acc.get("handle") or acc.get("display_name") or "").lower()]
+        if hits:
+            print(f"Comptes Stat Terrain trouvés dans le profil « {p.get('username')} » : {', '.join(hits)}")
     sys.exit(f"Profil {PROFIL} introuvable chez Upload-Post. Profils proches : {proches or 'aucun'} ; {len(noms)} profil(s) en tout.")
 soc = prof.get("social_accounts") or {}
 for net in ("tiktok", "youtube", "facebook", "instagram"):
