@@ -1,0 +1,26 @@
+# Lecture seule : vérifie le profil Upload-Post de Stat Terrain et trouve l'identifiant de sa page Facebook.
+# Ne publie rien. Le journal ne montre que la page Stat Terrain.
+name: Stat Terrain - profil Upload-Post
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-9295jb]
+    paths: [statterrain/comptes.txt]
+
+jobs:
+  lire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - env:
+          UPLOADPOST_API_KEY: ${{ secrets.UPLOADPOST_API_KEY }}
+          UPLOADPOST_API_URL: ${{ vars.UPLOADPOST_API_URL }}
+          STAT_UPLOADPOST_PROFIL: ${{ vars.STAT_UPLOADPOST_PROFIL }}
+        run: |
+          pip install -q requests
+          python statterrain/pages_fb.py
