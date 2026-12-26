@@ -67,7 +67,7 @@ def programme(jour: dt.date) -> list[tuple[str, str | None]]:
     ms = am.matchs_date(jour)
     if ms:
         n = collections.Counter(m["code"] for m in ms)
-        grandes = [c for c in am.PRIORITE if n.get(c, 0) >= 3]
+        grandes = [c for c in ("CL", "PL", "PD", "SA", "BL1", "FL1") if n.get(c, 0) >= 3]  # ligues de la banque de photos
         if grandes:
             prog.append(("soiree", grandes[0]))
         if len(ms) >= 3:
