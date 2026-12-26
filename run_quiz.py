@@ -259,9 +259,8 @@ def main() -> int:
     if alerts:
         lines.append("\nRemarques :\n- " + "\n- ".join(alerts))
     if not args.exemple:
-        notify.send_text("\n".join(lines))
-        if video.exists():
-            notify.send_video(video, caps["tiktok"])
+        # un seul message : la vidéo avec le compte rendu en légende (limites de Telegram)
+        notify.send_album("\n".join(lines), [(video, caps["tiktok"])])
     print(json.dumps({"video": str(video) if video.exists() else None, "type": defi["type"],
                       "reponse": defi["reponse_courte"], "voix": report["voix"], "alerts": alerts},
                      ensure_ascii=False, indent=1))

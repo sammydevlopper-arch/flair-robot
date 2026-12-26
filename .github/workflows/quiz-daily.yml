@@ -128,6 +128,7 @@ jobs:
           LIEN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           if [ -n "$TELEGRAM_BOT_TOKEN" ]; then
+            sleep 3   # laisser passer le dernier message du robot (limites de Telegram)
             curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
               --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
               --data-urlencode "text=⚠️ Quiz foot : le passage s'est arrêté sur une erreur. Détail : ${LIEN}"

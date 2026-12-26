@@ -316,6 +316,33 @@ def github(etat: Etat, maintenant: dt.datetime):
     print("[controle] GitHub : lu")
 
 
+MEMOIRE = os.environ.get("CONTROLE_MEMOIRE") or ".controle_memoire.json"
+
+
+def _pas_encore_envoyees(alertes: list[str], jour: dt.date) -> list[str]:
+    """Garde les alertes pas encore envoyées aujourd'hui et les note (empreinte seulement, pas le texte)."""
+    import hashlib
+    import json
+    import re
+    from pathlib import Path
+    p = Path(MEMOIRE)
+    try:
+        memoire = json.loads(p.read_text())
+    except (OSError, ValueError):
+        memoire = {}
+    cle = jour.isoformat()
+    deja = set(memoire.get(cle, []))
+    nouvelles = []
+    for a in alertes:
+        # sans les chiffres : « 2,95 $ restants » et « 2,40 $ restants » comptent comme la même alerte
+        empreinte = hashlib.sha256(re.sub(r"\d+", "#", a).encode()).hexdigest()[:16]
+        if empreinte not in deja:
+            nouvelles.append(a)
+            deja.add(empreinte)
+    p.write_text(json.dumps({cle: sorted(deja)}))  # on ne garde que le jour en cours
+    return nouvelles
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--essai", action="store_true", help="envoie l'état complet, même si tout va bien")
@@ -345,13 +372,19 @@ def main() -> int:
 
     if maintenant.hour >= 12:  # passage du soir : seulement l'urgent (le matin a déjà donné le reste)
         etat.alertes = [a for a in etat.alertes if a.startswith(("🛑", "🔑"))]
-    if etat.alertes:
-        notify.send_text(journal=False, text="Le Flair Foot – à faire avant que le robot s'arrête :\n\n" + "\n\n".join(etat.alertes))
+    # Une même alerte part au plus une fois par jour (mémoire gardée entre les passages, voir workflow).
+    if not args.essai:
+        etat.alertes = _pas_encore_envoyees(etat.alertes, maintenant.date())
     recap = args.essai or (maintenant.weekday() == 6 and maintenant.hour < 12)  # dimanche matin
+    parties = []
+    if etat.alertes:
+        parties.append("Le Flair Foot – à faire avant que le robot s'arrête :\n\n" + "\n\n".join(etat.alertes))
     if recap:
         titre = "✅ Essai d'alerte réussi : ton Telegram est bien relié au robot." if args.essai \
             else "Le Flair Foot – point de la semaine :"
-        notify.send_text(titre + "\n\n" + "\n".join("• " + i for i in etat.infos), journal=False)
+        parties.append(titre + "\n\n" + "\n".join("• " + i for i in etat.infos))
+    if parties:  # un seul message par passage
+        notify.send_text("\n\n———\n\n".join(parties), journal=False)
     print(f"[controle] {len(etat.alertes)} alerte(s) envoyée(s), récap : {'oui' if recap else 'non'}")
     return 0
 

@@ -303,6 +303,12 @@ def verify_uploadpost(rec: dict) -> list[str]:
 
 
 def verify_all() -> dict:
+    """Un passage de vérification. Tous ses messages partent en UN seul message Telegram."""
+    with notify.groupe():
+        return _verify_all()
+
+
+def _verify_all() -> dict:
     pending = [r for r in load_all() if r.get("status") == "envoye"]
     stats = {"a_verifier": len(pending), "termines": 0}
     up = [r for r in pending if r.get("service", "postiz") == "uploadpost"]

@@ -190,6 +190,11 @@ Deux fois par jour (7h30 et 19h30 à Cotonou), le robot lit, sans rien payer ni 
 - GitHub : workflow désactivé, passage qui n'a pas tourné, pannes des dernières 24 h.
 
 Rien n'arrive quand tout va bien, sauf un court point le dimanche matin. Le soir, seulement l'urgent.
+Une même alerte part au plus une fois par jour, et chaque passage envoie un seul message.
+
+Limites de Telegram : le robot laisse au moins 3 s entre deux envois (variable `TELEGRAM_ESPACE`), attend le
+délai demandé si Telegram dit « trop de requêtes », regroupe les comptes rendus de vérification en un message
+et envoie les vidéos d'un passage en un seul album. Ces limites visent le bot ; ton compte Telegram n'est pas en jeu.
 Les montants partent sur Telegram, jamais dans le journal GitHub (le dépôt est public).
 En plus, si OpenRouter ou ElevenLabs refuse un texte ou une voix faute de crédit, le compte rendu du passage le dit clairement.
 

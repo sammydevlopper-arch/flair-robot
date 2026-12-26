@@ -28,6 +28,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Mémoire des alertes déjà envoyées aujourd'hui
+        uses: actions/cache/restore@v4
+        with:
+          path: .controle_memoire.json
+          key: controle-memoire-${{ github.run_id }}
+          restore-keys: controle-memoire-
       - name: Lire les soldes et prévenir si besoin
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -52,3 +58,9 @@ jobs:
           else
             python controle.py
           fi
+      - name: Garder la mémoire des alertes
+        if: always() && hashFiles('.controle_memoire.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .controle_memoire.json
+          key: controle-memoire-${{ github.run_id }}

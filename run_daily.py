@@ -278,11 +278,8 @@ def finish(day: dt.date, out: Path, report: dict, alerts: list, caps_txt: list, 
         lines.append(f"\nScript {m['home']['short']} – {m['away']['short']} :\n{props.voice_text(s)}")
     if alerts:
         lines.append("\nContrôles et alertes :\n- " + "\n- ".join(alerts))
-    notify.send_text("\n".join(lines))
-    for v in report["videos"]:
-        f = out / v["file"]
-        if f.exists():
-            notify.send_video(f, v["captions"]["tiktok"])
+    # un seul compte rendu + un seul album de vidéos (limites de Telegram)
+    notify.send_album("\n".join(lines), [(out / v["file"], v["captions"]["tiktok"]) for v in report["videos"]])
     print(json.dumps({"videos": [v["file"] for v in report["videos"]], "alerts": alerts},
                      ensure_ascii=False, indent=1))
 
