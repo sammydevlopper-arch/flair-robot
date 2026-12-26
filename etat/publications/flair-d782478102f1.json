@@ -1,0 +1,67 @@
+{
+ "id": "flair-d782478102f1",
+ "key": "Bilan:560707",
+ "service": "uploadpost",
+ "request_id": "flair-d782478102f1",
+ "label": "Newcastle – Man City (Bilan)",
+ "format": "Bilan",
+ "created": "2026-12-26T22:40:32+00:00",
+ "media": null,
+ "captions": {
+  "tiktok": "Newcastle 1-2 Man City : RATÉ ❌\nOn avait dit : Newcastle ne perd pas.\nJuste après l'égalisation de Newcastle, Doku a redonné l'avantage à City.\nLe Flair Foot : 1 sur 2 depuis le 22 décembre.\nL'analyse d'avant-match est sur le profil 👆\n#football #foot #bilan #analysefoot #newcastle #mancity",
+  "youtube_title": "Newcastle 1-2 Man City : notre verdict est raté ❌ #shorts",
+  "youtube_description": "Newcastle 1-2 Man City : RATÉ ❌\nOn avait dit : Newcastle ne perd pas.\nJuste après l'égalisation de Newcastle, Doku a redonné l'avantage à City.\nLe Flair Foot : 1 sur 2 depuis le 22 décembre.\n\nL'analyse d'avant-match : https://www.youtube.com/watch?v=QsD8GYwUW-8\n\nLe Flair Foot publie le bilan de chaque analyse, validée ou ratée.\n\n#football #foot #bilan #analysefoot #newcastle #mancity #shorts",
+  "instagram": "Newcastle 1-2 Man City : RATÉ ❌\nOn avait dit : Newcastle ne perd pas.\nJuste après l'égalisation de Newcastle, Doku a redonné l'avantage à City.\nLe Flair Foot : 1 sur 2 depuis le 22 décembre.\nL'analyse d'avant-match est sur notre profil.\n\n#football #foot #bilan #analysefoot #newcastle #mancity",
+  "facebook": "⚽ Newcastle 1-2 Man City : RATÉ ❌\nOn avait dit : Newcastle ne perd pas.\nJuste après l'égalisation de Newcastle, Doku a redonné l'avantage à City.\nLe Flair Foot : 1 sur 2 depuis le 22 décembre.\nL'analyse d'avant-match : https://www.facebook.com/reel/1182787034730811\n#football #foot #bilan #analysefoot #newcastle #mancity"
+ },
+ "matches": [
+  {
+   "id": 560707,
+   "utc": "2026-12-26T20:00:00+00:00"
+  }
+ ],
+ "corrections": [],
+ "ignored": [],
+ "posts": [
+  {
+   "platform": "tiktok",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.tiktok.com/@leflairfoot/video/7723746286226230542"
+  },
+  {
+   "platform": "youtube",
+   "name": "@leflairfoot",
+   "state": "REPORTE",
+   "tries": 1,
+   "error": "YouTube's daily upload limit for Upload-Post's Google Cloud project has been reached. It's a temporary YouTube limit on our side, not a limit of your channel or account. It resets at midnight Pacific Time (2026-12-27 08:00 UTC). All Upload-Post customers share it and raising it depends on YouTube: w",
+   "url": null
+  },
+  {
+   "platform": "instagram",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.instagram.com/reel/DhbcrGQBjg9/"
+  },
+  {
+   "platform": "facebook",
+   "name": "Josaphat Elegbede",
+   "state": "REPORTE",
+   "tries": 1,
+   "error": "Facebook Page 1536917316174589 is not among the Pages this Facebook account can manage. Use one of: Stat Terrain (1585626201296776) — or pin a Page to the profile via /api/uploadposts/users/facebook-page. Please check your Facebook configuration in your profile settings and ensure you've selected th",
+   "url": null
+  }
+ ],
+ "status": "envoye",
+ "passes": 3,
+ "bilan": {
+  "verdict": "Newcastle ne perd pas",
+  "score": "1-2",
+  "etat": "rate"
+ },
+ "relance_apres": "2026-12-27T08:10:00+00:00"
+}

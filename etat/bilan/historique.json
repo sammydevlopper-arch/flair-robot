@@ -12,6 +12,19 @@
    "analyse": "flair-2ca388370544",
    "raison": null,
    "video": "publiee"
+  },
+  {
+   "match_id": 560707,
+   "date": "2026-12-26",
+   "match": "Newcastle – Man City",
+   "verdict": "Newcastle ne perd pas",
+   "outcome": "home_or_draw",
+   "score": "1-2",
+   "etat": "rate",
+   "source": "football-data.org + TheSportsDB",
+   "analyse": "flair-02c7fff827e6",
+   "raison": "DOKU MARQUE JUSTE APRÈS LE 1-1",
+   "video": "publiee"
   }
  ]
 }
