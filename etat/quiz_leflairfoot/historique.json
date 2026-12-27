@@ -77,6 +77,18 @@
    "reponse": "Ronaldo, Samuel Eto'o, Luís Figo",
    "accroche": "Les anciens le connaissent. Trois clubs, un joueur. Et toi ?",
    "video": "faite"
+  },
+  {
+   "id": "quiz-carriere-7e81a0ad46",
+   "date": "2026-12-27",
+   "quand": "2026-12-27T15:26:40+00:00",
+   "type": "carriere",
+   "cles": [
+    "Q17507"
+   ],
+   "reponse": "Gerard Piqué",
+   "accroche": "Tu l'as vu jouer ? Prouve-le, trouve-le avant la fin.",
+   "video": "faite"
   }
  ]
 }
