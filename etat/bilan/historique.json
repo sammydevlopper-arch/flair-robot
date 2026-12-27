@@ -25,6 +25,19 @@
    "analyse": "flair-02c7fff827e6",
    "raison": "DOKU MARQUE JUSTE APRÈS LE 1-1",
    "video": "publiee"
+  },
+  {
+   "match_id": 560704,
+   "date": "2026-12-27",
+   "match": "Crystal Palace – Arsenal",
+   "verdict": "Arsenal gagne",
+   "outcome": "away",
+   "score": "1-1",
+   "etat": "rate",
+   "source": "football-data.org + TheSportsDB",
+   "analyse": "flair-efc54297ead4",
+   "raison": "DISASI ÉGALISE DE LA TÊTE, 80E",
+   "video": "publiee"
   }
  ]
 }

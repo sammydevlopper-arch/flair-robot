@@ -1,0 +1,67 @@
+{
+ "id": "flair-a25bd925c3e1",
+ "key": "Bilan:560704",
+ "service": "uploadpost",
+ "request_id": "ef518b7e25b64e2f95a7d07c79af8c8d",
+ "label": "Crystal Palace – Arsenal (Bilan)",
+ "format": "Bilan",
+ "created": "2026-12-27T21:40:30+00:00",
+ "media": null,
+ "captions": {
+  "tiktok": "Crystal Palace 1-1 Arsenal : RATÉ ❌\nOn avait dit : Arsenal gagne.\nDisasi égalise de la tête à la 80e minute, sur coup franc.\nLe Flair Foot : 1 sur 3 depuis le 22 décembre.\nL'analyse d'avant-match est sur le profil 👆\n#football #foot #bilan #analysefoot #crystalpalace #arsenal",
+  "youtube_title": "Crystal Palace 1-1 Arsenal : notre verdict est raté ❌ #shorts",
+  "youtube_description": "Crystal Palace 1-1 Arsenal : RATÉ ❌\nOn avait dit : Arsenal gagne.\nDisasi égalise de la tête à la 80e minute, sur coup franc.\nLe Flair Foot : 1 sur 3 depuis le 22 décembre.\n\nL'analyse d'avant-match : https://www.youtube.com/watch?v=latlYg37AL0\n\nLe Flair Foot publie le bilan de chaque analyse, validée ou ratée.\n\n#football #foot #bilan #analysefoot #crystalpalace #arsenal #shorts",
+  "instagram": "Crystal Palace 1-1 Arsenal : RATÉ ❌\nOn avait dit : Arsenal gagne.\nDisasi égalise de la tête à la 80e minute, sur coup franc.\nLe Flair Foot : 1 sur 3 depuis le 22 décembre.\nL'analyse d'avant-match est sur notre profil.\n\n#football #foot #bilan #analysefoot #crystalpalace #arsenal",
+  "facebook": "⚽ Crystal Palace 1-1 Arsenal : RATÉ ❌\nOn avait dit : Arsenal gagne.\nDisasi égalise de la tête à la 80e minute, sur coup franc.\nLe Flair Foot : 1 sur 3 depuis le 22 décembre.\nL'analyse d'avant-match : https://www.youtube.com/watch?v=latlYg37AL0\n#football #foot #bilan #analysefoot #crystalpalace #arsenal"
+ },
+ "matches": [
+  {
+   "id": 560704,
+   "utc": "2026-12-27T19:00:00+00:00"
+  }
+ ],
+ "corrections": [],
+ "ignored": [],
+ "posts": [
+  {
+   "platform": "tiktok",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.tiktok.com/@leflairfoot/video/7724101896251706637"
+  },
+  {
+   "platform": "youtube",
+   "name": "@leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.youtube.com/watch?v=FMxLz7Rftvw"
+  },
+  {
+   "platform": "instagram",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.instagram.com/reel/Dhd6qfpKLBs/"
+  },
+  {
+   "platform": "facebook",
+   "name": "Josaphat Elegbede",
+   "state": "QUEUE",
+   "tries": 3,
+   "error": "Facebook Page 1536917316174589 is not among the Pages this Facebook account can manage. Use one of: Stat Terrain (1585626201296776) — or pin a Page to the profile via /api/uploadposts/users/facebook-page. Please check your Facebook configuration in your profile settings and ensure you've selected th",
+   "url": null
+  }
+ ],
+ "status": "envoye",
+ "passes": 3,
+ "bilan": {
+  "verdict": "Arsenal gagne",
+  "score": "1-1",
+  "etat": "rate"
+ },
+ "sent": "2026-12-27T21:43:41+00:00"
+}
