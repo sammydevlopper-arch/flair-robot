@@ -1,0 +1,74 @@
+{
+ "id": "flair-b6932bba18d2",
+ "key": "Rapid:560703,560704,560706,567395",
+ "service": "uploadpost",
+ "request_id": "474648c13e0d494fb4f6ce4467474b61",
+ "label": "Rapid (matchs du jour)",
+ "format": "Rapid",
+ "created": "2026-12-27T08:38:00+00:00",
+ "media": null,
+ "captions": {
+  "tiktok": "Les matchs du jour, mon avis en 30 secondes ⏱️\n• Crystal Palace – Arsenal : Arsenal gagne\n• Coventry City – Chelsea : Chelsea gagne\n• Man United – Nottingham : Forest ne perd pas\n• Santa Clara – Amadora : Santa Clara tient\nD'accord ou pas ? 👇\n#football #foot #analysefoot #matchsdujour",
+  "youtube_title": "Les gros matchs du jour : mon avis en 30 secondes ⚽ #shorts",
+  "youtube_description": "• Crystal Palace – Arsenal : Arsenal gagne\n• Coventry City – Chelsea : Chelsea gagne\n• Man United – Nottingham : Forest ne perd pas\n• Santa Clara – Amadora : Santa Clara tient\n\nTon avis en commentaire !\n\n#football #foot #analysefoot #matchsdujour #shorts",
+  "instagram": "Les matchs du jour en 30 secondes ⏱️\n• Crystal Palace – Arsenal : Arsenal gagne\n• Coventry City – Chelsea : Chelsea gagne\n• Man United – Nottingham : Forest ne perd pas\n• Santa Clara – Amadora : Santa Clara tient\n\nTon avis en commentaire 👇\n\n#football #foot #analysefoot #matchsdujour",
+  "facebook": "⚽ Les matchs du jour, mon avis :\n• Crystal Palace – Arsenal : Arsenal gagne\n• Coventry City – Chelsea : Chelsea gagne\n• Man United – Nottingham : Forest ne perd pas\n• Santa Clara – Amadora : Santa Clara tient\nEt toi ?\n#football #foot #analysefoot #matchsdujour"
+ },
+ "matches": [
+  {
+   "id": 560704,
+   "utc": "2026-12-27T19:00:00+00:00"
+  },
+  {
+   "id": 560706,
+   "utc": "2026-12-27T14:00:00+00:00"
+  },
+  {
+   "id": 560703,
+   "utc": "2026-12-27T16:30:00+00:00"
+  },
+  {
+   "id": 567395,
+   "utc": "2026-12-27T15:30:00+00:00"
+  }
+ ],
+ "corrections": [],
+ "ignored": [],
+ "posts": [
+  {
+   "platform": "tiktok",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.tiktok.com/@leflairfoot/video/7723900194361707789"
+  },
+  {
+   "platform": "youtube",
+   "name": "@leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.youtube.com/watch?v=klR7qtHL57g"
+  },
+  {
+   "platform": "instagram",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.instagram.com/reel/DhchItPy875/"
+  },
+  {
+   "platform": "facebook",
+   "name": "Josaphat Elegbede",
+   "state": "ERROR_FINAL",
+   "tries": 3,
+   "error": "Facebook Page 1536917316174589 is not among the Pages this Facebook account can manage. Use one of: Stat Terrain (1585626201296776) — or pin a Page to the profile via /api/uploadposts/users/facebook-page. Please check your Facebook configuration in your profile settings and ensure you've selected th",
+   "url": null
+  }
+ ],
+ "status": "termine",
+ "passes": 4,
+ "sent": "2026-12-27T08:41:15+00:00"
+}

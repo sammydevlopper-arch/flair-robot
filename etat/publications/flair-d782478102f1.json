@@ -34,7 +34,7 @@
   {
    "platform": "youtube",
    "name": "@leflairfoot",
-   "state": "REPORTE",
+   "state": "ERROR_FINAL",
    "tries": 1,
    "error": "YouTube's daily upload limit for Upload-Post's Google Cloud project has been reached. It's a temporary YouTube limit on our side, not a limit of your channel or account. It resets at midnight Pacific Time (2026-12-27 08:00 UTC). All Upload-Post customers share it and raising it depends on YouTube: w",
    "url": null
@@ -50,14 +50,14 @@
   {
    "platform": "facebook",
    "name": "Josaphat Elegbede",
-   "state": "REPORTE",
+   "state": "ERROR_FINAL",
    "tries": 1,
    "error": "Facebook Page 1536917316174589 is not among the Pages this Facebook account can manage. Use one of: Stat Terrain (1585626201296776) — or pin a Page to the profile via /api/uploadposts/users/facebook-page. Please check your Facebook configuration in your profile settings and ensure you've selected th",
    "url": null
   }
  ],
- "status": "envoye",
- "passes": 8,
+ "status": "termine",
+ "passes": 9,
  "bilan": {
   "verdict": "Newcastle ne perd pas",
   "score": "1-2",

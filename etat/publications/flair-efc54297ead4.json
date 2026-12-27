@@ -1,0 +1,113 @@
+{
+ "id": "flair-efc54297ead4",
+ "key": "Match:560704",
+ "service": "uploadpost",
+ "request_id": "8abe978d4b37477484b398ff0f0071b1",
+ "label": "Crystal Palace – Arsenal (Match)",
+ "format": "Match",
+ "created": "2026-12-27T08:37:33+00:00",
+ "media": null,
+ "captions": {
+  "tiktok": "25 points d'écart : Arsenal va gagner sur la pelouse de Crystal Palace.\nMon verdict : Arsenal gagne. Et toi ? Ton score en commentaire 👇\n#football #foot #analysefoot #premierleague #crystalpalace #arsenal",
+  "youtube_title": "Crystal Palace – Arsenal : 3 raisons et mon verdict ⚽ #shorts",
+  "youtube_description": "25 points d'écart : Arsenal va gagner sur la pelouse de Crystal Palace.\n\nLe Flair Foot analyse les gros matchs en moins d'une minute : forme, absents, points forts, verdict.\nTon score en commentaire !\n\n#football #foot #analysefoot #premierleague #crystalpalace #arsenal #shorts",
+  "instagram": "25 points d'écart : Arsenal va gagner sur la pelouse de Crystal Palace.\n\nMon verdict : Arsenal gagne.\nTon score en commentaire 👇\nToutes les analyses : lien en bio.\n\n#football #foot #analysefoot #premierleague #crystalpalace #arsenal",
+  "facebook": "⚽ Crystal Palace – Arsenal\n25 points d'écart : Arsenal va gagner sur la pelouse de Crystal Palace.\nMon verdict : Arsenal gagne. Et toi, tu vois quel score ?\n#football #foot #analysefoot #premierleague #crystalpalace #arsenal"
+ },
+ "matches": [
+  {
+   "id": 560704,
+   "utc": "2026-12-27T19:00:00+00:00"
+  }
+ ],
+ "corrections": [],
+ "ignored": [],
+ "posts": [
+  {
+   "platform": "tiktok",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.tiktok.com/@leflairfoot/video/7723900053303184654"
+  },
+  {
+   "platform": "youtube",
+   "name": "@leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.youtube.com/watch?v=latlYg37AL0"
+  },
+  {
+   "platform": "instagram",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.instagram.com/reel/Dhcg_iVTPRi/"
+  },
+  {
+   "platform": "facebook",
+   "name": "Josaphat Elegbede",
+   "state": "ERROR_FINAL",
+   "tries": 3,
+   "error": "Facebook Page 1536917316174589 is not among the Pages this Facebook account can manage. Use one of: Stat Terrain (1585626201296776) — or pin a Page to the profile via /api/uploadposts/users/facebook-page. Please check your Facebook configuration in your profile settings and ensure you've selected th",
+   "url": null
+  }
+ ],
+ "status": "termine",
+ "passes": 4,
+ "match_info": {
+  "home": {
+   "id": 354,
+   "name": "Crystal Palace FC",
+   "short": "Crystal Palace",
+   "tla": "CRY",
+   "position": 19,
+   "points": 12,
+   "played": 16,
+   "form": "NVNDD"
+  },
+  "away": {
+   "id": 57,
+   "name": "Arsenal FC",
+   "short": "Arsenal",
+   "tla": "ARS",
+   "position": 1,
+   "points": 37,
+   "played": 16,
+   "form": "VVDNN"
+  },
+  "competition": "PL"
+ },
+ "prediction": {
+  "outcome": "away",
+  "lines": [
+   "ARSENAL",
+   "GAGNE",
+   "MAIS PALACE MARQUE"
+  ],
+  "home": {
+   "id": 354,
+   "name": "Crystal Palace FC",
+   "short": "Crystal Palace",
+   "tla": "CRY",
+   "position": 19,
+   "points": 12,
+   "played": 16,
+   "form": "NVNDD"
+  },
+  "away": {
+   "id": 57,
+   "name": "Arsenal FC",
+   "short": "Arsenal",
+   "tla": "ARS",
+   "position": 1,
+   "points": 37,
+   "played": 16,
+   "form": "VVDNN"
+  }
+ },
+ "sent": "2026-12-27T08:41:16+00:00"
+}
