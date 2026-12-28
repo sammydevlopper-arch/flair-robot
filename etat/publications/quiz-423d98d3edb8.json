@@ -1,0 +1,73 @@
+{
+ "id": "quiz-423d98d3edb8",
+ "key": "Quiz:quiz-deux_clubs-270ba1bb87",
+ "service": "uploadpost",
+ "request_id": "a7565f8536824bf894865ff1a882cc8e",
+ "label": "Quiz deux clubs : Patrick Vieira, Jens Lehmann, Sokrátis Papastathópoulos",
+ "format": "Quiz",
+ "created": "2026-12-28T15:44:28+00:00",
+ "media": null,
+ "captions": {
+  "tiktok": "Tu as dix secondes. Cite un joueur passé par ces deux clubs. ⚽\nCite un joueur passé par AC Milan et Arsenal ? Tu as 10 secondes !\nTa réponse en commentaire 👇 (la réponse est à la fin)\n#football #foot #quizfoot #footquiz #leflairfoot",
+  "youtube_title": "AC Milan, Arsenal : tu as dix secondes. Cite un joueur passé par ces deux clubs ⚽ #shorts",
+  "youtube_description": "Tu as dix secondes. Cite un joueur passé par ces deux clubs. ⚽\nCite un joueur passé par AC Milan et Arsenal ? Tu as 10 secondes !\nÉcris ta réponse en commentaire avant la fin !\n\nLe Flair Foot : analyses foot et quiz chaque jour. Analyses complètes : lien en bio.\n\n#football #foot #quizfoot #footquiz #leflairfoot #shorts",
+  "instagram": "Tu as dix secondes. Cite un joueur passé par ces deux clubs. ⚽\nCite un joueur passé par AC Milan et Arsenal ? Tu as 10 secondes !\n\nTa réponse en commentaire 👇\nAnalyses complètes : lien en bio.\n\n#football #foot #quizfoot #footquiz #leflairfoot",
+  "facebook": "⚽ Tu as dix secondes. Cite un joueur passé par ces deux clubs. ⚽\nCite un joueur passé par AC Milan et Arsenal ? Tu as 10 secondes !\nÉcris ta réponse en commentaire, la réponse est à la fin !\n#football #foot #quizfoot #footquiz #leflairfoot"
+ },
+ "matches": [
+  {
+   "id": "quiz-deux_clubs-270ba1bb87",
+   "utc": "2026-12-28T15:43:19+00:00"
+  }
+ ],
+ "corrections": [],
+ "ignored": [],
+ "posts": [
+  {
+   "platform": "tiktok",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.tiktok.com/@leflairfoot/video/7724381170762403086"
+  },
+  {
+   "platform": "youtube",
+   "name": "@leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.youtube.com/watch?v=MlG_mi0ChFo"
+  },
+  {
+   "platform": "instagram",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.instagram.com/reel/Dhf2sDrBGEb/"
+  },
+  {
+   "platform": "facebook",
+   "name": "Josaphat Elegbede",
+   "state": "ERROR_FINAL",
+   "tries": 3,
+   "error": "Facebook Page 1536917316174589 is not among the Pages this Facebook account can manage. Use one of: Stat Terrain (1585626201296776) — or pin a Page to the profile via /api/uploadposts/users/facebook-page. Please check your Facebook configuration in your profile settings and ensure you've selected th",
+   "url": null
+  }
+ ],
+ "status": "termine",
+ "passes": 4,
+ "quiz": {
+  "type": "deux_clubs",
+  "reponse": "Patrick Vieira, Jens Lehmann, Sokrátis Papastathópoulos",
+  "sources": [
+   "wikidata:Q1543",
+   "wikidata:Q9617",
+   "wikidata:Q46347",
+   "wikidata:Q57114",
+   "wikidata:Q192923"
+  ]
+ },
+ "sent": "2026-12-28T15:47:37+00:00"
+}

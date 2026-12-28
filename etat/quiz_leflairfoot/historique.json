@@ -89,6 +89,18 @@
    "reponse": "Gerard Piqué",
    "accroche": "Tu l'as vu jouer ? Prouve-le, trouve-le avant la fin.",
    "video": "faite"
+  },
+  {
+   "id": "quiz-deux_clubs-270ba1bb87",
+   "date": "2026-12-28",
+   "quand": "2026-12-28T15:43:19+00:00",
+   "type": "deux_clubs",
+   "cles": [
+    "paire:Q1543-Q9617"
+   ],
+   "reponse": "Patrick Vieira, Jens Lehmann, Sokrátis Papastathópoulos",
+   "accroche": "Tu as dix secondes. Cite un joueur passé par ces deux clubs.",
+   "video": "faite"
   }
  ]
 }
