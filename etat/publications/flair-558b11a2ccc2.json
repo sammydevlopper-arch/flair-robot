@@ -1,0 +1,113 @@
+{
+ "id": "flair-558b11a2ccc2",
+ "key": "Match:567394",
+ "service": "uploadpost",
+ "request_id": "5c276791988b46789ca17b6c9b5ff980",
+ "label": "Porto – CD Nacional (Match)",
+ "format": "Match",
+ "created": "2026-12-28T08:55:00+00:00",
+ "media": null,
+ "captions": {
+  "tiktok": "Porto reste invaincu en 15 matchs de championnat : Nacional va tomber.\nMon verdict : Porto gagne. Et toi ? Ton score en commentaire 👇\n#football #foot #analysefoot #porto #cdnacional",
+  "youtube_title": "Porto – CD Nacional : 3 raisons et mon verdict ⚽ #shorts",
+  "youtube_description": "Porto reste invaincu en 15 matchs de championnat : Nacional va tomber.\n\nLe Flair Foot analyse les gros matchs en moins d'une minute : forme, absents, points forts, verdict.\nTon score en commentaire !\n\n#football #foot #analysefoot #porto #cdnacional #shorts",
+  "instagram": "Porto reste invaincu en 15 matchs de championnat : Nacional va tomber.\n\nMon verdict : Porto gagne.\nTon score en commentaire 👇\nToutes les analyses : lien en bio.\n\n#football #foot #analysefoot #porto #cdnacional",
+  "facebook": "⚽ Porto – CD Nacional\nPorto reste invaincu en 15 matchs de championnat : Nacional va tomber.\nMon verdict : Porto gagne. Et toi, tu vois quel score ?\n#football #foot #analysefoot #porto #cdnacional"
+ },
+ "matches": [
+  {
+   "id": 567394,
+   "utc": "2026-12-28T20:45:00+00:00"
+  }
+ ],
+ "corrections": [],
+ "ignored": [],
+ "posts": [
+  {
+   "platform": "tiktok",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.tiktok.com/@leflairfoot/video/7724275662642580750"
+  },
+  {
+   "platform": "youtube",
+   "name": "@leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.youtube.com/watch?v=F8dx5FzMuZY"
+  },
+  {
+   "platform": "instagram",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.instagram.com/reel/DhfHzVnMhjA/"
+  },
+  {
+   "platform": "facebook",
+   "name": "Josaphat Elegbede",
+   "state": "ERROR_FINAL",
+   "tries": 3,
+   "error": "Facebook Page 1536917316174589 is not among the Pages this Facebook account can manage. Use one of: Stat Terrain (1585626201296776) — or pin a Page to the profile via /api/uploadposts/users/facebook-page. Please check your Facebook configuration in your profile settings and ensure you've selected th",
+   "url": null
+  }
+ ],
+ "status": "termine",
+ "passes": 4,
+ "match_info": {
+  "home": {
+   "id": 503,
+   "name": "FC Porto",
+   "short": "Porto",
+   "tla": "FCP",
+   "position": 1,
+   "points": 43,
+   "played": 15,
+   "form": "VVVNV"
+  },
+  "away": {
+   "id": 5529,
+   "name": "CD Nacional",
+   "short": "CD Nacional",
+   "tla": "CDN",
+   "position": 11,
+   "points": 17,
+   "played": 15,
+   "form": "NVDVV"
+  },
+  "competition": "PPL"
+ },
+ "prediction": {
+  "outcome": "home",
+  "lines": [
+   "PORTO",
+   "GAGNE",
+   "NACIONAL PEUT MARQUER"
+  ],
+  "home": {
+   "id": 503,
+   "name": "FC Porto",
+   "short": "Porto",
+   "tla": "FCP",
+   "position": 1,
+   "points": 43,
+   "played": 15,
+   "form": "VVVNV"
+  },
+  "away": {
+   "id": 5529,
+   "name": "CD Nacional",
+   "short": "CD Nacional",
+   "tla": "CDN",
+   "position": 11,
+   "points": 17,
+   "played": 15,
+   "form": "NVDVV"
+  }
+ },
+ "sent": "2026-12-28T08:58:23+00:00"
+}
