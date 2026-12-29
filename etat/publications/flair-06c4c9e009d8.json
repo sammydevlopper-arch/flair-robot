@@ -1,0 +1,67 @@
+{
+ "id": "flair-06c4c9e009d8",
+ "key": "Bilan:567394",
+ "service": "uploadpost",
+ "request_id": "flair-06c4c9e009d8",
+ "label": "Porto – CD Nacional (Bilan)",
+ "format": "Bilan",
+ "created": "2026-12-29T01:55:24+00:00",
+ "media": null,
+ "captions": {
+  "tiktok": "Porto 3-1 CD Nacional : VALIDÉ ✅\nOn avait dit : Porto gagne.\nLe Flair Foot : 2 sur 4 depuis le 22 décembre.\nL'analyse d'avant-match est sur le profil 👆\n#football #foot #bilan #analysefoot #porto #cdnacional",
+  "youtube_title": "Porto 3-1 CD Nacional : notre verdict est validé ✅ #shorts",
+  "youtube_description": "Porto 3-1 CD Nacional : VALIDÉ ✅\nOn avait dit : Porto gagne.\nLe Flair Foot : 2 sur 4 depuis le 22 décembre.\n\nL'analyse d'avant-match : https://www.youtube.com/watch?v=F8dx5FzMuZY\n\nLe Flair Foot publie le bilan de chaque analyse, validée ou ratée.\n\n#football #foot #bilan #analysefoot #porto #cdnacional #shorts",
+  "instagram": "Porto 3-1 CD Nacional : VALIDÉ ✅\nOn avait dit : Porto gagne.\nLe Flair Foot : 2 sur 4 depuis le 22 décembre.\nL'analyse d'avant-match est sur notre profil.\n\n#football #foot #bilan #analysefoot #porto #cdnacional",
+  "facebook": "⚽ Porto 3-1 CD Nacional : VALIDÉ ✅\nOn avait dit : Porto gagne.\nLe Flair Foot : 2 sur 4 depuis le 22 décembre.\nL'analyse d'avant-match : https://www.youtube.com/watch?v=F8dx5FzMuZY\n#football #foot #bilan #analysefoot #porto #cdnacional"
+ },
+ "matches": [
+  {
+   "id": 567394,
+   "utc": "2026-12-28T20:45:00+00:00"
+  }
+ ],
+ "corrections": [],
+ "ignored": [],
+ "posts": [
+  {
+   "platform": "tiktok",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.tiktok.com/@leflairfoot/video/7724538725945937166"
+  },
+  {
+   "platform": "youtube",
+   "name": "@leflairfoot",
+   "state": "REPORTE",
+   "tries": 1,
+   "error": "YouTube's daily upload limit for Upload-Post's Google Cloud project has been reached. It's a temporary YouTube limit on our side, not a limit of your channel or account. It resets at midnight Pacific Time (2026-12-29 08:00 UTC). All Upload-Post customers share it and raising it depends on YouTube: w",
+   "url": null
+  },
+  {
+   "platform": "instagram",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.instagram.com/reel/Dhg8mzFB0cA/"
+  },
+  {
+   "platform": "facebook",
+   "name": "Josaphat Elegbede",
+   "state": "REPORTE",
+   "tries": 1,
+   "error": "Facebook Page 1536917316174589 is not among the Pages this Facebook account can manage. Use one of: Stat Terrain (1585626201296776) — or pin a Page to the profile via /api/uploadposts/users/facebook-page. Please check your Facebook configuration in your profile settings and ensure you've selected th",
+   "url": null
+  }
+ ],
+ "status": "envoye",
+ "passes": 3,
+ "bilan": {
+  "verdict": "Porto gagne",
+  "score": "3-1",
+  "etat": "valide"
+ },
+ "relance_apres": "2026-12-29T08:10:00+00:00"
+}

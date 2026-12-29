@@ -38,6 +38,19 @@
    "analyse": "flair-efc54297ead4",
    "raison": "DISASI ÉGALISE DE LA TÊTE, 80E",
    "video": "publiee"
+  },
+  {
+   "match_id": 567394,
+   "date": "2026-12-28",
+   "match": "Porto – CD Nacional",
+   "verdict": "Porto gagne",
+   "outcome": "home",
+   "score": "3-1",
+   "etat": "valide",
+   "source": "football-data.org",
+   "analyse": "flair-558b11a2ccc2",
+   "raison": null,
+   "video": "publiee"
   }
  ]
 }
