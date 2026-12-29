@@ -101,6 +101,18 @@
    "reponse": "Patrick Vieira, Jens Lehmann, Sokrátis Papastathópoulos",
    "accroche": "Tu as dix secondes. Cite un joueur passé par ces deux clubs.",
    "video": "faite"
+  },
+  {
+   "id": "quiz-qui_suis_je-f56a91d1c1",
+   "date": "2026-12-29",
+   "quand": "2026-12-29T15:41:59+00:00",
+   "type": "qui_suis_je",
+   "cles": [
+    "Q531814"
+   ],
+   "reponse": "Kaká",
+   "accroche": "Si tu me trouves au premier indice, tu es un vrai.",
+   "video": "faite"
   }
  ]
 }

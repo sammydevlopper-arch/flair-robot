@@ -1,0 +1,69 @@
+{
+ "id": "quiz-0bbba087f582",
+ "key": "Quiz:quiz-qui_suis_je-f56a91d1c1",
+ "service": "uploadpost",
+ "request_id": "655ef82e455d48fa9ed1dce0a7d2eb0c",
+ "label": "Quiz qui suis je : Kaká",
+ "format": "Quiz",
+ "created": "2026-12-29T15:44:27+00:00",
+ "media": null,
+ "captions": {
+  "tiktok": "Si tu me trouves au premier indice, tu es un vrai. ⚽\nQui suis-je ? 3 indices ? Arrête-toi dès que tu sais.\nTa réponse en commentaire 👇 (la réponse est à la fin)\n#football #foot #quizfoot #footquiz #leflairfoot",
+  "youtube_title": "Si tu me trouves au premier indice, tu es un vrai ⚽ #shorts",
+  "youtube_description": "Si tu me trouves au premier indice, tu es un vrai. ⚽\nQui suis-je ? 3 indices ? Arrête-toi dès que tu sais.\nÉcris ta réponse en commentaire avant la fin !\n\nLe Flair Foot : analyses foot et quiz chaque jour. Analyses complètes : lien en bio.\n\n#football #foot #quizfoot #footquiz #leflairfoot #shorts",
+  "instagram": "Si tu me trouves au premier indice, tu es un vrai. ⚽\nQui suis-je ? 3 indices ? Arrête-toi dès que tu sais.\n\nTa réponse en commentaire 👇\nAnalyses complètes : lien en bio.\n\n#football #foot #quizfoot #footquiz #leflairfoot",
+  "facebook": "⚽ Si tu me trouves au premier indice, tu es un vrai. ⚽\nQui suis-je ? 3 indices ? Arrête-toi dès que tu sais.\nÉcris ta réponse en commentaire, la réponse est à la fin !\n#football #foot #quizfoot #footquiz #leflairfoot"
+ },
+ "matches": [
+  {
+   "id": "quiz-qui_suis_je-f56a91d1c1",
+   "utc": "2026-12-29T15:41:59+00:00"
+  }
+ ],
+ "corrections": [],
+ "ignored": [],
+ "posts": [
+  {
+   "platform": "tiktok",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.tiktok.com/@leflairfoot/video/7724752365823233293"
+  },
+  {
+   "platform": "youtube",
+   "name": "@leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.youtube.com/watch?v=dKLhtLnbscY"
+  },
+  {
+   "platform": "instagram",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.instagram.com/reel/DhibbxMhuZ0/"
+  },
+  {
+   "platform": "facebook",
+   "name": "Josaphat Elegbede",
+   "state": "ERROR_FINAL",
+   "tries": 3,
+   "error": "Facebook Page 1536917316174589 is not among the Pages this Facebook account can manage. Use one of: Stat Terrain (1585626201296776) — or pin a Page to the profile via /api/uploadposts/users/facebook-page. Please check your Facebook configuration in your profile settings and ensure you've selected th",
+   "url": null
+  }
+ ],
+ "status": "termine",
+ "passes": 4,
+ "quiz": {
+  "type": "qui_suis_je",
+  "reponse": "Kaká",
+  "sources": [
+   "wikidata:Q531814"
+  ]
+ },
+ "sent": "2026-12-29T15:47:35+00:00"
+}
