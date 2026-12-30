@@ -113,6 +113,20 @@
    "reponse": "Kaká",
    "accroche": "Si tu me trouves au premier indice, tu es un vrai.",
    "video": "faite"
+  },
+  {
+   "id": "quiz-histoire-9483a63de7",
+   "date": "2026-12-30",
+   "quand": "2026-12-30T21:41:28+00:00",
+   "type": "histoire",
+   "cles": [
+    "Q219384",
+    "Q166177-1961",
+    "Q46943"
+   ],
+   "reponse": "Real Madrid / Omar Sívori / Argentine",
+   "accroche": "Seul un vrai vétéran du foot aura trois sur trois.",
+   "video": "faite"
   }
  ]
 }

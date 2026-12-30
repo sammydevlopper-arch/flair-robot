@@ -1,0 +1,72 @@
+{
+ "id": "quiz-b4f8919f554f",
+ "key": "Quiz:quiz-histoire-9483a63de7",
+ "service": "uploadpost",
+ "request_id": "quiz-b4f8919f554f",
+ "label": "Quiz histoire : Real Madrid / Omar Sívori / Argentine",
+ "format": "Quiz",
+ "created": "2026-12-30T21:44:11+00:00",
+ "media": null,
+ "captions": {
+  "tiktok": "Seul un vrai vétéran du foot aura trois sur trois. ⚽\n3 questions d'histoire du foot, 5 secondes chacune. Combien tu en as ?\nTa réponse en commentaire 👇 (la réponse est à la fin)\n#football #foot #quizfoot #footquiz #leflairfoot",
+  "youtube_title": "Seul un vrai vétéran du foot aura trois sur trois ⚽ #shorts",
+  "youtube_description": "Seul un vrai vétéran du foot aura trois sur trois. ⚽\n3 questions d'histoire du foot, 5 secondes chacune. Combien tu en as ?\nÉcris ta réponse en commentaire avant la fin !\n\nLe Flair Foot : analyses foot et quiz chaque jour. Analyses complètes : lien en bio.\n\n#football #foot #quizfoot #footquiz #leflairfoot #shorts",
+  "instagram": "Seul un vrai vétéran du foot aura trois sur trois. ⚽\n3 questions d'histoire du foot, 5 secondes chacune. Combien tu en as ?\n\nTa réponse en commentaire 👇\nAnalyses complètes : lien en bio.\n\n#football #foot #quizfoot #footquiz #leflairfoot",
+  "facebook": "⚽ Seul un vrai vétéran du foot aura trois sur trois. ⚽\n3 questions d'histoire du foot, 5 secondes chacune. Combien tu en as ?\nÉcris ta réponse en commentaire, la réponse est à la fin !\n#football #foot #quizfoot #footquiz #leflairfoot"
+ },
+ "matches": [
+  {
+   "id": "quiz-histoire-9483a63de7",
+   "utc": "2026-12-30T21:41:28+00:00"
+  }
+ ],
+ "corrections": [],
+ "ignored": [],
+ "posts": [
+  {
+   "platform": "tiktok",
+   "name": "leflairfoot",
+   "state": "QUEUE",
+   "tries": 1,
+   "error": null,
+   "url": null
+  },
+  {
+   "platform": "youtube",
+   "name": "@leflairfoot",
+   "state": "QUEUE",
+   "tries": 1,
+   "error": null,
+   "url": null
+  },
+  {
+   "platform": "instagram",
+   "name": "leflairfoot",
+   "state": "QUEUE",
+   "tries": 1,
+   "error": null,
+   "url": null
+  },
+  {
+   "platform": "facebook",
+   "name": "Josaphat Elegbede",
+   "state": "ERROR",
+   "tries": 1,
+   "error": "Facebook Page 1536917316174589 is not among the Pages this Facebook account can manage. Use one of: Stat Terrain (1585626201296776) — or pin a Page to the profile via /api/uploadposts/users/facebook-page. Please check your Facebook configuration in your profile settings and ensure you've selected th",
+   "url": null
+  }
+ ],
+ "status": "envoye",
+ "passes": 1,
+ "quiz": {
+  "type": "histoire",
+  "reponse": "Real Madrid / Omar Sívori / Argentine",
+  "sources": [
+   "wikidata:Q219384",
+   "wikidata:Q46943",
+   "wikidata:Q8682",
+   "wikidata:Q220700",
+   "wikidata:Q79800"
+  ]
+ }
+}
