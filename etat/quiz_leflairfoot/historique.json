@@ -127,6 +127,20 @@
    "reponse": "Real Madrid / Omar Sívori / Argentine",
    "accroche": "Seul un vrai vétéran du foot aura trois sur trois.",
    "video": "faite"
+  },
+  {
+   "id": "quiz-trois_clubs-1fac97727c",
+   "date": "2026-12-31",
+   "quand": "2026-12-31T15:52:23+00:00",
+   "type": "trois_clubs",
+   "cles": [
+    "trio:Q8682-Q631-Q81888",
+    "Q124086",
+    "Q484909"
+   ],
+   "reponse": "Wesley Sneijder, Clarence Seedorf",
+   "accroche": "Ne scrolle pas. Trois clubs, un joueur. Si tu trouves, tu es un vrai.",
+   "video": "faite"
   }
  ]
 }

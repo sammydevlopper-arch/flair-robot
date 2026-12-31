@@ -1,0 +1,73 @@
+{
+ "id": "quiz-5629bce4c903",
+ "key": "Quiz:quiz-trois_clubs-1fac97727c",
+ "service": "uploadpost",
+ "request_id": "0b1ede469c114c008a8a5b6e4e5cba13",
+ "label": "Quiz trois clubs : Wesley Sneijder, Clarence Seedorf",
+ "format": "Quiz",
+ "created": "2026-12-31T15:54:43+00:00",
+ "media": null,
+ "captions": {
+  "tiktok": "Ne scrolle pas. Trois clubs, un joueur. Si tu trouves, tu es un vrai. ⚽\nQuel joueur est passé par Real Madrid, Inter Milan et Ajax ? Tu as 10 secondes !\nTa réponse en commentaire 👇 (la réponse est à la fin)\n#football #foot #quizfoot #footquiz #leflairfoot\nPhoto : Nuță Lucian, CC BY-SA 2.0, Wikimedia Commons",
+  "youtube_title": "Real Madrid, Inter Milan, Ajax : ne scrolle pas. Trois clubs, un joueur. Si tu trouves, tu es un vra",
+  "youtube_description": "Ne scrolle pas. Trois clubs, un joueur. Si tu trouves, tu es un vrai. ⚽\nQuel joueur est passé par Real Madrid, Inter Milan et Ajax ? Tu as 10 secondes !\nÉcris ta réponse en commentaire avant la fin !\n\nLe Flair Foot : analyses foot et quiz chaque jour. Analyses complètes : lien en bio.\n\n#football #foot #quizfoot #footquiz #leflairfoot #shorts\nPhoto : Nuță Lucian, CC BY-SA 2.0, Wikimedia Commons",
+  "instagram": "Ne scrolle pas. Trois clubs, un joueur. Si tu trouves, tu es un vrai. ⚽\nQuel joueur est passé par Real Madrid, Inter Milan et Ajax ? Tu as 10 secondes !\n\nTa réponse en commentaire 👇\nAnalyses complètes : lien en bio.\n\n#football #foot #quizfoot #footquiz #leflairfoot\nPhoto : Nuță Lucian, CC BY-SA 2.0, Wikimedia Commons",
+  "facebook": "⚽ Ne scrolle pas. Trois clubs, un joueur. Si tu trouves, tu es un vrai. ⚽\nQuel joueur est passé par Real Madrid, Inter Milan et Ajax ? Tu as 10 secondes !\nÉcris ta réponse en commentaire, la réponse est à la fin !\n#football #foot #quizfoot #footquiz #leflairfoot\nPhoto : Nuță Lucian, CC BY-SA 2.0, Wikimedia Commons"
+ },
+ "matches": [
+  {
+   "id": "quiz-trois_clubs-1fac97727c",
+   "utc": "2026-12-31T15:52:23+00:00"
+  }
+ ],
+ "corrections": [],
+ "ignored": [],
+ "posts": [
+  {
+   "platform": "tiktok",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.tiktok.com/@leflairfoot/video/7725497097990049038"
+  },
+  {
+   "platform": "youtube",
+   "name": "@leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.youtube.com/watch?v=zX4U9lupW74"
+  },
+  {
+   "platform": "instagram",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.instagram.com/reel/DhnmNFcPk26/"
+  },
+  {
+   "platform": "facebook",
+   "name": "Josaphat Elegbede",
+   "state": "ERROR_FINAL",
+   "tries": 3,
+   "error": "Facebook Page 1536917316174589 is not among the Pages this Facebook account can manage. Use one of: Stat Terrain (1585626201296776) — or pin a Page to the profile via /api/uploadposts/users/facebook-page. Please check your Facebook configuration in your profile settings and ensure you've selected th",
+   "url": null
+  }
+ ],
+ "status": "termine",
+ "passes": 4,
+ "quiz": {
+  "type": "trois_clubs",
+  "reponse": "Wesley Sneijder, Clarence Seedorf",
+  "sources": [
+   "wikidata:Q8682",
+   "wikidata:Q631",
+   "wikidata:Q81888",
+   "wikidata:Q124086",
+   "wikidata:Q484909"
+  ]
+ },
+ "sent": "2026-12-31T15:57:55+00:00"
+}
