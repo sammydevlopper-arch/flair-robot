@@ -2,7 +2,7 @@
  "id": "quiz-b4f8919f554f",
  "key": "Quiz:quiz-histoire-9483a63de7",
  "service": "uploadpost",
- "request_id": "quiz-b4f8919f554f",
+ "request_id": "a83a94b183a5470196d758901d26b873",
  "label": "Quiz histoire : Real Madrid / Omar Sívori / Argentine",
  "format": "Quiz",
  "created": "2026-12-30T21:44:11+00:00",
@@ -34,8 +34,8 @@
   {
    "platform": "youtube",
    "name": "@leflairfoot",
-   "state": "REPORTE",
-   "tries": 1,
+   "state": "QUEUE",
+   "tries": 2,
    "error": "YouTube's daily upload limit for Upload-Post's Google Cloud project has been reached. It's a temporary YouTube limit on our side, not a limit of your channel or account. It resets at midnight Pacific Time (2026-12-31 08:00 UTC). All Upload-Post customers share it and raising it depends on YouTube: w",
    "url": null
   },
@@ -50,14 +50,14 @@
   {
    "platform": "facebook",
    "name": "Josaphat Elegbede",
-   "state": "REPORTE",
-   "tries": 1,
+   "state": "QUEUE",
+   "tries": 2,
    "error": "Facebook Page 1536917316174589 is not among the Pages this Facebook account can manage. Use one of: Stat Terrain (1585626201296776) — or pin a Page to the profile via /api/uploadposts/users/facebook-page. Please check your Facebook configuration in your profile settings and ensure you've selected th",
    "url": null
   }
  ],
  "status": "envoye",
- "passes": 3,
+ "passes": 4,
  "quiz": {
   "type": "histoire",
   "reponse": "Real Madrid / Omar Sívori / Argentine",
@@ -69,5 +69,6 @@
    "wikidata:Q79800"
   ]
  },
- "relance_apres": "2026-12-31T08:10:00+00:00"
+ "sent": "2026-12-31T15:27:02+00:00",
+ "relance_faite": true
 }
