@@ -141,6 +141,18 @@
    "reponse": "Wesley Sneijder, Clarence Seedorf",
    "accroche": "Ne scrolle pas. Trois clubs, un joueur. Si tu trouves, tu es un vrai.",
    "video": "faite"
+  },
+  {
+   "id": "quiz-carriere-3960c84d81",
+   "date": "2026-12-31",
+   "quand": "2026-12-31T21:14:28+00:00",
+   "type": "carriere",
+   "cles": [
+    "Q43729"
+   ],
+   "reponse": "Andrés Iniesta",
+   "accroche": "Ne scrolle pas. Si tu trouves ce joueur, tu es un vrai.",
+   "video": "faite"
   }
  ]
 }

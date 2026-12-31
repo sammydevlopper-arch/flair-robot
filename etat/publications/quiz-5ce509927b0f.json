@@ -1,0 +1,72 @@
+{
+ "id": "quiz-5ce509927b0f",
+ "key": "Quiz:quiz-carriere-3960c84d81",
+ "service": "uploadpost",
+ "request_id": "quiz-5ce509927b0f",
+ "label": "Quiz carriere : Andrés Iniesta",
+ "format": "Quiz",
+ "created": "2026-12-31T21:15:42+00:00",
+ "media": null,
+ "captions": {
+  "tiktok": "Ne scrolle pas. Si tu trouves ce joueur, tu es un vrai. ⚽\nDevine le joueur grâce à sa carrière ? Arrête la vidéo dès que tu sais.\nTa réponse en commentaire 👇 (la réponse est à la fin)\n#football #foot #quizfoot #footquiz #leflairfoot",
+  "youtube_title": "Ne scrolle pas. Si tu trouves ce joueur, tu es un vrai ⚽ #shorts",
+  "youtube_description": "Ne scrolle pas. Si tu trouves ce joueur, tu es un vrai. ⚽\nDevine le joueur grâce à sa carrière ? Arrête la vidéo dès que tu sais.\nÉcris ta réponse en commentaire avant la fin !\n\nLe Flair Foot : analyses foot et quiz chaque jour. Analyses complètes : lien en bio.\n\n#football #foot #quizfoot #footquiz #leflairfoot #shorts",
+  "instagram": "Ne scrolle pas. Si tu trouves ce joueur, tu es un vrai. ⚽\nDevine le joueur grâce à sa carrière ? Arrête la vidéo dès que tu sais.\n\nTa réponse en commentaire 👇\nAnalyses complètes : lien en bio.\n\n#football #foot #quizfoot #footquiz #leflairfoot",
+  "facebook": "⚽ Ne scrolle pas. Si tu trouves ce joueur, tu es un vrai. ⚽\nDevine le joueur grâce à sa carrière ? Arrête la vidéo dès que tu sais.\nÉcris ta réponse en commentaire, la réponse est à la fin !\n#football #foot #quizfoot #footquiz #leflairfoot"
+ },
+ "matches": [
+  {
+   "id": "quiz-carriere-3960c84d81",
+   "utc": "2026-12-31T21:14:28+00:00"
+  }
+ ],
+ "corrections": [],
+ "ignored": [],
+ "posts": [
+  {
+   "platform": "tiktok",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.tiktok.com/@leflairfoot/video/7725579849355611423"
+  },
+  {
+   "platform": "youtube",
+   "name": "@leflairfoot",
+   "state": "REPORTE",
+   "tries": 1,
+   "error": "YouTube's daily upload limit for Upload-Post's Google Cloud project has been reached. It's a temporary YouTube limit on our side, not a limit of your channel or account. It resets at midnight Pacific Time (2027-01-01 08:00 UTC). All Upload-Post customers share it and raising it depends on YouTube: w",
+   "url": null
+  },
+  {
+   "platform": "instagram",
+   "name": "leflairfoot",
+   "state": "PUBLISHED",
+   "tries": 1,
+   "error": null,
+   "url": "https://www.instagram.com/reel/DhoK-EwTRxU/"
+  },
+  {
+   "platform": "facebook",
+   "name": "Josaphat Elegbede",
+   "state": "REPORTE",
+   "tries": 1,
+   "error": "Facebook Page 1536917316174589 is not among the Pages this Facebook account can manage. Use one of: Stat Terrain (1585626201296776) — or pin a Page to the profile via /api/uploadposts/users/facebook-page. Please check your Facebook configuration in your profile settings and ensure you've selected th",
+   "url": null
+  }
+ ],
+ "status": "envoye",
+ "passes": 4,
+ "quiz": {
+  "type": "carriere",
+  "reponse": "Andrés Iniesta",
+  "sources": [
+   "wikidata:Q43729",
+   "wikidata:Q7156",
+   "wikidata:Q844271",
+   "wikidata:Q1191998"
+  ]
+ },
+ "relance_apres": "2027-01-01T08:10:00+00:00"
+}
