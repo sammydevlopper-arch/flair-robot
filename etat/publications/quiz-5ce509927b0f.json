@@ -2,7 +2,7 @@
  "id": "quiz-5ce509927b0f",
  "key": "Quiz:quiz-carriere-3960c84d81",
  "service": "uploadpost",
- "request_id": "quiz-5ce509927b0f",
+ "request_id": "5346034b88a7464bad0787769e8c3b68",
  "label": "Quiz carriere : Andrés Iniesta",
  "format": "Quiz",
  "created": "2026-12-31T21:15:42+00:00",
@@ -34,8 +34,8 @@
   {
    "platform": "youtube",
    "name": "@leflairfoot",
-   "state": "REPORTE",
-   "tries": 1,
+   "state": "QUEUE",
+   "tries": 2,
    "error": "YouTube's daily upload limit for Upload-Post's Google Cloud project has been reached. It's a temporary YouTube limit on our side, not a limit of your channel or account. It resets at midnight Pacific Time (2027-01-01 08:00 UTC). All Upload-Post customers share it and raising it depends on YouTube: w",
    "url": null
   },
@@ -50,14 +50,14 @@
   {
    "platform": "facebook",
    "name": "Josaphat Elegbede",
-   "state": "REPORTE",
-   "tries": 1,
+   "state": "QUEUE",
+   "tries": 2,
    "error": "Facebook Page 1536917316174589 is not among the Pages this Facebook account can manage. Use one of: Stat Terrain (1585626201296776) — or pin a Page to the profile via /api/uploadposts/users/facebook-page. Please check your Facebook configuration in your profile settings and ensure you've selected th",
    "url": null
   }
  ],
  "status": "envoye",
- "passes": 7,
+ "passes": 8,
  "quiz": {
   "type": "carriere",
   "reponse": "Andrés Iniesta",
@@ -68,5 +68,6 @@
    "wikidata:Q1191998"
   ]
  },
- "relance_apres": "2027-01-01T08:10:00+00:00"
+ "sent": "2027-01-01T15:53:55+00:00",
+ "relance_faite": true
 }
