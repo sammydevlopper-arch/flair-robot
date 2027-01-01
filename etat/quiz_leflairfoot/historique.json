@@ -153,6 +153,18 @@
    "reponse": "Andrés Iniesta",
    "accroche": "Ne scrolle pas. Si tu trouves ce joueur, tu es un vrai.",
    "video": "faite"
+  },
+  {
+   "id": "quiz-deux_clubs-7e04eba6e2",
+   "date": "2027-01-01",
+   "quand": "2027-01-01T21:36:56+00:00",
+   "type": "deux_clubs",
+   "cles": [
+    "paire:Q7156-Q9616"
+   ],
+   "reponse": "Cesc Fàbregas, Deco, Ricardo Quaresma",
+   "accroche": "Les vrais ont la réponse. Un joueur passé par ces deux clubs ?",
+   "video": "faite"
   }
  ]
 }
