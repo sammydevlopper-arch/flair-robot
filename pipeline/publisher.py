@@ -14,7 +14,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from . import checks, config, notify, postiz, uploadpost
+from . import checks, config, copie, notify, postiz, uploadpost
 
 FINAL = ("PUBLISHED", "ERROR_FINAL", "INTROUVABLE", "SKIPPED", "INBOX")
 
@@ -112,7 +112,8 @@ def publish(video: Path, fmt: str, label: str, captions: dict, matches: list[dic
     rec = {"id": rid, "key": key, "service": service, "request_id": request_id,
            "label": label, "format": fmt, "created": _iso(now), "media": media, "captions": caps,
            "matches": [{"id": m["id"], "utc": m["utc"]} for m in fresh], "corrections": fixes,
-           "ignored": skipped + notes, "posts": posts, "status": "envoye", "passes": 0, **(extra or {})}
+           "ignored": skipped + notes, "posts": posts, "status": "envoye", "passes": 0,
+           "video": video.name, "copie": copie.trace(), **(extra or {})}
     save(rec)  # tout de suite : une relance du robot ne pourra pas publier une 2e fois
     res.update(ok=True, record=rec, fixes=fixes,
                message="envoyée sur " + ", ".join(sorted({p["platform"] for p in posts})))
@@ -212,20 +213,42 @@ def _relance_reportee(rec: dict, now: dt.datetime) -> list[str] | None:
         save(rec)
         return []
     nets = ", ".join(p["platform"] for p in waiting)
+    how = "nouvel essai lancé"
     try:
         rec["request_id"] = uploadpost.retry(rec["request_id"])
     except Exception as e:
-        for p in waiting:
-            p["state"] = "ERROR_FINAL"
-        msgs = [f"nouvel essai impossible après la remise à zéro de la limite ({e}) pour {nets}."] + _finish(rec)
-        save(rec)
-        return msgs
+        resent = _renvoi_copie(rec, waiting) if uploadpost.media_expired(str(e)) else None
+        if resent is None:
+            for p in waiting:
+                p["state"] = "ERROR_FINAL"
+            msgs = [f"nouvel essai impossible après la remise à zéro de la limite ({e}) pour {nets}."] + _finish(rec)
+            save(rec)
+            return msgs
+        rec["request_id"] = resent
+        how = "vidéo renvoyée depuis sa copie GitHub (Upload-Post ne l'avait plus)"
     rec["sent"], rec["relance_faite"] = _iso(now), True
     rec.pop("relance_apres", None)
     for p in waiting:
         p.update(state="QUEUE", tries=p["tries"] + 1)
     save(rec)
-    return [f"limite YouTube remise à zéro : nouvel essai lancé pour {nets}."]
+    return [f"limite YouTube remise à zéro : {how} pour {nets}."]
+
+
+def _renvoi_copie(rec: dict, waiting: list[dict]) -> str | None:
+    """Renvoie la vidéo depuis l'artefact GitHub de son passage, sur les seuls réseaux qui attendent.
+    Renvoie le nouveau request_id, ou None si la copie est introuvable ou l'envoi impossible."""
+    import tempfile
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            video = copie.fetch(rec.get("copie"), rec.get("video") or "", Path(tmp))
+            if video is None:
+                return None
+            sent = uploadpost.send(video, rec["captions"], rec["id"] + "-copie",
+                                   only=[p["platform"] for p in waiting])
+    except Exception as e:
+        print(f"[relance] copie GitHub inutilisable : {e}")
+        return None
+    return sent.get("request_id") if sent.get("posts") else None
 
 
 def verify_uploadpost(rec: dict) -> list[str]:

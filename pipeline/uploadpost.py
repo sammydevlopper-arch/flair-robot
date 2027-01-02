@@ -138,15 +138,16 @@ def fields(caps: dict, nets: list[str], profile: str, rid: str) -> list[tuple[st
     return f
 
 
-def send(video: Path, caps: dict, rid: str) -> dict:
-    """Envoie la vidéo sur les comptes du profil. Renvoie {request_id, posts, notes}."""
+def send(video: Path, caps: dict, rid: str, only: list[str] | None = None) -> dict:
+    """Envoie la vidéo sur les comptes du profil (seulement les réseaux `only` si donné).
+    Renvoie {request_id, posts, notes}."""
     if guard.check(caps):
         raise Refused(f"mots interdits dans les légendes : {guard.check(caps)}")
     profile = config.UPLOADPOST_PROFIL
     if not profile:
         raise UploadPostError("variable UPLOADPOST_PROFIL vide : aucun profil choisi")
     usable, notes = accounts(profile)
-    nets = [n for n in RESEAUX if n in usable]
+    nets = [n for n in RESEAUX if n in usable and (only is None or n in only)]
     if not nets:
         return {"request_id": None, "posts": [], "notes": notes}
     with video.open("rb") as fh:
@@ -168,6 +169,11 @@ def status(request_id: str) -> dict:
     r = requests.get(f"{config.UPLOADPOST_API_URL}/uploadposts/status", headers=_headers(),
                      params={"request_id": request_id}, timeout=60)
     return _check(r)
+
+
+def media_expired(error: str) -> bool:
+    """Upload-Post ne garde plus le fichier : une relance simple est impossible."""
+    return "retry_media_expired" in (error or "").lower() or "no longer stored" in (error or "").lower()
 
 
 def retry(request_id: str) -> str:

@@ -24,6 +24,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: read           # relire l'artefact d'une vidéo (copie de secours pour une relance)
 
 jobs:
   soir:
@@ -85,6 +86,7 @@ jobs:
           FLAIR_TEST_PRIVE: ${{ vars.FLAIR_TEST_PRIVE }}
           FLAIR_LABEL_IA: ${{ vars.FLAIR_LABEL_IA }}
           FLAIR_ESSAIS: ${{ vars.FLAIR_ESSAIS }}
+          GITHUB_TOKEN: ${{ github.token }}
           FLAIR_BILAN: ${{ vars.FLAIR_BILAN }}
         run: |
           ARGS=""
@@ -116,6 +118,7 @@ jobs:
           FLAIR_TEST_PRIVE: ${{ vars.FLAIR_TEST_PRIVE }}
           FLAIR_LABEL_IA: ${{ vars.FLAIR_LABEL_IA }}
           FLAIR_ESSAIS: ${{ vars.FLAIR_ESSAIS }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           if [ -n "${{ steps.pret.outputs.bilan }}" ]; then python verify.py --passes 3 --interval 90; else python verify.py; fi
 

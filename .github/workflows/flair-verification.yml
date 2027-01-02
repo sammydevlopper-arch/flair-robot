@@ -17,6 +17,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: read           # relire l'artefact d'une vidéo (copie de secours pour une relance)
 
 jobs:
   verifier:
@@ -52,6 +53,7 @@ jobs:
           FLAIR_TEST_PRIVE: ${{ vars.FLAIR_TEST_PRIVE }}
           FLAIR_LABEL_IA: ${{ vars.FLAIR_LABEL_IA }}
           FLAIR_ESSAIS: ${{ vars.FLAIR_ESSAIS }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           pip install -q requests
           python verify.py

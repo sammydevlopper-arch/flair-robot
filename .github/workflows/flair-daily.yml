@@ -25,6 +25,7 @@ concurrency:
 
 permissions:
   contents: write         # pour enregistrer les traces de publication (dossier etat/, anti-doublon)
+  actions: read           # relire l'artefact d'une vidéo (copie de secours pour une relance)
 
 jobs:
   videos:
@@ -80,6 +81,7 @@ jobs:
           FLAIR_LABEL_IA: ${{ vars.FLAIR_LABEL_IA }}
           FLAIR_MIN_AVANT_MATCH: ${{ vars.FLAIR_MIN_AVANT_MATCH }}
           FLAIR_ESSAIS: ${{ vars.FLAIR_ESSAIS }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           ARGS=""
           if [ "${{ github.event.inputs.voix }}" = "non" ]; then ARGS="$ARGS --no-voice"; fi
@@ -108,6 +110,7 @@ jobs:
           FLAIR_TEST_MODELE: ${{ vars.FLAIR_TEST_MODELE }}
           FLAIR_LABEL_IA: ${{ vars.FLAIR_LABEL_IA }}
           FLAIR_ESSAIS: ${{ vars.FLAIR_ESSAIS }}
+          GITHUB_TOKEN: ${{ github.token }}
           QUIZ_VOIX: ${{ vars.QUIZ_VOIX }}
           QUIZ_TTS: ${{ vars.QUIZ_TTS }}
           QUIZ_VOIX_EDGE: ${{ vars.QUIZ_VOIX_EDGE }}
@@ -146,6 +149,7 @@ jobs:
           FLAIR_TEST_MODELE: ${{ vars.FLAIR_TEST_MODELE }}
           FLAIR_LABEL_IA: ${{ vars.FLAIR_LABEL_IA }}
           FLAIR_ESSAIS: ${{ vars.FLAIR_ESSAIS }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: python verify.py --passes 4 --interval 90
 
       - name: Enregistrer les traces de publication

@@ -46,6 +46,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: read           # relire l'artefact d'une vidéo (copie de secours pour une relance)
 
 jobs:
   quiz:
@@ -53,6 +54,7 @@ jobs:
     timeout-minutes: 40
     env:
       QUIZ_COMPTE: leflairfoot
+      GITHUB_TOKEN: ${{ github.token }}
       FLAIR_PUBLIEUR: ${{ vars.FLAIR_PUBLIEUR }}
       FLAIR_PUBLICATION: ${{ vars.FLAIR_PUBLICATION }}
       FLAIR_TEST_PRIVE: ${{ vars.FLAIR_TEST_PRIVE }}

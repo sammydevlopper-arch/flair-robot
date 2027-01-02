@@ -458,6 +458,65 @@ class UploadPostTest(Base):
             publisher.verify_all()
         self.assertEqual(len(self.up.retries), 1)
 
+    def _expired_then_copy(self, artifacts_ok=True):
+        """Bilan bloqué par la limite, puis relance refusée : Upload-Post n'a plus le fichier."""
+        import io, os, zipfile
+        env = {"GITHUB_RUN_ID": "4242", "GITHUB_REPOSITORY": "moi/robot", "GITHUB_TOKEN": "t"}
+        with mock.patch.dict(os.environ, env):
+            rec = self.publish(fmt="Bilan")["record"]
+        self.assertEqual(rec["copie"], {"run": "4242", "repo": "moi/robot"})
+        reset = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=2)).replace(second=0, microsecond=0)
+        self.up.status[rec["request_id"]] = {"status": "completed", "results": [
+            res(n, True, "completed", post_url="u") for n in ("tiktok", "instagram", "facebook")] + [
+            res("youtube", False, "failed", error=f"daily upload limit ({reset:%Y-%m-%d %H:%M} UTC)")]}
+        publisher.verify_all()
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as zf:
+            zf.writestr(f"2026-12-26/{rec['video']}", b"MP4")
+        calls = []
+
+        def gh_get(url, **kw):
+            calls.append(url)
+            if url.endswith("/actions/runs/4242/artifacts"):
+                arts = [{"expired": False, "archive_download_url": "https://api.github.com/zip/1"}] if artifacts_ok else []
+                return self.up._resp({"artifacts": arts})
+            if url == "https://api.github.com/zip/1":
+                r = mock.Mock(status_code=200, content=buf.getvalue())
+                return r
+            return self.up.get(url, **kw)              # même module requests : Upload-Post passe ici aussi
+
+        real_post = self.up.post
+
+        def post(url, **kw):
+            if url.endswith("/uploadposts/posts/retry"):
+                self.up.retries.append(kw["json"])
+                return self.up._resp({"success": False, "message": "The original media for this post is no longer "
+                                      "stored, so it cannot be retried.", "error_code": "retry_media_expired"}, 404)
+            return real_post(url, **kw)
+
+        with mock.patch("pipeline.uploadpost.requests.post", post), \
+             mock.patch("pipeline.copie.requests.get", gh_get), \
+             self._at(reset + dt.timedelta(minutes=15)):
+            publisher.verify_all()
+        return rec, calls
+
+    def test_expired_media_resent_from_github_copy(self):
+        rec, calls = self._expired_then_copy()
+        self.assertEqual(len(self.up.uploads), 2)                  # 1er envoi + renvoi depuis la copie
+        resend = dict(self.up.uploads[-1]["data"])
+        self.assertEqual([v for k, v in self.up.uploads[-1]["data"] if k == "platform[]"], ["youtube"])
+        self.assertTrue(resend["request_id"].endswith("-copie"))
+        self.assertTrue(any("copie GitHub" in t for t in self.sent))
+        saved = json.loads((config.ETAT / f"{rec['id']}.json").read_text())
+        self.assertEqual(saved["request_id"], rec["id"] + "-copie")
+        yt = next(p for p in saved["posts"] if p["platform"] == "youtube")
+        self.assertEqual((yt["state"], yt["tries"]), ("QUEUE", 2))
+
+    def test_expired_media_without_copy_stops(self):
+        rec, _ = self._expired_then_copy(artifacts_ok=False)
+        self.assertEqual(len(self.up.uploads), 1)
+        self.assertTrue(any("nouvel essai impossible" in t for t in self.sent))
+
     def test_old_bilan_not_retried(self):
         rec = self.publish(fmt="Bilan")["record"]
         self._quota(rec, reset="2099-01-01")                       # remise à zéro trop lointaine
